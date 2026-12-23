@@ -1,7 +1,7 @@
 # L'Altra Riva
 
 Secondo capitolo di Suikofantasy: un JRPG in Godot 4.8 con personaggi in pixel in un mondo 3D.
-La versione 0.3.2 contiene il prologo, il **capitolo 1** e il **capitolo 2**: undici luoghi, nove battaglie, un duello, compagni da reclutare, perle da legare alle armi, lettere da trovare e il Diario. Niente anticipazioni sulla storia.
+La versione 0.3.3 contiene il prologo, il **capitolo 1** e il **capitolo 2**: undici luoghi, nove battaglie, un duello, compagni da reclutare, perle da legare alle armi, lettere da trovare e il Diario con le mappe. Fra un capitolo e l'altro c'è un intermezzo a quadri, che si può saltare e rivedere. Niente anticipazioni sulla storia.
 
 ## Giocare
 
@@ -20,7 +20,7 @@ La versione 0.3.2 contiene il prologo, il **capitolo 1** e il **capitolo 2**: un
 | `test/` | Prove automatiche |
 | `strumenti/` | Programmi che disegnano sprite e trame e creano musica ed effetti |
 
-Sprite, mondo, musica ed effetti nascono dal codice in `strumenti/`. I ritratti in `arte/ritratti/` sono stati generati con Gemini o con il modello Z-Anime (Apache 2.0) e poi ritagliati; espressioni e palpebre si ricavano con `strumenti/arte/umori.py` e `palpebre.py`. I caratteri sono Alegreya e Alegreya Sans (licenza OFL, `ui/OFL.txt`).
+Sprite, mondo, musica ed effetti nascono dal codice in `strumenti/`. I ritratti in `arte/ritratti/` sono stati generati con Gemini o con il modello Z-Anime (Apache 2.0) e poi ritagliati; espressioni e palpebre si ricavano con `strumenti/arte/umori.py` e `palpebre.py`. Le mappe in `arte/mappe/` sono i luoghi veri ripresi dall'alto e passati da `strumenti/arte/mappe.py`. I caratteri sono Alegreya e Alegreya Sans (licenza OFL, `ui/OFL.txt`).
 
 ## Prove
 

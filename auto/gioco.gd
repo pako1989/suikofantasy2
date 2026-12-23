@@ -14,8 +14,16 @@ const PERLE := {
 	"respiro": {"nome": "Perla di respiro", "testo": "Comincia con 2 fiati in più", "fiato": 2},
 }
 
+## I racconti a quadri, prima del gioco e fra un capitolo e l'altro. se: quando compaiono nel Diario.
+const RACCONTI := {
+	"inizio": {"nome": "La storia fin qui", "se": "", "musica": "leggenda", "quadri": ["marca", "torre", "muro", "carta", "chiglia"]},
+	"cap2": {"nome": "Quella notte", "se": "c2", "musica": "notte", "quadri": ["pentole", "fari", "asciutto"]},
+}
+
 var segni: Dictionary = {}
-var dopo_intro := "santa_chiglia"                    # dove si va finita l'introduzione
+var racconto := "inizio"
+var dopo_intro := "santa_chiglia"                    # dove si va finito il racconto, e in che punto
+var punto_intro := Vector2.INF
 var debiti: Array = []
 var brodi := 1
 var gruppo: Array = ["nora", "lina", "ulisse"]     # chi è con Nora
@@ -190,9 +198,11 @@ func nuova() -> void:
 	punto = Vector2.INF
 	introduzione("santa_chiglia")
 
-## La storia fin qui, poi si va nel luogo indicato. Dal titolo si rivede senza toccare la partita.
-func introduzione(poi: String) -> void:
+## Un racconto a quadri, poi si va nel luogo indicato. Si può rivedere senza toccare la partita.
+func introduzione(poi: String, quale := "inizio", p := Vector2.INF) -> void:
+	racconto = quale
 	dopo_intro = poi
+	punto_intro = p
 	vai("introduzione")
 
 ## Il capitolo a cui si è arrivati.
@@ -202,7 +212,7 @@ func capitolo() -> int:
 ## Dal saluto di fine capitolo 1 si riparte la mattina dopo.
 func capitolo_due() -> void:
 	dopo = "c2_inizio"
-	vai("santa_chiglia", Vector2(11.4, 3.2))
+	introduzione("santa_chiglia", "cap2", Vector2(11.4, 3.2))
 
 func continua() -> void:
 	var d := salvataggio()

@@ -1,9 +1,9 @@
 class_name Diario
 extends VBoxContainer
-## Il Diario di Nora: persone, luoghi, lettere, battute da rileggere.
+## Il Diario di Nora: persone, luoghi, mappe, lettere, battute da rileggere.
 ## Le righe compaiono da sole quando i loro segni sono veri; si salva soltanto quante ne sono già state lette.
 
-const SEZIONI := [["personaggi", "Personaggi"], ["mondo", "Il mondo"], ["lettere", "Lettere"], ["rileggi", "Rileggi"]]
+const SEZIONI := [["personaggi", "Personaggi"], ["mondo", "Il mondo"], ["mappe", "Mappe"], ["lettere", "Lettere"], ["rileggi", "Rileggi"]]
 static var _dati: Dictionary = {}
 var sezione := "personaggi"
 var _dentro: VBoxContainer
@@ -67,6 +67,8 @@ func _apri(sez: String) -> void:
 	_barra()
 	if sez == "rileggi":
 		return _rileggi()
+	if sez == "mappe":
+		return _dentro.add_child(Mappe.new())
 	var g := GridContainer.new()
 	g.columns = 2
 	g.add_theme_constant_override("h_separation", 12)
@@ -111,12 +113,25 @@ func _mostra(v: Dictionary) -> void:
 	b.grab_focus.call_deferred()
 
 func _rileggi() -> void:
+	var h := HBoxContainer.new()
+	_dentro.add_child(h)
+	for id: String in Gioco.RACCONTI:
+		if Gioco.vale(Gioco.RACCONTI[id].se):
+			var b := Tema.bottone(Gioco.RACCONTI[id].nome, _racconto.bind(id), 0, 66)
+			b.mouse_filter = MOUSE_FILTER_PASS
+			b.add_theme_font_size_override("font_size", 25)
+			h.add_child(b)
 	if Dialogo.storia.is_empty():
 		_testo("Qui trovi le ultime battute dette, da rileggere con calma.")
 	var ultime: Array = Dialogo.storia.slice(-40)
 	ultime.reverse()
 	for q: Array in ultime:
 		_testo(("%s: " % Dialogo.nome(q[0]) if q[0] != "" else "") + q[1], Tema.CARTA if q[0] != "" else Color("b9bbd6"), 25)
+
+## Un racconto già visto, poi si torna dove si era.
+func _racconto(id: String) -> void:
+	Gioco.salva()
+	Gioco.introduzione(Gioco.luogo, id, Gioco.punto)
 
 func _testo(t: String, col := Tema.CARTA, corpo := 27) -> void:
 	var l := Tema.etichetta(t, corpo, col)
