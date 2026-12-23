@@ -13,6 +13,8 @@ const COLORI := {"nora": "b8701c", "lina": "3f6aa8", "ulisse": "2f4f78", "zita":
 const UMORI := ["sorriso", "triste", "arrabbiato", "sorpreso", "pianto"]
 static var storia: Array = []     # ultime battute, per Rileggi
 var _carta: PanelContainer
+var _palpebre: TextureRect
+var _batte := 2.0                 # secondi al prossimo battito di ciglia
 var _testo: RichTextLabel
 var _nome: PanelContainer
 var _nome_l: Label
@@ -47,6 +49,10 @@ func _ready() -> void:
 	_ritratto.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ritratto.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(_ritratto)
+	_palpebre = _ritratto.duplicate()
+	_palpebre.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_palpebre.visible = false
+	_ritratto.add_child(_palpebre)
 	_carta = PanelContainer.new()
 	var s := Tema.riquadro(Tema.CARTA, Color("b98a4a"), 16, 24, 4)
 	s.shadow_color = Color(0, 0, 0, 0.35)
@@ -79,6 +85,7 @@ func _disponi() -> void:
 	var con := _ritratto.visible
 	_ritratto.position = Vector2(x - 22, size.y - 387)
 	_ritratto.size = Vector2(332, 387)
+	_ritratto.pivot_offset = Vector2(166, 387)
 	var x0 := x + (282.0 if con else 0.0)
 	_carta.position = Vector2(x0, size.y - 206)
 	_carta.size = Vector2(x + w - x0, 182)
@@ -87,7 +94,14 @@ func _disponi() -> void:
 	_scelte.position = Vector2(x + w - 560, size.y - 226 - _scelte.get_combined_minimum_size().y)
 	_scelte.size = Vector2(560, 0)
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
+	if _ritratto.visible:
+		# il ritratto respira appena e batte le ciglia
+		_ritratto.scale.y = 1.0 + 0.004 * (1.0 + sin(Time.get_ticks_msec() * 0.0019))
+		_batte -= dt
+		_palpebre.visible = _batte < 0.0 and _palpebre.texture != null
+		if _batte < -0.12:
+			_batte = randf_range(0.25, 0.4) if randf() < 0.15 else randf_range(2.2, 5.0)
 	_avanti.visible = _attesa and _scelte.get_child_count() == 0
 	_avanti.position.y = size.y - 64 + sin(Time.get_ticks_msec() * 0.006) * 4.0
 
@@ -140,6 +154,10 @@ func riga(chi: String, testo: String, umore := "") -> void:
 	if chi != "":
 		if _ritratto.visible:
 			_ritratto.texture = load(faccia)
+			var chiusi := "res://arte/ritratti/palpebre/%s.png" % chi
+			_palpebre.texture = load(chiusi) if umore != "sorpreso" and ResourceLoader.exists(chiusi) else null
+			_palpebre.visible = false
+			_batte = maxf(_batte, 0.4)
 		_nome_l.text = NOMI[chi]
 		_nome.add_theme_stylebox_override("panel", Tema.riquadro(Color(COLORI.get(chi, "4a4458")), Tema.CARTA, 10, 8, 2))
 		_nome.reset_size()
