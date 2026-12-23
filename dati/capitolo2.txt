@@ -1,0 +1,1030 @@
+// Capitolo 2. Formato spiegato in auto/testi.gd
+// Iride segna con le mani: le sue battute sono italiano pieno. I puntini sono i segni che Nora non conosce ancora.
+
+// ---------------------------------------------------------------- Santa Chiglia, la mattina dopo
+
+# c2_inizio
+@pausa 1.2
+: Nora non ha dormito. Ha rimesso in ordine le reti di tutto il molo, e poi le ha disfatte per rimetterle in ordine meglio.
+lina: Hai contato le corde? Tre volte?
+nora: Quattro.
+lina: Allora è grave. Ieri notte, sulla riva. Che cosa hai visto?
+> Un'ufficiale. Ha la mia faccia. | c2_detto
+> Solo la strada. È ancora lì. | c2_taciuto
+
+# c2_detto
+nora: Abbiamo combattuto. Le è caduto l'elmo. Lina, ero io. Con la mia cicatrice.
+: Lina non prende appunti. È la prima volta.
+lina(triste): Che cosa ti ha detto?
+nora(triste): Che sono annegata.
+ulisse: Che sciocchezza! Sei asciutta! ... Quasi sempre.
+lina: Un orologio, una coperta, una chiave. E una Nora. Il quaderno lo tieni tu, stavolta?
+nora: No. Io tengo l'altro. Quello dei debiti.
+@segna detto_faccia
+@vai c2_strada
+
+# c2_taciuto
+lina: Solo la strada.
+nora: Solo la strada.
+lina: Va bene. Quando vuoi dirmi il resto, io sono quella con il quaderno.
+: Non è arrabbiata. È peggio: fa finta di crederti.
+@segna taciuto_faccia
+@vai c2_strada
+
+# c2_strada
+lina: La marea oggi non torna. Ho rifatto i conti tre volte: abbiamo due giorni di fondale asciutto. Non succede mai.
+nora: E ieri notte il faro?
+lina: Al massimo. Sì. Terza coincidenza.
+rocco: La strada va al largo. Là in mezzo ci stanno solo le Genti della Marea, e quelli che non vogliono farsi trovare.
+nora: Quarantadue persone di Punta Sale. L'ufficiale ha detto: vive. Andiamo a chiedere dove.
+sandro: Una domanda a verbale. Perfetto. Preparo la borsa: due timbri e delle calze.
+@segna c2
+@debito faccia | Scoprire perché l'ufficiale delle navi ha la mia faccia.
+@debito punta | Trovare i quarantadue di Punta Sale. «Vive», ha detto. Dove?
+
+# c2_zita
+?!c2_zita? nora: Zita, io sono mai annegata?
+?!c2_zita? : L'orologio fa tic. Lei aspetta che lo faccia ancora.
+?!c2_zita? zita: Quasi. Undici anni fa, la notte della tempesta. Tuo padre ti tirò fuori con le braccia, non con la rete. Con le braccia.
+?!c2_zita? nora: Questo non me l'ha mai raccontato.
+?!c2_zita? zita(triste): Raccontava che era una cosa da niente. Tu per tre giorni non dicesti una parola. Poi hai aperto la bocca, e hai chiesto: «Perché è tutto acceso?».
+?!c2_zita? nora: Avevo otto anni.
+?!c2_zita? zita: E da allora mi lasci sempre la sedia vicina alla porta, dove c'è meno luce. Credevi che non me ne fossi accorta.
+@segna c2_zita
+zita: Porta uno scialle. In fondo al mare tira vento, me l'hanno detto in tanti.
+
+# c2_orso
+?!c2_orso? orso: Focaccia. Cotta, stavolta. Sei porzioni.
+?!c2_orso? nora: Siamo in cinque.
+?!c2_orso? orso: Qualcuno lo trovi sempre.
+?!c2_orso? @brodi 2
+@segna c2_orso
+orso: Se incontri quelli delle coperte, chiedi la lana dove la prendono.
+
+# c2_mirta
+?promessa_mirta? mirta: Gli porti una cosa? Se lo trovi. È un ago, con il filo blu. Digli che il punto a zig zag va fatto stretto, altrimenti si vede chi cuce.
+?!promessa_mirta? mirta: Ho riaperto il rammendo e l'ho rifatto. È venuto storto uguale. Almeno una cosa è sicura.
+?!c2_mirta? nora: Mirta, tu lo riconosceresti uno che è uguale a uno che conosci?
+?!c2_mirta? mirta(triste): La faccia la riconosce chiunque. Io guardo come si siede.
+@segna c2_mirta
+
+# c2_tino
+tino: Ho deciso: da grande faccio il ventotto. Ha avuto più coraggio di me.
+nora: Il ventotto è stato morso da un pellicano.
+tino: Appunto!
+
+# c2_ulisse
+?!c2_ulisse? nora: Tu te la ricordi la tempesta di undici anni fa?
+?!c2_ulisse? ulisse: Quale? Ce ne sono state tante. Il mare è una cosa ventosa.
+?!c2_ulisse? nora: Quella in cui sono quasi annegata.
+?!c2_ulisse? ulisse(triste): ... Ho lasciato una lanterna accesa in casa. Vado a vedere. Sai com'è, le lanterne.
+?!c2_ulisse? : La casa di Ulisse è dall'altra parte.
+@segna c2_ulisse
+?c2_ulisse? ulisse: Quattro lanterne! Due per la strada, una per il ritorno e una per educazione.
+
+# c2_rocco
+rocco: Laggiù ci passano anche le ronde di Ostro. Se le vedete voi, bene. Se le vedo io, mi fermo ad allacciarmi una scarpa.
+nora: Hai gli stivali.
+rocco: Ci metterò molto.
+
+# c2_sandro
+sandro: Ho scritto a mio zio. Poi ho strappato. Poi ho riscritto.
+nora: E che cosa gli dici?
+sandro: Che il timbro è mio. Lo so, è poco. Ma è una lettera con dentro un punto esclamativo.
+
+# c2_lina
+?!c2_orso? lina: Orso ti cerca. Ha un sacchetto in mano e finge di no.
+?!c2_zita? lina: Zita ha già due sedie fuori. Una sarà per te, credo.
+lina: La strada comincia dal molo e va dritta verso il largo. Sulla mia mappa finisce con un punto di domanda. Il più grande che ho disegnato.
+> Andiamo a vedere. | c2_parti
+> Ancora un momento. | attesa2
+
+# c2_parti
+nora: Le cose da fare sono: camminare, non perdersi, tornare per cena.
+lina: Domani?
+nora: Ho detto cena. Non ho detto quale.
+@segna via
+@luogo via
+
+// ---------------------------------------------------------------- La Via Sommersa
+
+# via_inizio
+@pausa 1.6
+: Il mare è una parete lontana, da una parte e dall'altra. In mezzo, la strada scende tra colonne che nessuno ricorda di avere alzato.
+sandro: Chi ha pagato tutto questo?
+lina: Nessuna fattura. Nessun nome. Nessun «vietato calpestare». Io non mi fido delle strade senza cartelli.
+ulisse: C'è un'ombra che non mi piace. Laggiù. E lì. E anche quella.
+nora: È la tua, Ulisse.
+ulisse: Non mi piace lo stesso.
+
+# via_colonna
+: Su una colonna, all'altezza della mano di un bambino, ci sono delle tacche. Qualcuno ci ha misurato i figli.
+?!via_colonna? lina(triste): Trentadue, trentatré... Smettono tutte lo stesso giorno. Diciotto anni fa.
+?!via_colonna? nora: Forse sono andati via.
+?!via_colonna? lina: Forse. Però non hanno cancellato.
+@segna via_colonna
+
+# via_scontro1
+rocco: La sabbia respira. Murene. Due, e hanno invitato dei ricci.
+sandro: Dei ricci. Che cosa può fare, un riccio?
+rocco: Restare fermo. È il suo lavoro. Il vostro è non finirgli addosso.
+lina: Però possiamo farci finire le murene.
+@scontro via1
+
+# via_vinto1
+sandro: Agli atti: il riccio è rimasto fermo. Rispettabile.
+@segna via1
+
+# via_perso
+nora: Piano. Le murene tirano in linea retta: basta non starci. E i ricci non si toccano. Mai.
+
+# via_lettera
+: Una tegola, usata come lavagna. La scritta è incisa con un chiodo.
+@lettera tegola
+
+# via_scrigno
+: Dentro una conchiglia grande come un catino c'è una perla con tutti i colori della pioggia.
+@perla madreperla
+@segna via_scrigno
+
+# iride_incontro
+: Una ragazza è seduta su una lastra, di spalle, con un tamburo largo tra le ginocchia e un palmo appoggiato per terra.
+nora: Ehi! Scusa! Di qua si va da qualche parte?
+: Niente.
+ulisse: EHI! SIGNORINA!
+: Niente. Non si volta nemmeno il pellicano che le dorme vicino.
+nora(sorpreso): Baccalà?!
+rocco: Fermi. Venite dove vi vede.
+@muovi nora 14.6 2.8
+@guarda iride sx
+: La ragazza alza gli occhi e non salta. Li conta, tutti e cinque. Poi guarda il cielo, il pavimento, e si batte due dita sul polso.
+iride: ··· tardi. ··· acqua. ··· ··· stupidi?
+lina(sorpreso): È lingua dei segni. Delle Genti della Marea. Io ne so quaranta parole, dodici sono pesci.
+nora: Che ha detto?
+lina: O che l'acqua arriva tardi, o che siamo in ritardo. E poi una parola che non è un pesce.
+: La ragazza sospira con tutto il corpo. Indica la roccia. Indica loro. Indica la roccia, più forte.
+rocco: Questo lo capisco anch'io. Su!
+@fai lingua_acqua
+: Una lama d'acqua alta un metro attraversa la strada, da parte a parte, e si porta via il posto dove stavano.
+@pausa 0.8
+nora: Come lo sapeva?
+: Lei le prende la mano e la appoggia a terra. Sotto la pietra c'è un ronzio, basso, che sale fino al gomito.
+iride: ··· sente ··· piedi. Voi ··· rumore.
+lina: «Si sente con i piedi. Voi fate troppo rumore». Credo. Oppure le sogliole sono rumorose.
+@segna iride_vista
+@pausa 0.4
+@scossa 0.5
+: Il ronzio cambia. Questa volta lo sentono tutti.
+rocco: Sotto la lastra. Quella grossa non viene per i ricci.
+@unisce iride
+@scontro via2
+
+# iride_ancora
+: Iride batte due colpi sulla pietra. Vuol dire: ancora, e meglio.
+@scontro via2
+
+# iride_dopo
+: Iride riaccorda il tamburo con due pugni. Poi guarda Nora e fa un segno piccolo, vicino al mento.
+nora: Questo?
+lina(sorriso): Questo è «brava». O «acciuga». Il contesto aiuta.
+: Nora prova a rifarlo. La ragazza le corregge un dito, seria seria, come si aggiusta un quadro.
+iride: Brava. ··· acciuga ··· così.
+nora(sorriso): Ho detto acciuga a tutti, vero?
+: Lei si indica il petto e disegna un arco nell'aria, dalla fronte alla spalla. Poi aspetta.
+lina: L'arcobaleno. Iride. Si chiama Iride.
+nora: Io sono Nora. Come si fa, Nora?
+: Iride ci pensa. Si batte due dita sul palmo, come chi scrive su un quaderno, e poi le chiude.
+lina: Ti ha dato un nome. «Quella che segna tutto».
+@segna iride
+@avviso Iride è con voi
+@fai iride_segue
+
+# via_nome
+: Un'insegna di pietra, mezza mangiata. Si legge soltanto: «...LUCE, mezza giornata».
+sandro: Un paese che finisce in «luce». Nel catasto non c'è.
+lina: Non c'è nemmeno sulle mappe vecchie. E io le mappe vecchie le ho tutte.
+@segna via_nome
+
+# via_uscita
+?!iride? nora: Prima voglio parlare con quella ragazza seduta sulla strada.
+?iride? : In fondo alla strada ci sono decine di zattere una accanto all'altra, piene di tende e di fumo. Un villaggio appoggiato sul fondo del mare.
+?iride? iride: Casa. ··· nonna. Voi ··· zitti ··· mani pulite.
+?iride? > Andiamo a conoscere la nonna. | verso_braccia
+?iride? > Restiamo ancora un po' sulla strada. | attesa2
+
+# verso_braccia
+@segna braccia
+@luogo bracciamare
+
+// ---------------------------------------------------------------- Bracciamare
+
+# braccia_inizio
+@pausa 1.4
+: Bracciamare non sta in nessun posto: sta dove si è fermata l'acqua. Le corde tra le zattere sono tutte allentate, pronte a tirarsi.
+: Quando Iride passa, la gente non la chiama. Sbatte un piede sulle assi, due volte, e lei si volta.
+nora: È educato?
+lina: È meglio che gridare da lontano. Dovremmo farlo anche da noi.
+
+# marosa
+?!marosa? marosa: Iride porta a casa granchi, gatti e una volta un ambasciatore. Voi che cosa siete?
+?!marosa? nora: Persone. Cerchiamo quelli di Punta Sale. Quarantadue.
+?!marosa? marosa: Quarantuno più uno in pancia. Sono passati di qui che cantavano. Il mare gli aveva ridato qualcuno, e loro gli sono andati dietro.
+?!marosa? sandro: Il mare... ridato?
+?!marosa? marosa: Voi della terraferma lo chiamate naufragio. Vieni, ragazza delle mani fredde. Ti faccio vedere una corda.
+?!marosa? @fatto punta
+?!marosa? @segna marosa
+?marosa !corda? marosa: La corda è appesa all'albero. Non mordere i nodi.
+?corda !passaggio? @vai marosa_passo
+?passaggio !nave_presa? marosa: Il bugiardo sta sotto la sua nave. Se ti dice il prezzo, ridi. Se ti racconta una storia, ridi più forte.
+?nave_presa? marosa: Hai comprato quella cosa. Ho perso una scommessa con mia sorella. Lei dice che galleggia.
+
+# corda
+?!marosa? : Una corda lunghissima, piena di nodi bianchi e di nodi neri. Meglio chiedere prima di toccare.
+?marosa !corda? : Nodi bianchi e nodi neri, a coppie. La corda fa il giro dell'albero diciotto volte.
+?marosa !corda? marosa: Bianco: il mare ha ridato qualcuno. Vivo. Bagnato, spaventato, con in testa un posto che non esiste. Nero: il mare si è preso qualcuno.
+?marosa !corda? lina(sorpreso): Sono sempre vicini. Uno e uno.
+?marosa !corda? marosa: Da diciotto anni. Prima, solo neri, come per tutti. Noi non lo diciamo, perché poi la gente si mette in fila sulla riva e aspetta.
+?marosa !corda? nora: Undici anni fa. La notte della tempesta.
+?marosa !corda? : La vecchia non cerca. Mette il dito a colpo sicuro su due nodi stretti insieme, più piccoli degli altri.
+?marosa !corda? marosa: Quella notte ha reso una bambina. E ne ha presa una.
+?marosa !corda? nora(sorpreso): ...
+?marosa !corda? : Sotto le dita di Nora il nodo bianco è liscio, come se qualcuno lo avesse toccato tante volte.
+?marosa !corda taciuto_faccia? lina(triste): Nora. Che cosa hai visto davvero, sulla riva?
+?marosa !corda taciuto_faccia? nora(triste): Me. Ho visto me, con un elmo. Ha detto che sono annegata.
+?marosa !corda taciuto_faccia? lina: ... Grazie. La prossima volta dimmelo prima della corda. Fa meno paura.
+?marosa !corda? nora(triste): Allora è lei. Quella vera è lei. Io sono quella che il mare ha messo al suo posto.
+?marosa !corda? marosa: Il mare non fa copie, ragazza. Non ha la pazienza.
+?corda? : Due nodi piccoli, stretti insieme. Uno bianco, uno nero. Tirandone uno si muove anche l'altro.
+?marosa? @segna corda
+
+# marosa_passo
+marosa: Vuoi andare avanti lo stesso. Si vede da come tieni i piedi.
+nora: L'ufficiale con la mia faccia è venuta da là. Voglio chiederglielo guardandola.
+marosa: Oltre la Schiena c'è acqua che non rispetta gli orari. A piedi si va, a piedi non si torna. Serve qualcosa che galleggi, per quando il mare cambia idea.
+iride: La guido io.
+marosa: Tu hai diciassette anni e un tamburo.
+iride: Tu ne avevi quindici, e un tamburo più brutto.
+: Le mani della vecchia si fermano a mezz'aria. Poi ridono, le mani, prima della faccia.
+marosa: Trovatevi una nave, e la guida è vostra. L'unica nave che c'è qui la vende un bugiardo. Sta sotto di lei e la chiama «signora».
+@segna passaggio
+@debito nave | Trovare una nave. Ce n'è una sola, a Bracciamare, e la vende un bugiardo.
+
+# pepe
+?!pepe? pepe: Io faccio l'interprete! Traduco tutto quello che dice mia cugina. Due conchiglie a frase.
+?!pepe? iride: Lui traduce male. Lo fa apposta.
+?!pepe? pepe: Ha detto che sono bravissimo.
+?!pepe? iride: Una volta ha detto a un mercante che lo volevo sposare.
+?!pepe? pepe: Ha detto che le conchiglie sono tre.
+?!pepe? nora(sorriso): Io «male» e «apposta» li ho riconosciuti.
+?!pepe? : Iride sorride, e per una volta non corregge niente.
+@segna pepe
+?pepe !segni? pepe: Se vuoi imparare i segni, vieni al fuoco stasera. Insegno io. Cioè insegna lei, ma io metto il fuoco.
+?segni? pepe: Mi avete rovinato il mestiere.
+
+# tessitrice
+tessitrice: Queste corde le intreccio io. Con la marea si tirano e la città canta. Iride la sente meglio di tutti: noi abbiamo le orecchie, lei ha le assi.
+?!tessitrice? tessitrice: Da qualche mese però c'è un'altra nota, sotto. Viene dal largo. Io la sento a malapena. Lei, certe notti, non ci dorme.
+@segna tessitrice
+
+# nomade
+nomade: Il fondale è di tutti. Quelli della Compagnia ci hanno piantato un cartello. L'abbiamo spostato in una pozza: adesso è di tutti anche lui.
+?!nomade? nomade: Ieri sono passati di nuovo. Carri coperti, olio che puzza, una lampada grossa come una casa. Andavano verso la Schiena.
+?!nomade? ulisse: Un faro da campo? Qui? E a chi deve fare luce, alle sogliole?
+@segna nomade
+
+# braccia_lettera
+: Una bottiglia appesa a una corda, come una campanella. Il foglio dentro è stato letto da tanti.
+@lettera restituita
+
+# braccia_perla
+: Pepe ha usato una perla vera come biglia. Quando la vede in mano tua, diventa molto interessato alle nuvole.
+@perla respiro
+@segna braccia_perla
+
+# nave_scafo
+: Lo scafo è coperto di ammaccature. Accanto a ognuna, col pennello, c'è una data e una parola: «scusate».
+?!cl_scafo? sandro: Centoquattordici urti contro moli diversi. Tutti a bassa velocità. Tutti confessati.
+@segna cl_scafo
+
+# nave_targa
+: Sotto tre mani di vernice si legge ancora la targa: «SERVIZIO TRAGHETTI. VIETATO SALIRE CON PIÙ DI DUE CAPRE».
+@segna cl_targa
+
+# nave_stiva
+: Dalla falla si vede la stiva. Ci abita una famiglia di triglie. Qualcuno ha dato un nome a tutte, su cartellini legati alle alghe.
+?!cl_stiva? lina: «Contessa», «Contessina», «Il cognato». Ha portato qui l'acqua a secchi, perché non restassero all'asciutto.
+@segna cl_stiva
+
+# dragan
+?!dragan? : Sotto un traghetto enorme, arrugginito e storto, un uomo con una benda sull'occhio pesca nell'ombra della chiglia.
+?!dragan? dragan: Benvenuti! State guardando la nave più veloce, più nobile e più asciutta delle Secche!
+?!dragan? lina: È incagliata.
+?!dragan? dragan: Riposa! Si chiama Buonanotte. Perché quando ci sali... buonanotte.
+@segna dragan
+?!passaggio? dragan: Tornate quando vi serve una nave. Succede a tutti. Di solito all'improvviso.
+?passaggio !nave_presa? dragan: Novecento monete! Trecento per la gloria, perché ha vinto tre battaglie. Trecento per il sangue blu, perché era di una contessa. E trecento perché non ha mai imbarcato una goccia!
+?passaggio !nave_presa? > La gloria? Quelle ammaccature sono moli. | dr_gloria | cl_scafo !dr_gloria
+?passaggio !nave_presa? > La contessa viaggiava con due capre? | dr_sangue | cl_targa !dr_sangue
+?passaggio !nave_presa? > Nella stiva ci sono le triglie. | dr_acqua | cl_stiva !dr_acqua
+?passaggio !nave_presa? > Affare fatto. | dr_compra
+?passaggio !nave_presa? > Ci penso, e guardo meglio la nave. | dr_dopo
+?nave_presa? dragan: Trattatela bene! E se vi chiede di me, ditele che sono morto in modo spettacolare.
+
+# dr_dopo
+dragan: Guardate, guardate! Ma da lontano. E con affetto.
+
+# dr_gloria
+dragan: Moli ostili!
+sandro: Moli che lei ha risarcito. Ho visto le ricevute, sotto la ruggine.
+dragan: ... Trecento in meno. Lei è una persona crudele, con quegli occhiali.
+@segna dr_gloria
+@vai dr_conta
+
+# dr_sangue
+dragan: Una contessa di campagna!
+nora: C'è scritto «servizio traghetti».
+dragan: Era un servizio molto esclusivo. Una capra a testa. Trecento in meno.
+@segna dr_sangue
+@vai dr_conta
+
+# dr_acqua
+dragan: Quelle sono... ospiti.
+lina: Una si chiama «Il cognato».
+dragan: È identico. Trecento in meno. Però le triglie restano a bordo, o non si fa niente.
+@segna dr_acqua
+@vai dr_conta
+
+# dr_conta
+?dr_gloria dr_sangue dr_acqua? @vai dr_gratis
+> Continuiamo. | dragan
+> Per ora basta così. | dr_dopo
+
+# dr_gratis
+: Dragan conta sulle dita. Arriva a zero e guarda il pugno, con curiosità.
+dragan: Gratis. Mi avete preso tutte le storie. Non mi era mai successo.
+nora(sorriso): Ne racconti una vera, allora. La pago con mezza mela.
+@vai dr_vera
+
+# dr_vera
+: L'uomo ci pensa a lungo. Per uno che parla sempre, è come vedere una casa con le finestre chiuse.
+dragan: Certe notti sogno una torre, e una tavola lunghissima. Io sono seduto in fondo, e tutti ridono di qualcosa che ho detto. Non ci sono mai stato. Non conosco nessuno di loro.
+dragan: Però quando mi sveglio mi manca il posto. Il mio, a quella tavola. Capite? Che storia è? Non ha nemmeno un finale.
+lina(triste): Chi c'è, a quella tavola?
+dragan: Un gigante che cucina. Una lampada con le gambe, no, un bambino di latta. E una piccola che disegna quadratini.
+: Lina guarda il margine del suo quaderno. Non dice niente.
+dragan: Non ci crede mai nessuno. Buon segno, vuol dire che è l'unica vera. Prendetevi la nave.
+@segna dragan_vera
+@segna gratis
+@vai dr_presa
+
+# dr_compra
+nora: Non ho i soldi. Però ho un quaderno, e quello che ci scrivo lo pago.
+dragan: Un debito scritto a mano! È più di quanto mi abbia mai dato un re.
+@debito dragan | Finire di pagare a Dragan una nave che non galleggia.
+@vai dr_presa
+
+# dr_presa
+@fatto nave
+@segna nave_presa
+@avviso La Buonanotte è vostra
+nora: Bene. Adesso ho una nave incagliata, con delle triglie dentro.
+lina: Ti serve qualcuno che ripari cose che non dovrebbero galleggiare.
+nora(sorriso): Oreste! Però è a mezza giornata da qui. Chi glielo dice?
+: Baccalà apre un occhio solo. Sa già che riguarda lui.
+@pausa 0.4
+nora: Due acciughe. Va bene, quattro. Porta questo biglietto e non mangiarlo.
+@fai parte_baccala
+@pausa 1.0
+@fai viene_sera
+
+# br_sera
+@pausa 1.4
+: Baccalà torna al tramonto. Dietro di lui arrivano una barchetta, un motore che tossisce e una discussione già cominciata.
+oreste: Chi ha chiamato?! Mi è arrivato un pesce con scritto «affondata»!
+nora: Non affondata! ACQUISTATA!
+oreste: Ah! Peggio!
+ada: È vero che qui di notte è buio?
+nora(sorriso): Tutto quello che vuoi.
+: Ada guarda in su. Le stelle sono tante, e nessuna ha un numero.
+ada(sorriso): ... Da dove si comincia, a non accenderle?
+oreste: Allora! Lo scafo è marcio, l'elica è una pentola, l'albero è un altro albero! Bellissima! Datemi la notte e non parlatemi, tanto non sento!
+@segna oreste_bordo
+@segna ada_bordo
+@avviso Oreste e Ada sono con voi
+
+# sera_fuoco
+?!segni? : Attorno al fuoco le Genti della Marea parlano tutte insieme, e non si sente una voce. Solo mani, risate e legna.
+?!segni? iride: Siediti di fronte. Di fianco non serve: io ti devo vedere.
+?!segni? nora: Così?
+?!segni? iride: Così. Mare. Cena. Grazie. No: questo è «grazie». Quello era un insulto. Tienilo, può servire.
+?!segni? : Il vento gira e abbassa le fiamme. Le mani di Iride spariscono a metà di una frase.
+?!segni? nora: Non vedo più. Aspetta.
+?!segni? : Una luce si accende dietro di loro. Ulisse ha alzato la lanterna, e la tiene ferma sulle mani di lei.
+?!segni? ulisse: Continuate, continuate. Io tanto sto qui.
+?!segni? iride: Al buio smetto di avere una voce. Tu di che cosa hai paura, nonno?
+?!segni? nora: Chiede di che cosa hai paura.
+?!segni? ulisse: Dille... dille che siamo in due.
+?!segni? : Iride lo guarda, poi gli insegna un segno: due dita che camminano vicine, e un pugno che si apre.
+?!segni? iride: Vuol dire: «ti faccio luce».
+?!segni? @segna segni
+?segni? iride: Ripeti. Mare, cena, grazie. Senza insulti, stavolta.
+
+# sera_marosa
+marosa: Mia nipote sente una cosa che io non sento. Dice che è come una voce, in fondo, che tiene la stessa nota da sempre. E che da qualche mese stona.
+nora: Lei ci crede?
+marosa: Io credo a chi si toglie dalla strada prima dell'onda.
+
+# sera_dragan
+?gratis? dragan: Mezza mela. Pagata e mangiata. Non ho mai fatto un affare così buono.
+?!gratis? dragan: Seicento, trecento, quello che è. Pagate con calma. Le navi si pagano da sole: con lo spavento.
+dragan: Le triglie si sono affezionate. Fatemi sapere del cognato.
+
+# sera_pepe
+pepe: Ho messo il fuoco io!
+iride: È vero. Questa volta è vero.
+
+# sera_sandro
+sandro: Scrivo a mio zio ogni sera. È un'abitudine: da piccolo gli scrivevo che cosa avevo mangiato.
+nora: E adesso che cosa gli scrivi?
+sandro(triste): Che cosa ho mangiato. Il resto della pagina resta bianco. Prima o poi lo noterà.
+
+# sera_lina
+?!serata? > Sediamoci un momento, io e te. | con_lina
+?!serata? > Dopo. | attesa2
+?serata? lina: Domani ci portiamo un quaderno vuoto a testa. Ho una brutta sensazione sulla carta.
+
+# con_lina
+nora: Se io sono quella resa, di chi sono tutti i miei debiti? La mezza mela, il dodici marzo. Li ha fatti lei?
+lina: Quando hai otto anni e una settimana, sei tu o quella di prima?
+nora: Io, credo.
+lina: E quella di prima ti manca?
+nora(triste): Non me la ricordo.
+lina: Io disegno quadratini gialli da tutta la vita. È come avere la mano di un'altra. Però il quaderno che riempiono è il mio.
+: Strappa un angolo di pagina, ci disegna un quadratino giallo e glielo mette in mano.
+lina(sorriso): Tieni. Così siamo in due a non sapere perché.
+@segna serata
+@segna legame_lina
+
+# sera_ulisse
+?!serata? > Resto un po' qui, alla tua luce. | con_ulisse
+?!serata? > Dopo. | attesa2
+?serata? ulisse: Buonanotte. Nel senso del saluto, non della nave. Che confusione.
+
+# con_ulisse
+nora: Ti dà fastidio se abbassiamo la lanterna? Mi pizzicano gli occhi.
+ulisse: ... Di quanto?
+nora: Di un dito.
+: Ulisse gira la rotella di un dito. Poi, da solo, di un altro mezzo.
+ulisse: Un guardiano dorme sempre con un occhio. Undici anni che ci provo con tutti e due, e non mi riesce.
+nora: Undici?
+ulisse: Dieci. Dodici. Ho detto un numero.
+: Nora non insiste. Lo scrive soltanto, in piccolo, dove tiene le cose che non sono debiti.
+@segna serata
+@segna legame_ulisse
+
+# sera_rocco
+?!serata? > Posso sedermi? | con_rocco
+?!serata? > Dopo. | attesa2
+?serata? rocco: Dormite. È un consiglio, non un turno di guardia. Il turno di guardia lo faccio io.
+
+# con_rocco
+rocco: Se vi dicessi che ho fatto una cosa che non si rimette a posto, voi che cosa scrivereste, nel quaderno?
+nora: A chi la devi?
+rocco(triste): Non lo so. Non ho chiesto i nomi.
+nora: Allora scriverei quello. «Chiedere i nomi».
+: Rocco guarda il fuoco come si guarda una porta.
+rocco: Domani, alla Schiena, se vedete che mi fermo... non aspettatemi.
+nora: Ti aspetto.
+rocco: Lo immaginavo. Era un'osservazione.
+@segna serata
+@segna legame_rocco
+
+# sera_iride
+?!segni? iride: Prima il fuoco. Senza luce non parlo.
+?segni !serata? > Mi racconti della voce? | con_iride
+?segni !serata? > Dopo. | attesa2
+?serata? iride: Mani sotto la coperta. Dormi. Questo l'hai capito benissimo.
+
+# con_iride
+iride: Non è una voce. Gli altri dicono «voce» perché per loro tutto ciò che trema è una voce. È come quando tieni una corda e dall'altra parte c'è qualcuno.
+nora: Chi c'è, dall'altra parte?
+iride: Due. Tirano tutti e due. Non lo sanno.
+: Nora si accorge di avere capito ogni parola. Iride se ne accorge un momento prima.
+iride: Mia nonna pensa che io sia brava perché sento poco e guardo molto. No. Sono brava perché mi alleno. Dillo a qualcuno, ogni tanto.
+nora(sorriso): Lo scrivo.
+@segna serata
+@segna legame_iride
+
+# sera_ada
+ada: Zzz... numero uno... spenta... zzz...
+
+# sera_oreste
+oreste: Ha un'anima, questa nave! Tossisce!
+
+# sera_dormi
+?!segni? lina: Pepe dice che c'è una lezione, vicino al fuoco. Non farli aspettare.
+?segni !serata? : Prima di dormire c'è ancora tempo per sedersi vicino a qualcuno. Con uno solo, però: gli occhi si chiudono.
+?segni? > Andiamo a dormire. | sera_si
+?segni? > Ancora un giro. | attesa2
+
+# sera_si
+: Le corde si tendono piano. Bracciamare canta sottovoce. Nora dorme, e sogna una casa senza lampade dove tutti sanno dove sono le cose.
+@segna br_dorme
+@luogo nave
+
+// ---------------------------------------------------------------- Intermezzo: la nave senza luci
+
+# nave2_inizio
+@pausa 1.4
+: La stessa notte, più al largo.
+cala: ...
+: L'elmo ha un'ammaccatura nuova. Lei la guarda, e non la raddrizza.
+@segna nave2_inizio
+
+# nave2_dottoressa
+?!nave2_1? dottoressa: Fammi vedere la spalla. Chi ti ha colpita sapeva dove mirare.
+?!nave2_1? cala: Guardava il piede.
+?!nave2_1? dottoressa: Come te.
+?!nave2_1? cala: L'ho vista. Quella che è annegata.
+?!nave2_1? : La donna smette di avvolgere la benda. Solo per un giro.
+?!nave2_1? dottoressa: E com'era?
+?!nave2_1? cala(triste): Aveva delle briciole sul cappotto.
+@segna nave2_1
+dottoressa: Non dirglielo ancora, a casa. Ha aspettato undici anni. Può aspettare che tu ne sia sicura.
+
+# nave2_lista
+: Un registro aperto su un barile. Due colonne: a sinistra tanti nomi, a destra pochi. Accanto a quelli di destra c'è un orario.
+cala: Quanti posti?
+soldato: Quarantuno, signora. Come ieri.
+cala: E le persone?
+soldato: ... Come ieri, meno tre.
+@segna nave2_2
+
+# nave2_berto
+berto: Signora, ho una domanda sciocca.
+cala: Falla.
+berto: Se quella che ho visto io non è mia moglie, perché mi ha sgridato uguale?
+: Lei ci mette un poco. Poi gli lascia il posto vicino alla stufa.
+cala: Vai a dormire, Berto.
+@segna nave2_3
+
+# nave2_vedetta
+?!nave2_1? soldato: La dottoressa l'aspetta, signora. Ha già scaldato le bende. Non è di buon umore.
+?!nave2_2? soldato: Il registro è lì, sul barile. Manca la sua firma.
+?!nave2_3? soldato: Berto è ancora in piedi.
+?nave2_1 nave2_2 nave2_3? soldato: Signora, guardi a ponente. Oltre la Schiena. Stanno montando una lampada.
+?nave2_1 nave2_2 nave2_3? cala: Quanto grande?
+?nave2_1 nave2_2 nave2_3? soldato: Come quelle dei fari. Sulla strada.
+?nave2_1 nave2_2 nave2_3? cala: Sulla Schiena c'è gente. C'è la nave di Gemma.
+?nave2_1 nave2_2 nave2_3? soldato: Se la accendono, noi non possiamo avvicinarci. Si spegne tutto, di là. Lo sa.
+?nave2_1 nave2_2 nave2_3? : Lei lo sa. Rimette l'elmo, con l'ammaccatura e tutto.
+?nave2_1 nave2_2 nave2_3? cala: Allora speriamo che ci arrivi qualcun altro.
+?nave2_1 nave2_2 nave2_3? @segna nave2_fine
+?nave2_1 nave2_2 nave2_3? @luogo relitto
+
+// ---------------------------------------------------------------- La Schiena: il relitto
+
+# relitto_inizio
+@pausa 1.6
+: La Schiena è una scogliera lunga e nera, come se in mezzo al mare dormisse qualcosa. Sopra, di traverso, c'è una nave spezzata.
+rocco: ...
+nora: Rocco?
+rocco(triste): Niente. Mi allaccio una scarpa.
+: Non ha lacci. Resta chinato lo stesso.
+iride: Qui sotto trema forte. Teniamoci vicini, dove vi vedo.
+
+# barca_elio
+: Una barca piccola, dipinta di blu, tirata in secco con cura. I remi sono legati con un nodo doppio. Il nome, a poppa, l'ha scritto qualcuno che non sapeva disegnare la «P».
+nora(sorpreso): «La Puntuale». È... Lina, è la barca di mio padre.
+lina: Sei sicura?
+nora: La «P» l'ho fatta io. Avevo nove anni.
+: Sotto il sedile, avvolto in una tela cerata, c'è un quaderno. È uguale al suo.
+@lettera elio_1
+nora: Questo è il giorno in cui è partito. Nove anni fa. Giriamo.
+@lettera elio_2
+nora(sorpreso): No. Aspetta. Quando l'hanno dato per disperso era il quattro. Qui c'è scritto sette.
+lina: Tre giorni dopo.
+nora(pianto): Tre giorni dopo scriveva. Era vivo, e scriveva.
+?lettera_strada? lina: Il biglietto della secca. «Le pietre le ho contate, tenetemi il piatto coperto. E.» Nora, è la stessa mano.
+?lettera_strada? nora(pianto): «E». Elio. Ce l'avevo in tasca da due giorni.
+: Le ultime pagine sono strappate, dritte, lungo la piega. Come fa chi vuole portarsi via una cosa, non nasconderla.
+iride: Da che parte andava?
+: Nora guarda i remi. Sono legati verso il largo.
+@debito elio | Il quaderno di papà arriva fino a tre giorni dopo. Seguire la strada fino in fondo.
+@segna barca_elio
+
+# relitto_voce
+?!barca_elio? nora: Aspettate. Quella barca blu, laggiù. La voglio guardare da vicino.
+?barca_elio? : Dallo scafo spezzato viene un colpo di tosse. Poi, subito, il rumore di qualcuno che dice a qualcun altro di non tossire.
+?barca_elio? nora: C'è qualcuno?
+?barca_elio? nico: No!
+?barca_elio? gemma: Nico.
+?barca_elio? nico: Ho detto di no!
+?barca_elio? nora: Ho della focaccia.
+@pausa 0.8
+?barca_elio? nico: ... Quanta?
+?barca_elio? @segna relitto_voce
+?barca_elio? @fai escono
+?barca_elio? @vai relitto_incontro
+
+# relitto_incontro
+: Escono piano, uno dietro l'altro, con le mani davanti agli occhi. Sono in tanti. Nessuno ha una lampada.
+gemma: Siamo trentaquattro. Se siete venuti per spararci, prima fate mangiare i piccoli.
+nora(triste): Siamo venuti a piedi. Di dove siete?
+gemma: Di Ponte Vecchio. Da una parte che da qui non si vede. La nostra nave si chiamava Colomba.
+: Un bambino si è fermato a metà di un morso. Guarda oltre Nora, con la bocca aperta.
+nico: CAPITANO!
+@muovi nico 12.4 2.8
+: Attraversa la scogliera di corsa e si attacca al cappotto grigio di Rocco con tutte e due le braccia.
+nico: Gemma, è il capitano Tempesta! È quello del ponte! Ha tenuto su il ponte con la schiena, finché non sono passati tutti! Mia mamma c'era!
+rocco: ...
+nico: Lo sapevo che venivi. L'ho detto a tutti. Otto mesi, l'ho detto!
+: Le mani di Rocco restano aperte, lontane dal bambino, come se scottasse.
+gemma: Nico. Lascia il signore.
+gemma: Vieni qui, tesoro. Ha la stessa faccia. Non è lui.
+rocco: Che cosa ha detto? Otto mesi?
+gemma: Otto mesi che siamo quassù. Una nave da guerra ci ha chiamati con le lampade. Noi non potevamo rispondere: le nostre, qui, non si accendono. Hanno aspettato un minuto. Poi qualcuno ha gridato.
+: Lo guarda, e non alza la voce.
+gemma: Una parola sola. Ce l'ho ancora nelle orecchie. La riconoscerei al buio.
+@pausa 1.2
+rocco: «Fuoco».
+@pausa 1.2
+: Il vento passa nello scafo spezzato. Nessuno si muove.
+nora(sorpreso): Rocco.
+rocco(triste): Il quattordici aprile, un'ora prima dell'alba. Nave senza luci, nessuna risposta ai segnali. L'ordine era mio. Non mi ha obbligato nessuno, e non è stato un errore di qualcun altro.
+rocco(triste): Ho visto le coperte, dopo. Galleggiavano. Chi fa la guerra non si porta le coperte.
+gemma: Eravamo sessanta.
+rocco: Ventisei.
+gemma: Allora li ha contati.
+rocco: Tutte le notti.
+: Nico guarda uno, poi l'altra. Si stacca dal cappotto un dito alla volta.
+@segna confessione
+@debito ventisei | Rocco deve ventisei nomi. Chiederli a Gemma, quando vorrà dirli.
+
+# r_rocco
+rocco: Non dica niente. Mi va bene anche se non dice niente.
+nora: Ti ho aspettato.
+rocco(triste): Vede, è questo il guaio con lei.
+?legame_rocco? nora: «Chiedere i nomi». L'avevamo scritto.
+?legame_rocco? rocco: Sì. Ho paura che me li dica.
+
+# r_gemma
+?!r_gemma? gemma: Facevo la levatrice. Di là ne ho fatti nascere duecentosei. Qui, due. Uno è quello che piange.
+?!r_gemma? nora: Di là dove?
+?!r_gemma? gemma: Oltre la strada. C'è lo stesso mare e lo stesso cielo, e quasi la stessa gente. Ma da diciotto anni non si accende più niente, e ogni inverno l'acqua sale di un gradino.
+?!r_gemma? nora: E quando lì un gradino va sotto...
+?!r_gemma? gemma: Si prende chi c'è, si mette su una nave, e si bussa.
+@segna r_gemma
+?r_nico r_profughi? gemma: Il capitano... quello finto. Il suo capitano. Non mangia?
+?r_nico r_profughi? nora: Credo che non riesca.
+?r_nico r_profughi? gemma: Io non lo perdono. Però gli porti una ciotola. Le due cose stanno in piedi insieme.
+?r_nico r_profughi? @fai arriva_ronda
+
+# r_nico
+?!r_nico? nico: Il capitano vero ha una medaglia fatta con un tappo. Gliel'ho data io.
+?!r_nico? nora(triste): E questo?
+?!r_nico? nico: Questo ha la stessa faccia, ma triste. Forse nessuno gli ha dato il tappo.
+@segna r_nico
+nico: Io da grande tengo su i ponti.
+
+# r_profughi
+profugo: Lei tocchi pure la mia lampada, signorina. Di là era la più bella della strada. Qui non si accende.
+nora: Nemmeno le mie, quando le tocco. Si abbassano.
+profuga: Davvero? Anche a mia sorella succede. A tutti noi. È così che ci riconosciamo.
+: Nora guarda la lanterna di Ulisse. È accesa per metà, da quando lei le sta vicino.
+nora(triste): ... Ah.
+@segna r_profughi
+
+# relitto_tenda
+: Trentaquattro posti per dormire, in fila. Su ventisei stuoie vuote, più in fondo, c'è un sasso bianco ciascuna.
+@segna relitto_tenda
+
+# relitto_lettera
+: Una pagina di quaderno di scuola, sotto un sasso bianco.
+@lettera compito
+
+# relitto_perla
+: In una crepa dello scafo, una perla ancora calda. Chi l'ha messa lì ci teneva a non perderla.
+gemma: Prendila. Era di chi stava al timone. Lui di mare ne sapeva, e adesso ne sapete voi.
+@perla vento
+@segna relitto_perla
+
+# ronda
+@suono onda
+iride: Passi. Sulla roccia, da est. Tanti, tutti uguali.
+rocco: Ronda di Ostro. Marciano così solo i miei. Quelli che erano i miei.
+gemma: Quanto tempo abbiamo?
+rocco: Un minuto.
+: Trentaquattro persone guardano Nora. Non perché sappia che cosa fare. Perché ha il quaderno in mano.
+> Tutti nello scafo. Io non ho visto nessuno. | sc_nascondere
+> Consegniamoli. Hanno navi, medici, coperte. | sc_consegnare
+> Gemma, decidete voi. È la vostra vita. | sc_decidere
+
+# sc_nascondere
+@segna nascosti
+nora: Dentro, tutti. Lina, le impronte. Ulisse, spegni.
+ulisse(sorpreso): Spegni?
+nora: Solo un minuto.
+: Ulisse spegne. Le sue dita tremano, ma lo fa.
+@fai rientrano
+@fai entra_falco
+falco: In nome dell'Ammiragliato. Che cosa fate sulla Schiena?
+nora: Passeggiamo.
+falco: Su uno scoglio in mezzo al mare.
+nora: È una passeggiata lunga. Contiamo i... i ricci. Sono trentaquattro. Cioè, tanti! Un numero qualsiasi di ricci!
+lina(triste): Oh, Nora.
+: Dallo scafo viene un pianto piccolo, nuovo di zecca.
+falco: Quello che riccio è?
+sandro: Riccio... lattante.
+falco: Uscite. Tutti. Ho l'ordine di...
+: Vede il cappotto grigio. L'ordine gli resta a metà.
+@vai falco_ordine
+
+# sc_consegnare
+@segna consegnati
+gemma: ... Capisco. Lei è giovane. Crede ancora che bussare basti.
+@fai entra_falco
+nora: Tenente, qui ci sono trentaquattro naufraghi. Hanno freddo. Ve li affido.
+: Il tenente guarda i bambini. Poi tira fuori un foglio, e lo legge due volte.
+falco: Non risultano.
+nora: Come, non risultano? Sono lì.
+falco: Il rapporto della Colomba dice: nessun superstite. L'ordine è di verificare che il rapporto sia esatto. Domani torna la marea, e lo sarà.
+nora(arrabbiato): Vuole lasciarli qui a...
+falco: Io non voglio niente! Io verifico!
+nora(triste): Gemma. Mi dispiace. Io pensavo...
+gemma: Dopo.
+@vai falco_ordine
+
+# sc_decidere
+@segna liberi
+gemma: Ce lo chiede?
+nora: Non è la mia vita. Io ho sbagliato di chiavi una volta. Non lo rifaccio.
+: Gemma guarda gli altri. Basta quello: devono averne parlato molte notti.
+gemma: Siamo stati zitti otto mesi. Prima ancora, siamo stati senza luce. Stavolta vogliamo rispondere.
+@fai entra_falco
+falco: In nome dell'Ammiragliato, chi...
+gemma: Gemma Salvi. Cinquantotto anni. Levatrice.
+profugo: Dino Salvi, sessanta. Facevo le lampade.
+profuga: Agnese Riva, trentuno. E Bianca, tre settimane.
+nico: Nico! Sette anni e mezzo! Tengo su i ponti!
+: Uno dopo l'altro, a voce alta. Trentaquattro nomi. Dietro il tenente, un marinaio abbassa la balestra. Poi un altro.
+falco: Alzate le armi! Il rapporto dice: nessun superstite!
+: Tre marinai si guardano, si tolgono il berretto e se ne vanno giù per gli scogli, senza correre.
+@vai falco_ordine
+
+# falco_ordine
+falco: Comandante.
+rocco: Tenente Falco. Le hanno dato i miei gradi.
+falco: Me li sono trovati sul tavolo. Lei era già andato via.
+rocco: Che ordini ha?
+falco: Quelli che dava lei.
+@pausa 1.0
+rocco: Allora le do l'ultimo. Abbassi le armi, Dario.
+nora: Avevi detto mai più ordini.
+rocco: Sì. E guardi dove ci hanno portati tutti quelli che ho lasciato in giro.
+falco: Non è più il mio comandante! ... Formazione!
+@segna falco_visto
+@fai scontro_ronda
+
+# ronda_ancora
+falco: Non fatemelo fare due volte. Vi prego.
+rocco: Nemmeno io lo voglio, Dario. Quindi la finiamo adesso.
+@fai scontro_ronda
+
+# ronda_vinta
+: La spada del tenente scivola tra le rocce. Rocco abbassa lo scudo, e gliela rende dalla parte dell'impugnatura.
+falco: Lei ci ha insegnato a ubbidire. Poi un mattino si è strappato i gradi e se n'è andato. Aveva capito qualcosa, e non l'ha detto a nessuno di noi.
+rocco(triste): È vero.
+falco: Io la odio per questo. Non per la Colomba. Per il giorno dopo.
+rocco: Se lo scriva, il rapporto. Trentaquattro superstiti. Lo firmi. Le tremerà la mano: è la mano giusta.
+?nascosti? falco: Non ho visto nessuno. Solo dei ricci. ... Trentaquattro.
+?consegnati? falco: Porto il foglio così com'è. Con una correzione. Forse mi credono, forse no.
+?liberi? falco: I nomi me li ricordo. Tutti. Purtroppo.
+falco: Un'altra cosa. Stanotte non state qui. La Compagnia accende un faro da campo, sulla strada, dietro quella gobba. A noi hanno ordinato di stare lontani dalla luce. Non hanno detto perché.
+ulisse: Una luce da cui stare lontani? Che razza di luce è?
+@segna ronda
+@fai falco_via
+@vai ronda_dopo
+
+# ronda_dopo
+?nascosti? gemma: Lei mente malissimo.
+?nascosti? nora: Lo so.
+?nascosti? gemma: È la cosa più gentile che abbiano fatto per noi da questa parte. Dove andate voi, veniamo anche noi.
+?liberi? gemma: Otto mesi. E bastava dire il nome.
+?liberi? nora(triste): Non sempre basta.
+?liberi? gemma: No. Ma adesso qualcuno li sa. Se avete una nave, io so far bollire l'acqua e far nascere la gente. A bordo servono tutte e due le cose.
+?!consegnati? @segna recluta_gemma
+?!consegnati? @avviso Gemma e Nico verranno con voi sulla Buonanotte
+?consegnati? nora: Gemma, io...
+?consegnati? gemma: Ha creduto che ci avrebbero trattati bene perché lei lo avrebbe fatto. Non è una colpa. Ma io ho trentaquattro persone, e per stasera non ho altra fiducia da mettere in giro.
+?consegnati? nora(triste): Una nave ce l'ho. Potete salire lo stesso. Non deve fidarsi.
+?consegnati? gemma: Saliremo. E non mi fiderò.
+?consegnati? @debito gemma | Meritarmi la fiducia di Gemma. Non è una cosa che si chiede.
+@pausa 0.6
+@fai accende_faro
+
+# faro_acceso
+@pausa 1.0
+: Dietro la gobba nasce un'alba, dalla parte sbagliata.
+ulisse(sorriso): Guardate che luce! È... è...
+ulisse(sorpreso): È troppa.
+: Iride cade in ginocchio con le mani sulla pietra.
+nora: Iride! Che cosa senti?
+iride: Si strappa. Tirano, tutti e due, e qualcosa si strappa. Fatela smettere. Fatela smettere!
+lina: Il mare. Guardate il mare.
+: L'acqua non sale. Scappa. Si apre davanti alla luce come una tenda, e sul fondo spuntano pietre nuove, una fila, un'altra. La strada cresce mentre la guardano.
+lina(triste): Faro al massimo, strada nuova. Terza volta. Non è una coincidenza e non è una nota a margine.
+@segna faro_acceso
+nora: Se la strada si allunga, poi l'acqua dove va?
+rocco: Da qualche parte. Tutta insieme. E loro sono trentaquattro, su uno scoglio.
+nora(arrabbiato): Andiamo a spegnere quella luce.
+ulisse: Spegnere. Un faro.
+: Lo dice piano, come il nome di qualcuno.
+@debito faro | Spegnere il faro da campo prima che torni il mare.
+
+# r_gemma2
+gemma: I piccoli sono in alto, nello scafo. Fate presto. E tornate: detesto dover imparare facce nuove.
+
+# r_ulisse2
+ulisse: Un faro non si spegne, Nora. È la prima cosa che ti insegnano. Non si spegne mai, per nessun motivo, nemmeno se hai sonno.
+nora: Nemmeno se fa male?
+ulisse(triste): Questa non me l'avevano mai chiesta.
+
+# r_iride2
+iride: Vengo. Mi fa male, ma se non lo guardo fa più paura.
+
+# verso_faro
+?!r_ulisse2? : Ulisse è rimasto indietro. Tiene la lanterna con tutte e due le mani.
+> Al faro. Adesso. | faro_scontro
+> Un momento, per prepararci. | attesa2
+
+# faro_scontro
+: Quattro carri in cerchio, tubi, barili di olio di pietra. In mezzo, una lampada grande come una casa. Il fascio passa e l'aria si piega, come sopra una stufa.
+capolampista: Via di qui! Teniamo lontane le navi mute! È per la vostra sicurezza!
+nora: Il mare scappa dalla vostra luce! Guardatevi dietro!
+capolampista: Gli ordini dicono di guardare avanti!
+@segna faro_visto
+@scontro faro
+
+# faro_ancora
+capolampista: Più pressione! Più olio!
+nora: Non vi sentono più nemmeno loro, Iride. Ci serve il tuo tamburo.
+@scontro faro
+
+# faro_vinto
+@suono schianto
+: Il castello di ferro si piega. I lampisti scappano. Ma la lampada è ancora accesa, da terra, storta, e brucia più forte di prima.
+nora: Non si spegne!
+sandro: C'è una valvola! Dietro, in basso! Scotta!
+@pausa 0.6
+@muovi ulisse 6.4 1.4
+nora(sorpreso): Ulisse!
+ulisse: So dov'è. So come si gira. Si gira piano, in senso contrario, e si conta fino a sette.
+ulisse(pianto): L'ho già fatto, una volta.
+@fai spegne_faro
+@pausa 1.8
+: Buio. Un buio intero, senza bordi, pieno di stelle.
+: E davanti a loro, dove finiva la luce, l'aria non si è ancora richiusa.
+@fai squarcio
+@pausa 1.6
+: Un ponte. Delle case con l'acqua alla soglia. Nessuna finestra accesa, e qualcuno, sulla riva, con una mano alzata sugli occhi, che guarda proprio qui.
+nora(triste): La casa senza lampade.
+lina(sorpreso): La conosci?
+nora: La sogno.
+@pausa 1.0
+@fai squarcio_chiude
+: Si chiude come una ferita, dal fondo verso l'alto. Resta un odore di pioggia.
+@fatto faro
+@segna faro_vinto
+iride: Adesso il mare torna. Tutto. Correte!
+@buio 1 0.8
+@suono onda
+@scossa 1.0
+@pausa 1.2
+: Un fischio, nel buio. Uno solo, che sa di acciuga.
+oreste: TUTTI SU! NON GALLEGGIA! STA CADENDO MOLTO PIANO!
+@pausa 0.8
+@segna buonanotte
+@luogo buonanotte
+
+// ---------------------------------------------------------------- La Buonanotte
+
+# bordo_inizio
+@pausa 1.4
+: La Buonanotte galleggia. Pende a sinistra, perde a destra e tossisce al centro, ma galleggia. Sotto di lei, dove un'ora fa si camminava, ci sono trenta metri d'acqua.
+nora: Ci siamo tutti? Uno, due, tre...
+lina: Trentaquattro, più noi. Li ho contati. Due volte.
+nora: Contali ancora.
+lina(sorriso): Trentaquattro.
+: Qualcuno trova una pentola. Qualcun altro litiga su quanto sale ci va. Per la prima volta, le due voci hanno lo stesso accento.
+@segna bordo_visto
+
+# bordo_oreste
+oreste: L'elica è una pentola! L'ho detto! Non fate la minestra finché siamo in moto!
+
+# bordo_ada
+ada: Mi hanno chiesto una lampada per la notte dei bambini. Una sola, bassa. Ho detto che ci penso io.
+ada: Non si accende, con loro vicino. Allora ho raccontato che cos'è una lampada. Dormono.
+
+# bordo_gemma
+?recluta_gemma? gemma: Infermeria: una branda, un secchio, io. Ho visto di peggio, e ci sono nati dei gemelli.
+?recluta_gemma? gemma: Ho detto al suo capitano il primo nome. Uno al giorno. Così ha un motivo per arrivare a ventisei.
+?!recluta_gemma? gemma: I miei stanno sottocoperta. Abbiamo acqua e pane. Grazie.
+?!recluta_gemma? : È un grazie educato. Ha una porta, ed è chiusa.
+@segna bordo_gemma
+
+# bordo_nico
+?recluta_gemma? nico: Ho dato un tappo anche a questo qui. Ha detto che non lo merita. Gli ho detto che infatti è un tappo.
+?!recluta_gemma? nico: Gemma dice che non devo parlare con voi. Allora parlo con lui, che sta zitto.
+pepe: Io gli insegno i segni! Due conchiglie a frase!
+
+# bordo_rocco
+rocco: Ettore Lana, quarantaquattro anni. Stava al timone. Faceva le voci dei pesci per i bambini.
+?recluta_gemma? nora: È il primo?
+?recluta_gemma? rocco(triste): È il primo.
+?!recluta_gemma? nora: Te l'ha detto Gemma?
+?!recluta_gemma? rocco(triste): Il bambino. Lei ha fatto finta di non sentire.
+@segna bordo_rocco
+
+# bordo_iride
+iride: Si è calmata. Tiene di nuovo la nota. Ma più in alto, come una corda tirata troppo.
+nora: Tua nonna sa che sei partita?
+iride: Mi ha dato il suo tamburo. Quello brutto. Vuol dire sì.
+@segna bordo_iride
+
+# bordo_sandro
+sandro: Ho scritto a mio zio. Tutto. L'olio, la lampada, la strada che cresce. Gli ho chiesto se lo sapeva.
+nora: Aspetti che ti risponda?
+sandro(triste): Aspetto che mi risponda di no. È diverso.
+@segna bordo_sandro
+
+# bordo_dragan
+dragan: Galleggia! L'ho sempre detto! Cioè, no. Non l'ho mai detto. Che emozione!
+nora: E lei che ci fa qui?
+dragan: Saluto le triglie. Scendo alla prossima. Io ho una regola: mai restare su una nave che funziona.
+
+# bordo_scrigno
+: Un armadietto con scritto «EMERGENZE». Dentro: una corda, un santino, due vasetti di brodo.
+@brodi 2
+@segna bordo_scrigno
+
+# bordo_baccala
+: Baccalà ha il becco pieno di carta. Quando lo apre, sembra un ufficio postale.
+@fai pagine_perse
+
+# bordo_baccala_2
+: Baccalà dorme in un berretto dell'Ammiragliato. Nessuno sa quando l'ha preso.
+
+# bordo_ulisse
+?!bordo_ulisse? nora: Sulla Schiena hai detto: «L'ho già fatto una volta».
+?!bordo_ulisse? ulisse: Ah. Sì. Fari ne ho spenti tanti. Per la manutenzione.
+?!bordo_ulisse? nora: Ulisse.
+?!bordo_ulisse? : Il vecchio guarda la sua lanterna. È spenta, e lui non l'ha ancora riaccesa.
+?!bordo_ulisse? ulisse(triste): Un giorno te lo racconto. Non stasera. Stasera mi vuoi ancora bene.
+?!bordo_ulisse? nora: Anche dopo.
+?!bordo_ulisse? ulisse(pianto): Vedi, questo non lo puoi sapere.
+@segna bordo_ulisse
+?bordo_ulisse? ulisse: È buio da due ore, sai? Le ho contate. Sono ancora qui.
+
+# bordo_lina
+?!bordo_ulisse? lina: Vai prima da Ulisse. È seduto al buio. Ulisse. Al buio.
+?bordo_ulisse !bordo_rocco? lina: Rocco è a prua che ripete un nome sottovoce. Forse vuole che qualcuno lo senta.
+?bordo_ulisse bordo_rocco? lina: Ho finito la mappa. Vuoi vederla? Preferirei di no, ma vuoi vederla?
+?bordo_ulisse bordo_rocco? > Fammi vedere. | mappa_fari
+?bordo_ulisse bordo_rocco? > Tra poco. | attesa2
+
+# mappa_fari
+: Lina stende la carta sul ponte e ci mette sopra quattro scarpe, perché il vento non se la porti.
+lina: Questi sono i dodici fari della Compagnia. A inchiostro, come nella sala del Provveditore. E queste sono le strade che riaffiorano.
+: Ogni strada comincia da un faro. Tutte.
+lina: Loro dicono: le navi mute arrivano dove non c'è luce, quindi servono più fari. Io dico: guardate l'ordine. Prima il faro. Poi la strada. Poi le navi.
+ulisse: No.
+lina(triste): L'olio di pietra. Pietre di memoria, macinate. Si bruciano i ricordi della gente, e dove si brucia troppo la stoffa cede.
+ulisse: No. I fari salvano. Io ho visto le navi tornare. Le ho contate.
+nora(triste): Salvano, Ulisse. Salvano, e intanto strappano.
+@pausa 1.0
+lina: I fari non tengono chiuso il passaggio. Lo aprono. Dodici fari, dodici strappi. E il più grande è...
+sandro(triste): Lanterna Prima. Sotto la finestra di mio zio.
+@pausa 1.2
+: Nessuno parla. Sottocoperta un bambino chiede che ore sono, e qualcuno risponde: «Tardi. Dormi».
+nora: Mio padre è andato di là. L'ufficiale viene da là. Io, forse, vengo da là.
+nora: Le cose da fare sono: una. Oreste!
+oreste: Eh?!
+nora(arrabbiato): Segui la strada! Fino in fondo!
+oreste: LA FRITTATA?! A QUEST'ORA?!
+@pausa 0.8
+@fai prua
+
+# prua
+@pausa 1.4
+: Più tardi, a prua, da sola. Nel quaderno di Elio c'è ancora una pagina, incollata alla copertina dall'umido. Si stacca piano.
+@lettera elio_3
+@pausa 0.8
+: Nora la rilegge finché non fa più luce. Poi si accorge che la luce non è cambiata. È lei che si è allontanata dalla lampada.
+: Davanti, dove non c'è nessun porto, si vede una riva. Sulla riva non c'è una sola finestra accesa.
+@pausa 1.2
+nora: ... Eccomi.
+@pausa 1.0
+@musica
+@segna cap2
+@fai fine_capitolo
