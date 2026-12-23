@@ -27,7 +27,7 @@ func _draw() -> void:
 		if not b.fig.has(u.i) or b.vis[u.i].pv <= 0:
 			continue
 		var v: Dictionary = b.vis[u.i]
-		var alto: float = 3.75 if u.capo else (1.25 if u.lato == "nemici" else 2.15)
+		var alto: float = b.s.dati.unita[u.tipo].get("alto", 3.75 if u.dim > 1 else (1.25 if u.lato == "nemici" else 2.15))
 		var p: Vector2 = b.cam.unproject_position(b.fig[u.i].position + Vector3(0, alto, 0))
 		var w := 190.0 if u.capo else 84.0
 		var r := Rect2(p - Vector2(w * 0.5, 0), Vector2(w, 11))
@@ -57,6 +57,12 @@ func _draw() -> void:
 				var via: bool = pieno and i >= v.guardia - perde
 				var k := PackedVector2Array([c + Vector2(0, -8), c + Vector2(7, 0), c + Vector2(0, 8), c + Vector2(-7, 0)])
 				draw_colored_polygon(k, Color("3a3560") if not pieno else (Color.WHITE if via else Color("8fd0ff")))
+			if u.riparo or u.fiacco or u.rinviato:
+				var t: Array[String] = []
+				for q: Array in [[u.riparo, "in guardia"], [u.fiacco, "−40% danni"], [u.rinviato, "rinviato"]]:
+					if q[0]:
+						t.append(q[1])
+				_scritta(p + Vector2(0, 46), ", ".join(t), 22, Color("ffe6a0"))
 			if v.rotta:
 				_scritta(p + Vector2(0, 46), "Guardia rotta", 24, Color("ffe25a"))
 			for i in u.deboli.size():

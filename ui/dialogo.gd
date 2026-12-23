@@ -2,9 +2,22 @@ class_name Dialogo
 extends Control
 ## Finestra dei dialoghi: carta di bordo, ritratto, scelte. Un tocco completa la riga, un altro va avanti.
 
-const NOMI := {"nora": "Nora", "lina": "Lina", "ulisse": "Ulisse", "zita": "Zita", "orso": "Orso", "mirta": "Mirta", "tino": "Tino", "": ""}
-const COLORI := {"nora": "b8701c", "lina": "3f6aa8", "ulisse": "2f4f78", "zita": "7a4a86", "orso": "a04438", "mirta": "3f7f6a", "tino": "b06a20"}
+const NOMI := {"nora": "Nora", "lina": "Lina", "ulisse": "Ulisse", "zita": "Zita", "orso": "Orso", "mirta": "Mirta", "tino": "Tino", "": "",
+	"sandro": "Sandro", "rocco": "Rocco", "anselmo": "Provveditore", "tecla": "Tecla", "ada": "Ada", "oreste": "Oreste", "teo": "Teo", "latta": "Latta",
+	"ufficiale": "Ufficiale", "berto": "Soldato", "soldato": "Soldato", "cala": "???", "usciere": "Usciere", "mercante": "Mercante", "pescivendola": "Pescivendola",
+	"cittadino": "Cittadino", "cittadina": "Cittadina", "esattore": "Esattore",
+	"iride": "Iride", "marosa": "Marosa", "pepe": "Pepe", "tessitrice": "Tessitrice", "nomade": "Nomade", "dragan": "Dragan", "gemma": "Gemma", "nico": "Nico",
+	"profugo": "Dino", "profuga": "Agnese", "dottoressa": "Dottoressa", "falco": "Falco", "capolampista": "Capo lampista"}
+const COLORI := {"nora": "b8701c", "lina": "3f6aa8", "ulisse": "2f4f78", "zita": "7a4a86", "orso": "a04438", "mirta": "3f7f6a", "tino": "b06a20",
+	"sandro": "2f6a50", "rocco": "5a6474", "anselmo": "9a7a2a", "tecla": "3a3440", "ada": "a85a2a", "oreste": "2f6280", "teo": "8a6238", "latta": "6a7a86",
+	"ufficiale": "2a3358", "berto": "2a3358", "soldato": "2a3358", "cala": "2a3358",
+	"iride": "b04a5a", "marosa": "2f7a74", "pepe": "b06a20", "dragan": "8a3a34", "gemma": "5a6490", "nico": "3f6aa8", "dottoressa": "7a5a64", "falco": "4a5a78"}
+## Le espressioni dei ritratti: arte/ritratti/<chi>_<umore>.png. Se manca, si usa il ritratto normale.
+const UMORI := ["sorriso", "triste", "arrabbiato", "sorpreso", "pianto"]
+static var storia: Array = []     # ultime battute, per Rileggi
 var _carta: PanelContainer
+var _palpebre: TextureRect
+var _batte := 2.0                 # secondi al prossimo battito di ciglia
 var _testo: RichTextLabel
 var _nome: PanelContainer
 var _nome_l: Label
@@ -39,6 +52,10 @@ func _ready() -> void:
 	_ritratto.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ritratto.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(_ritratto)
+	_palpebre = _ritratto.duplicate()
+	_palpebre.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_palpebre.visible = false
+	_ritratto.add_child(_palpebre)
 	_carta = PanelContainer.new()
 	var s := Tema.riquadro(Tema.CARTA, Color("b98a4a"), 16, 24, 4)
 	s.shadow_color = Color(0, 0, 0, 0.35)
@@ -65,21 +82,33 @@ func _ready() -> void:
 	add_child(_scelte)
 	resized.connect(_disponi)
 
+## Il nome da mostrare. Chi non si conosce ancora resta un punto interrogativo.
+static func nome(chi: String) -> String:
+	return "Ufficiale" if chi == "cala" and Gioco.vale("cap1") else NOMI[chi]
+
 func _disponi() -> void:
 	var w := minf(size.x - 60.0, 1180.0)
 	var x := (size.x - w) * 0.5
 	var con := _ritratto.visible
 	_ritratto.position = Vector2(x - 22, size.y - 387)
 	_ritratto.size = Vector2(332, 387)
+	_ritratto.pivot_offset = Vector2(166, 387)
 	var x0 := x + (282.0 if con else 0.0)
 	_carta.position = Vector2(x0, size.y - 206)
 	_carta.size = Vector2(x + w - x0, 182)
 	_nome.position = Vector2(x0 + 22, size.y - 234)
 	_avanti.position = Vector2(x + w - 50, size.y - 62)
-	_scelte.position = Vector2(x + w - 560, size.y - 226 - _scelte.get_combined_minimum_size().y)
-	_scelte.size = Vector2(560, 0)
+	_scelte.position = Vector2(x + w - 680, size.y - 226 - _scelte.get_combined_minimum_size().y)
+	_scelte.size = Vector2(680, 0)
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
+	if _ritratto.visible:
+		# il ritratto respira appena e batte le ciglia
+		_ritratto.scale.y = 1.0 + 0.004 * (1.0 + sin(Time.get_ticks_msec() * 0.0019))
+		_batte -= dt
+		_palpebre.visible = _batte < 0.0 and _palpebre.texture != null
+		if _batte < -0.12:
+			_batte = randf_range(0.25, 0.4) if randf() < 0.15 else randf_range(2.2, 5.0)
 	_avanti.visible = _attesa and _scelte.get_child_count() == 0
 	_avanti.position.y = size.y - 64 + sin(Time.get_ticks_msec() * 0.006) * 4.0
 
@@ -113,13 +142,31 @@ func chiudi() -> void:
 	Suoni.sordina(false)
 	visible = false
 
-func riga(chi: String, testo: String) -> void:
-	_ritratto.visible = chi != ""
+## Durante una pausa di regia resta la scena, senza carta.
+func nascondi() -> void:
+	_attesa = false
+	for n: Control in [_carta, _nome, _ritratto]:
+		n.visible = false
+
+func riga(chi: String, testo: String, umore := "") -> void:
+	_carta.visible = true
+	storia.append([chi, testo])
+	if storia.size() > 80:
+		storia.pop_front()
+	var faccia := "res://arte/ritratti/%s_%s.png" % [chi, umore]
+	if umore == "" or not ResourceLoader.exists(faccia):
+		faccia = "res://arte/ritratti/%s.png" % chi
+	_ritratto.visible = chi != "" and ResourceLoader.exists(faccia)
 	_nome.visible = chi != ""
 	if chi != "":
-		_ritratto.texture = load("res://arte/ritratti/%s.png" % chi)
-		_nome_l.text = NOMI[chi]
-		_nome.add_theme_stylebox_override("panel", Tema.riquadro(Color(COLORI[chi]), Tema.CARTA, 10, 8, 2))
+		if _ritratto.visible:
+			_ritratto.texture = load(faccia)
+			var chiusi := "res://arte/ritratti/palpebre/%s.png" % chi
+			_palpebre.texture = load(chiusi) if umore != "sorpreso" and ResourceLoader.exists(chiusi) else null
+			_palpebre.visible = false
+			_batte = maxf(_batte, 0.4)
+		_nome_l.text = nome(chi)
+		_nome.add_theme_stylebox_override("panel", Tema.riquadro(Color(COLORI.get(chi, "4a4458")), Tema.CARTA, 10, 8, 2))
 		_nome.reset_size()
 	_disponi()
 	_testo.text = testo if chi != "" else "[i]%s[/i]" % testo
@@ -141,7 +188,7 @@ func scegli(voci: Array) -> int:
 		_scelte.remove_child(v)
 		v.queue_free()
 	for i in voci.size():
-		var b := Tema.bottone(voci[i], func() -> void: scelto.emit(i), 560, 72)
+		var b := Tema.bottone(voci[i], func() -> void: scelto.emit(i), 680, 72)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_scelte.add_child(b)
 		if i == 0:

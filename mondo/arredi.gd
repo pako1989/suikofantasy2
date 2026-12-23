@@ -230,14 +230,16 @@ static func fascio(padre: Node3D, p: Vector3) -> Node3D:
 	for s: float in [1.0, -1.0]:
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		for i in 16:
-			var a := i * TAU / 16
-			var b := (i + 1) * TAU / 16
-			st.set_color(Color(1, 0.82, 0.5, 0.2))
-			st.add_vertex(Vector3.ZERO)
-			st.set_color(Color(1, 0.7, 0.4, 0))
-			st.add_vertex(Vector3(s * 60, sin(a) * 5, cos(a) * 5))
-			st.add_vertex(Vector3(s * 60, sin(b) * 5, cos(b) * 5))
+		for k in 10:   # coni uno dentro l'altro: il bordo sfuma
+			var r := 0.5 * (k + 1)
+			for i in 16:
+				var a := i * TAU / 16
+				var b := (i + 1) * TAU / 16
+				st.set_color(Color(1, 0.82, 0.5, 0.022))
+				st.add_vertex(Vector3.ZERO)
+				st.set_color(Color(1, 0.7, 0.4, 0))
+				st.add_vertex(Vector3(s * 60, sin(a) * r, cos(a) * r))
+				st.add_vertex(Vector3(s * 60, sin(b) * r, cos(b) * r))
 		var mi := MeshInstance3D.new()
 		mi.mesh = st.commit()
 		mi.material_override = m
@@ -274,3 +276,168 @@ static func polvere(padre: Node3D, area: Vector3, centro: Vector3, col: Color, n
 	p.color_ramp = g
 	padre.add_child(p)
 	return p
+
+## Palo della Compagnia sulla secca, con il lume spento.
+static func palo_secca(c: Costruttore, x: float, z: float, y: float, seme := 0) -> void:
+	var pende := Vector3(sin(seme * 1.7) * 0.07, 0, cos(seme * 2.3) * 0.08)
+	var o := T(Vector3(x, y, z), pende)
+	c.cilindro(0.1, 0.16, 4.2, "legno", TRAVE, o * T(Vector3(0, 1.9, 0)), 8)
+	c.cilindro(0.17, 0.19, 0.7, "roccia", Color("5f7a6a"), o * T(Vector3(0, 0.3, 0)), 8)
+	c.scatola(Vector3(0.9, 0.09, 0.09), "legno", TRAVE, o * T(Vector3(0.3, 3.75, 0)))
+	c.cilindro(0.13, 0.15, 0.34, "tela", Color("39405a"), o * T(Vector3(0.65, 3.4, 0)), 6)
+	c.cilindro(0.03, 0.24, 0.18, "metallo", FERRO, o * T(Vector3(0.65, 3.66, 0)), 6)
+	c.scatola(Vector3(0.6, 0.36, 0.05), "assi", ROSSO, o * T(Vector3(0, 2.3, 0.13)))
+	c.blocca_tondo(Vector2(x, z), 0.2)
+
+static func carro(c: Costruttore, x: float, z: float, y: float, ry: float) -> void:
+	var o := T(Vector3(x, y, z), Vector3(0, ry, 0))
+	c.scatola(Vector3(3.0, 0.14, 1.5), "assi", LEGNO, o * T(Vector3(0, 0.75, 0)))
+	for s: float in [-1.0, 1.0]:
+		c.scatola(Vector3(3.0, 0.4, 0.08), "assi", ROSSO, o * T(Vector3(0, 1.0, s * 0.74)))
+		c.tratto(o * Vector3(1.4, 0.7, s * 0.4), o * Vector3(3.0, 0.45, s * 0.4), 0.05, 0.05, "legno", TRAVE)
+		for q: float in [-0.9, 0.9]:
+			c.anello(0.42, 0.52, "legno", TRAVE, o * T(Vector3(q, 0.5, s * 0.88), Vector3(PI / 2, 0, 0)))
+			for k in 3:
+				c.scatola(Vector3(0.9, 0.06, 0.05), "legno", LEGNO, o * T(Vector3(q, 0.5, s * 0.88), Vector3(0, 0, k * PI / 3)))
+	# letti, sedie, un baule: la roba di qualcuno
+	c.scatola(Vector3(1.3, 0.5, 1.0), "tela", Color("e8dcc0"), o * T(Vector3(-0.6, 1.1, 0)))
+	c.scatola(Vector3(1.3, 0.16, 1.02), "tela", BLU, o * T(Vector3(-0.6, 1.4, 0)))
+	c.scatola(Vector3(0.8, 0.6, 0.8), "assi", Color("8f5f46"), o * T(Vector3(0.7, 1.12, 0)))
+	sedia(c, o * T(Vector3(0.6, 1.42, 0), Vector3(0.3, 0.5, PI * 0.9)))
+	c.blocca(Vector2(x, z), Vector2(1.6, 0.95), ry)
+
+static func sedia(c: Costruttore, o: Transform3D) -> void:
+	c.scatola(Vector3(0.5, 0.08, 0.5), "legno", LEGNO, o * T(Vector3(0, 0.5, 0)))
+	c.scatola(Vector3(0.5, 0.55, 0.06), "legno", TRAVE, o * T(Vector3(0, 0.85, -0.22)))
+	for a: float in [-0.2, 0.2]:
+		for b: float in [-0.2, 0.2]:
+			c.scatola(Vector3(0.06, 0.5, 0.06), "legno", TRAVE, o * T(Vector3(a, 0.25, b)))
+
+## Ceralacca della Compagnia, appesa a una porta.
+static func sigillo(c: Costruttore, p: Vector3, ry := 0.0) -> void:
+	var o := T(p, Vector3(0, ry, 0))
+	c.scatola(Vector3(0.6, 0.78, 0.03), "tela", Color("f4ead2"), o)
+	c.scatola(Vector3(1.3, 0.12, 0.04), "tela", Color("c23a3a"), o * T(Vector3(0, 0.05, -0.02), Vector3(0, 0, 0.5)))
+	c.scatola(Vector3(1.3, 0.12, 0.04), "tela", Color("c23a3a"), o * T(Vector3(0, 0.05, -0.02), Vector3(0, 0, -0.5)))
+	c.cilindro(0.16, 0.16, 0.06, "biolume", Color("c8302c"), o * T(Vector3(0, -0.2, 0.04), Vector3(PI / 2, 0, 0)), 12)
+
+## Casa-torre di Lanterna Prima: pietra chiara, tetto a cono o a terrazza, finestre sempre accese.
+static func torre(c: Costruttore, p: Vector3, w: float, h: float, col: Color, ry := 0.0, seme := 0, davanti := true) -> void:
+	var o := T(p, Vector3(0, ry, 0))
+	c.scatola(Vector3(w, h, w * 0.8), "intonaco", col, o * T(Vector3(0, h * 0.5, 0)))
+	c.scatola(Vector3(w + 0.3, 0.25, w * 0.8 + 0.3), "pietra", PIETRA, o * T(Vector3(0, h, 0)))
+	c.scatola(Vector3(w + 0.12, 0.5, w * 0.8 + 0.12), "pietra", PIETRA, o * T(Vector3(0, 0.2, 0)))
+	var tetto: Color = [ROSSO, BLU, VERDE, OCRA][seme % 4]
+	if seme % 3:
+		c.cilindro(0.05, w * 0.72, w * 0.62, "scafo", tetto, o * T(Vector3(0, h + w * 0.42, 0), Vector3(0, PI / 4, 0)), 4)
+	else:
+		c.scafo(w * 1.15, w * 0.95, w * 0.42, 1.0, tetto, o * T(Vector3(0, h + 0.1, 0)))
+	var piani := maxi(1, int(h / 1.5))
+	var file := maxi(1, int(w / 1.15))
+	for i in piani:
+		for k in file:
+			if davanti and i == 0 and k == file / 2:
+				continue
+			var x := (k - (file - 1) * 0.5) * 1.05
+			c.scatola(Vector3(0.5, 0.74, 0.08), "legno", TRAVE, o * T(Vector3(x, 0.95 + i * 1.45, w * 0.4 + 0.02)))
+			c.scatola(Vector3(0.36, 0.6, 0.08), "vetro", Color("ffd98a"), o * T(Vector3(x, 0.95 + i * 1.45, w * 0.4 + 0.05)))
+	if davanti:
+		c.scatola(Vector3(0.9, 1.6, 0.1), "legno", TRAVE, o * T(Vector3((file / 2 - (file - 1) * 0.5) * 1.05, 0.95, w * 0.4 + 0.03)))
+		c.scatola(Vector3(0.7, 1.42, 0.1), "assi", tetto.darkened(0.15), o * T(Vector3((file / 2 - (file - 1) * 0.5) * 1.05, 0.88, w * 0.4 + 0.07)))
+
+## Lampione di città: colonna di ferro e globo.
+static func globo(c: Costruttore, x: float, z: float, y: float, luce := true) -> void:
+	c.cilindro(0.06, 0.1, 2.7, "metallo", FERRO, T(Vector3(x, y + 1.35, z)), 8)
+	c.cilindro(0.18, 0.24, 0.2, "metallo", FERRO, T(Vector3(x, y + 0.1, z)), 8)
+	c.sfera(0.25, "lume", Color("fff0c8"), T(Vector3(x, y + 2.9, z)), 10)
+	c.alone(Vector3(x, y + 2.9, z + 0.2), 3.0, Color(1, 0.86, 0.6, 0.5))
+	if luce:
+		c.luce(Vector3(x, y + 2.8, z + 0.4), Color("ffe0a8"), 1.7, 6.0)
+	c.blocca_tondo(Vector2(x, z), 0.16)
+
+## Nave senza luci, lontana: una sagoma.
+static func nave_muta(c: Costruttore, p: Vector3, l := 9.0, ry := 0.0) -> void:
+	var o := T(p, Vector3(0, ry, 0))
+	var scuro := Color("171a34")
+	c.scafo(l, l * 0.3, l * 0.28, -1.0, scuro, o * T(Vector3(0, l * 0.22, 0)))
+	for i in 3:
+		var x := (i - 1) * l * 0.26
+		var h := l * (0.95 if i == 1 else 0.76)
+		c.cilindro(l * 0.006, l * 0.012, h, "legno", scuro, o * T(Vector3(x, l * 0.2 + h * 0.5, 0)), 6)
+		for k in 3:
+			var a := l * (0.24 - k * 0.05)
+			c.scatola(Vector3(a, h * 0.2, 0.05), "tela", scuro.lightened(0.05 + 0.03 * k), o * T(Vector3(x, l * 0.36 + h * 0.23 * k, 0.1)))
+
+## Colonna antica della Via Sommersa: rocchi di pietra chiara, corallo alla base. spezzata = senza capitello.
+static func colonna(c: Costruttore, p: Vector3, h: float, seme := 0, spezzata := false) -> void:
+	var col := Color("b8c8c4")
+	c.scatola(Vector3(1.7, 0.5, 1.7), "pietra", col.darkened(0.18), T(p + Vector3(0, 0.2, 0), Vector3(0, seme * 0.3, 0)))
+	var n := maxi(2, int(h / 1.1))
+	for i in n:
+		var r := 0.62 - 0.1 * i / n
+		var storta := Vector3(sin(seme * 2.1 + i) * 0.03, seme + i, cos(seme * 1.3 + i) * 0.03)
+		c.cilindro(r, r + 0.03, h / n - 0.05, "pietra", col.darkened(fposmod(i * 0.37 + seme * 0.21, 0.16)), T(p + Vector3(0, 0.45 + h / n * (i + 0.5), 0), storta), 12)
+	if spezzata:
+		c.roccia(p + Vector3(0.05, h + 0.45, 0), 0.6, col.darkened(0.1), seme, 0.7)
+		c.cilindro(0.58, 0.6, 1.2, "pietra", col.darkened(0.12), T(p + Vector3(1.8, 0.45, 0.7), Vector3(PI / 2, 0.8, 0)), 12)
+	else:
+		c.scatola(Vector3(1.5, 0.35, 1.5), "pietra", col, T(p + Vector3(0, h + 0.6, 0), Vector3(0, seme * 0.3, 0)))
+		c.scatola(Vector3(1.9, 0.22, 1.9), "pietra", col.lightened(0.08), T(p + Vector3(0, h + 0.88, 0), Vector3(0, seme * 0.3, 0)))
+	for i in 5:
+		var a := i * 1.3 + seme
+		c.sfera(0.16 + 0.05 * (i % 3), "roccia", [Color("ea7f6c"), Color("4f9e84"), Color("d8b070")][i % 3], T(p + Vector3(cos(a) * 0.7, 0.5 + (i % 3) * 0.35, sin(a) * 0.7)), 7)
+
+## Uno scafo grande spezzato in due, di traverso sulla roccia. Le metà stanno a sinistra e a destra di p.
+static func relitto_spezzato(c: Costruttore, p: Vector3, ry := 0.0) -> void:
+	c.zona += 1
+	var o := T(p, Vector3(0, ry, 0))
+	var scuro := Color("4a5068")
+	c.scafo(13.0, 6.0, 5.0, -1.0, scuro, o * T(Vector3(-6.4, 4.4, 0), Vector3(0.24, 0.1, 0.13)))
+	c.scafo(11.0, 5.6, 4.8, -1.0, scuro.lightened(0.05), o * T(Vector3(7.2, 3.9, -0.6), Vector3(0.3, -0.16, -0.2)))
+	# costole e assi nel punto della rottura
+	for i in 7:
+		var a := -1.2 + i * 0.4
+		c.tratto(o * Vector3(-0.6 + i * 0.2, 0.2, 1.6 - i * 0.2), o * Vector3(-0.3 + i * 0.24, 2.4 + sin(i * 1.7) * 0.9, 2.2 - i * 0.3), 0.13, 0.08, "legno", TRAVE.darkened(0.2), 6)
+		c.scatola(Vector3(1.5, 0.08, 0.3), "assi", LEGNO.darkened(0.35), o * T(Vector3(a * 1.8, 0.12 + 0.05 * i, 2.4 + sin(i * 2.3) * 0.5), Vector3(0.1, i * 0.9, 0.06)))
+	c.cilindro(0.18, 0.3, 9.0, "legno", TRAVE.darkened(0.2), o * T(Vector3(-5.6, 7.6, -0.4), Vector3(0.1, 0, 0.42)), 8)
+	c.scatola(Vector3(4.2, 0.18, 0.18), "legno", TRAVE.darkened(0.2), o * T(Vector3(-7.4, 9.6, -0.3), Vector3(0.1, 0, 0.42)))
+	c.scatola(Vector3(3.0, 2.6, 0.05), "tela", Color("7c86a0"), o * T(Vector3(-6.9, 8.0, -0.2), Vector3(0.12, 0, 0.38)))
+
+## Carro coperto della Compagnia con i barili di olio di pietra.
+static func carro_olio(c: Costruttore, x: float, z: float, y: float, ry: float) -> void:
+	var o := T(Vector3(x, y, z), Vector3(0, ry, 0))
+	c.scatola(Vector3(3.2, 0.16, 1.6), "assi", LEGNO.darkened(0.15), o * T(Vector3(0, 0.75, 0)))
+	for s: float in [-1.0, 1.0]:
+		for q: float in [-1.0, 1.0]:
+			c.anello(0.42, 0.53, "legno", TRAVE, o * T(Vector3(q, 0.5, s * 0.9), Vector3(PI / 2, 0, 0)))
+			c.scatola(Vector3(0.9, 0.07, 0.05), "legno", LEGNO, o * T(Vector3(q, 0.5, s * 0.9), Vector3(0, 0, 0.6 * q)))
+			c.scatola(Vector3(0.07, 0.9, 0.05), "legno", LEGNO, o * T(Vector3(q, 0.5, s * 0.9), Vector3(0, 0, 0.6 * q)))
+	for i in 3:
+		c.cilindro(0.4, 0.4, 0.95, "metallo", Color("6a5a48"), o * T(Vector3(-1.0 + i * 1.0, 1.3, 0.15)), 12)
+		c.cilindro(0.41, 0.41, 0.08, "metallo", Color("d0a040"), o * T(Vector3(-1.0 + i * 1.0, 1.3, 0.15)), 12)
+	for i in 4:
+		c.anello(0.92, 1.0, "legno", TRAVE, o * T(Vector3(-1.45 + i * 0.97, 1.35, -0.1), Vector3(0, 0, PI / 2)))
+	c.scatola(Vector3(3.1, 0.06, 1.3), "tela", Color("c8a850"), o * T(Vector3(0, 2.2, -0.4), Vector3(-0.35, 0, 0)))
+	c.blocca(Vector2(x, z), Vector2(1.7, 1.0), ry)
+
+## Tenda delle Genti della Marea: un cono di tela a spicchi, con il palo che esce in cima.
+static func tenda(c: Costruttore, p: Vector3, r: float, h: float, col: Color) -> void:
+	var chiaro := Color("f2e6c8")
+	for i in 8:
+		var a := i * TAU / 8.0
+		var b := a + TAU / 8.0
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for q: Vector3 in [Vector3(cos(a) * r, 0, sin(a) * r), Vector3(0, h, 0), Vector3(cos(b) * r, 0, sin(b) * r)]:
+			st.set_uv(Vector2(q.x, q.y))
+			st.add_vertex(q)
+		st.generate_normals()
+		st.index()
+		if i == 1:   # l'apertura, verso chi guarda
+			c.forma(st.commit_to_arrays(), "tela", Color("3a2c34"), T(p))
+			continue
+		c.forma(st.commit_to_arrays(), "tela", col if i % 2 == 0 else chiaro, T(p))
+	for i in 3:
+		var a := i * 2.1 + 0.3
+		c.tratto(p + Vector3(0, h - 0.15, 0), p + Vector3(cos(a) * 0.35, h + 0.6, sin(a) * 0.35), 0.045, 0.03, "legno", TRAVE, 5)
+	c.anello(r * 0.96, r * 1.06, "tela", CORDA, T(p + Vector3(0, 0.05, 0)))

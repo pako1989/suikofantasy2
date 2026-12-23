@@ -9,6 +9,12 @@ func _ready() -> void:
 		a[k[0]] = k[1]
 	for s: String in a.get("segni", "").split(",", false):
 		Gioco.segna(s)
+	Gioco.dopo = a.get("scena", "")
+	Gioco.scontro = a.get("scontro", "campana")
+	if a.has("squadra"):
+		Gioco.squadra = Array(a.squadra.split(","))
+		Gioco.gruppo = Gioco.squadra.duplicate()
+	Gioco.perle = Array(a.get("perle", "").split(",", false))
 	Gioco.opzioni.qualita = int(a.get("qualita", "2"))
 	var p := Vector2.INF
 	if a.has("pos"):
@@ -21,19 +27,47 @@ func _ready() -> void:
 func _vai(a: Dictionary, p: Vector2) -> void:
 	var albero := Engine.get_main_loop() as SceneTree
 	albero.root.add_child(self)
+	RenderingServer.render_loop_enabled = false   # si disegna solo quello che si salva
 	Gioco.vai(a.luogo, p)
 	for i in int(a.get("dopo", "50")):
 		await albero.process_frame
+	# azione=spallata,6,2,5,2 film=/tmp/f: muove il primo eroe, usa l'abilità e salva i fotogrammi
+	if a.has("azione"):
+		var b := albero.current_scene
+		var q: PackedStringArray = a.azione.split(",")
+		var chi: int = b.s.unita.find_custom(func(u: Dictionary) -> bool: return q[0] in u.abilita)
+		var u: Dictionary = b.s.unita[chi]
+		if q.size() > 3:
+			u.c = Vector2i(int(q[3]), int(q[4]))
+			b.fig[chi].position = b.centro(u.c)
+		u.fiato = 5
+		b._pulisci(b.sopra)
+		RenderingServer.render_loop_enabled = true
+		b.mostra(b.s.usa(u, q[0], Vector2i(int(q[1]), int(q[2]))))
+		for i in int(a.get("n", "24")):
+			await albero.process_frame
+			await RenderingServer.frame_post_draw
+			albero.root.get_texture().get_image().save_png("%s_%03d.png" % [a.film, i])
+		albero.quit()
+		return
+	if a.has("chiama"):   # chiama=squarcio attesa=90: un momento di regia, senza aspettarne la fine
+		for x: String in a.chiama.split(","):
+			albero.current_scene.call(x)
+		for i in int(a.get("attesa", "60")):
+			await albero.process_frame
 	if a.has("parla"):
 		albero.current_scene.recita(a.parla)
-		for i in 60:
+		for i in int(a.get("attesa", "60")):
 			await albero.process_frame
 	if a.has("finestra"):   # opzioni, conferma
-		var f: Control = MenuGioco.new(false) if a.finestra == "opzioni" else Conferma.new("Ricominciare da capo?", "Il salvataggio attuale verrà sostituito.", "Ricomincia", func() -> void: pass)
+		var f: Control = MenuGioco.new(false) if a.finestra == "opzioni" else MenuGioco.new(true) if a.finestra != "conferma" else Conferma.new("Ricominciare da capo?", "Il salvataggio attuale verrà sostituito.", "Ricomincia", func() -> void: pass)
 		albero.current_scene.ui.add_child(f)
+		if a.finestra in ["diario", "squadra", "corde"]:
+			f.call(a.finestra)
 		for i in 6:
 			await albero.process_frame
 	Gioco._velo.visible = false
+	RenderingServer.render_loop_enabled = true
 	await albero.process_frame
 	await albero.process_frame
 	await RenderingServer.frame_post_draw

@@ -7,9 +7,15 @@ const LZ := 1.6
 const GRADINO := 0.44
 const CONSIGLI := {
 	"mossa": "Le caselle azzurre sono quelle che puoi raggiungere. Prima ci si muove, poi si sceglie l'azione.",
-	"rosso": "Le caselle rosse dicono dove colpirà il Paguro. Spostati, oppure sposta lui con l'arpione.",
+	"rosso": "Le caselle rosse dicono dove cadrà il prossimo colpo. Spostati, oppure sposta chi lo prepara.",
 	"marea": "La marea ha il suo turno, in alto a sinistra. Le caselle tratteggiate cambieranno alla prossima.",
 	"bagnato": "Il fulmine vale molto di più su chi sta nell'acqua. Il fuoco, invece, vale la metà.",
+	"scambio": "Rocco può scambiarsi di posto con un amico in pericolo, anche se è lontano: lo ripara e prende lui il colpo.",
+	"riparo": "Chi è in guardia subisce meno danni. Aspetta che attacchi, oppure rompigli la guardia con quello che teme.",
+	"notaio": "Sandro fa poco male, ma può indebolire la prossima mossa di un nemico o rimandarla.",
+	"ricci": "I ricci non inseguono nessuno, ma chi ci finisce contro si punge. Vale per voi e vale per le murene.",
+	"ritmo": "Iride batte il tempo: l'amico che scegli agisce subito dopo di lei. La sua onda, invece, spinge da lontano.",
+	"fascio": "Il fascio brucia tutta una riga. Chi ha i piedi nell'acqua si scotta la metà.",
 	"rotta": "Guardia rotta: perde il turno e subisce metà danni in più. È il momento di picchiare.",
 }
 
@@ -20,6 +26,8 @@ var intenti: Dictionary = {}
 var ante: Dictionary = {}
 var cam: Camera3D
 var cam_pos: Vector3
+var _zoom := 1.0                    # meno di 1 = la camera si avvicina all'azione
+var _zoom_ora := 1.0
 var cam_guarda := Vector3(0, 0.6, 0.85)
 var scossa := 0.0
 var acqua_n: Node3D
@@ -52,14 +60,14 @@ signal scelta_fatta
 func _ready() -> void:
 	_n.seed = 5
 	_n.frequency = 0.02
-	s = Scontro.crea("campana", Gioco.brodi, Gioco.opzioni.facile)
+	s = Scontro.crea(Gioco.scontro, Gioco.brodi, Gioco.opzioni.facile, Gioco.squadra, Gioco.doni)
 	_arena()
 	_interfaccia()
 	for u in s.unita:
 		_nuova_figura(u)
 	_aggiorna_tutto()
 	Gioco.applica_opzioni()
-	Suoni.musica("battaglia")
+	Suoni.musica(s.piano.musica)
 	_ciclo.call_deferred()
 
 # --- campo ---------------------------------------------------------------------
@@ -82,12 +90,31 @@ func _quota(x: float, z: float) -> float:
 	h += smoothstep(-6.0, -12.0, z) * 2.6 - smoothstep(-14.0, -24.0, z) * 5.0
 	return h - smoothstep(7.0, 12.0, z) * 1.5
 
+const CAMPI := {
+	"fondale": {"scuro": "7d7084", "chiaro": "b9a494", "caselle": ["c4ac98", "e0c8a8", "c0b4c8"], "acqua": ["b884b0", "2f8f9c", "12305a"],
+		"cielo": {"alto": Color("141a46"), "mezzo": Color("5a3f7a"), "basso": Color("d9788a"), "sole_col": Color("ffb0a0"), "sole": Vector3(-0.7, 0.03, -1), "stelle": 0.9, "ambiente": Color("bcb0dc"), "forza_ambiente": 1.0, "nebbia": Color("6a5488"), "luce": Color("ffcfa8"), "forza": 2.1, "angolo": Vector3(-48, 34, 0), "da": 24.0, "a": 80.0}},
+	"secca": {"scuro": "b09c80", "chiaro": "f0dcb0", "caselle": ["dcc8a0", "f4e2b8", "c8c0b0"], "acqua": ["c4d8dc", "4fa8a6", "1c4c62"],
+		"cielo": {"alto": Color("6a8fb0"), "mezzo": Color("b8cfd0"), "basso": Color("f4e2c0"), "sole_col": Color("fff2d0"), "sole": Vector3(0.6, 0.2, -1), "stelle": 0.0, "ambiente": Color("c4d2dc"), "forza_ambiente": 0.95, "nebbia": Color("c2d0cc"), "luce": Color("fff0d2"), "forza": 1.45, "angolo": Vector3(-46, 40, 0), "da": 24.0, "a": 90.0}},
+	"spiaggia": {"scuro": "8a6f68", "chiaro": "e0b98c", "caselle": ["caa684", "ecc99a", "b8a4a0"], "acqua": ["e0906c", "2f7c8a", "142c50"],
+		"cielo": {"alto": Color("2a2c62"), "mezzo": Color("a24e60"), "basso": Color("f2a060"), "sole_col": Color("ffd49a"), "sole": Vector3(-0.5, 0.05, -1), "stelle": 0.35, "ambiente": Color("c8a8b4"), "forza_ambiente": 0.9, "nebbia": Color("a8687a"), "luce": Color("ffb27c"), "forza": 1.9, "angolo": Vector3(-42, -48, 0), "da": 26.0, "a": 90.0}},
+	"molo": {"scuro": "4f4a66", "chiaro": "a08a94", "caselle": ["9a8a94", "c0a890", "8a8aa4"], "acqua": ["5a5a9c", "245a78", "0e2044"],
+		"cielo": {"alto": Color("0d1234"), "mezzo": Color("34305e"), "basso": Color("8a4a62"), "sole_col": Color("e0a0a0"), "sole": Vector3(-0.6, 0.0, -1), "stelle": 0.9, "ambiente": Color("a8a4d4"), "forza_ambiente": 0.95, "nebbia": Color("4a4270"), "luce": Color("ffd0a0"), "forza": 1.5, "angolo": Vector3(-50, -30, 0), "da": 24.0, "a": 80.0}},
+	"via": {"scuro": "5e7f86", "chiaro": "c2cdb8", "caselle": ["a9bcb0", "cdd2c0", "b4bccc"], "acqua": ["a8d8dc", "2f98a0", "12466a"],
+		"cielo": {"alto": Color("2f6a9a"), "mezzo": Color("7ab8c4"), "basso": Color("d8ecd4"), "sole_col": Color("fff8dc"), "sole": Vector3(0.4, 0.4, -1), "stelle": 0.0, "ambiente": Color("a8d0dc"), "forza_ambiente": 0.95, "nebbia": Color("86bcc4"), "luce": Color("fff2d0"), "forza": 1.5, "angolo": Vector3(-52, 30, 0), "da": 20.0, "a": 74.0}},
+	"scogliera": {"scuro": "3c3f52", "chiaro": "7c8494", "caselle": ["70788a", "8c94a0", "6a7088"], "acqua": ["9aa8b8", "3a6478", "14283e"],
+		"cielo": {"alto": Color("4a5670"), "mezzo": Color("8c98a8"), "basso": Color("d8c8b8"), "sole_col": Color("ffe8c8"), "sole": Vector3(-0.5, 0.12, -1), "stelle": 0.0, "ambiente": Color("b0bccc"), "forza_ambiente": 0.95, "nebbia": Color("98a2ae"), "luce": Color("ffe4c4"), "forza": 1.35, "angolo": Vector3(-44, -36, 0), "da": 24.0, "a": 84.0}},
+	"faro": {"scuro": "2c2f4a", "chiaro": "6a6a86", "caselle": ["5c607e", "7c7c96", "585c80"], "acqua": ["6a6aac", "1e4a70", "0a1636"],
+		"cielo": {"alto": Color("070a22"), "mezzo": Color("1c2450"), "basso": Color("6a4a5a"), "sole_col": Color("ffcf80"), "sole": Vector3(0.5, 0.02, -1), "stelle": 1.2, "ambiente": Color("8c94d0"), "forza_ambiente": 0.75, "nebbia": Color("2c3060"), "luce": Color("ffc880"), "forza": 1.5, "angolo": Vector3(-34, -64, 0), "da": 24.0, "a": 84.0}},
+}
+
 func _colore(x: float, z: float, y: float) -> Color:
-	var a := Color("7d7084").lerp(Color("b9a494"), _n.get_noise_2d(x * 12.0 + 50.0, z * 12.0) * 0.5 + 0.5)
-	return Color("4f5068").lerp(a, smoothstep(-0.2, 0.25, y))
+	var k: Dictionary = CAMPI[s.piano.campo]
+	var a := Color(k.scuro).lerp(Color(k.chiaro), _n.get_noise_2d(x * 12.0 + 50.0, z * 12.0) * 0.5 + 0.5)
+	return Color(k.scuro).darkened(0.35).lerp(a, smoothstep(-0.2, 0.25, y))
 
 func _arena() -> void:
-	var w := Costruttore.ambiente(self, {"alto": Color("141a46"), "mezzo": Color("5a3f7a"), "basso": Color("d9788a"), "sole_col": Color("ffb0a0"), "sole": Vector3(-0.7, 0.03, -1), "stelle": 0.9, "ambiente": Color("bcb0dc"), "forza_ambiente": 1.0, "nebbia": Color("6a5488"), "luce": Color("ffcfa8"), "forza": 2.1, "angolo": Vector3(-48, 34, 0), "da": 24.0, "a": 80.0})
+	var tema: Dictionary = CAMPI[s.piano.campo]
+	var w := Costruttore.ambiente(self, tema.cielo)
 	w.add_to_group("ambiente")
 	get_node("Sole").add_to_group("sole")
 	var c := Costruttore.new()
@@ -98,7 +125,7 @@ func _arena() -> void:
 		for x in Scontro.L:
 			var h := s.altezza(Vector2i(x, y))
 			var p := centro(Vector2i(x, y))
-			var col: Color = [Color("c4ac98"), Color("e0c8a8"), Color("c0b4c8")][h]
+			var col := Color(tema.caselle[h])
 			col = col.lightened(0.05 if (x + y) % 2 else 0.0)
 			c.scatola(Vector3(LX * 0.97, 0.7, LZ * 0.97), ["sabbia", "ciottoli", "roccia"][h], col, Arredi.T(Vector3(p.x, p.y - 0.35, p.z)))
 			for k in 2:
@@ -108,39 +135,25 @@ func _arena() -> void:
 	for i in 16:
 		var a := i * TAU / 16.0 + 0.2
 		var p := Vector3(cos(a) * g.randf_range(9.5, 12.5), 0, sin(a) * g.randf_range(6.6, 9.0) - 0.6)
-		if p.z > 4.4:
+		if p.z > 4.4 or (s.piano.campo in ["spiaggia", "molo", "via"] and p.z < -3.0):
 			continue
-		var r := g.randf_range(0.7, 1.9)
-		c.roccia(Vector3(p.x, _quota(p.x, p.z) + r * 0.2, p.z), r, Color("7d7490"), i, 0.95)
+		var r := g.randf_range(0.7, 1.9) * (1.0 if s.piano.campo in ["fondale", "scogliera", "faro"] else 0.6)
+		c.roccia(Vector3(p.x, _quota(p.x, p.z) + r * 0.2, p.z), r, Color(tema.scuro), i, 0.95)
 	c.zona = 2
-	var tinte := [Color("ef7f78"), Color("d65f96"), Color("7fd6c8"), Color("9f7fe0")]
-	for i in 14:
-		var x := g.randf_range(-12, 12)
-		var z := g.randf_range(-7.5, -5.0) if i % 4 else 5.4
-		if i % 4 == 0:
-			x = signf(x) * g.randf_range(7.6, 10.0)
-		Arredi.corallo(c, x, z, _quota(x, z), g.randf_range(0.6, 1.2), tinte[i % 4], i, i % 4 >= 2)
-		if i % 4 >= 2:
-			c.alone(Vector3(x, _quota(x, z) + 0.8, z + 0.3), 3.0, Color(tinte[i % 4], 0.3))
-	c.zona = 3
-	c.scafo(18.0, 6.5, 5.4, -1.0, Color("7a5560"), Arredi.T(Vector3(-5.5, 5.6, -13.5), Vector3(0.35, 0.16, -0.1)))
-	c.cilindro(0.2, 0.32, 9.0, "legno", Arredi.TRAVE, Arredi.T(Vector3(-4.0, 9.0, -13.5), Vector3(0.1, 0, -0.25)), 8)
 	for q: Array in [[-8.2, -4.6], [8.3, -4.7]]:
 		var y := _quota(q[0], q[1])
 		c.cilindro(0.06, 0.09, 1.9, "legno", Arredi.TRAVE, Arredi.T(Vector3(q[0], y + 0.9, q[1])), 6)
-		Arredi.lanterna(c, Vector3(q[0], y + 1.95, q[1]))
-		c.luce(Vector3(q[0], y + 2.0, q[1] + 0.4), Color("ffb25a"), 2.4, 7.5)
-	var p := Vector3(10.6, 0.0, -3.4)
-	for i in 4:
-		var a := i * PI / 2 + PI / 4
-		c.tratto(p + Vector3(cos(a) * 1.3, 0, sin(a) * 1.3), p + Vector3(cos(a) * 0.35, 3.6, sin(a) * 0.35), 0.1, 0.08, "metallo", Color("b0584a"))
+		if s.piano.campo not in ["secca", "scogliera"]:
+			Arredi.lanterna(c, Vector3(q[0], y + 1.95, q[1]))
+			c.luce(Vector3(q[0], y + 2.0, q[1] + 0.4), Color("ffb25a"), 2.4, 7.5)
+	call("_scena_" + s.piano.campo, c, g)
 	c.posa(self)
 	acqua_n = Node3D.new()
 	add_child(acqua_n)
 	acqua_m = Costruttore.acqua(acqua_n, Costruttore.assi(-14, 14, 0.4, 160), Costruttore.assi(-12, 9, 0.4, 160), _quota, 2)
-	acqua_m.set_shader_parameter("cielo", Color("b884b0"))
-	acqua_m.set_shader_parameter("basso", Color("2f8f9c"))
-	acqua_m.set_shader_parameter("fondo", Color("12305a"))
+	acqua_m.set_shader_parameter("cielo", Color(tema.acqua[0]))
+	acqua_m.set_shader_parameter("basso", Color(tema.acqua[1]))
+	acqua_m.set_shader_parameter("fondo", Color(tema.acqua[2]))
 	_livello(-0.3)
 	var q := PlaneMesh.new()
 	q.size = Vector2(LX * 0.95, LZ * 0.95)
@@ -169,6 +182,74 @@ func _arena() -> void:
 	cam.position = cam_pos + cam_guarda
 	cam.rotation = Vector3(-a, 0, 0)
 
+func _scena_fondale(c: Costruttore, g: RandomNumberGenerator) -> void:
+	_coralli(c, g, 14)
+	c.zona = 3
+	c.scafo(18.0, 6.5, 5.4, -1.0, Color("7a5560"), Arredi.T(Vector3(-5.5, 5.6, -13.5), Vector3(0.35, 0.16, -0.1)))
+	c.cilindro(0.2, 0.32, 9.0, "legno", Arredi.TRAVE, Arredi.T(Vector3(-4.0, 9.0, -13.5), Vector3(0.1, 0, -0.25)), 8)
+	var p := Vector3(10.6, 0.0, -3.4)
+	for i in 4:
+		var a := i * PI / 2 + PI / 4
+		c.tratto(p + Vector3(cos(a) * 1.3, 0, sin(a) * 1.3), p + Vector3(cos(a) * 0.35, 3.6, sin(a) * 0.35), 0.1, 0.08, "metallo", Color("b0584a"))
+
+func _coralli(c: Costruttore, g: RandomNumberGenerator, n: int) -> void:
+	var tinte := [Color("ef7f78"), Color("d65f96"), Color("7fd6c8"), Color("9f7fe0")]
+	for i in n:
+		var x := g.randf_range(-12, 12)
+		var z := g.randf_range(-7.5, -5.0) if i % 4 else 5.4
+		if i % 4 == 0:
+			x = signf(x) * g.randf_range(7.6, 10.0)
+		Arredi.corallo(c, x, z, _quota(x, z), g.randf_range(0.6, 1.2), tinte[i % 4], i, i % 4 >= 2)
+		if i % 4 >= 2:
+			c.alone(Vector3(x, _quota(x, z) + 0.8, z + 0.3), 3.0, Color(tinte[i % 4], 0.3))
+
+func _scena_secca(c: Costruttore, g: RandomNumberGenerator) -> void:
+	_coralli(c, g, 5)
+	c.zona = 3
+	for i in 9:
+		Arredi.palo_secca(c, -13.0 + i * 3.3, -9.0 - (i * 7 % 5) * 1.6, _quota(-13.0 + i * 3.3, -9.0 - (i * 7 % 5) * 1.6), i)
+	for i in 12:
+		var x := g.randf_range(-11, 11)
+		Arredi.alga(c, x, -5.4 - g.randf() * 1.6, _quota(x, -6.0), g.randf_range(0.5, 1.1), Color("7fae5e"), i)
+	Arredi.barca(c, -9.5, -7.6, _quota(-9.5, -7.6) - 0.2, 0.5)
+
+func _scena_spiaggia(c: Costruttore, _g: RandomNumberGenerator) -> void:
+	Arredi.casa(c, -5.6, -9.4, 0.6, Arredi.BLU, 8.0, 4.8, 2.5, 1.95, 0.12, true, false)
+	Arredi.casa(c, 4.6, -10.4, 0.7, Arredi.ROSSO, 9.0, 5.0, 2.8, 2.2, -0.1, true, false)
+	c.zona += 1
+	Arredi.carro(c, 10.2, -5.8, _quota(10.2, -5.8), 0.3)
+	for q: Array in [[-9.6, -5.2], [-10.3, -4.4]]:
+		Arredi.barile(c, q[0], q[1], _quota(q[0], q[1]))
+
+func _scena_molo(c: Costruttore, _g: RandomNumberGenerator) -> void:
+	Arredi.carro(c, -4.4, -6.2, _quota(-4.4, -6.2), 0.15)
+	Arredi.carro(c, 3.8, -6.6, _quota(3.8, -6.6), -0.2)
+	c.zona += 1
+	Arredi.passerella(c, Vector2(9.0, -9.0), Vector2(9.0, -22.0), 0.6, 3.0)
+	c.scafo(11.0, 4.0, 3.0, -1.0, Color("6a2f34"), Arredi.T(Vector3(3.0, 2.6, -17.0), Vector3(0.0, 0.1, 0.0)))
+	c.cilindro(0.12, 0.2, 9.0, "legno", Arredi.TRAVE, Arredi.T(Vector3(3.0, 6.0, -17.0)), 8)
+	c.scatola(Vector3(5.0, 3.6, 0.06), "tela", Color("d8b86a"), Arredi.T(Vector3(3.0, 7.0, -16.9)))
+	for x: float in [-1.0, 7.0]:
+		Arredi.lanterna(c, Vector3(x, 3.6, -15.6))
+		c.luce(Vector3(x, 3.6, -14.6), Color("ffb25a"), 2.4, 8.0)
+
+func _scena_via(c: Costruttore, g: RandomNumberGenerator) -> void:
+	_coralli(c, g, 9)
+	c.zona = 3
+	for i in 5:
+		Arredi.colonna(c, Vector3(-11.0 + i * 5.4, _quota(-11.0 + i * 5.4, -8.2) - 0.2, -8.2), 6.5 - (i * 3 % 4) * 1.3, i, i == 2)
+	for i in 6:
+		var x := g.randf_range(-11, 11)
+		Arredi.alga(c, x, -5.6, _quota(x, -5.6), g.randf_range(0.8, 1.8), Color("4f9e84"), i)
+
+func _scena_scogliera(c: Costruttore, _g: RandomNumberGenerator) -> void:
+	Arredi.relitto_spezzato(c, Vector3(-1.5, 1.0, -11.5), 0.12)
+
+func _scena_faro(c: Costruttore, _g: RandomNumberGenerator) -> void:
+	for q: Array in [[-6.6, 0.25], [-1.6, -0.1], [4.2, 0.1], [9.6, -0.3]]:
+		Arredi.carro_olio(c, q[0], -6.4, _quota(q[0], -6.4), q[1])
+	c.luce(Vector3(5.2, 3.4, 0.4), Color("ffd890"), 3.4, 12.0)
+
 func _livello(y: float) -> void:
 	livello = y
 	acqua_n.position.y = y
@@ -180,26 +261,30 @@ func quota_marea(n: int) -> float:
 	return -0.3 if n == 0 else n * GRADINO - 0.14
 
 func _nuova_figura(u: Dictionary) -> void:
-	var f := Figura.crea(u.tipo, 1.05 if u.lato == "eroi" else (1.0 if not u.capo else 0.95))
+	var f := Figura.crea(u.tipo, 1.05 if fogli_da_eroe(u.tipo) else (0.95 if u.dim > 1 else 1.0))
 	add_child(f)
 	f.verso = "dx" if u.lato == "eroi" else "sx"
 	f.position = centro(u.c, u.dim)
 	f.mat.set_shader_parameter("acqua", livello)
-	f.suona(_riposo(u))
 	fig[u.i] = f
+	f.suona(_riposo(u))
 	vis[u.i] = {"pv": u.pv, "guardia": u.guardia, "rotta": false, "riparo": false}
 	intenti[u.i] = u.intento.duplicate(true)
+
+func fogli_da_eroe(tipo: String) -> bool:
+	return Figura.fogli()[tipo].anim.has("guardia_lato")
 
 func _riposo(u: Dictionary) -> String:
 	if vis.has(u.i) and vis[u.i].rotta and fig[u.i].ha("rotto"):
 		return "rotto"
-	return "guardia" if u.lato == "eroi" else "fermo"
+	return "guardia" if fig[u.i].ha("guardia") else "fermo"
 
 func _process(dt: float) -> void:
 	scossa = maxf(0.0, scossa - dt / Engine.time_scale * 2.6)   # in tempo reale, anche durante il fermo sul colpo
-	_guarda_ora = _guarda_ora.lerp(cam_guarda, 1.0 - exp(-dt * 5.0))
+	_guarda_ora = _guarda_ora.lerp(cam_guarda, 1.0 - exp(-dt * (5.0 if _zoom_ora > 0.985 else 9.0)))
 	var t := Time.get_ticks_msec() * 0.06
-	cam.position = cam_pos + _guarda_ora + Vector3(sin(t * 1.3), cos(t * 1.7), 0) * scossa * scossa * 0.35 * [0.0, 0.4, 1.0][int(Gioco.opzioni.scossa)]
+	_zoom_ora = lerpf(_zoom_ora, _zoom if int(Gioco.opzioni.scossa) > 0 else 1.0, 1.0 - exp(-dt * (7.0 if _zoom < 1.0 else 12.0)))
+	cam.position = cam_pos * _zoom_ora + _guarda_ora + Vector3(sin(t * 1.3), cos(t * 1.7), 0) * scossa * scossa * 0.35 * [0.0, 0.4, 1.0][int(Gioco.opzioni.scossa)]
 
 func inquadra(p: Vector3) -> void:
 	cam_guarda = Vector3(0, 0.6, 0.85).lerp(p, 0.15)
@@ -371,7 +456,7 @@ func _bottoni() -> void:
 		return
 	azioni.add_child(_scheda())
 	for id: String in chi.abilita:
-		var a := s.ab(id)
+		var a := s.ab(id, chi)
 		var b := Tema.bottone("", premi.bind(id), 178, 104)
 		b.name = id
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -416,7 +501,8 @@ func _scheda() -> Control:
 	p.draw.connect(func() -> void:
 		var f: Font = load("res://ui/AlegreyaSans-Bold.ttf")
 		p.draw_style_box(Tema.riquadro(Color(Tema.INCHIOSTRO, 0.94), Tema.OTTONE, 12, 0), Rect2(Vector2.ZERO, p.size))
-		p.draw_texture_rect_region(load("res://arte/ritratti/%s.png" % u.tipo), Rect2(5, 5, 94, 94), Striscia.VOLTO)
+		var viso := Striscia.faccia(u, s.dati)
+		p.draw_texture_rect_region(viso[0], Rect2(5, 5, 94, 94), viso[1])
 		p.draw_string(f, Vector2(108, 30), u.nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, Tema.CARTA)
 		p.draw_rect(Rect2(108, 40, 128, 14), Color("3a3560"))
 		p.draw_rect(Rect2(108, 40, 128.0 * u.pv / u.pvmax, 14), Color("7fc96a"))
@@ -501,6 +587,18 @@ func _turno_eroe(u: Dictionary) -> void:
 		consiglia("rosso")
 	elif s.ordine(3).has(-1):
 		consiglia("marea")
+	elif s.nemici().any(func(v: Dictionary) -> bool: return v.spine) and not Gioco.vale("consiglio_ricci"):
+		consiglia("ricci")
+	elif s.nemici().any(func(v: Dictionary) -> bool: return v.tipo == "faro") and not Gioco.vale("consiglio_fascio"):
+		consiglia("fascio")
+	elif u.tipo == "iride":
+		consiglia("ritmo")
+	elif u.tipo == "rocco":
+		consiglia("scambio")
+	elif u.tipo == "sandro":
+		consiglia("notaio")
+	elif s.nemici().any(func(v: Dictionary) -> bool: return v.riparo):
+		consiglia("riparo")
 	elif s.marea > 0 and u.tipo == "lina":
 		consiglia("bagnato")
 	await scelta_fatta
@@ -515,6 +613,7 @@ func _deseleziona() -> void:
 	mira = Vector2i(-1, -1)
 	ante = {}
 	pronte.clear()
+	striscia.aggiorna()
 	descr.visible = false
 	conferma_b.visible = false
 	_pulisci(sopra)
@@ -533,10 +632,10 @@ func premi(id: String) -> void:
 	sel = id
 	mira = Vector2i(-1, -1)
 	ante = {}
-	var a := s.ab(id)
+	var a := s.ab(id, chi)
 	pronte = s.bersagli(chi, id)
 	_pulisci(sopra)
-	var amico: bool = a.has("cura") or a.has("terreno") and not a.has("pot") or a.has("luce")
+	var amico: bool = a.has("cura") or a.has("scambio") or a.has("anticipo") or a.has("terreno") and not a.has("pot") or a.has("luce")
 	if not amico:
 		for y in Scontro.A:
 			for x in Scontro.L:
@@ -551,7 +650,7 @@ func premi(id: String) -> void:
 	descr.visible = true
 	var t: String = "[b]%s[/b]   %s" % [a.nome, a.testo]
 	if pronte.is_empty():
-		t += "\n[color=#ffb08a]%s[/color]" % ("Nessuno ne ha bisogno qui vicino." if a.has("cura") else "Nessun bersaglio da qui: prova a spostarti prima.")
+		t += "\n[color=#ffb08a]%s[/color]" % ("Nessuno ne ha bisogno qui vicino." if a.has("cura") else "È già indebolito o rinviato." if a.has("clausola") or a.has("rinvio") else "Nessun bersaglio da qui: prova a spostarti prima.")
 	elif pronte.size() > 1:
 		t += "\n[color=#ffd98a]Scegli il bersaglio.[/color]"
 	descr_l.text = t
@@ -570,13 +669,22 @@ func punta(c: Vector2i) -> void:
 	ante = s.anteprima(chi, sel, c)
 	premi_colori()
 	conferma_b.visible = true
-	var a := s.ab(sel)
+	var a := s.ab(sel, chi)
 	var t: String = "[b]%s[/b]   %s" % [a.nome, a.testo]
 	var pezzi: Array[String] = []
 	for i: int in ante.danni:
 		pezzi.append("%s −%d%s" % [s.unita[i].nome, ante.danni[i], " (KO)" if i in ante.ko else (" (guardia rotta)" if i in ante.rotte else "")])
 	for i: int in ante.cure:
 		pezzi.append("%s +%d" % [s.unita[i].nome, ante.cure[i]])
+	if a.has("scambio"):
+		pezzi.append("%s al riparo, %s al suo posto" % [s.chi_in(c).nome, chi.nome])
+	elif a.has("anticipo"):
+		pezzi.append("tocca subito a %s: in alto, la nuova fila dei turni" % s.chi_in(c).nome)
+	elif a.has("clausola"):
+		pezzi.append("%s colpirà più piano" % s.chi_in(c).nome)
+	elif a.has("rinvio"):
+		pezzi.append("in alto, la nuova fila dei turni")
+	striscia.aggiorna()
 	if not pezzi.is_empty():
 		t += "\n[color=#ffd98a]%s[/color]" % ",  ".join(pezzi)
 	descr_l.text = t
@@ -585,7 +693,7 @@ func punta(c: Vector2i) -> void:
 func premi_colori() -> void:
 	for c in pronte:
 		_tingi(sopra, c, Color("ffb03c"), 0.18)
-	if s.ab(sel).get("terreno", "") == "gesso":
+	if s.ab(sel, chi).get("terreno", "") == "gesso":
 		for c in s.croce(mira):
 			if not s.allagata(c):
 				_tingi(sopra, c, Color.WHITE, 0.4)
@@ -634,6 +742,8 @@ func _informa(u: Dictionary) -> void:
 	var t := "[b]%s[/b]   Vita %d su %d. " % [u.nome, u.pv, u.pvmax]
 	if u.lato == "nemici":
 		t += "Teme: %s." % " e ".join(u.deboli)
+		if u.riparo:
+			t += " È in guardia."
 		if u.intento.get("tipo", "") == "zona":
 			t += "\nProssima mossa: %s, nelle caselle rosse." % u.intento.nome
 		elif u.intento.get("tipo", "") == "insegue":
@@ -713,7 +823,7 @@ func casella_sotto(p: Vector2) -> Vector2i:
 				continue
 			var q: Vector3 = fig[v.i].position
 			var a := cam.unproject_position(q)
-			var b := cam.unproject_position(q + Vector3(0, 3.2 if v.capo else 1.7, 0))
+			var b := cam.unproject_position(q + Vector3(0, s.dati.unita[v.tipo].get("alto", 3.2 if v.dim > 1 else 1.7) * 0.95, 0))
 			var l := (a.y - b.y) * 0.45
 			if Rect2(a.x - l, b.y, l * 2.0, a.y - b.y).has_point(p):
 				return mira if mira in s.caselle(v) else c
@@ -740,8 +850,8 @@ func aspetta(t: float) -> void:
 
 func _ciclo() -> void:
 	await aspetta(0.9)
-	annuncia("Il Paguro Campanaro!", Tema.OTTONE, 1.6)
-	Suoni.fx("campana", 0.8)
+	annuncia(s.piano.annuncio, Tema.OTTONE, 1.6)
+	Suoni.fx("campana" if s.con_capo else "onda", 0.8)
 	scossa = 0.7
 	await aspetta(1.6)
 	while s.esito == "":
@@ -775,26 +885,46 @@ func _vinta() -> void:
 	_pulisci(sotto)
 	inquadra(Vector3.ZERO)
 	await aspetta(2.4)
+	Gioco.brodi = s.brodi
+	Gioco.prove += 1
+	if s.piano.has("dopo"):
+		Gioco.dopo = s.piano.dopo
+		Gioco.vai(Gioco.luogo, Gioco.punto)
+		return
 	dialogo.apri()
 	var testi: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dati/dialoghi.json"))
 	for r: Dictionary in testi.vittoria:
 		if r.c == "":
 			Suoni.fx("campana", 0.55, 1.2)
 			scossa = 0.5
-		await dialogo.riga(r.c, r.t)
+		await dialogo.riga(r.c, r.t, r.get("u", ""))
 		await dialogo.toccato
-	Gioco.brodi = s.brodi
 	Gioco.segna("campana")
 	Gioco.vai("santa_chiglia", Vector2(0.0, 6.6))
 
 func _persa() -> void:
 	Suoni.musica("")
-	annuncia("L'acqua vi riporta a riva...", Tema.CARTA, 2.0)
+	annuncia("L'acqua vi riporta a riva..." if s.piano.campo in ["fondale", "secca", "via"] else "Un passo indietro, e si respira...", Tema.CARTA, 2.0)
 	await aspetta(2.4)
+	if s.piano.has("dopo"):
+		Gioco.dopo = s.piano.perso
+		# un po' più indietro: lo scontro riparte quando si torna avanti, non appena si arriva
+		var q: Array = s.piano.perso_punto
+		Gioco.vai(Gioco.luogo, Vector2(q[0], q[1]))
+		return
 	Gioco.segna("perso")
 	Gioco.vai("fondale", Vector2(30.5, 2.0))
 
 func mostra(ev: Array[Dictionary]) -> void:
+	await _mostra_eventi(ev)
+	if _zoom < 1.0:
+		_zoom = 1.0
+		cam_guarda = Vector3(0, 0.6, 0.85)
+		# si torna a scegliere solo a camera ferma: un tocco su una casella che scivola cadrebbe accanto
+		while _zoom_ora < 0.985 or _guarda_ora.distance_to(cam_guarda) > 0.12:
+			await get_tree().process_frame
+
+func _mostra_eventi(ev: Array[Dictionary]) -> void:
 	for e in ev:
 		match e.e:
 			"cammina": await _cammina(e)
@@ -811,13 +941,20 @@ func mostra(ev: Array[Dictionary]) -> void:
 				scossa = 0.8
 				_scintille(self, f.position + Vector3(0, 1, 0.3), Color("ffe25a"), 30)
 				f.suona(_riposo(s.unita[e.u]))
-				if s.unita[e.u].capo:
-					consiglia("rotta")
+				consiglia("rotta")
 				await aspetta(0.6)
+			"scambio":
+				var w := create_tween().set_parallel()
+				for i: int in [e.u, e.v]:
+					w.tween_property(fig[i], "position", centro(s.unita[i].c), 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+				await w.finished
+			"fiacco", "rinvio", "anticipo":
+				numero(fig[e.u].position + Vector3(0, 1.7, 0), {"fiacco": "−40% danni", "rinvio": "più tardi", "anticipo": "tocca a te!"}[e.e], Color("ffd98a"), 38)
+				await aspetta(0.5)
 			"riprende":
 				vis[e.u].rotta = false
 				vis[e.u].guardia = s.unita[e.u].guardiamax
-				fig[e.u].suona("fermo")
+				fig[e.u].suona(_riposo(s.unita[e.u]))
 				annuncia("%s si rimette in guardia" % s.unita[e.u].nome)
 				await aspetta(0.8)
 			"sposta":
@@ -835,7 +972,7 @@ func mostra(ev: Array[Dictionary]) -> void:
 					await aspetta(0.5)
 					var w := create_tween()
 					w.tween_method(func(x: float) -> void: f.mat.set_shader_parameter("opaco", x), 1.0, 0.0, 0.7)
-					if u.capo:
+					if u.capo and u.dim > 1:
 						for v in s.unita:
 							if v.lato == "nemici" and v.pv > 0:
 								v.pv = 0
@@ -864,7 +1001,7 @@ func mostra(ev: Array[Dictionary]) -> void:
 				var p := f.position
 				f.position = p + Vector3(3 * signf(p.x), 0, 0)
 				f.suona("cammina")
-				annuncia("Arriva un altro granchio!")
+				annuncia("Arriva un altro granchio!" if s.unita[e.u].tipo == "granchio" else "Arrivano i rinforzi!")
 				var w := create_tween()
 				w.tween_property(f, "position", p, 0.7)
 				await w.finished
@@ -901,21 +1038,33 @@ func _azione(e: Dictionary) -> void:
 	if u.lato == "nemici":
 		if e.has("celle"):
 			annuncia(e.ab, Color("ff9a80"), 1.0)
-			var campana: bool = e.ab.begins_with("Rintocco")
-			f.suona("magia" if campana else "colpo", true, "fermo")
+			_nemico_colpisce(u, f, e)
 			await aspetta(0.45)
+			if u.tipo != "paguro":
+				var elettrico: bool = e.colpo == "fulmine"
+				Suoni.fx("fulmine" if elettrico else ("fuoco" if e.colpo == "fuoco" else "schianto"))
+				scossa = 0.8
+				for c: Vector2i in e.celle:
+					if elettrico and c == e.celle[0]:
+						_fulmine(f.position + Vector3(0, 1.6, 0.1), centro(c) + Vector3(0, 0.3, 0.1))
+					_scintille(self, centro(c) + Vector3(0, 0.2, 0), {"fulmine": Color("cfe8ff"), "fuoco": Color("ff8a3c")}.get(e.colpo, Color("8fe6ff") if s.allagata(c) else Color("e8c8a0")), 8, true, 4.0)
+				_pulisci(sotto)
+				return
+			var campana: bool = e.ab.begins_with("Rintocco")
 			Suoni.fx("campana" if campana else ("onda" if e.ab == "Ondata" else "schianto"))
 			scossa = 1.0
 			for c: Vector2i in e.celle:
 				_scintille(self, centro(c) + Vector3(0, 0.2, 0), Color("8fe6ff") if s.allagata(c) or e.ab == "Ondata" else Color("e8c8a0"), 8, true, 4.0)
 			_pulisci(sotto)
 		else:
-			f.suona("colpo", true, "fermo")
+			f.suona("colpo", true, _riposo(u))
 			await aspetta(0.28)
 		return
-	var a := s.ab(e.ab)
+	var a := s.ab(e.ab, u)
 	annuncia(a.nome, Tema.CARTA, 0.7)
-	var magia: bool = e.ab in ["gesso", "bottiglia", "fiamma", "luce", "brodo"]
+	cam_guarda = Vector3(0, 0.6, 0.85).lerp((f.position + p) * 0.5, 0.45)
+	_zoom = 0.86
+	var magia: bool = e.ab in ["gesso", "bottiglia", "fiamma", "luce", "brodo", "cambio", "clausola", "rinvio", "onda", "ritmo"]
 	f.suona("magia" if magia else "colpo", true, "guardia")
 	match e.ab:
 		"arpione":
@@ -954,11 +1103,129 @@ func _azione(e: Dictionary) -> void:
 			w.tween_property(l, "light_energy", 0.0, 0.9)
 			w.tween_callback(l.queue_free)
 			await aspetta(0.6)
+		"penna":
+			await aspetta(0.2)
+			await _lancio(f.position + Vector3(0.4, 1.3, 0.1), p + Vector3(0, 0.8, 0.1), Color("ff5a6a"))
+			Suoni.fx("gesso", 1.5)
+		"clausola", "rinvio":
+			await aspetta(0.3)
+			Suoni.fx("pagina", 0.8)
+			_scintille(self, p + Vector3(0, 1.0, 0.3), Color("ffd98a") if e.ab == "clausola" else Color("a8d8ff"), 24)
+			await aspetta(0.25)
+		"onda":   # il colpo corre sotto le caselle fino al bersaglio
+			await aspetta(0.2)
+			Suoni.fx("tamburo")
+			var passi := maxi(1, absi(e.c.x - u.c.x) + absi(e.c.y - u.c.y))
+			for i in passi:
+				var q := f.position.lerp(p, (i + 1.0) / passi)
+				_onda_a_terra(q, 0.9)
+				_polvere(q)
+				await aspetta(0.07)
+			scossa = 0.5
+		"ritmo":
+			for i in 2:
+				Suoni.fx("tamburo", 1.0 + i * 0.12)
+				_onda_a_terra(f.position, 2.2)
+				await aspetta(0.22)
+			_onda_a_terra(p, 1.4)
+		"cambio":
+			await aspetta(0.2)
+			Suoni.fx("tira", 0.9)
 		"brodo":
 			await aspetta(0.35)
 		_:
-			await aspetta(0.2)
+			await _slancio(f, p)
 			Suoni.fx("colpo")
+			_fendente(p + Vector3(0, 0.9, 0.35), signf(p.x - f.position.x), Icone.COL.get(a.get("tipo", ""), Tema.CARTA))
+
+## Chi colpisce da vicino si butta avanti, e torna al suo posto da solo.
+func _slancio(f: Figura, p: Vector3) -> void:
+	var da := f.position
+	var d := (p - da) * Vector3(1, 0, 1)
+	var w := create_tween()
+	w.tween_property(f, "position", da - d.normalized() * 0.16, 0.1).set_ease(Tween.EASE_OUT)
+	w.tween_property(f, "position", da + d.normalized() * minf(0.6, d.length() * 0.45), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await w.finished
+	_polvere(da)
+	var r := create_tween()
+	r.tween_interval(0.16)
+	r.tween_property(f, "position", da, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func _polvere(p: Vector3) -> void:
+	_scintille(self, p + Vector3(0, 0.1, 0.1), Color("8fe6ff") if p.y < livello - 0.02 else Color("cdb692") * 0.7, 6, true, 1.6)
+
+## Materiale per i bagliori disegnati a mano: pieno, senza luci, si spegne con l'alfa.
+func _materiale_lampo(col: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.no_depth_test = true
+	m.disable_fog = true
+	m.albedo_color = col.lerp(Color.WHITE, 0.45) * Color(1.5, 1.5, 1.5, 1.0)
+	return m
+
+## La scia di un colpo: una mezzaluna che si apre e svanisce.
+func _fendente(p: Vector3, verso: float, col: Color) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	for i in 21:
+		var t := i / 20.0
+		var a := lerpf(-1.25, 1.35, t)
+		var largo := 0.3 * sin(t * PI)
+		for r: float in [1.0, 1.0 - largo]:
+			st.add_vertex(Vector3(cos(a) * r, sin(a) * r, 0))
+	_svanisce(st.commit(), p - Vector3(0.55 * verso, 0, 0), Vector3(0.5 * verso, 0.75, 1), Vector3(1.0 * verso, 1.15, 1), 0.24, col, -0.5 * verso)
+
+## L'urto: un anello che si allarga, più grande se il colpo è forte.
+func _urto(p: Vector3, col: Color, grande: float) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	for i in 33:
+		var a := i * TAU / 32.0
+		for r: float in [1.0, 0.82]:
+			st.add_vertex(Vector3(cos(a) * r, sin(a) * r, 0))
+	_svanisce(st.commit(), p, Vector3.ONE * 0.2, Vector3.ONE * grande, 0.26, col)
+	if grande >= 1.0 and Gioco.opzioni.lampi:
+		var raggi := SurfaceTool.new()
+		raggi.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in 8:
+			var a := i * TAU / 8.0 + 0.2
+			var l := 1.0 if i % 2 == 0 else 0.62
+			for q: Vector2 in [Vector2.from_angle(a - 0.12) * 0.24, Vector2.from_angle(a) * l, Vector2.from_angle(a + 0.12) * 0.24]:
+				raggi.add_vertex(Vector3(q.x, q.y, 0))
+		_svanisce(raggi.commit(), p, Vector3.ONE * 0.5, Vector3.ONE * grande * 1.25, 0.2, Color.WHITE)
+
+## Un cerchio sul terreno, per il tamburo di Iride.
+func _onda_a_terra(p: Vector3, grande: float) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	for i in 33:
+		var a := i * TAU / 32.0
+		for r: float in [1.0, 0.86]:
+			st.add_vertex(Vector3(cos(a) * r, 0, sin(a) * r))
+	_svanisce(st.commit(), Vector3(p.x, maxf(p.y, livello) + 0.12, p.z), Vector3.ONE * 0.25, Vector3.ONE * grande, 0.42, Color("ffc46a"))
+
+func _svanisce(mesh: Mesh, p: Vector3, da: Vector3, a: Vector3, t: float, col: Color, gira := 0.0) -> void:
+	var m := MeshInstance3D.new()
+	m.mesh = mesh
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var sm := _materiale_lampo(col)
+	m.material_override = sm
+	m.position = p
+	m.scale = da
+	add_child(m)
+	var w := create_tween().set_parallel()
+	w.tween_property(m, "scale", a, t).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	w.tween_property(m, "rotation:z", gira, t)
+	w.tween_property(sm, "albedo_color:a", 0.0, t).set_ease(Tween.EASE_IN)
+	w.chain().tween_callback(m.queue_free)
+
+func _nemico_colpisce(u: Dictionary, f: Figura, e: Dictionary) -> void:
+	var da_lontano: bool = e.ab.begins_with("Rintocco") or e.colpo in ["fulmine", "fuoco"]
+	f.suona("magia" if da_lontano and f.ha("magia") else "colpo", true, _riposo(u))
+	if e.colpo == "fuoco" and not e.celle.is_empty():
+		_lancio(f.position + Vector3(0, 1.5, 0.1), centro(e.celle[0]) + Vector3(0, 0.3, 0.1), Color("ff9a4a"))
 
 func _corda(a: Vector3, b: Vector3) -> void:
 	var m := MeshInstance3D.new()
@@ -1040,11 +1307,15 @@ func _danno(e: Dictionary) -> void:
 	f.lampo(Color.WHITE, 0.2)
 	if f.ha("colpito") and not vis[e.u].rotta:
 		f.suona("colpito", true, _riposo(u))
-	var alto := 2.6 if u.capo else 1.5
+	var alto := 2.6 if u.dim > 1 else 1.5
 	numero(f.position + Vector3(randf_range(-0.2, 0.2), alto, 0), str(e.n) + ("!" if e.forte else ""), Color("ffe25a") if e.forte else (Color("ff9a88") if u.lato == "eroi" else Tema.CARTA), 54 if e.forte else 44)
 	Suoni.fx("ferita" if u.lato == "eroi" else "colpo", 1.15 if e.forte else 1.0)
+	var tinta: Color = Icone.COL.get(e.tipo, Color("ffd8a0"))
+	_urto(f.position + Vector3(0, 0.9, 0.35), tinta, 1.0 if e.forte else 0.65)
+	if e.forte and u.lato == "nemici":
+		_zoom = 0.8
 	scossa = maxf(scossa, 0.55 if e.forte or u.lato == "eroi" else 0.35)
-	_scintille(self, f.position + Vector3(0, 0.9, 0.3), Icone.COL.get(e.tipo, Color("ffd8a0")), 12)
+	_scintille(self, f.position + Vector3(0, 0.9, 0.3), tinta, 18 if e.forte else 12)
 	# piccolo fermo sul colpo
 	Gioco.fermo_colpo()
 	await aspetta(0.3)
