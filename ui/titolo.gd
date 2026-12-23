@@ -34,7 +34,13 @@ func _ready() -> void:
 	b.offset_bottom = -24
 	c.add_child(b)
 	var primo: Button
-	if not Gioco.salvataggio().is_empty():
+	var c_e := not Gioco.salvataggio().is_empty()
+	if Gioco.avviso_salva != "":
+		var av := Tema.etichetta(Gioco.avviso_salva, 26, Tema.OTTONE)
+		av.add_theme_color_override("font_outline_color", Tema.INCHIOSTRO)
+		av.add_theme_constant_override("outline_size", 8)
+		b.add_child(av)
+	if c_e:
 		primo = Tema.bottone("Continua", Gioco.continua, 340, 84)
 		b.add_child(primo)
 	var n := Tema.bottone("Nuova partita", _nuova, 340, 84)
@@ -47,15 +53,12 @@ func _ready() -> void:
 func _nuova() -> void:
 	if Gioco.salvataggio().is_empty():
 		return Gioco.nuova()
-	var d := ConfirmationDialog.new()
-	d.dialog_text = "Ricominciare da capo? Il salvataggio attuale verrà sostituito."
-	d.ok_button_text = "Ricomincia"
-	d.cancel_button_text = "Annulla"
-	d.title = "Nuova partita"
-	d.theme = Tema.tema()
-	d.confirmed.connect(Gioco.nuova)
-	add_child(d)
-	d.popup_centered(Vector2i(820, 260))
+	ui.add_child(Conferma.new("Ricominciare da capo?", "Il salvataggio attuale verrà sostituito.", "Ricomincia", Gioco.nuova))
+
+func _notification(cosa: int) -> void:
+	# "indietro" sul titolo chiude il gioco, se non c'è una finestra aperta
+	if cosa == NOTIFICATION_WM_GO_BACK_REQUEST and ui and not ui.get_children().any(func(n: Node) -> bool: return n is MenuGioco):
+		get_tree().quit()
 
 func _process(_dt: float) -> void:
 	var t := Time.get_ticks_msec() * 0.00006

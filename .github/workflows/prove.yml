@@ -18,6 +18,11 @@ jobs:
       - run: godot --headless --path . --import
       - name: Regole della battaglia
         run: godot --headless --path . --script res://test/prove.gd
+      - name: Salvataggi, audio, shader, dialoghi e finestre
+        run: |
+          set -o pipefail
+          godot --headless --path . res://test/controlli.tscn 2>&1 | tee controlli.log
+          ! grep -E "SCRIPT ERROR|SHADER ERROR" controlli.log
       - name: Partita intera
         run: |
           set -o pipefail

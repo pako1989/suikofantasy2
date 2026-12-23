@@ -174,7 +174,7 @@ func _muovi(d: Vector2, dt: float) -> void:
 		_bloccato += dt
 		nora.suona("fermo")
 	var y := suolo(pos)
-	nora.position = Vector3(pos.x, lerpf(nora.position.y, y, 0.3), pos.y)
+	nora.position = Vector3(pos.x, lerpf(nora.position.y, y, 1.0 - exp(-dt * 21.0)), pos.y)
 
 func _segui(dt: float) -> void:
 	for i in compagni.size():
@@ -192,7 +192,7 @@ func _segui(dt: float) -> void:
 			f.suona("cammina")
 		else:
 			f.suona("fermo")
-		f.position = Vector3(p.x, lerpf(f.position.y, suolo(p), 0.3), p.y)
+		f.position = Vector3(p.x, lerpf(f.position.y, suolo(p), 1.0 - exp(-dt * 21.0)), p.y)
 
 func _camera(k: float) -> void:
 	var m := pos.clamp(limiti_cam.position, limiti_cam.end)

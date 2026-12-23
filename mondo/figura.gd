@@ -104,7 +104,7 @@ func _mostra() -> void:
 
 func lampo(col := Color.WHITE, t := 0.18) -> void:
 	var w := create_tween()
-	w.tween_method(func(a: float) -> void: mat.set_shader_parameter("lampo", Color(col, a)), 0.9, 0.0, t)
+	w.tween_method(func(a: float) -> void: mat.set_shader_parameter("lampo", Color(col, a)), 0.9 if Gioco.opzioni.lampi else 0.35, 0.0, t)
 
 func bordo(col: Color) -> void:
 	mat.set_shader_parameter("bordo", col)

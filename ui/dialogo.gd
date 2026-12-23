@@ -102,12 +102,14 @@ func avanti() -> void:
 
 func apri() -> void:
 	aperto = true
+	Suoni.sordina(true)
 	visible = true
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.15)
 
 func chiudi() -> void:
 	aperto = false
+	Suoni.sordina(false)
 	visible = false
 
 func riga(chi: String, testo: String) -> void:
@@ -128,6 +130,10 @@ func riga(chi: String, testo: String) -> void:
 	_tween.tween_property(_testo, "visible_ratio", 1.0, n / v)
 	await _tween.finished
 	_attesa = true
+
+func _exit_tree() -> void:
+	if aperto:
+		Suoni.sordina(false)
 
 func scegli(voci: Array) -> int:
 	for v in _scelte.get_children():
