@@ -123,7 +123,8 @@ func costruisci() -> void:
 		Gioco.dopo = "ritorno_inizio"
 	if not Gioco.vale("arrivo"):
 		Gioco.segna("arrivo")
-		cartello("Santa Chiglia", "Ora della bassa marea")
+		cartello("Santa Chiglia", "Arcipelago delle Secche. Diciotto anni dopo")
+		Gioco.dopo = "apertura"
 
 func _tavola_di_zita() -> void:
 	var p := Vector3(-9.6, 0.15, -0.2)

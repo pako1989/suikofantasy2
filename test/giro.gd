@@ -211,11 +211,23 @@ func tutto() -> void:
 	await scena("Titolo")
 	await fermi(20)
 	await scatta("titolo")
+	Gioco.introduzione("titolo")
+	await scena("Introduzione")
+	await fermi(10)
+	await bottone(trova(albero.current_scene.ui, "Salta"))
+	await scena("Titolo")
 	Gioco.nuova()
+	await scena("Introduzione")
+	for i in 900:
+		if not albero.current_scene or albero.current_scene.name != "Introduzione":
+			break
+		await tocca(Vector2(700, 640))
 	await scena("SantaChiglia")
 	var l: Luogo = albero.current_scene
 	await fermi(20)
 	await scatta("arrivo")
+	await dialoghi()
+	e(Gioco.vale("apertura"), "Tino racconta la torre")
 	await parla(Vector2(-6.6, 3.9), [], "cappellino")
 	e(Gioco.vale("cappellino"), "cappellino raccolto")
 	await parla(Vector2(3.0, -2.1), ["È di Tino?"], "orso senza indizi")

@@ -55,6 +55,13 @@ func _vai(a: Dictionary, p: Vector2) -> void:
 			albero.current_scene.call(x)
 		for i in int(a.get("attesa", "60")):
 			await albero.process_frame
+	if a.has("quadro"):   # quadro=torre riga=1: un quadro dell'introduzione
+		var q := albero.current_scene
+		await q.mostra(a.quadro)
+		q._riga(q.TESTI[a.quadro][int(a.get("riga", "0"))])
+		q.avanti()
+		for i in int(a.get("attesa", "60")):
+			await albero.process_frame
 	if a.has("parla"):
 		albero.current_scene.recita(a.parla)
 		for i in int(a.get("attesa", "60")):
