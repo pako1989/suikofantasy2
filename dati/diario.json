@@ -6,49 +6,72 @@
    {"se":"notte_sveglia","t":"Quando ho paura conto le cose. Stanotte ho contato nove navi."},
    {"se":"pietra","t":"Le lampade si abbassano quando passo. Dicono che ho le mani fredde. Ho provato a scaldarle."},
    {"se":"patto","t":"Trentuno chiavi. Me le hanno date perché si fidavano. Le ho posate su un tavolo."},
-   {"se":"tecla","t":"Le chiavi sono di nuovo al loro posto. Io invece ci sto mettendo un po' di più."}]},
+   {"se":"tecla","t":"Le chiavi sono di nuovo al loro posto. Io invece ci sto mettendo un po' di più."},
+   {"se":"detto_faccia","t":"Ho detto agli altri che cosa ho visto sotto l'elmo. Detto ad alta voce pesa uguale, ma si porta in cinque."},
+   {"se":"taciuto_faccia","t":"Non ho detto agli altri che cosa c'era sotto l'elmo. Lina ha fatto finta di crederci."},
+   {"se":"corda","t":"Undici anni fa il mare ha reso una bambina e ne ha presa una. Lo stesso giorno, due nodi vicini. Ho toccato quello bianco."},
+   {"se":"r_profughi","t":"Le lampade si abbassano anche quando passano loro. «È così che ci riconosciamo», ha detto Agnese."},
+   {"se":"cap2","t":"Da fare: seguire la strada fino in fondo."}]},
   {"id":"lina","nome":"Lina","righe":[
    {"t":"Cartografa. È arrivata con una mappa piena di punti di domanda e ha deciso che ero la persona giusta a cui farli vedere."},
    {"t":"Conta tutto e detesta il più o meno. Disegna quadratini gialli sui margini e non sa perché."},
    {"se":"strada_affiora","t":"Dice che due coincidenze fanno una nota a margine, e tre un quaderno."},
    {"se":"teo","t":"A Lanterna Prima si è fermata ad ascoltare una canzone. Non l'avevo mai vista stare zitta così a lungo: quattro secondi."},
-   {"se":"reso_chiave","t":"Il quaderno l'ha aperto. In prima pagina: un orologio, una coperta, una chiave."}]},
+   {"se":"reso_chiave","t":"Il quaderno l'ha aperto. In prima pagina: un orologio, una coperta, una chiave."},
+   {"se":"via_colonna","t":"Ha misurato le tacche su una colonna. Qualcuno ci segnava l'altezza dei figli, e poi ha smesso di colpo. Non ha scritto la cifra: ha chiuso il quaderno."},
+   {"se":"legame_lina","t":"Mi ha dato un quadratino giallo disegnato su un angolo di carta. Lo tengo nella tasca di sinistra."},
+   {"se":"mappa_vista","t":"Mette quattro scarpe sulle mappe perché il vento non se le porti. Una era mia."}]},
   {"id":"ulisse","nome":"Ulisse Bo","righe":[
    {"t":"Guardiano di faro senza faro. Gira con la lanterna accesa anche a mezzogiorno. Per portarsi avanti, dice."},
    {"se":"notte_sveglia","t":"Dorme con due lampade accese. Gli ho chiesto da quando, e ha cambiato discorso."},
    {"se":"lanterna","t":"Quando ha visto la città illuminata è rimasto a bocca aperta. Poi ha controllato la sua lanterna, come per scusarsi con lei."},
-   {"se":"cena","t":"Stasera si è accorto che il fuoco si è abbassato. Mi ha guardata, e non ha fatto domande."}]},
+   {"se":"cena","t":"Stasera si è accorto che il fuoco si è abbassato. Mi ha guardata, e non ha fatto domande."},
+   {"se":"segni","t":"Ha paura del buio. Non me l'ha detto: l'ha detto a Iride, credendo che non si vedesse."},
+   {"se":"legame_ulisse","t":"Abbiamo abbassato la lanterna di un dito e mezzo. Ha scelto lui il mezzo."},
+   {"se":"faro_vinto","t":"Ha spento un faro contando fino a sette. Ha detto che l'aveva già fatto, una volta. Non gli ho chiesto quando. Lo chiederò."}]},
   {"id":"orso","nome":"Orso","righe":[
    {"t":"Il fornaio. Tre parole al giorno, e due sono «pane finito»."},
    {"se":"reso","t":"So chi fa i cappellini di lana per il pellicano. Non lo scriverò qui, perché ho promesso. Però ha le mani grosse e molta pazienza."},
-   {"se":"cena_vista","t":"I suoi biscotti sono più onesti di quelli del Provveditore. Gliel'ho detto. Ha quasi sorriso."}]},
+   {"se":"cena_vista","t":"I suoi biscotti sono più onesti di quelli del Provveditore. Gliel'ho detto. Ha quasi sorriso."},
+   {"se":"c2_orso","t":"Sei porzioni di focaccia per cinque persone. «Qualcuno lo trovi sempre», ha detto. Aveva ragione."}]},
   {"id":"mirta","nome":"Mirta","righe":[
    {"t":"Pescatrice. Se la corrente avesse le forbici, Mirta lo saprebbe."},
    {"se":"notte_fine","t":"Suo marito Berto è andato giù con la barca sei anni fa. Aveva trentadue anni, e una coperta blu che lei aveva rammendato male."},
    {"se":"m_mirta","t":"Quella coperta adesso ce l'ha sulle ginocchia."},
-   {"se":"promessa_mirta","t":"Le ho promesso di cercare quell'uomo. Lo so, le promesse. Però ormai è scritta."}]},
+   {"se":"promessa_mirta","t":"Le ho promesso di cercare quell'uomo. Lo so, le promesse. Però ormai è scritta."},
+   {"se":"c2_mirta","t":"Dice che la faccia la riconosce chiunque. Lei guarda come uno si siede."}]},
   {"id":"zita","nome":"Zita","righe":[
    {"t":"Apparecchia per due da trentun anni. Il mare non le ha mai detto di no. Nemmeno di sì."},
    {"se":"reso_orologio","t":"L'orologio era di Attilio, suo marito. In fondo al mare ha camminato meglio che nel suo taschino."},
    {"se":"reso_orologio","t":"Dice che da piccola avevo paura delle lampade accese. Io non me lo ricordo."},
-   {"se":"tecla","t":"La sedia vuota è tornata al suo posto. Un po' più a destra."}]},
+   {"se":"tecla","t":"La sedia vuota è tornata al suo posto. Un po' più a destra."},
+   {"se":"c2_zita","t":"Mi ha raccontato di quando mi hanno tirata fuori dal mare. Le lascio sempre la sedia vicina alla porta: credevo che non se ne fosse accorta."}]},
   {"id":"tino","nome":"Tino","righe":[
    {"t":"Otto anni, dice quasi nove. Ha i piedi e li usa."},
    {"se":"mattina","t":"Ha contato le coperte due volte. Farà strada."},
-   {"se":"tecla","t":"Per due ore è stato il numero ventinove. Adesso vuole sapere chi era il ventotto, quello morso."}]},
+   {"se":"tecla","t":"Per due ore è stato il numero ventinove. Adesso vuole sapere chi era il ventotto, quello morso."},
+   {"se":"c2","t":"Da grande vuole fare il ventotto. Vallo a spiegare agli esattori."}]},
   {"id":"baccala","nome":"Baccalà","righe":[
    {"t":"Pellicano. Vive di pane, focaccia e oggetti altrui."},
    {"se":"baccala_visto","t":"Mi ha seguita fino a Lanterna Prima, nella barca, senza farsi vedere. È grande come un cane. Non so come abbia fatto."},
-   {"se":"fischietto","t":"Nel becco aveva un fischietto, un bottone, mezzo biscotto e una ricevuta. A volte penso che ne sappia più di noi."}]},
+   {"se":"fischietto","t":"Nel becco aveva un fischietto, un bottone, mezzo biscotto e una ricevuta. A volte penso che ne sappia più di noi."},
+   {"se":"iride_vista","t":"Prima di noi alla Via Sommersa era già arrivato lui. Dormiva accanto a Iride come se si conoscessero da anni."},
+   {"se":"oreste_bordo","t":"Ha portato un biglietto fino a Lanterna Prima e ritorno in un pomeriggio. Tariffa: quattro acciughe."}]},
   {"id":"rocco","nome":"Rocco Tempesta","se":"rocco","righe":[
    {"t":"Pesca senza amo, così non decide niente per nessuno. Il cappotto è dell'Ammiragliato di Ostro, i gradi li ha strappati lui."},
    {"t":"Non dà ordini. Fa osservazioni. Conviene ascoltarle."},
    {"se":"panno","t":"Il mercante delle tele lo ha chiamato comandante e gli ha stretto la mano con tutte e due le sue. Rocco ha detto che si sbagliava. Non si sbagliava."},
-   {"se":"cena","t":"Ha portato sedie per tutta la sera. Dice che non gli è dispiaciuto, e che la cosa lo preoccupa."}]},
+   {"se":"cena","t":"Ha portato sedie per tutta la sera. Dice che non gli è dispiaciuto, e che la cosa lo preoccupa."},
+   {"se":"confessione","t":"Il quattordici aprile ha dato un ordine di una parola sola, contro una nave che non rispondeva. Ventisei persone. Le conta tutte le notti."},
+   {"se":"confessione","t":"Dall'altra parte c'è un Rocco Tempesta che ha tenuto su un ponte con la schiena. Lui adesso lo sa."},
+   {"se":"legame_rocco","t":"«Chiedere i nomi»: l'abbiamo scritto insieme, prima che servisse."},
+   {"se":"bordo_rocco","t":"Il primo nome è Ettore Lana. Faceva le voci dei pesci per i bambini."}]},
   {"id":"sandro","nome":"Sandro Quaranta","se":"sandro_visto","righe":[
    {"t":"Notaio di bordo, con timbro proprio. Elegante, permaloso, utilissimo."},
    {"se":"sandro","t":"È il nipote del Provveditore. Viaggia con tre penne, due timbri e un cuscino per i sigilli."},
-   {"se":"porta","t":"Hanno usato il suo timbro per portarci via le case. Non lo sapeva. Gli ho creduto prima che finisse la frase."}]},
+   {"se":"porta","t":"Hanno usato il suo timbro per portarci via le case. Non lo sapeva. Gli ho creduto prima che finisse la frase."},
+   {"se":"via","t":"Per attraversare il fondo del mare ha preparato due timbri e delle calze."},
+   {"se":"bordo_sandro","t":"Ha scritto a suo zio che cosa brucia nei fari. Aspetta che gli risponda di no."}]},
   {"id":"anselmo","nome":"Anselmo Quaranta","se":"racconto","righe":[
    {"t":"Il Provveditore della Compagnia del Faro. Offre un biscotto prima di ogni cattiva notizia."},
    {"t":"Quando è sparita la gente di Punta Sale ha scritto lui alle famiglie, a mano, una lettera per una."},
@@ -59,17 +82,50 @@
    {"se":"tecla","t":"Ha posato le chiavi sulla sabbia, non in mano. Crede davvero di averci salvato la vita. Vorrei che fosse più facile avercela con lei."}]},
   {"id":"ada","nome":"Ada","se":"ada","righe":[
    {"t":"Accende le lampade di Lanterna Prima, una per una, e le saluta per numero. Non dorme da un pezzo."},
-   {"se":"firma_ada","t":"Le bastavano quattro strati di tela nera. Ha detto che il buio se lo ricordava più piccolo."}]},
+   {"se":"firma_ada","t":"Le bastavano quattro strati di tela nera. Ha detto che il buio se lo ricordava più piccolo."},
+   {"se":"ada_bordo","t":"Ha chiesto se qui di notte è buio. Le ho detto: tutto quello che vuoi. Ha dormito undici ore."},
+   {"se":"buonanotte","t":"Ai bambini della Schiena ha raccontato che cos'è una lampada. Si sono addormentati prima del finale."}]},
   {"id":"oreste","nome":"Oreste","se":"oreste","righe":[
    {"t":"Meccanico dei moli. Sente da un orecchio solo, mai da quello giusto."},
-   {"se":"firma_oreste","t":"Se un giorno compro qualcosa che non dovrebbe galleggiare, devo chiamare lui. Spero di non averne bisogno."}]},
+   {"se":"firma_oreste","t":"Se un giorno compro qualcosa che non dovrebbe galleggiare, devo chiamare lui. Spero di non averne bisogno."},
+   {"se":"oreste_bordo","t":"Ha rimesso a galla la Buonanotte in una notte. Dice che ha un'anima, perché tossisce."}]},
   {"id":"teo","nome":"Teo e Latta","se":"teo","righe":[
    {"t":"Teo ripara fari a testa in giù. Latta è di metallo, parla a voce alta e gli ricorda di cenare."},
    {"se":"reso_chiave","t":"La chiave con la «L» che ho trovato sulla secca è uguale alla sua. Solo che lui ne ha incisa una sola, in tutta la vita."}]},
   {"id":"ufficiale","nome":"L'ufficiale","se":"cap1","righe":[
    {"t":"Comanda la gente delle navi senza luci. Parla poco. Si muove come mi muovo io."},
    {"t":"Sotto l'elmo c'era la mia faccia. Non una che le somiglia: la mia, con la cicatrice sul mento."},
-   {"t":"Ha detto che sono annegata. Ho controllato: respiro."}]}
+   {"t":"Ha detto che sono annegata. Ho controllato: respiro."},
+   {"se":"nave2_fine","t":"Marosa dice che il mare non fa copie. Allora siamo due persone. È più facile da dire che da pensare."}]},
+  {"id":"iride","nome":"Iride","se":"iride","righe":[
+   {"t":"Diciassette anni, Genti della Marea. È sorda, e sente arrivare le onde dai piedi prima di tutti noi."},
+   {"t":"Mi ha dato un nome in segni: «quella che segna tutto». Io le ho dato dell'acciuga, per sbaglio."},
+   {"se":"pepe","t":"Suo cugino la traduce malissimo, apposta. Una volta l'ha quasi fatta sposare a un mercante."},
+   {"se":"segni","t":"Al buio non può parlare. Quando il vento abbassa il fuoco, qualcuno alza una luce: qui lo fanno tutti senza pensarci. Lo farò anch'io."},
+   {"se":"legame_iride","t":"Non è brava perché sente poco. È brava perché si allena. Mi ha chiesto di dirlo a qualcuno: ecco, lo scrivo."},
+   {"se":"faro_acceso","t":"Quando hanno acceso il faro è caduta in ginocchio. Dice che là sotto tirano in due, e che qualcosa si strappava."}]},
+  {"id":"marosa","nome":"Marosa","se":"marosa","righe":[
+   {"t":"La nonna di Iride. Tiene la corda dei nodi, e sa a memoria quello che c'è legato."},
+   {"se":"passaggio","t":"Ha detto a sua nipote che aveva diciassette anni e un tamburo. Iride le ha ricordato che lei ne aveva quindici, e un tamburo più brutto."},
+   {"se":"bordo_iride","t":"Il tamburo brutto adesso è a bordo."}]},
+  {"id":"pepe","nome":"Pepe","se":"pepe","righe":[
+   {"t":"Dieci anni. Interprete, due conchiglie a frase. Le traduzioni sono sue, le frasi no."}]},
+  {"id":"dragan","nome":"Dragan","se":"dragan","righe":[
+   {"t":"Vende una nave sola da anni, sempre la stessa. Per questo ha tante storie."},
+   {"se":"cl_scafo","t":"Centoquattro ammaccature, e accanto a ognuna ha scritto «scusate»."},
+   {"se":"gratis","t":"Gli abbiamo smontato tutte le storie, e ci ha dato la nave. Poi ne ha raccontata una vera: una torre, una tavola lunga e un posto che è il suo, anche se non c'è mai stato."}]},
+  {"id":"gemma","nome":"Gemma","se":"confessione","righe":[
+   {"t":"Levatrice. Tiene insieme trentaquattro persone su uno scoglio, da otto mesi, senza una lampada."},
+   {"se":"r_gemma","t":"Viene da Ponte Vecchio, «da una parte che da qui non si vede». Là non si accende più niente, e l'acqua sale di un gradino ogni inverno."},
+   {"se":"recluta_gemma","t":"Ha aperto un'infermeria in uno sgabuzzino della Buonanotte: una branda, un secchio, lei."},
+   {"se":"ronda !recluta_gemma","t":"È salita a bordo e mi ha ringraziata. Non si fida, e non le do torto."}]},
+  {"id":"nico","nome":"Nico","se":"confessione","righe":[
+   {"t":"Sette anni e mezzo. Da grande tiene su i ponti."},
+   {"se":"r_nico","t":"Dice che il nostro Rocco è triste perché nessuno gli ha dato il tappo."},
+   {"se":"bordo_nico","t":"Gli ha dato il tappo."}]},
+  {"id":"falco","nome":"Dario Falco","se":"falco_visto","righe":[
+   {"t":"Tenente di Ostro. Gli hanno dato i gradi che Rocco si era strappato. Se li è trovati sul tavolo."},
+   {"se":"ronda","t":"Odia Rocco per il giorno dopo, non per la nave. Ha detto che il rapporto lo firma lo stesso."}]}
  ],
  "mondo": [
   {"id":"santa_chiglia","nome":"Santa Chiglia","righe":[
@@ -82,11 +138,15 @@
   {"id":"strada","nome":"La strada sul fondo","se":"notte_sveglia","righe":[
    {"t":"Pietre squadrate, posate da qualcuno. Sulla mappa di Lina era un tratteggio con un punto di domanda."},
    {"se":"strada_affiora","t":"Riaffiora anche alla Secca dei Pali. Sempre la mattina dopo una notte in cui il faro ha bruciato al massimo."},
-   {"se":"mappa_sala","t":"Il Provveditore ha una carta con tutte queste strade segnate a matita. I fari invece sono a inchiostro."}]},
+   {"se":"mappa_sala","t":"Il Provveditore ha una carta con tutte queste strade segnate a matita. I fari invece sono a inchiostro."},
+   {"se":"via_vista","t":"Le Genti della Marea la chiamano Via Sommersa. Colonne, lastre, tacche per misurare i bambini. Qualcuno ci abitava, vicino."},
+   {"se":"faro_acceso","t":"L'ho vista allungarsi. Il faro bruciava al massimo e l'acqua scappava, e sotto spuntavano pietre nuove."},
+   {"se":"mappa_vista","t":"Prima il faro, poi la strada, poi le navi. Lina l'ha messo in ordine, e adesso non si può più non vederlo."}]},
   {"id":"navi","nome":"Le navi senza luci","se":"notte_sveglia","righe":[
    {"t":"Nove, nere, senza una lanterna. Sono sbarcati in cinquanta e hanno bussato."},
    {"se":"mattina","t":"Hanno lasciato una coperta per ogni casa. E una cuccia per Baccalà."},
-   {"se":"avviso_muro","t":"Sui muri di Lanterna Prima c'è scritto che rubano i vivi e i ricordi. A noi hanno chiuso il cancello che sbatteva."}]},
+   {"se":"avviso_muro","t":"Sui muri di Lanterna Prima c'è scritto che rubano i vivi e i ricordi. A noi hanno chiuso il cancello che sbatteva."},
+   {"se":"r_gemma","t":"Non rubano nessuno. Si prende chi c'è, si mette su una nave, e si bussa. L'ha detto Gemma."}]},
   {"id":"secca","nome":"La Secca dei Pali","se":"secca_vista","righe":[
    {"t":"Una distesa di sabbia segnata dai pali della Compagnia. Ogni palo un lume, ogni lume un pedaggio."},
    {"se":"palo","t":"Su uno c'era scritto: luce sospesa per morosità."}]},
@@ -96,18 +156,48 @@
   {"id":"compagnia","nome":"La Compagnia del Faro","se":"lanterna","righe":[
    {"t":"Tiene accesi dodici fari e riscuote il pedaggio. Prima dei fari, ogni inverno, il mare si prendeva centinaia di marinai."},
    {"se":"ricevuta","t":"Baccalà aveva una ricevuta: olio di pietra, cento casse. Ulisse dice che i fari vanno a olio di pesce, da quando esistono i fari."},
-   {"se":"porta","t":"«Bene custodito. Villaggio incustodito.» È il modo più ordinato che abbia mai visto di rubare una culla."}]},
+   {"se":"porta","t":"«Bene custodito. Villaggio incustodito.» È il modo più ordinato che abbia mai visto di rubare una culla."},
+   {"se":"faro_visto","t":"Hanno portato un faro da campo in mezzo al mare. Sul carro c'era scritto «per la vostra sicurezza»."},
+   {"se":"mappa_vista","t":"I fari non tengono chiuso il passaggio: lo aprono. Dodici fari, dodici strappi."}]},
   {"id":"pietre","nome":"Le pietre di memoria","se":"pietra","righe":[
    {"t":"Pietre trasparenti che tengono un ricordo di chi le ha avute in mano. Chi le tocca lo sente."},
-   {"t":"Io ho sentito freddo, e la pietra si è spenta."}]},
+   {"t":"Io ho sentito freddo, e la pietra si è spenta."},
+   {"se":"mappa_vista","t":"L'olio di pietra è questo: pietre di memoria macinate. Nei fari bruciano i ricordi della gente."}]},
   {"id":"punta_sale","nome":"Punta Sale","se":"racconto","righe":[
    {"t":"Un villaggio come il nostro, più a nord. Quarantadue persone. Una settimana dopo le navi, non c'era più nessuno."},
    {"se":"lettera_conta_sale","t":"In una bottiglia ho trovato i conti di qualcuno di laggiù. Contava ancora, l'ultimo giorno."},
-   {"se":"cap1","t":"«Vive», ha detto l'ufficiale. Non ha detto dove."}]}
+   {"se":"cap1","t":"«Vive», ha detto l'ufficiale. Non ha detto dove."},
+   {"se":"marosa","t":"Sono passati da Bracciamare cantando. Quarantuno, più uno in pancia. Il mare aveva ridato qualcuno, e loro gli sono andati dietro."}]},
+  {"id":"bracciamare","nome":"Bracciamare","se":"braccia_vista","righe":[
+   {"t":"Un paese di zattere che sta dove si è fermata l'acqua. Le corde sono allentate, pronte a tirarsi quando la marea torna."},
+   {"t":"Per chiamare qualcuno si batte un piede sulle assi. È educato, e funziona."},
+   {"se":"tessitrice","t":"Quando le corde si tendono, il paese canta. Da qualche mese c'è una nota in più, che viene dal largo."}]},
+  {"id":"corda","nome":"La corda dei nodi","se":"corda","righe":[
+   {"t":"Bianco: il mare ha ridato qualcuno. Nero: se l'è preso. Da diciotto anni i nodi sono sempre a coppie."},
+   {"t":"«Il mare non fa copie, ragazza. Non ha la pazienza.»"}]},
+  {"id":"schiena","nome":"La Schiena","se":"relitto_visto","righe":[
+   {"t":"Una scogliera lunga e nera, oltre Bracciamare. Iride dice che lì sotto trema più forte che altrove."},
+   {"se":"barca_elio","t":"C'è la barca di mio padre. Tirata in secco con cura, i remi legati verso il largo."},
+   {"se":"confessione","t":"La nave spezzata si chiamava Colomba. Era partita in sessanta."},
+   {"se":"relitto_tenda","t":"Ventisei stuoie vuote, un sasso bianco ciascuna."}]},
+  {"id":"buonanotte","nome":"La Buonanotte","se":"nave_presa","righe":[
+   {"t":"Un traghetto. Vietato salire con più di due capre. Adesso è nostra."},
+   {"se":"cl_stiva","t":"Nella stiva vive una famiglia di triglie. Una si chiama Il cognato."},
+   {"se":"buonanotte","t":"Pende a sinistra, perde a destra, tossisce al centro. Ci siamo saliti in quarantaquattro."}]},
+  {"id":"altra_riva","nome":"Dall'altra parte","se":"faro_vinto","righe":[
+   {"t":"Si è aperta l'aria, come una stoffa. Dietro c'era un ponte, delle case con l'acqua alla soglia, e nessuna finestra accesa."},
+   {"t":"È la casa che sogno. Qualcuno, sulla riva, guardava verso di noi."},
+   {"se":"cap2","t":"Non devo più sognarla. È là davanti."}]}
  ],
  "lettere": [
   {"id":"conta_sale","nome":"I conti di Punta Sale","testo":"«Punta Sale, conti della settimana. Lunedì: sale, quaranta sacchi. Martedì: trentotto, la bilancia tira a sinistra. Mercoledì: di notte hanno bussato. Pane caldo sul gradino, quarantadue pagnotte. Giovedì: niente sale, si è parlato. Venerdì: si va. Domenica mia sorella compie sei anni. Ne aveva cinque quando l'ho persa, ed è passato tanto tempo. Chi trova questo chiuda il cancello, che sbatte.»"},
   {"id":"strada","nome":"Un biglietto scritto camminando","testo":"«Le pietre le ho contate: sono quattromila e undici, poi si interrompono. Chi le ha posate aveva fretta di arrivare e non aveva la mappa. Ho detto a casa che torno per cena. Se leggete questo, tenetemi il piatto coperto. E.»"},
-  {"id":"lampada","nome":"La lampada con le gambe","testo":"Un disegno a matita: una lampada con due gambe e un cappello, che scappa giù per le scale. Sotto, a stampatello: «LA NUMERO 49 È ANDATA A DORMIRE. NON DITELO AD ADA.»"}
+  {"id":"lampada","nome":"La lampada con le gambe","testo":"Un disegno a matita: una lampada con due gambe e un cappello, che scappa giù per le scale. Sotto, a stampatello: «LA NUMERO 49 È ANDATA A DORMIRE. NON DITELO AD ADA.»"},
+  {"id":"tegola","nome":"La tegola dei vicini","testo":"«SI AVVISANO I VICINI: STASERA SI CENA SUL PONTE. OGNUNO PORTI LA SUA SEDIA. LE CAPRE NO.» Sotto, più piccolo e con un'altra mano: «Una capra sì. È anziana e ci tiene.»"},
+  {"id":"restituita","nome":"Lettera di una restituita","testo":"«Mi chiamo Ines. Il mare mi ha lasciata qui a marzo. Sono tutti gentili, e di notte è tutto acceso. Un uomo piange quando mi vede e mi chiama per nome, e il nome è giusto. Però mi chiede del cane, e io non ho mai avuto un cane. Gli ho detto che era un bravo cane. Se dall'altra parte c'è qualcuno che mi aspetta: sto bene. Ho freddo solo alle mani.»"},
+  {"id":"compito","nome":"Un compito di scuola","testo":"«Tema: la mia casa. La mia casa ha tre piani, ma uno è sott'acqua, quindi due. Di sera ci mettiamo tutti nella stessa stanza e chi racconta è la lampada. Ieri la lampada ero io. Mia sorella dice che da grande vuole vedere una finestra accesa. Io dico che secondo me fa male agli occhi.» In rosso: «Bravo. Otto. Si scrive soqquadro.»"},
+  {"id":"elio_1","nome":"Il quaderno blu, prima pagina","testo":"«Quattro ottobre. Partito all'alba con la marea buona. Nora dorme. Le ho lasciato la scodella coperta e un sacchetto di bottoni da contare: sono settantatré, vediamo se lo scrive. Ho detto che torno per cena. È una cosa sola, che devo andare a guardare da due anni. La guardo e torno.»"},
+  {"id":"elio_2","nome":"Il quaderno blu, ultime pagine","testo":"«Sette ottobre. La barca è sulla Schiena, legata con il nodo doppio, così si riconosce. Da qui le pietre vanno avanti. Di sera si vede una riva dove non accendono mai niente. Ho fischiato, come facciamo noi quando c'è nebbia. Hanno risposto. Con lo stesso fischio. Domani cammino.»"},
+  {"id":"elio_3","nome":"La pagina incollata","testo":"«Se la trova Nora: vuol dire che hai imparato a leggere la mia scrittura, e che sei più testarda di me. Non sono annegato. Ho contato male una notte, tanto tempo fa, e devo andare a rimettere a posto il conto. Tu non sei il conto. Tu sei quella che mi teneva la lanterna bassa perché le dava fastidio, e io inciampavo, ed ero contento. Se vieni, vieni di sera. Di là si vede meglio.»"}
  ]
 }

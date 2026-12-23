@@ -1,10 +1,14 @@
 extends Node
 ## Partita intera fatta da sola, con tocchi veri sullo schermo:
-## godot --headless --path . --fixed-fps 30 res://test/giro.tscn [-- foto=/tmp/giro battaglia]
+## godot --headless --path . --fixed-fps 30 res://test/giro.tscn [-- foto=/tmp/giro battaglia cap2 relitto scelta=0..2]
+## cap2 comincia dalla fine del capitolo 1; scelta dice che cosa rispondere alla ronda.
 ## Esce con 1 se qualcosa si blocca.
 
 var foto := ""
 var solo_battaglia := false
+var da_cap2 := false
+var da_relitto := false
+var scelta := 0
 var _k := 0
 var errori := 0
 var albero: SceneTree
@@ -13,6 +17,12 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("foto="):
 			foto = a.substr(5)
+		if a == "relitto":
+			da_relitto = true
+		if a == "cap2":
+			da_cap2 = true
+		if a.begins_with("scelta="):
+			scelta = int(a.substr(7))
 		if a == "battaglia":
 			solo_battaglia = true
 	albero = get_tree()
@@ -33,8 +43,29 @@ func _sposta() -> void:
 		await scena("Battaglia")
 		await battaglia()
 		await scena("SantaChiglia")
+	elif da_cap2 or da_relitto:
+		for x: String in ["arrivo", "reso", "campana", "dormito", "notte_fine", "nave_fine", "tecla", "cena", "cap1", "promessa_mirta", "lettera_strada", "rocco", "sandro", "ada", "oreste"]:
+			Gioco.segna(x)
+		Gioco.gruppo = ["nora", "lina", "ulisse", "rocco", "sandro"]
+		Gioco.squadra = ["nora", "lina", "ulisse", "rocco"]
+		Gioco.lettere = ["conta_sale", "strada", "lampada"]
+		Gioco.prove = 5
+		Gioco.brodi = 3
+		if da_relitto:   # la parte che cambia con la scelta
+			for x: String in ["c2", "iride", "braccia_vista", "nave_presa", "segni", "br_dorme", "nave2_fine", "lettera_tegola"]:
+				Gioco.segna(x)
+			Gioco.gruppo.append("iride")
+			Gioco.lettere.append("tegola")
+			Gioco.prove = 7
+			Gioco.vai("relitto")
+			await relitto()
+		else:
+			Gioco.vai("fine")
+			await scena("Fine")
+			await capitolo2()
 	else:
 		await tutto()
+		await capitolo2()
 	print("GIRO FINITO, errori: ", errori, ", tempo di gioco ", int(Gioco.secondi), " s")
 	albero.quit(1 if errori else 0)
 
@@ -353,6 +384,91 @@ func capitolo1() -> void:
 	await scatta("fine")
 	e(Gioco.vale("cap1") and Gioco.debiti.filter(func(x: Dictionary) -> bool: return not x.get("fatto", false)).size() > 0, "capitolo chiuso, con qualcosa in sospeso")
 
+func capitolo2() -> void:
+	await bottone(trova(albero.current_scene, "Continua: capitolo 2"))
+	await arriva("SantaChiglia")
+	e(Gioco.vale("c2"), "la mattina dopo")
+	for q: Array in [[-9.6, 1.0, "zita"], [3.0, -2.1, "orso"], [7.4, 4.5, "mirta"], [-3.4, 4.6, "tino"], [2.6, 1.4, "sandro"], [10.6, 1.2, "rocco"], [4.2, 6.4, "ulisse"]]:
+		await parla(Vector2(q[0], q[1]), [], "capitolo 2, " + q[2])
+	await parla(Vector2(12.8, 4.9), ["Andiamo a vedere."], "partenza")
+	await arriva("Via")
+	await parla(Vector2(-18.0, -1.0), [], "tacche")
+	await avanza(Vector2(-11.0, 2.4), "le murene")
+	await scena("Battaglia")
+	await albero.current_scene._persa()
+	await arriva("Via")
+	await avanza(Vector2(-11.0, 2.4), "di nuovo le murene")
+	await scontro("via1", "Via")
+	await parla(Vector2(-4.4, 5.2), [], "tegola")
+	await parla(Vector2(3.0, -1.9), [], "conchiglia")
+	await parla(Vector2(8.8, -1.6), [], "insegna")
+	await avanza(Vector2(12.0, 2.4), "la ragazza sulla strada")
+	await scena("Battaglia")
+	await albero.current_scene._persa()
+	await arriva("Via")
+	await avanza(Vector2(12.0, 2.4), "di nuovo sotto la lastra")
+	await scontro("via2", "Via")
+	e("iride" in Gioco.gruppo and albero.current_scene.compagni.size() == 5, "si cammina in sei")
+	await parla(Vector2(28.6, 2.2), ["Andiamo a conoscere la nonna."], "fine della strada")
+	await arriva("Bracciamare")
+	await parla(Vector2(-0.6, -1.5), [], "corda, prima di chiedere")
+	await parla(Vector2(-3.4, -0.6), [], "marosa")
+	await parla(Vector2(-0.6, -1.5), [], "corda")
+	await parla(Vector2(-3.4, -0.6), [], "marosa e la guida")
+	e(Gioco.vale("passaggio"), "serve una nave")
+	for q: Array in [[3.6, 3.8, "pepe"], [-8.0, -0.8, "tessitrice"], [-11.6, 3.4, "nomade"], [-7.4, 5.4, "bottiglia"], [6.4, 5.6, "biglia"], [10.8, -1.4, "scafo"], [15.4, -1.4, "targa"], [19.0, -1.4, "stiva"]]:
+		await parla(Vector2(q[0], q[1]), [], q[2])
+	await parla(Vector2(13.0, 0.9), ["La gloria? Quelle ammaccature sono moli.", "Continuiamo.", "La contessa viaggiava con due capre?", "Continuiamo.", "Nella stiva ci sono le triglie."], "dragan")
+	e(Gioco.vale("gratis nave_presa"), "nave gratis")
+	await arriva("Bracciamare")
+	e(Gioco.vale("oreste_bordo ada_bordo"), "rinforzi per la nave")
+	await parla(Vector2(0.6, 4.4), [], "fuoco")
+	for q: Array in [[-1.8, 5.6, "iride", "Mi racconti della voce?"], [3.0, 5.8, "pepe", ""], [-3.4, 1.4, "marosa", ""], [3.6, 2.4, "ulisse", ""], [-6.2, 4.4, "lina", ""], [8.0, 4.4, "rocco", ""], [-9.2, 1.2, "sandro", ""], [-13.4, 3.2, "ada", ""], [11.0, 1.4, "dragan", ""], [15.8, 0.6, "oreste", ""]]:
+		await parla(Vector2(q[0], q[1]), [q[3]], "la sera, " + q[2])
+	e(Gioco.vale("legame_iride"), "una sola serata, con qualcuno")
+	await parla(Vector2(5.4, -1.9), ["Andiamo a dormire."], "dormire")
+	await arriva("Nave")
+	for q: Array in [[1.8, -0.5], [-3.0, -1.4], [-8.6, -1.2], [8.0, -0.6]]:
+		await parla(Vector2(q[0], q[1]), [], "seconda notte sulla nave")
+	await relitto()
+
+func relitto() -> void:
+	await arriva("Relitto")
+	await parla(Vector2(3.2, -1.7), [], "scafo, troppo presto")
+	await parla(Vector2(-9.6, 0.2), [], "barca blu")
+	await parla(Vector2(-6.4, 5.4), [], "compito di scuola")
+	await parla(Vector2(3.2, -1.7), [], "scafo")
+	e(Gioco.vale("confessione"), "la voce nello scafo")
+	await parla(Vector2(-2.0, 4.4), [], "stuoie")
+	await parla(Vector2(8.6, -2.0), [], "perla del timoniere")
+	await parla(Vector2(1.4, 1.6), [], "rocco")
+	await parla(Vector2(4.6, 3.2), [], "nico")
+	await parla(Vector2(9.0, 2.6), [], "agnese")
+	await parla(Vector2(6.0, 1.2), [["Tutti nello scafo. Io non ho visto nessuno.", "Consegniamoli. Hanno navi, medici, coperte.", "Gemma, decidete voi. È la vostra vita."][scelta]], "gemma")
+	await scena("Battaglia")
+	await albero.current_scene._persa()
+	await arriva("Relitto")
+	await avanza(Vector2(7.4, 3.0), "di nuovo la ronda")
+	await scontro("ronda_l" if scelta == 2 else "ronda", "Relitto")
+	await arriva("Relitto")
+	e(Gioco.vale("faro_acceso") and Gioco.vale("recluta_gemma") == (scelta != 1), "il faro si accende")
+	for q: Array in [[6.0, 1.2, "gemma"], [9.6, 2.6, "ulisse"], [11.4, 4.2, "iride"]]:
+		await parla(Vector2(q[0], q[1]), [], "prima del faro, " + q[2])
+	await parla(Vector2(16.4, 2.6), ["Al faro. Adesso."], "al faro")
+	await scena("Battaglia")
+	await albero.current_scene._persa()
+	await arriva("Relitto")
+	await avanza(Vector2(19.0, 2.8), "di nuovo il faro")
+	await scontro("faro", "Relitto")
+	await arriva("Buonanotte")
+	for q: Array in [[-9.6, -0.9, "oreste"], [-6.6, -1.7, "gemma"], [-7.2, 1.6, "ada"], [-3.6, 0.2, "nico"], [-4.2, 2.8, "dragan"], [3.2, -1.7, "sandro"], [5.6, 2.2, "iride"], [1.0, -2.0, "emergenze"], [8.6, 2.7, "baccala"], [2.2, 1.9, "lina manda da ulisse"], [6.0, -1.3, "ulisse"], [9.8, -0.6, "rocco"]]:
+		await parla(Vector2(q[0], q[1]), [], "a bordo, " + q[2])
+	await parla(Vector2(2.2, 1.9), ["Fammi vedere."], "la mappa")
+	await scena("Fine")
+	await fermi(20)
+	await scatta("fine 2")
+	e(Gioco.vale("cap2") and Gioco.lettere.size() == 9, "capitolo 2 chiuso, nove lettere (%d)" % Gioco.lettere.size())
+
 ## Dal menu: lega una perla alla corda di Nora.
 func corde() -> void:
 	var l: Luogo = albero.current_scene
@@ -410,7 +526,7 @@ func battaglia() -> void:
 		if m.c != u.c:
 			if turni in [2, 5]:
 				await scatta("scelta della casella")
-			await tocca(b.cam.unproject_position(b.centro(m.c) + Vector3(0, maxf(0.0, b.livello - b.centro(m.c).y), 0)))
+			await tocca(b.cam.unproject_position(b.centro(m.c) + Vector3(0, maxf(0.0, b.livello - b.centro(m.c).y), -0.45)))
 			for i in 200:
 				if b.in_attesa and u.mosso:
 					break

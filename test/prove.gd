@@ -5,7 +5,7 @@ var ok := 0
 var no := 0
 
 func _initialize() -> void:
-	for t: String in ["t_dati", "t_acqua", "t_arpione", "t_urto", "t_fulmine", "t_fuoco", "t_guardia", "t_zona_si_sposta", "t_luce", "t_gesso", "t_ordine", "t_annulla", "t_anteprima", "t_nuove", "t_partite"]:
+	for t: String in ["t_dati", "t_acqua", "t_arpione", "t_urto", "t_fulmine", "t_fuoco", "t_guardia", "t_zona_si_sposta", "t_luce", "t_gesso", "t_ordine", "t_annulla", "t_anteprima", "t_nuove", "t_capitolo2", "t_partite"]:
 		if call(t) != true:
 			no += 1
 			printerr("ROTTA ", t)
@@ -192,11 +192,43 @@ func t_nuove() -> bool:
 	e([s.unita[0].pvmax, s.unita[0].mov, s.unita[0].fiato, s.ab("fiocina", s.unita[0]).tipo, s.ab("arpione", s.unita[0]).tipo], [150, 4, 4, "fulmine", "punta"], "le perle cambiano l'eroe")
 	return true
 
+func t_capitolo2() -> bool:
+	var s := piatto([["iride", 1, 2], ["nora", 1, 1], ["murena", 4, 2], ["riccio", 7, 2]])
+	s.usa(s.unita[0], "onda", Vector2i(4, 2))
+	e(s.unita[2].c, Vector2i(6, 2), "l'onda spinge da lontano")
+	var pv: int = s.unita[2].pv
+	var intero: int = s.unita[3].pv
+	s.unita[0].c = Vector2i(3, 2)
+	pv = s.unita[2].pv
+	var ev := s.usa(s.unita[0], "onda", Vector2i(6, 2))
+	e([ev.any(func(x: Dictionary) -> bool: return x.e == "danno" and x.n == Scontro.DANNO_SPINE), s.unita[3].pv < intero], [true, true], "chi finisce sul riccio si punge")
+	s.t_marea = 500.0
+	s.unita[0].t = 10.0
+	s.unita[1].t = 90.0
+	s.unita[0].fiato = 5
+	s.usa(s.unita[0], "ritmo", Vector2i(1, 1))
+	s.fine_turno(s.unita[0])
+	e(s.corrente().i, 1, "chi riceve il ritmo agisce subito dopo")
+	s = piatto([["nora", 1, 2], ["murena", 5, 2]])
+	s._pianifica(s.unita[1])
+	s.unita[1].t = 0.0
+	s.passo_automatico()
+	e(s.unita[0].c, Vector2i(3, 2), "la murena risucchia")
+	s = piatto([["nora", 1, 2], ["murena", 2, 2], ["riccio", 7, 2]])
+	s.unita[1].pv = 1
+	s.usa(s.unita[0], "fiocina", Vector2i(2, 2))
+	e(s.esito, "vinta", "restano solo i ricci: è finita")
+	s = Scontro.crea("via2", 1, false, ["nora", "lina", "ulisse", "rocco"])
+	e(s.unita[3].tipo, "iride", "chi non può mancare c'è")
+	return true
+
 func t_partite() -> bool:
 	var tre := ["nora", "lina", "ulisse"]
 	var casi := [["campana", tre, 0, 3, false], ["campana", tre, 0, 0, false], ["campana", tre, 0, 3, true], ["secca1", tre, 1, 0, false], ["secca2", tre + ["rocco"], 2, 0, false]]
 	for sq: Array in [tre + ["rocco"], ["nora", "lina", "rocco", "sandro"], ["nora", "ulisse", "rocco", "sandro"]]:
 		casi.append_array([["esattori", sq, 3, 1, false], ["tecla", sq, 4, 1, false], ["tecla", sq, 4, 1, true]])
+	for sq: Array in [["nora", "lina", "ulisse", "rocco"], ["nora", "sandro", "rocco", "iride"], ["nora", "lina", "ulisse", "iride"]]:
+		casi.append_array([["via1", sq.filter(func(x: String) -> bool: return x != "iride"), 5, 2, false], ["via2", sq, 6, 2, false], ["ronda", sq, 7, 2, false], ["ronda_l", sq, 7, 2, false], ["faro", sq, 8, 2, false]])
 	for k: Array in casi:
 		var lv: int = k[2]
 		var s := Scontro.crea(k[0], k[3], k[4], k[1], func(_id: String) -> Dictionary: return {"pv": 1.0 + 0.08 * lv, "att": 1.0 + 0.06 * lv, "dif": 1.0 + 0.05 * lv, "vel": 0.0, "mov": 0, "fiato": 0, "tipo": ""})

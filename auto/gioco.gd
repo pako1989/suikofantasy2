@@ -4,7 +4,7 @@ extends Node
 const SALVA := "user://salvataggio.json"
 const OPZ := "user://opzioni.json"
 const VERSIONE := 2
-const LUOGHI := ["santa_chiglia", "fondale", "secca", "lanterna", "sala", "nave", "strada"]
+const LUOGHI := ["santa_chiglia", "fondale", "secca", "lanterna", "sala", "nave", "strada", "via", "bracciamare", "relitto", "buonanotte"]
 const PERLE := {
 	"corallo": {"nome": "Perla di corallo", "testo": "+15% vita", "pv": 0.15},
 	"ambra": {"nome": "Perla d'ambra", "testo": "+12% attacco", "att": 0.12},
@@ -189,6 +189,15 @@ func nuova() -> void:
 	punto = Vector2.INF
 	vai("santa_chiglia")
 
+## Il capitolo a cui si è arrivati.
+func capitolo() -> int:
+	return 2 if segni.has("c2") else 1
+
+## Dal saluto di fine capitolo 1 si riparte la mattina dopo.
+func capitolo_due() -> void:
+	dopo = "c2_inizio"
+	vai("santa_chiglia", Vector2(11.4, 3.2))
+
 func continua() -> void:
 	var d := salvataggio()
 	if d.is_empty():
@@ -198,7 +207,8 @@ func continua() -> void:
 	brodi = int(d.brodi)
 	secondi = d.secondi
 	_aggiunte(d)
-	if segni.has("cap1"):   # il capitolo dopo non c'è ancora
+	# fra un capitolo e l'altro si riparte dal saluto di fine capitolo
+	if segni.has("cap2") or segni.has("cap1") and d.luogo == "strada":
 		luogo = d.luogo
 		return vai("fine")
 	var p := Vector2(d.punto[0], d.punto[1]) if d.punto.size() == 2 else Vector2.INF
@@ -225,6 +235,7 @@ func salva_opzioni() -> void:
 # --- scene ---------------------------------------------------------------------
 
 const SCENE := {"titolo": "res://ui/titolo.tscn", "santa_chiglia": "res://mondo/santa_chiglia.tscn", "fondale": "res://mondo/fondale.tscn", "secca": "res://mondo/secca.tscn", "lanterna": "res://mondo/lanterna.tscn", "sala": "res://mondo/sala.tscn", "nave": "res://mondo/nave.tscn", "strada": "res://mondo/strada.tscn",
+	"via": "res://mondo/via.tscn", "bracciamare": "res://mondo/bracciamare.tscn", "relitto": "res://mondo/relitto.tscn", "buonanotte": "res://mondo/buonanotte.tscn",
 	"battaglia": "res://battaglia/battaglia.tscn", "fine": "res://ui/fine.tscn"}
 
 func vai(dove: String, p := Vector2.INF) -> void:

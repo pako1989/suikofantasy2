@@ -9,6 +9,7 @@ const FIATO_MAX := 5
 const DIREZIONI: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 const URTO_CONTRO := 14
 const DANNO_FUOCO := 10
+const DANNO_SPINE := 24
 
 var dati: Dictionary
 var piano: Dictionary = {}      # la voce di "scontri" da cui nasce la battaglia
@@ -44,6 +45,8 @@ static func crea(nome: String, brodi_portati := 1, facile := false, squadra: Arr
 	s.periodo_marea = 1000.0 / float(d.vel_marea)
 	s.t_marea = s.periodo_marea
 	s.brodi = brodi_portati
+	if d.has("con") and d.con not in squadra:   # chi non può mancare: prende il posto dell'ultimo
+		squadra = squadra.slice(0, d.eroi.size() - 1) + [d.con]
 	for i in mini(squadra.size(), d.eroi.size()):
 		var u := s.aggiungi(squadra[i], Vector2i(int(d.eroi[i][0]), int(d.eroi[i][1])))
 		if doni.is_valid():
@@ -74,7 +77,7 @@ func aggiungi(tipo: String, c: Vector2i, facile := false) -> Dictionary:
 		"guardia": int(b.get("guardia", 0)), "guardiamax": int(b.get("guardia", 0)), "deboli": b.get("deboli", []),
 		"abilita": b.get("abilita", []), "fiato": 2, "rotta": false, "riparo": false, "luce": false, "acquatico": b.get("acquatico", false),
 		"pesante": b.get("pesante", false), "capo": b.get("capo", false), "mosso": false, "intento": {}, "conta": 0, "furia": false,
-		"riparo_da": -1, "fiacco": false, "rinviato": false, "primo": "", "mosse": b.get("mosse", []), "alla_meta": b.get("alla_meta", {}), "vicino": int(b.get("vicino", 1)),
+		"riparo_da": -1, "fiacco": false, "rinviato": false, "primo": "", "mosse": b.get("mosse", []), "alla_meta": b.get("alla_meta", {}), "vicino": int(b.get("vicino", 1)), "spine": b.get("spine", false),
 		"t": 1000.0 / float(b.vel),
 	}
 	if facile and u.lato == "nemici":
@@ -197,7 +200,7 @@ func bersagli(u: Dictionary, id: String, da: Vector2i = u.c) -> Array[Vector2i]:
 	var r: Array[Vector2i] = []
 	if a.has("luce"):
 		return [da]
-	if a.has("scambio"):
+	if a.has("scambio") or a.has("anticipo"):
 		for v in eroi():
 			if v.i != u.i and distanza(da, v) <= g:
 				r.append(v.c)
@@ -344,6 +347,10 @@ func usa(u: Dictionary, id: String, c: Vector2i) -> Array[Dictionary]:
 		v.c = mio
 		_ripara(v, u, ev)
 		ev.append({"e": "scambio", "u": u.i, "v": v.i})
+	elif a.has("anticipo"):   # l'amico agisce subito dopo chi batte il tempo
+		var v := chi_in(c)
+		v.t = minf(v.t, u.t + 0.01)
+		ev.append({"e": "anticipo", "u": v.i})
 	elif a.has("clausola"):
 		var v := chi_in(c)
 		v.fiacco = true
@@ -448,8 +455,12 @@ func _spingi(v: Dictionary, d: Vector2i, n: int, ev: Array[Dictionary]) -> void:
 		break
 	if v.c != da:
 		ev.append({"e": "sposta", "u": v.i, "da": da, "a": v.c})
+	if sbatte and contro.get("spine", false) and v.pv > 0:
+		_ferisci(v, DANNO_SPINE, ev, true, "punta")
+		if v.pv > 0:
+			_incrina(v, 1, ev)
 	# Chi è tirato e si ferma contro un eroe non sbatte: è arrivato
-	if sbatte and (contro.is_empty() or contro.lato == v.lato):
+	if sbatte and v.pv > 0 and (contro.is_empty() or contro.lato == v.lato):
 		_ferisci(v, URTO_CONTRO, ev, false, "urto")
 		if v.pv > 0:
 			_incrina(v, 1, ev)
@@ -536,9 +547,10 @@ func _livello(n: int, ev: Array[Dictionary]) -> void:
 func _controlla(ev: Array[Dictionary]) -> void:
 	if esito != "":
 		return
+	# i ricci da soli non sono un nemico: se restano solo loro, è finita
 	if eroi().is_empty():
 		esito = "persa"
-	elif nemici().is_empty() or con_capo and not unita.any(func(u: Dictionary) -> bool: return u.capo and u.pv > 0):
+	elif nemici().all(func(u: Dictionary) -> bool: return u.spine) or con_capo and not unita.any(func(u: Dictionary) -> bool: return u.capo and u.pv > 0):
 		esito = "vinta"
 	if esito != "":
 		ev.append({"e": "fine", "esito": esito})
@@ -596,6 +608,8 @@ func _pianifica_mosse(u: Dictionary, h: Dictionary) -> void:
 			u.intento[k] = m[k]
 	if m.has("spinta"):
 		u.intento.spinta = d
+	elif m.has("tira"):
+		u.intento.spinta = -d
 	match m.forma:
 		"insegue":
 			u.intento = {"tipo": "insegue", "u": h.i, "nome": m.nome, "pot": float(m.pot)}

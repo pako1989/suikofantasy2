@@ -138,6 +138,9 @@ sandro: Agli atti: il riccio è rimasto fermo. Rispettabile.
 # via_perso
 nora: Piano. Le murene tirano in linea retta: basta non starci. E i ricci non si toccano. Mai.
 
+# via_perso2
+rocco: Respirate. Lei è ancora là in piedi, quindi possiamo farlo anche noi.
+
 # via_lettera
 : Una tegola, usata come lavagna. La scritta è incisa con un chiodo.
 @lettera tegola
@@ -634,7 +637,7 @@ nora(triste): Siamo venuti a piedi. Di dove siete?
 gemma: Di Ponte Vecchio. Da una parte che da qui non si vede. La nostra nave si chiamava Colomba.
 : Un bambino si è fermato a metà di un morso. Guarda oltre Nora, con la bocca aperta.
 nico: CAPITANO!
-@muovi nico 12.4 2.8
+@muovi nico 2.1 1.8
 : Attraversa la scogliera di corsa e si attacca al cappotto grigio di Rocco con tutte e due le braccia.
 nico: Gemma, è il capitano Tempesta! È quello del ponte! Ha tenuto su il ponte con la schiena, finché non sono passati tutti! Mia mamma c'era!
 rocco: ...
@@ -658,6 +661,7 @@ rocco: Ventisei.
 gemma: Allora li ha contati.
 rocco: Tutte le notti.
 : Nico guarda uno, poi l'altra. Si stacca dal cappotto un dito alla volta.
+@muovi nico 4.6 3.2
 @segna confessione
 @debito ventisei | Rocco deve ventisei nomi. Chiederli a Gemma, quando vorrà dirli.
 
@@ -770,6 +774,7 @@ nico: Nico! Sette anni e mezzo! Tengo su i ponti!
 : Uno dopo l'altro, a voce alta. Trentaquattro nomi. Dietro il tenente, un marinaio abbassa la balestra. Poi un altro.
 falco: Alzate le armi! Il rapporto dice: nessun superstite!
 : Tre marinai si guardano, si tolgono il berretto e se ne vanno giù per gli scogli, senza correre.
+@fai disertano
 @vai falco_ordine
 
 # falco_ordine
@@ -790,6 +795,9 @@ falco: Non è più il mio comandante! ... Formazione!
 falco: Non fatemelo fare due volte. Vi prego.
 rocco: Nemmeno io lo voglio, Dario. Quindi la finiamo adesso.
 @fai scontro_ronda
+
+# ronda_perso
+rocco: Un passo indietro. Li ho addestrati io: si stancano prima loro di ammetterlo. Quando siete pronti, si torna avanti.
 
 # ronda_vinta
 : La spada del tenente scivola tra le rocce. Rocco abbassa lo scudo, e gliela rende dalla parte dell'impugnatura.
@@ -849,6 +857,7 @@ gemma: I piccoli sono in alto, nello scafo. Fate presto. E tornate: detesto dove
 ulisse: Un faro non si spegne, Nora. È la prima cosa che ti insegnano. Non si spegne mai, per nessun motivo, nemmeno se hai sonno.
 nora: Nemmeno se fa male?
 ulisse(triste): Questa non me l'avevano mai chiesta.
+@segna r_ulisse2
 
 # r_iride2
 iride: Vengo. Mi fa male, ma se non lo guardo fa più paura.
@@ -864,6 +873,7 @@ capolampista: Via di qui! Teniamo lontane le navi mute! È per la vostra sicurez
 nora: Il mare scappa dalla vostra luce! Guardatevi dietro!
 capolampista: Gli ordini dicono di guardare avanti!
 @segna faro_visto
+@muovi nora 19.6 2.8
 @scontro faro
 
 # faro_ancora
@@ -871,13 +881,18 @@ capolampista: Più pressione! Più olio!
 nora: Non vi sentono più nemmeno loro, Iride. Ci serve il tuo tamburo.
 @scontro faro
 
+# faro_perso
+lina: Brucia una riga per volta. Se non siamo sulla riga, brucia i sassi. E chi ha i piedi bagnati si scotta la metà.
+nora: Allora di nuovo.
+
 # faro_vinto
 @suono schianto
 : Il castello di ferro si piega. I lampisti scappano. Ma la lampada è ancora accesa, da terra, storta, e brucia più forte di prima.
 nora: Non si spegne!
 sandro: C'è una valvola! Dietro, in basso! Scotta!
 @pausa 0.6
-@muovi ulisse 6.4 1.4
+@camera 23.5 1.4
+@muovi ulisse 23.4 1.8
 nora(sorpreso): Ulisse!
 ulisse: So dov'è. So come si gira. Si gira piano, in senso contrario, e si conta fino a sette.
 ulisse(pianto): L'ho già fatto, una volta.
@@ -937,6 +952,7 @@ ada: Non si accende, con loro vicino. Allora ho raccontato che cos'è una lampad
 ?recluta_gemma? nico: Ho dato un tappo anche a questo qui. Ha detto che non lo merita. Gli ho detto che infatti è un tappo.
 ?!recluta_gemma? nico: Gemma dice che non devo parlare con voi. Allora parlo con lui, che sta zitto.
 pepe: Io gli insegno i segni! Due conchiglie a frase!
+@segna bordo_nico
 
 # bordo_rocco
 rocco: Ettore Lana, quarantaquattro anni. Stava al timone. Faceva le voci dei pesci per i bambini.
@@ -994,6 +1010,7 @@ dragan: Saluto le triglie. Scendo alla prossima. Io ho una regola: mai restare s
 ?bordo_ulisse bordo_rocco? > Tra poco. | attesa2
 
 # mappa_fari
+@segna mappa_vista
 : Lina stende la carta sul ponte e ci mette sopra quattro scarpe, perché il vento non se la porti.
 lina: Questi sono i dodici fari della Compagnia. A inchiostro, come nella sala del Provveditore. E queste sono le strade che riaffiorano.
 : Ogni strada comincia da un faro. Tutte.

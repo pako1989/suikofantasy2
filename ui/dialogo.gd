@@ -5,10 +5,13 @@ extends Control
 const NOMI := {"nora": "Nora", "lina": "Lina", "ulisse": "Ulisse", "zita": "Zita", "orso": "Orso", "mirta": "Mirta", "tino": "Tino", "": "",
 	"sandro": "Sandro", "rocco": "Rocco", "anselmo": "Provveditore", "tecla": "Tecla", "ada": "Ada", "oreste": "Oreste", "teo": "Teo", "latta": "Latta",
 	"ufficiale": "Ufficiale", "berto": "Soldato", "soldato": "Soldato", "cala": "???", "usciere": "Usciere", "mercante": "Mercante", "pescivendola": "Pescivendola",
-	"cittadino": "Cittadino", "cittadina": "Cittadina", "esattore": "Esattore"}
+	"cittadino": "Cittadino", "cittadina": "Cittadina", "esattore": "Esattore",
+	"iride": "Iride", "marosa": "Marosa", "pepe": "Pepe", "tessitrice": "Tessitrice", "nomade": "Nomade", "dragan": "Dragan", "gemma": "Gemma", "nico": "Nico",
+	"profugo": "Dino", "profuga": "Agnese", "dottoressa": "Dottoressa", "falco": "Falco", "capolampista": "Capo lampista"}
 const COLORI := {"nora": "b8701c", "lina": "3f6aa8", "ulisse": "2f4f78", "zita": "7a4a86", "orso": "a04438", "mirta": "3f7f6a", "tino": "b06a20",
 	"sandro": "2f6a50", "rocco": "5a6474", "anselmo": "9a7a2a", "tecla": "3a3440", "ada": "a85a2a", "oreste": "2f6280", "teo": "8a6238", "latta": "6a7a86",
-	"ufficiale": "2a3358", "berto": "2a3358", "soldato": "2a3358", "cala": "2a3358"}
+	"ufficiale": "2a3358", "berto": "2a3358", "soldato": "2a3358", "cala": "2a3358",
+	"iride": "b04a5a", "marosa": "2f7a74", "pepe": "b06a20", "dragan": "8a3a34", "gemma": "5a6490", "nico": "3f6aa8", "dottoressa": "7a5a64", "falco": "4a5a78"}
 ## Le espressioni dei ritratti: arte/ritratti/<chi>_<umore>.png. Se manca, si usa il ritratto normale.
 const UMORI := ["sorriso", "triste", "arrabbiato", "sorpreso", "pianto"]
 static var storia: Array = []     # ultime battute, per Rileggi
@@ -79,6 +82,10 @@ func _ready() -> void:
 	add_child(_scelte)
 	resized.connect(_disponi)
 
+## Il nome da mostrare. Chi non si conosce ancora resta un punto interrogativo.
+static func nome(chi: String) -> String:
+	return "Ufficiale" if chi == "cala" and Gioco.vale("cap1") else NOMI[chi]
+
 func _disponi() -> void:
 	var w := minf(size.x - 60.0, 1180.0)
 	var x := (size.x - w) * 0.5
@@ -91,8 +98,8 @@ func _disponi() -> void:
 	_carta.size = Vector2(x + w - x0, 182)
 	_nome.position = Vector2(x0 + 22, size.y - 234)
 	_avanti.position = Vector2(x + w - 50, size.y - 62)
-	_scelte.position = Vector2(x + w - 560, size.y - 226 - _scelte.get_combined_minimum_size().y)
-	_scelte.size = Vector2(560, 0)
+	_scelte.position = Vector2(x + w - 680, size.y - 226 - _scelte.get_combined_minimum_size().y)
+	_scelte.size = Vector2(680, 0)
 
 func _process(dt: float) -> void:
 	if _ritratto.visible:
@@ -158,7 +165,7 @@ func riga(chi: String, testo: String, umore := "") -> void:
 			_palpebre.texture = load(chiusi) if umore != "sorpreso" and ResourceLoader.exists(chiusi) else null
 			_palpebre.visible = false
 			_batte = maxf(_batte, 0.4)
-		_nome_l.text = NOMI[chi]
+		_nome_l.text = nome(chi)
 		_nome.add_theme_stylebox_override("panel", Tema.riquadro(Color(COLORI.get(chi, "4a4458")), Tema.CARTA, 10, 8, 2))
 		_nome.reset_size()
 	_disponi()
@@ -181,7 +188,7 @@ func scegli(voci: Array) -> int:
 		_scelte.remove_child(v)
 		v.queue_free()
 	for i in voci.size():
-		var b := Tema.bottone(voci[i], func() -> void: scelto.emit(i), 560, 72)
+		var b := Tema.bottone(voci[i], func() -> void: scelto.emit(i), 680, 72)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_scelte.add_child(b)
 		if i == 0:

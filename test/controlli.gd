@@ -69,8 +69,8 @@ func shader(dove: String) -> void:
 		if f.ends_with(".gdshader"):
 			e(not (load(dove.path_join(f)) as Shader).get_shader_uniform_list().is_empty(), "shader " + f)
 
-# personaggi del capitolo 1 ancora senza ritratto: qui si tolgono quando il file arriva
-const SENZA_RITRATTO := ["sandro", "rocco", "anselmo", "tecla", "ada", "oreste"]
+# personaggi ancora senza ritratto: qui si tolgono quando il file arriva
+const SENZA_RITRATTO := ["iride", "marosa", "pepe", "tessitrice", "nomade", "dragan", "gemma", "nico", "profugo", "profuga", "dottoressa", "falco", "capolampista"]
 
 func arrivi_scontro(nome: String, arrivi: Dictionary) -> void:
 	var d: Dictionary = Scontro.carica_dati().scontri[nome]
@@ -100,6 +100,9 @@ func dialoghi() -> void:
 	var messi := {}
 	var chiesti := {}
 	var arrivi := {}
+	for x: String in Scontro.carica_dati().scontri:   # alcuni scontri li sceglie il codice
+		if Scontro.carica_dati().scontri[x].has("dopo"):
+			arrivi_scontro(x, arrivi)
 	for id: String in t:
 		e(not t[id].is_empty(), "dialogo vuoto: " + id)
 		for r: Dictionary in t[id]:

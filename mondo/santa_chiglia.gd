@@ -2,7 +2,7 @@ extends Luogo
 ## Santa Chiglia: un villaggio di navi capovolte sulla spiaggia della Marea Lunga.
 
 const POZZE := [Vector4(-3.6, 6.8, 2.9, 1.5), Vector4(5.6, 7.6, 3.6, 1.2), Vector4(-6.6, 3.9, 1.6, 0.9), Vector4(1.2, -0.75, 6.0, 1.25), Vector4(-12.6, 7.0, 2.2, 1.1), Vector4(13.4, 0.9, 1.8, 0.9)]
-enum {TRAMONTO, FESTA, BUIO, MATTINA, VUOTO, CENA}
+enum {TRAMONTO, FESTA, BUIO, MATTINA, VUOTO, CENA, DOMANI}
 const SEDUTI := [["orso", 12.2, 6.8], ["mirta", 10.9, 7.4], ["tino", 13.4, 7.2]]
 var ora := TRAMONTO
 var notte := false
@@ -32,7 +32,7 @@ func _init() -> void:
 	_n.frequency = 0.02
 
 func costruisci() -> void:
-	ora = CENA if Gioco.vale("tecla") else VUOTO if Gioco.vale("nave_fine") else MATTINA if Gioco.vale("notte_fine") else BUIO if Gioco.vale("dormito") else FESTA if Gioco.vale("campana") else TRAMONTO
+	ora = DOMANI if Gioco.vale("cap1") else CENA if Gioco.vale("tecla") else VUOTO if Gioco.vale("nave_fine") else MATTINA if Gioco.vale("notte_fine") else BUIO if Gioco.vale("dormito") else FESTA if Gioco.vale("campana") else TRAMONTO
 	notte = ora in [FESTA, BUIO, CENA]
 	limiti = Rect2(-15.4, -4.5, 31.4, 14.2)
 	limiti_cam = Rect2(-9.5, -0.6, 19.0, 6.6)
@@ -40,7 +40,7 @@ func costruisci() -> void:
 		pos = Vector2(-10.6, 4.6)
 	if ora == BUIO:
 		ambiente({"alto": Color("060920"), "mezzo": Color("141d44"), "basso": Color("2c3c6c"), "sole_col": Color("a8b8f0"), "sole": Vector3(-0.35, 0.34, -1), "stelle": 1.4, "ambiente": Color("6c7ec8"), "forza_ambiente": 0.5, "nebbia": Color("1a2650"), "luce": Color("8ea4f4"), "forza": 0.5, "angolo": Vector3(-44, -32, 0)})
-	elif ora == MATTINA:
+	elif ora in [MATTINA, DOMANI]:
 		ambiente({"alto": Color("7f93ac"), "mezzo": Color("c2ccd0"), "basso": Color("f4e0cc"), "sole_col": Color("fff0dc"), "sole": Vector3(0.5, 0.08, -1), "stelle": 0.05, "ambiente": Color("c4cedc"), "forza_ambiente": 0.8, "nebbia": Color("ccd2d2"), "luce": Color("ffeedc"), "forza": 1.3, "angolo": Vector3(-34, 50, 0), "densita": 0.85})
 	elif ora == VUOTO:
 		ambiente({"alto": Color("2a2f5c"), "mezzo": Color("8a5468"), "basso": Color("e09a70"), "sole_col": Color("ffcf9a"), "sole": Vector3(-0.42, 0.04, -1), "stelle": 0.35, "ambiente": Color("b4a4bc"), "forza_ambiente": 0.8, "nebbia": Color("9a7078"), "luce": Color("f0a078"), "forza": 1.5, "angolo": Vector3(-30, -62, 0)})
@@ -57,7 +57,7 @@ func costruisci() -> void:
 		a.set_shader_parameter("basso", Color("1d4a6a"))
 		a.set_shader_parameter("fondo", Color("0c1c3c"))
 		a.set_shader_parameter("schiuma", Color("a8bce8"))
-	elif ora == MATTINA:
+	elif ora in [MATTINA, DOMANI]:
 		a.set_shader_parameter("cielo", Color("dce4e4"))
 		a.set_shader_parameter("basso", Color("6aa8a6"))
 	else:
@@ -116,7 +116,9 @@ func costruisci() -> void:
 	fascio = Arredi.fascio(self, Vector3(17, 10.7, -46))
 	Arredi.polvere(self, Vector3(14, 2, 7), Vector3(0, 2, 2), Color(1, 0.86, 0.6, 0.6) if not notte else Color(0.75, 0.9, 1, 0.5), 45)
 	_gente()
-	Suoni.musica(["villaggio", "notte", "silenzio", "villaggio", "silenzio", "notte"][ora])
+	Suoni.musica(["villaggio", "notte", "silenzio", "villaggio", "silenzio", "notte", "villaggio"][ora])
+	if ora == DOMANI and not Gioco.vale("c2"):
+		Gioco.dopo = "c2_inizio"
 	if ora == VUOTO and not Gioco.vale("ritorno_visto"):
 		Gioco.dopo = "ritorno_inizio"
 	if not Gioco.vale("arrivo"):
@@ -249,17 +251,26 @@ func _gente_cena() -> void:
 	persona("zita", Vector2(-9.6, 1.0), recita.bind("cena_zita"), "giu")
 	persona("tino", Vector2(-4.4, 5.0), recita.bind("cena_tino"), "su")
 	persona("lina", Vector2(-7.9, 5.0), recita.bind("cena_lina"), "dx")
-	_baccala(Vector2(-6.6, 6.9), func() -> void: await recita("cena_baccala" if _mancano() else "cena_baccala_2"))
+	_baccala(Vector2(-6.6, 6.9), func() -> void: await recita("cena_baccala" if mancano(3) else "cena_baccala_2"))
 	punto(Vector2(14.8, 3.2), 2.2, "Strada", recita.bind("riva"), "cena", 1.6)
 
-func _mancano() -> bool:
-	return ["conta_sale", "strada", "lampada"].any(func(x: String) -> bool: return x not in Gioco.lettere)
+## Il giorno dopo: capitolo 2.
+func _gente_domani() -> void:
+	persona("orso", Vector2(3.0, -2.1), recita.bind("c2_orso"), "giu")
+	persona("mirta", Vector2(7.4, 4.5), recita.bind("c2_mirta"), "sx")
+	persona("tino", Vector2(-3.4, 4.6), recita.bind("c2_tino"), "dx")
+	persona("zita", Vector2(-9.6, 1.0), recita.bind("c2_zita"), "giu")
+	persona("rocco", Vector2(10.6, 1.2), recita.bind("c2_rocco"), "dx")
+	persona("sandro", Vector2(2.6, 1.4), recita.bind("c2_sandro"), "giu")
+	persona("ulisse", Vector2(4.2, 6.4), recita.bind("c2_ulisse"), "dx")
+	persona("lina", Vector2(12.8, 4.9), recita.bind("c2_lina"), "sx")
+	var p := Vector2(-6.6, 6.7)
+	c.cilindro(0.2, 0.24, 1.0, "legno", Arredi.TRAVE, Arredi.T(Vector3(p.x, 0.5, p.y)), 9)
+	c.blocca_tondo(p, 0.3)
 
-## Le lettere non trovate per strada le ha raccolte il pellicano: nessuna si perde.
-func pagine_perse() -> void:
-	for x: String in ["conta_sale", "strada", "lampada"]:
-		if x not in Gioco.lettere:
-			await _regia("lettera", x)
+## Alla fine del capitolo 1 si possono avere solo le prime tre.
+func pagine_perse(_fino := 3) -> void:
+	await super(3)
 
 ## Cambia ora del giorno ricaricando il villaggio, e continua con un'altra scena.
 func _nuova_ora(scena: String, p: Vector2) -> void:
@@ -289,6 +300,8 @@ func _gente() -> void:
 		return _gente_vuoto()
 	if ora == CENA:
 		return _gente_cena()
+	if ora == DOMANI:
+		return _gente_domani()
 	if notte:
 		persona("orso", Vector2(-1.7, 3.4), recita.bind("festa_orso"), "dx")
 		persona("mirta", Vector2(2.6, 4.5), recita.bind("festa_mirta"), "sx")

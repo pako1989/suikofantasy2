@@ -229,7 +229,7 @@ func _segui(dt: float) -> void:
 		var f := compagni[i]
 		var m := scia[mini((i + 1) * 9, scia.size() - 1)]
 		# da fermi si aprono ai lati di Nora, invece di stare in fila uno sull'altro
-		var lato := m + Vector2([-0.75, 0.75, -1.45, 1.45][i % 4], -0.3 - 0.12 * i)
+		var lato := m + Vector2([-0.75, 0.75, -1.45, 1.45, -2.1, 2.1][i % 6], -0.3 - 0.12 * i)
 		if nora.anim != "cammina" and libero(lato):
 			m = lato
 		var p := Vector2(f.position.x, f.position.z)
@@ -415,7 +415,25 @@ func _regia(cosa: String, resto: String) -> void:
 		_: push_error("regia sconosciuta: " + cosa)
 
 func figura(id: String) -> Figura:
-	return nora if id == eroe else (gente[id].fig if gente.has(id) else null)
+	if id == eroe:
+		return nora
+	if gente.has(id):
+		return gente[id].fig
+	for f in compagni:
+		if f.id == id:
+			return f
+	return null
+
+## Le lettere non trovate per strada le raccoglie il pellicano: nessuna si perde.
+const DA_TROVARE := ["conta_sale", "strada", "lampada", "tegola", "restituita", "compito"]
+
+func mancano(fino := DA_TROVARE.size()) -> bool:
+	return DA_TROVARE.slice(0, fino).any(func(x: String) -> bool: return x not in Gioco.lettere)
+
+func pagine_perse(fino := DA_TROVARE.size()) -> void:
+	for x: String in DA_TROVARE.slice(0, fino):
+		if x not in Gioco.lettere:
+			await _regia("lettera", x)
 
 ## Un personaggio va in un punto da solo, durante una scena.
 func cammina(id: String, a: Vector2, v := 2.6) -> void:

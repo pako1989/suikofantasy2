@@ -5,7 +5,8 @@ func quota(_x: float, _z: float) -> float:
 	return 0.0
 
 func costruisci() -> void:
-	eroe = "ufficiale"
+	var dopo := Gioco.vale("br_dorme")   # la seconda notte, nel capitolo 2
+	eroe = "cala" if dopo else "ufficiale"
 	limiti = Rect2(-9.6, -2.2, 19.4, 5.2)
 	limiti_cam = Rect2(-5.0, 0.0, 10.0, 2.0)
 	cam_dist = 14.0
@@ -63,6 +64,9 @@ func costruisci() -> void:
 	c.zona = 5
 	for i in 7:
 		Arredi.nave_muta(c, Vector3(-46 + i * 15.0, -2.6, -34.0 - (i * 5 % 4) * 9.0), 10.0, 0.3 - i * 0.08)
+	if dopo:
+		_seconda_notte()
+		return
 	persona("bambino", Vector2(-4.2, 1.6), recita.bind("nave_bambino"), "giu", "Guarda", "!nave_1", "baccala")
 	gente.bambino.fig.visible = false
 	persona("stufa", Vector2(0.4, -1.2), recita.bind("nave_stufa"), "giu", "Guarda", "!nave_2", "baccala")
@@ -75,3 +79,18 @@ func costruisci() -> void:
 	Suoni.musica("silenzio")
 	if not Gioco.vale("nave_inizio"):
 		Gioco.dopo = "nave_inizio"
+
+func _seconda_notte() -> void:
+	persona("dottoressa", Vector2(1.8, -0.5), recita.bind("nave2_dottoressa"), "sx")
+	c.zona = 6
+	Arredi.barile(c, -3.0, -1.4, 0.0)
+	c.scatola(Vector3(0.62, 0.06, 0.46), "tela", Color("f0e6cc"), Arredi.T(Vector3(-3.0, 0.88, -1.4), Vector3(0.1, 0.2, 0)))
+	punto(Vector2(-3.0, -1.4), 1.8, "Leggi", recita.bind("nave2_lista"), "", 1.6)
+	persona("berto", Vector2(-8.6, -1.2), recita.bind("nave2_berto"), "su")
+	persona("soldato", Vector2(8.0, -0.6), recita.bind("nave2_vedetta"), "su")
+	for q: Array in [[Vector2(-6.2, 2.4), "dx"], [Vector2(4.8, 2.2), "sx"]]:
+		metti("soldato", q[0], q[1])
+		c.blocca_tondo(q[0], 0.4)
+	Suoni.musica("silenzio")
+	if not Gioco.vale("nave2_inizio"):
+		Gioco.dopo = "nave2_inizio"

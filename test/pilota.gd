@@ -30,6 +30,10 @@ static func scegli(s: Scontro, u: Dictionary) -> Dictionary:
 					var amico := k.chi_in(b)
 					_prova(top, {"p": base + (pericolo.get(b, 0.0) - pericolo.get(c, 0.0)) * 0.5 - 2.0 + (4.0 if amico.pv < amico.pvmax * 0.4 else 0.0), "c": c, "ab": id, "b": b})
 					continue
+				if id == "ritmo":   # vale quanto manca al turno dell'amico
+					var am := k.chi_in(b)
+					_prova(top, {"p": base + clampf((am.t - u.t) * am.vel / 1000.0, 0.0, 1.0) * am.att * 0.9 - 4.0, "c": c, "ab": id, "b": b})
+					continue
 				if id == "clausola" or id == "rinvio":
 					var n := 0
 					var chi3 := k.chi_in(b)

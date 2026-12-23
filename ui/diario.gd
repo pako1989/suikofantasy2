@@ -116,7 +116,7 @@ func _rileggi() -> void:
 	var ultime: Array = Dialogo.storia.slice(-40)
 	ultime.reverse()
 	for q: Array in ultime:
-		_testo(("%s: " % Dialogo.NOMI[q[0]] if q[0] != "" else "") + q[1], Tema.CARTA if q[0] != "" else Color("b9bbd6"), 25)
+		_testo(("%s: " % Dialogo.nome(q[0]) if q[0] != "" else "") + q[1], Tema.CARTA if q[0] != "" else Color("b9bbd6"), 25)
 
 func _testo(t: String, col := Tema.CARTA, corpo := 27) -> void:
 	var l := Tema.etichetta(t, corpo, col)
