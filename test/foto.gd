@@ -28,6 +28,11 @@ func _vai(a: Dictionary, p: Vector2) -> void:
 		albero.current_scene.recita(a.parla)
 		for i in 60:
 			await albero.process_frame
+	if a.has("finestra"):   # opzioni, conferma
+		var f: Control = MenuGioco.new(false) if a.finestra == "opzioni" else Conferma.new("Ricominciare da capo?", "Il salvataggio attuale verrà sostituito.", "Ricomincia", func() -> void: pass)
+		albero.current_scene.ui.add_child(f)
+		for i in 6:
+			await albero.process_frame
 	Gioco._velo.visible = false
 	await albero.process_frame
 	await albero.process_frame

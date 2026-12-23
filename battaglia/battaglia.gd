@@ -196,10 +196,10 @@ func _riposo(u: Dictionary) -> String:
 	return "guardia" if u.lato == "eroi" else "fermo"
 
 func _process(dt: float) -> void:
-	scossa = maxf(0.0, scossa - dt * 2.6)
+	scossa = maxf(0.0, scossa - dt / Engine.time_scale * 2.6)   # in tempo reale, anche durante il fermo sul colpo
 	_guarda_ora = _guarda_ora.lerp(cam_guarda, 1.0 - exp(-dt * 5.0))
 	var t := Time.get_ticks_msec() * 0.06
-	cam.position = cam_pos + _guarda_ora + Vector3(sin(t * 1.3), cos(t * 1.7), 0) * scossa * scossa * 0.35
+	cam.position = cam_pos + _guarda_ora + Vector3(sin(t * 1.3), cos(t * 1.7), 0) * scossa * scossa * 0.35 * [0.0, 0.4, 1.0][int(Gioco.opzioni.scossa)]
 
 func inquadra(p: Vector3) -> void:
 	cam_guarda = Vector3(0, 0.6, 0.85).lerp(p, 0.15)
@@ -1025,8 +1025,11 @@ func _fulmine(a: Vector3, b: Vector3) -> void:
 	l.position = b + Vector3(0, 1, 0.5)
 	n.add_child(l)
 	var w := create_tween()
-	for i in 4:
-		w.tween_callback(func() -> void: n.visible = not n.visible).set_delay(0.06)
+	# due soli bagliori, sotto il limite di tre al secondo; con i lampi ridotti resta acceso e basta
+	if Gioco.opzioni.lampi:
+		for t: float in [0.12, 0.08]:
+			w.tween_callback(func() -> void: n.visible = not n.visible).set_delay(t)
+	w.tween_interval(0.14)
 	w.tween_callback(n.queue_free)
 
 func _danno(e: Dictionary) -> void:
@@ -1042,9 +1045,7 @@ func _danno(e: Dictionary) -> void:
 	scossa = maxf(scossa, 0.55 if e.forte or u.lato == "eroi" else 0.35)
 	_scintille(self, f.position + Vector3(0, 0.9, 0.3), Icone.COL.get(e.tipo, Color("ffd8a0")), 12)
 	# piccolo fermo sul colpo
-	Engine.time_scale = 0.08
-	await get_tree().create_timer(0.055, true, false, true).timeout
-	Engine.time_scale = 1.0
+	Gioco.fermo_colpo()
 	await aspetta(0.3)
 
 func _marea(e: Dictionary) -> void:
@@ -1058,8 +1059,8 @@ func _marea(e: Dictionary) -> void:
 	_mostra_terreni()
 
 func _notification(cosa: int) -> void:
-	if cosa == NOTIFICATION_WM_GO_BACK_REQUEST and in_attesa:
+	if cosa == NOTIFICATION_WM_GO_BACK_REQUEST and in_attesa and not get_tree().paused:
 		_menu()
 
 func _exit_tree() -> void:
-	Engine.time_scale = 1.0
+	Gioco.libera_tempo()

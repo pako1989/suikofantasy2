@@ -4,6 +4,7 @@ extends Control
 
 var b: Node   # battaglia
 var _f: Font = load("res://ui/AlegreyaSans-Bold.ttf")
+var _targa := Tema.riquadro(Color("8f2f38", 0.92), Color("ff9a80"), 10, 4, 2)
 
 func _init(battaglia: Node) -> void:
 	b = battaglia
@@ -57,13 +58,13 @@ func _draw() -> void:
 				var k := PackedVector2Array([c + Vector2(0, -8), c + Vector2(7, 0), c + Vector2(0, 8), c + Vector2(-7, 0)])
 				draw_colored_polygon(k, Color("3a3560") if not pieno else (Color.WHITE if via else Color("8fd0ff")))
 			if v.rotta:
-				_scritta(p + Vector2(0, 46), "Guardia rotta", 22, Color("ffe25a"))
+				_scritta(p + Vector2(0, 46), "Guardia rotta", 24, Color("ffe25a"))
 			for i in u.deboli.size():
 				Icone.disegna(self, u.deboli[i], p + Vector2(w * 0.5 + 18 + i * 30, 6), 14)
 		else:
 			var x := -w * 0.5 + 4
 			if v.riparo:
-				_scritta(p + Vector2(0, -8), "riparo", 20, Color("ffe6a0"))
+				_scritta(p + Vector2(0, -8), "riparo", 24, Color("ffe6a0"))
 
 func _intento(u: Dictionary, p: Vector2) -> void:
 	var n: Dictionary = b.intenti.get(u.i, {})
@@ -75,7 +76,7 @@ func _intento(u: Dictionary, p: Vector2) -> void:
 		t = "→ %s  %d" % [h.nome, b.s.danno(u, h, n.pot, "punta")]
 	else:
 		t = n.nome
-	var corpo := 22 if not u.capo else 26
+	var corpo := 24 if not u.capo else 26
 	var w := _f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, corpo).x + 20
-	draw_style_box(Tema.riquadro(Color("8f2f38", 0.92), Color("ff9a80"), 10, 4, 2), Rect2(p - Vector2(w * 0.5, corpo + 4), Vector2(w, corpo + 9)))
+	draw_style_box(_targa, Rect2(p - Vector2(w * 0.5, corpo + 4), Vector2(w, corpo + 9)))
 	draw_string(_f, p - Vector2(w * 0.5 - 10, 3), t, HORIZONTAL_ALIGNMENT_LEFT, -1, corpo, Tema.CARTA)

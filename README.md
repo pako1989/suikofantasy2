@@ -27,6 +27,7 @@ Tutta la grafica, la musica e gli effetti nascono dal codice in `strumenti/`. I 
 ```
 godot --headless --path . --import
 godot --headless --path . --script res://test/prove.gd                 # regole
+godot --headless --path . res://test/controlli.tscn       # salvataggi, audio, shader, dialoghi, finestre
 godot --headless --path . --fixed-fps 30 res://test/giro.tscn          # partita intera, con tocchi sullo schermo
 ```
 

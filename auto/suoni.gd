@@ -1,29 +1,58 @@
 extends Node
 ## Musica con dissolvenza e un piccolo gruppo di canali per gli effetti.
+## Canali: Musica -> Sordina -> Master, Effetti -> Master. La sordina abbassa la musica nei dialoghi
+## senza toccare il volume scelto dal giocatore. In fondo un limitatore evita che i suoni sommati gracchino.
+
+# correzione in dB per portare ogni brano a -18 LUFS (misurati con ffmpeg ebur128)
+const PAREGGIO := {"battaglia": -3.6, "fondale": -6.0, "notte": -7.0, "villaggio": -5.4}
 
 var _musica: AudioStreamPlayer
 var _altra: AudioStreamPlayer
 var _canali: Array[AudioStreamPlayer] = []
 var _ora := ""
-var _vol := 0.7
-var _fx := 0.8
+var _sordina: Tween
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_canale(&"Sordina", &"Master")
+	_canale(&"Musica", &"Sordina")
+	_canale(&"Effetti", &"Master")
+	var lim := AudioEffectHardLimiter.new()
+	lim.ceiling_db = -1.0
+	AudioServer.add_bus_effect(0, lim)
 	_musica = AudioStreamPlayer.new()
 	_altra = AudioStreamPlayer.new()
+	_musica.bus = &"Musica"
+	_altra.bus = &"Musica"
 	add_child(_musica)
 	add_child(_altra)
 	for i in 8:
 		var c := AudioStreamPlayer.new()
+		c.bus = &"Effetti"
 		add_child(c)
 		_canali.append(c)
 
+func _canale(nome: StringName, verso: StringName) -> void:
+	var i := AudioServer.bus_count
+	AudioServer.add_bus(i)
+	AudioServer.set_bus_name(i, nome)
+	AudioServer.set_bus_send(i, verso)
+
 func volumi(m: float, e: float) -> void:
-	_vol = m
-	_fx = e
-	if _musica:
-		_musica.volume_linear = m
+	for x: Array in [[&"Musica", m], [&"Effetti", e]]:
+		var i := AudioServer.get_bus_index(x[0])
+		AudioServer.set_bus_mute(i, x[1] <= 0.0)
+		# al quadrato: il cursore si sente su tutta la corsa, non solo in fondo
+		if x[1] > 0.0:
+			AudioServer.set_bus_volume_linear(i, x[1] * x[1])
+
+## Abbassa la musica mentre si legge un dialogo.
+func sordina(si: bool) -> void:
+	if _sordina:
+		_sordina.kill()
+	var i := AudioServer.get_bus_index(&"Sordina")
+	_sordina = create_tween()
+	_sordina.tween_method(func(db: float) -> void: AudioServer.set_bus_volume_db(i, db), AudioServer.get_bus_volume_db(i), -5.0 if si else 0.0, 0.4)
 
 func musica(nome: String) -> void:
 	if nome == _ora:
@@ -44,7 +73,7 @@ func musica(nome: String) -> void:
 	_musica.stream = s
 	_musica.volume_linear = 0.0
 	_musica.play()
-	w.tween_property(_musica, "volume_linear", _vol, 1.2)
+	w.tween_property(_musica, "volume_linear", db_to_linear(PAREGGIO.get(nome, 0.0)), 1.2)
 
 func fx(nome: String, tono := 1.0, vol := 1.0) -> void:
 	var p := "res://suoni/%s.wav" % nome
@@ -54,6 +83,6 @@ func fx(nome: String, tono := 1.0, vol := 1.0) -> void:
 		if not c.playing:
 			c.stream = load(p)
 			c.pitch_scale = tono * randf_range(0.96, 1.04)
-			c.volume_linear = _fx * vol
+			c.volume_linear = vol
 			c.play()
 			return

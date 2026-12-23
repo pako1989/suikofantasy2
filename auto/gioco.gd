@@ -11,7 +11,9 @@ var brodi := 1
 var luogo := ""
 var punto := Vector2.INF
 var secondi := 0.0
-var opzioni := {"musica": 0.7, "effetti": 0.8, "qualita": 2, "facile": false, "fps": false, "testo": 1}
+var opzioni := {"musica": 0.85, "effetti": 0.85, "qualita": 2, "facile": false, "fps": false, "testo": 1, "fluidita": 0, "scossa": 2, "lampi": true}
+var avviso_salva := ""   # perché l'ultimo caricamento non è riuscito, da mostrare nel titolo
+var _fermo_fino := 0
 var _velo: ColorRect
 var _fps: Label
 var in_cambio := false
@@ -38,6 +40,8 @@ func _ready() -> void:
 
 func _process(dt: float) -> void:
 	secondi += dt
+	if _fermo_fino > 0 and Time.get_ticks_msec() >= _fermo_fino:
+		libera_tempo()
 	if opzioni.fps:
 		_fps.text = "%d fps" % Engine.get_frames_per_second()
 
@@ -83,20 +87,41 @@ func vale(cond: String) -> bool:
 func _leggi(p: String) -> Variant:
 	if not FileAccess.file_exists(p):
 		return null
-	return JSON.parse_string(FileAccess.get_file_as_string(p))
+	var j := JSON.new()
+	return j.data if j.parse(FileAccess.get_file_as_string(p)) == OK else null
 
 func _scrivi(p: String, d: Dictionary) -> bool:
 	# prima un file provvisorio, poi lo scambio: un arresto a metà non rovina il salvataggio
 	var f := FileAccess.open(p + ".tmp", FileAccess.WRITE)
 	if f == null:
 		return false
-	f.store_string(JSON.stringify(d))
+	if not f.store_string(JSON.stringify(d)):
+		return false
 	f.close()
+	# il salvataggio precedente resta come copia, ma solo se è ancora buono
+	if _leggi(p) is Dictionary:
+		DirAccess.rename_absolute(p, p + ".bak")
 	return DirAccess.rename_absolute(p + ".tmp", p) == OK
 
-func salvataggio() -> Dictionary:
-	var d: Variant = _leggi(SALVA)
-	return d if d is Dictionary and d.has("luogo") else {}
+## L'ultimo salvataggio buono: se il file è rovinato si usa la copia precedente. Vuoto = niente da caricare.
+func salvataggio(p := SALVA) -> Dictionary:
+	avviso_salva = ""
+	for q: String in [p, p + ".bak"]:
+		var d: Variant = _leggi(q)
+		if d is Dictionary and int(d.get("versione", 0)) > VERSIONE:
+			avviso_salva = "Il salvataggio viene da una versione più nuova del gioco: aggiorna l'app per continuare."
+			return {}
+		if _valido(d):
+			if q != p:
+				avviso_salva = "L'ultimo salvataggio era rovinato: ho recuperato quello precedente."
+			return d
+		if FileAccess.file_exists(q):
+			avviso_salva = "Non riesco a leggere il salvataggio."
+	return {}
+
+func _valido(d: Variant) -> bool:
+	return d is Dictionary and int(d.get("versione", 0)) >= 1 and d.get("luogo") in ["santa_chiglia", "fondale"] \
+		and d.get("segni") is Dictionary and d.get("debiti") is Array and d.get("punto") is Array and d.get("brodi") is float and d.get("secondi") is float
 
 func salva() -> bool:
 	return _scrivi(SALVA, {"versione": VERSIONE, "luogo": luogo, "punto": [punto.x, punto.y] if punto.is_finite() else [], "segni": segni, "debiti": debiti, "brodi": brodi, "secondi": int(secondi)})
@@ -159,8 +184,18 @@ func velo(a: float, t: float) -> void:
 
 # --- grafica -------------------------------------------------------------------
 
+## Fermo breve sul colpo. Un solo proprietario del tempo: due colpi vicini non si disturbano.
+func fermo_colpo(ms := 55) -> void:
+	_fermo_fino = maxi(_fermo_fino, Time.get_ticks_msec() + ms)
+	Engine.time_scale = 0.08
+
+func libera_tempo() -> void:
+	_fermo_fino = 0
+	Engine.time_scale = 1.0
+
 func applica_opzioni() -> void:
 	_fps.visible = opzioni.fps
+	Engine.max_fps = 60 if int(opzioni.fluidita) == 0 else 0
 	var v := get_viewport()
 	var q := int(opzioni.qualita)
 	v.scaling_3d_scale = [0.6, 0.8, 1.0][q]

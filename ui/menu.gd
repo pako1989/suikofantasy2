@@ -4,6 +4,9 @@ extends Control
 
 var in_gioco := true
 var _corpo: VBoxContainer
+var _nato := 0
+var _sotto: Array[Control] = []
+var _fuoco: Control
 signal chiuso
 
 func _init(gioco := true) -> void:
@@ -12,6 +15,13 @@ func _init(gioco := true) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _ready() -> void:
+	_nato = Engine.get_process_frames()
+	# i pulsanti sotto non devono ricevere tasti finché il menu è aperto
+	_fuoco = get_viewport().gui_get_focus_owner()
+	for n in get_parent().get_children():
+		if n is Control and n != self and n.focus_behavior_recursive == Control.FOCUS_BEHAVIOR_INHERITED:
+			n.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+			_sotto.append(n)
 	var v := ColorRect.new()
 	v.color = Color(0.05, 0.04, 0.1, 0.72)
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -20,8 +30,11 @@ func _ready() -> void:
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(c)
 	var p := PanelContainer.new()
-	p.custom_minimum_size = Vector2(1020, 640)
 	c.add_child(p)
+	contenuto(p)
+
+func contenuto(p: PanelContainer) -> void:
+	p.custom_minimum_size = Vector2(1020, 640)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 26)
 	p.add_child(h)
@@ -50,7 +63,18 @@ func _input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		chiudi()
 
+func _notification(cosa: int) -> void:
+	# il gesto "indietro" di Android chiude il menu (ma non nello stesso istante in cui lo ha aperto)
+	if cosa == NOTIFICATION_WM_GO_BACK_REQUEST and is_inside_tree() and Engine.get_process_frames() > _nato:
+		chiudi()
+
 func chiudi() -> void:
+	if is_queued_for_deletion():
+		return
+	for n in _sotto:
+		n.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
+	if is_instance_valid(_fuoco) and _fuoco.is_visible_in_tree():
+		_fuoco.grab_focus()
 	Gioco.salva_opzioni()
 	get_tree().paused = false
 	chiuso.emit()
@@ -85,10 +109,20 @@ func opzioni() -> void:
 	_paragrafo("Opzioni", Tema.OTTONE, 34)
 	_cursore("Musica", "musica")
 	_cursore("Effetti", "effetti")
-	_giro("Grafica", "qualita", ["Leggera", "Media", "Alta"])
-	_giro("Testo", "testo", ["Lento", "Normale", "Subito"])
-	_giro("Battaglie", "facile", ["Normali", "Più facili"])
-	_giro("Mostra gli fps", "fps", ["No", "Sì"])
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 12)
+	g.add_theme_constant_override("v_separation", 12)
+	_corpo.add_child(g)
+	_giro(g, "Grafica", "qualita", ["leggera", "media", "alta"])
+	_giro(g, "Fluidità", "fluidita", ["60 fps", "massima"])
+	_giro(g, "Battaglie", "facile", ["normali", "più facili"])
+	_giro(g, "Testo", "testo", ["lento", "normale", "subito"])
+	_giro(g, "Scosse", "scossa", ["spente", "leggere", "piene"])
+	_giro(g, "Lampi", "lampi", ["ridotti", "pieni"])
+	_giro(g, "Mostra gli fps", "fps", ["no", "sì"])
+	if int(Gioco.opzioni.fluidita) == 1:
+		_paragrafo("Con la fluidità massima il telefono scalda e consuma di più.", Color("b9bbd6"), 24)
 
 func _voce(nome: String) -> HBoxContainer:
 	var h := HBoxContainer.new()
@@ -123,14 +157,14 @@ func _cursore(nome: String, k: String) -> void:
 		Gioco.applica_opzioni())
 	_voce(nome).add_child(s)
 
-func _giro(nome: String, k: String, voci: Array) -> void:
+func _giro(dove: Control, nome: String, k: String, voci: Array) -> void:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(380, 64)
-	b.text = voci[int(Gioco.opzioni[k])]
+	b.custom_minimum_size = Vector2(330, 70)
+	b.text = "%s: %s" % [nome, voci[int(Gioco.opzioni[k])]]
 	b.pressed.connect(func() -> void:
 		Suoni.fx("tocco")
 		var i := (int(Gioco.opzioni[k]) + 1) % voci.size()
 		Gioco.opzioni[k] = (i == 1) if Gioco.opzioni[k] is bool else i
-		b.text = voci[i]
+		b.text = "%s: %s" % [nome, voci[i]]
 		Gioco.applica_opzioni())
-	_voce(nome).add_child(b)
+	dove.add_child(b)
