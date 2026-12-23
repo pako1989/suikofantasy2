@@ -1,6 +1,6 @@
 extends Node3D
-## La storia fin qui: il legame con il primo Suikofantasy, in cinque quadri da toccare o da saltare.
-## Parte con una nuova partita e si può rivedere dal titolo. Alla fine va in Gioco.dopo_intro.
+## I racconti a quadri (Gioco.RACCONTI), da toccare o da saltare: "inizio" è il legame con il primo Suikofantasy,
+## gli altri stanno fra un capitolo e l'altro. Si rivedono dal titolo e dal Diario. Alla fine si va in Gioco.dopo_intro.
 
 const TESTI := {
 	"marca": ["Molto più a nord, stretta fra due grandi potenze, c'è una terra chiamata Marca. Diciotto anni fa, di notte, la illuminavano gli ecoliti: cristalli che fanno luce e muovono le macchine."],
@@ -11,12 +11,28 @@ const TESTI := {
 		"Fin quaggiù, di Aren e della torre è arrivata solo una storia da raccontare ai bambini. Qui comanda il mare."],
 	"chiglia": ["Due volte al mese l'acqua si ritira per un giorno intero e il fondale diventa terra. C'è chi scende a cercare quello che il mare ha preso, per ridarlo a chi l'ha perso.",
 		"Nora lo fa di mestiere. Con lei c'è una cartografa venuta dalla Marca, che riempie i margini delle mappe di quadratini gialli. Non sa più perché."],
+	"pentole": ["Quella sera, a Santa Chiglia, si rimisero a posto trentuno cucine.",
+		"Nella confusione tre famiglie si scambiarono la pentola. Quando se ne accorsero, decisero di tenersi quella sbagliata: il sugo veniva più buono."],
+	"fari": ["Più a levante, a Lanterna Prima, non dormì nessuno. Con tutta quella luce non era una novità.",
+		"Ma in cima al faro l'olio fu cambiato tre volte. Di solito, per una notte, ne basta una."],
+	"asciutto": ["Il mare doveva tornare prima dell'alba. Mirta lo aspettò sul molo con il remo sulle ginocchia, perché ai ritardatari bisogna dire qualcosa.",
+		"Non tornò. La strada sul fondo rimase asciutta, e andava avanti."],
+}
+## Quadri girati in un luogo del gioco: quale, con quali segni, chi si vede. Gli altri li costruisce una funzione con il loro nome.
+const NEI_LUOGHI := {
+	"chiglia": {"luogo": "santa_chiglia", "segni": ["arrivo", "cappellino"], "figure": [["nora", 0.0, 7.4, "dx"], ["lina", 1.5, 7.6, "sx"]], "senza": ["lina"]},
+	"pentole": {"luogo": "santa_chiglia", "segni": ["arrivo", "cappellino", "reso", "tecla", "cena"], "figure": [["mirta", 6.0, 0.7, "sx"]], "senza": ["mirta"], "carri": true},
+	"fari": {"luogo": "lanterna", "segni": ["lanterna_vista"], "figure": [], "senza": []},
+	"asciutto": {"luogo": "strada", "segni": [], "figure": [], "senza": ["ufficiale"]},
 }
 ## Per ogni quadro: da dove a dove va la camera e che cosa guarda.
 const CAMERA := {
 	"marca": [Vector3(-3.0, 9.4, 19.0), Vector3(1.2, 7.4, 15.5), Vector3(0, 0.6, -9)],
 	"torre": [Vector3(1.4, 1.5, 11.6), Vector3(-0.4, 1.4, 9.4), Vector3(0, 4.4, -30)],
 	"muro": [Vector3(2.0, 1.9, 8.2), Vector3(0.6, 1.7, 6.6), Vector3(0.1, 0.72, 0)],
+	"pentole": [Vector3(7.5, 4.6, 17.0), Vector3(2.0, 4.0, 14.6), Vector3(0.6, 1.4, 0)],
+	"fari": [Vector3(-6.0, 3.0, 17.0), Vector3(-1.0, 4.0, 14.0), Vector3(0, 21.0, -34)],
+	"asciutto": [Vector3(-9.0, 2.2, 8.0), Vector3(-5.0, 1.6, 6.4), Vector3(6.0, 1.4, -8)],
 	"chiglia": [Vector3(-3.0, 6.6, 20.5), Vector3(4.0, 5.2, 18.0), Vector3(3.0, 0.2, 0)],
 }
 const T := 16.0
@@ -58,7 +74,6 @@ func _ready() -> void:
 	salta.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	salta.focus_mode = Control.FOCUS_NONE
 	m.add_child(salta)
-	Suoni.musica("leggenda")
 	_racconta()
 
 func _fascia() -> void:
@@ -92,7 +107,8 @@ func _fascia() -> void:
 # --- racconto ------------------------------------------------------------------
 
 func _racconta() -> void:
-	for q: String in TESTI:
+	Suoni.musica(Gioco.RACCONTI[Gioco.racconto].musica)
+	for q: String in Gioco.RACCONTI[Gioco.racconto].quadri:
 		await mostra(q)
 		for t: String in TESTI[q]:
 			await _riga(t)
@@ -113,20 +129,42 @@ func mostra(q: String) -> void:
 	if _carta.visible:
 		_carta.viaggia()
 	else:
-		quadro = load("res://ui/sfondo_titolo.gd").new() if q == "chiglia" else Node3D.new()
-		add_child(quadro)
-		if q != "chiglia":
+		if NEI_LUOGHI.has(q):
+			_nel_luogo(NEI_LUOGHI[q])
+		else:
+			quadro = Node3D.new()
+			add_child(quadro)
 			c = Costruttore.new()
 			call("_" + q)
 			c.posa(quadro)
-		else:
-			var lina: Figura = quadro.figura("lina")
-			lina.position = Vector3(1.5, quadro.suolo(Vector2(1.5, 7.6)), 7.6)
-			lina.guarda(Vector2(-1, 0))
-			quadro.nora.guarda(Vector2(1, 0))
 		_carrello(CAMERA[q])
 		await get_tree().process_frame
 	await _buio(0.0, 0.9)
+
+## Un luogo del gioco come fondale: stessi muri e abitanti, niente comandi. La partita in corso non si tocca.
+func _nel_luogo(q: Dictionary) -> void:
+	var prima := [Gioco.segni, Gioco.dopo]
+	Gioco.segni = {}
+	for x: String in q.segni:
+		Gioco.segna(x)
+	var l: Luogo = load(Gioco.SCENE[q.luogo]).instantiate()
+	l.sfondo = true
+	quadro = l
+	add_child(l)
+	for id: String in q.senza:
+		l.gente[id].fig.visible = false
+	for f: Array in q.figure:
+		l.metti(f[0], Vector2(f[1], f[2]), f[3])
+	Gioco.segni = prima[0]
+	Gioco.dopo = prima[1]
+	Suoni.musica(Gioco.RACCONTI[Gioco.racconto].musica)
+	if q.has("carri"):
+		c = Costruttore.new()
+		Arredi.carro(c, 8.6, 1.6, 0.15, 0.3)
+		for p: Array in [[4.0, 3.6, 0.3], [4.9, 3.9, 1.4], [-2.6, 4.4, -0.6]]:
+			Arredi.sedia(c, Arredi.T(Vector3(p[0], 0.15, p[1]), Vector3(0, p[2], 0)))
+		Arredi.cassa(c, 5.9, 4.0, 0.15, 0.7, 0.4)
+		c.posa(l)
 
 func _carrello(k: Array) -> void:
 	if _corsa:
@@ -165,7 +203,7 @@ func salta_tutto() -> void:
 	if _finita or Gioco.in_cambio:
 		return
 	_finita = true
-	Gioco.vai(Gioco.dopo_intro)
+	Gioco.vai(Gioco.dopo_intro, Gioco.punto_intro)
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("conferma"):

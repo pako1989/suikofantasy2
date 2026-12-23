@@ -57,6 +57,7 @@ func _vai(a: Dictionary, p: Vector2) -> void:
 			await albero.process_frame
 	if a.has("quadro"):   # quadro=torre riga=1: un quadro dell'introduzione
 		var q := albero.current_scene
+		Gioco.racconto = a.get("racconto", "inizio")
 		await q.mostra(a.quadro)
 		q._riga(q.TESTI[a.quadro][int(a.get("riga", "0"))])
 		q.avanti()
@@ -71,8 +72,20 @@ func _vai(a: Dictionary, p: Vector2) -> void:
 		albero.current_scene.ui.add_child(f)
 		if a.finestra in ["diario", "squadra", "corde"]:
 			f.call(a.finestra)
+		if a.finestra == "mappe":   # finestra=mappe carta=via: la mappa di un luogo
+			f.diario()
+			var di: Diario = f.find_children("*", "Diario", true, false)[0]
+			di._apri(a.get("sezione", "mappe"))
+			var ma: Mappe = di.find_children("*", "Mappe", true, false)[0] if di.sezione == "mappe" else null
+			if a.get("carta", "") == "terre":
+				ma.terre()
+			elif a.has("carta"):
+				ma.luogo(a.carta)
 		for i in 6:
 			await albero.process_frame
+	if a.has("mappa"):   # mappa=58,1.4,0: larghezza e centro (x, z) visti dall'alto, senza persone né pulsanti
+		_dall_alto(albero.current_scene, a.mappa.split(","))
+		await albero.process_frame
 	Gioco._velo.visible = false
 	RenderingServer.render_loop_enabled = true
 	await albero.process_frame
@@ -81,3 +94,22 @@ func _vai(a: Dictionary, p: Vector2) -> void:
 	albero.root.get_texture().get_image().save_png(a.get("file", "/tmp/foto.png"))
 	print("chiamate di disegno ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), ", triangoli ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 	albero.quit()
+
+## Il luogo visto dall'alto a 45 gradi, senza prospettiva: è la base delle mappe del Diario (strumenti/arte/mappe.py).
+func _dall_alto(l: Luogo, q: PackedStringArray) -> void:
+	l.set_process(false)
+	l.ui.visible = false
+	l._freccia.visible = false
+	for n in l.get_children():
+		if n is Figura:
+			n.visible = false
+	var e: Environment = (l.get_tree().get_first_node_in_group("ambiente") as WorldEnvironment).environment
+	e.fog_enabled = false
+	e.glow_enabled = false
+	l.cam.attributes = null
+	(l.get_tree().get_first_node_in_group("ambiente") as WorldEnvironment).camera_attributes = null
+	l.cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	l.cam.keep_aspect = Camera3D.KEEP_WIDTH
+	l.cam.size = float(q[0])
+	l.cam.rotation = Vector3(-PI / 4, 0, 0)
+	l.cam.position = Vector3(float(q[1]), 0, float(q[2])) + Vector3(0, 1, 1) * 60.0

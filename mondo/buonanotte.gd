@@ -124,5 +124,7 @@ func prua() -> void:
 func fine_capitolo() -> void:
 	dialogo.chiudi()
 	Gioco.dopo = ""
+	Gioco.punto = Vector2.INF
+	Gioco.salva()   # senza, "Continua" ripartiva da prima dell'ultima notte
 	Gioco.vai("fine")
 	await mai

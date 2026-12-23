@@ -238,6 +238,28 @@ func tutto() -> void:
 	await parla(Vector2(-6.6, 6.7), [], "baccala")
 	await parla(Vector2(3.0, -2.1), ["L'hai fatto tu. Ti ho scoperto."], "orso")
 	e(Gioco.vale("reso") and Gioco.brodi == 3, "cappellino reso, tre brodi")
+	# menu: la carta, la mappa del villaggio, un racconto rivisto, e si torna dov'eravamo
+	var dove := l.pos
+	await bottone(trova(l.ui, "Menu"))
+	await fermi(4)
+	await bottone(trova(l.ui, "Diario"))
+	await fermi(4)
+	await bottone(trova(l.ui, "Mappe"))
+	await fermi(4)
+	await scatta("carta")
+	await tocca((l.ui.find_children("*", "CartaMare", true, false)[0].get_child(0) as Button).get_global_rect().get_center())
+	await fermi(4)
+	e(trova(l.ui, "Carta") != null, "si apre la mappa del villaggio")
+	await scatta("mappa")
+	await bottone(trova(l.ui, "Rileggi"))
+	await fermi(4)
+	await bottone(trova(l.ui, "La storia fin qui"))
+	await scena("Introduzione")
+	await bottone(trova(albero.current_scene.ui, "Salta"))
+	await scena("SantaChiglia")
+	l = albero.current_scene
+	e(l.pos.distance_to(dove) < 0.1 and Gioco.vale("reso"), "dopo il racconto si riprende da dove si era")
+	await fermi(20)
 	# menu: quaderno, salva, riprendi
 	await bottone(trova(l.ui, "Menu"))
 	await fermi(4)
@@ -398,6 +420,11 @@ func capitolo1() -> void:
 
 func capitolo2() -> void:
 	await bottone(trova(albero.current_scene, "Continua: capitolo 2"))
+	await scena("Introduzione")
+	for i in 900:
+		if not albero.current_scene or albero.current_scene.name != "Introduzione":
+			break
+		await tocca(Vector2(700, 640))
 	await arriva("SantaChiglia")
 	e(Gioco.vale("c2"), "la mattina dopo")
 	for q: Array in [[-9.6, 1.0, "zita"], [3.0, -2.1, "orso"], [7.4, 4.5, "mirta"], [-3.4, 4.6, "tino"], [2.6, 1.4, "sandro"], [10.6, 1.2, "rocco"], [4.2, 6.4, "ulisse"]]:
@@ -479,6 +506,7 @@ func relitto() -> void:
 	await scena("Fine")
 	await fermi(20)
 	await scatta("fine 2")
+	e(Gioco.salvataggio().segni.has("cap2"), "la fine del capitolo 2 è nel salvataggio")
 	e(Gioco.vale("cap2") and Gioco.lettere.size() == 9, "capitolo 2 chiuso, nove lettere (%d)" % Gioco.lettere.size())
 
 ## Dal menu: lega una perla alla corda di Nora.

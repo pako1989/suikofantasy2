@@ -31,6 +31,7 @@ var _bloccato := 0.0
 var _avviso: PanelContainer
 signal mai     # dopo un cambio di scena il resto del copione non prosegue
 var salvabile := true
+var sfondo := false                   # solo da guardare, dietro a un racconto
 var eroe := "nora"                    # chi si muove (negli intermezzi non è Nora)
 var cam_su := 0.5                     # quanto la camera segue i dislivelli
 var cam_fissa: Variant = null         # inquadratura decisa dalla regia
@@ -43,6 +44,12 @@ func costruisci() -> void:
 	pass
 
 func _ready() -> void:
+	if sfondo:
+		costruisci()
+		c.posa(self)
+		set_process(false)
+		set_process_unhandled_input(false)
+		return
 	testi = Testi.tutti()
 	ui = Tema.radice(5, self)
 	comandi = Comandi.new()
@@ -474,6 +481,8 @@ func avviso(t: String) -> void:
 	w.tween_callback(a.queue_free)
 
 func cartello(t: String, sotto: String) -> void:
+	if sfondo:
+		return
 	var v := VBoxContainer.new()
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_theme_constant_override("separation", -4)
