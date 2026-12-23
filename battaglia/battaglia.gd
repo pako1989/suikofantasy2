@@ -23,6 +23,8 @@ var intenti: Dictionary = {}
 var ante: Dictionary = {}
 var cam: Camera3D
 var cam_pos: Vector3
+var _zoom := 1.0                    # meno di 1 = la camera si avvicina all'azione
+var _zoom_ora := 1.0
 var cam_guarda := Vector3(0, 0.6, 0.85)
 var scossa := 0.0
 var acqua_n: Node3D
@@ -253,9 +255,10 @@ func _riposo(u: Dictionary) -> String:
 
 func _process(dt: float) -> void:
 	scossa = maxf(0.0, scossa - dt / Engine.time_scale * 2.6)   # in tempo reale, anche durante il fermo sul colpo
-	_guarda_ora = _guarda_ora.lerp(cam_guarda, 1.0 - exp(-dt * 5.0))
+	_guarda_ora = _guarda_ora.lerp(cam_guarda, 1.0 - exp(-dt * (5.0 if _zoom_ora > 0.985 else 9.0)))
 	var t := Time.get_ticks_msec() * 0.06
-	cam.position = cam_pos + _guarda_ora + Vector3(sin(t * 1.3), cos(t * 1.7), 0) * scossa * scossa * 0.35 * [0.0, 0.4, 1.0][int(Gioco.opzioni.scossa)]
+	_zoom_ora = lerpf(_zoom_ora, _zoom if int(Gioco.opzioni.scossa) > 0 else 1.0, 1.0 - exp(-dt * (7.0 if _zoom < 1.0 else 12.0)))
+	cam.position = cam_pos * _zoom_ora + _guarda_ora + Vector3(sin(t * 1.3), cos(t * 1.7), 0) * scossa * scossa * 0.35 * [0.0, 0.4, 1.0][int(Gioco.opzioni.scossa)]
 
 func inquadra(p: Vector3) -> void:
 	cam_guarda = Vector3(0, 0.6, 0.85).lerp(p, 0.15)
@@ -879,6 +882,15 @@ func _persa() -> void:
 	Gioco.vai("fondale", Vector2(30.5, 2.0))
 
 func mostra(ev: Array[Dictionary]) -> void:
+	await _mostra_eventi(ev)
+	if _zoom < 1.0:
+		_zoom = 1.0
+		cam_guarda = Vector3(0, 0.6, 0.85)
+		# si torna a scegliere solo a camera ferma: un tocco su una casella che scivola cadrebbe accanto
+		while _zoom_ora < 0.985 or _guarda_ora.distance_to(cam_guarda) > 0.12:
+			await get_tree().process_frame
+
+func _mostra_eventi(ev: Array[Dictionary]) -> void:
 	for e in ev:
 		match e.e:
 			"cammina": await _cammina(e)
@@ -955,7 +967,7 @@ func mostra(ev: Array[Dictionary]) -> void:
 				var p := f.position
 				f.position = p + Vector3(3 * signf(p.x), 0, 0)
 				f.suona("cammina")
-				annuncia("Arriva un altro granchio!")
+				annuncia("Arriva un altro granchio!" if s.unita[e.u].tipo == "granchio" else "Arrivano i rinforzi!")
 				var w := create_tween()
 				w.tween_property(f, "position", p, 0.7)
 				await w.finished
@@ -1016,6 +1028,8 @@ func _azione(e: Dictionary) -> void:
 		return
 	var a := s.ab(e.ab, u)
 	annuncia(a.nome, Tema.CARTA, 0.7)
+	cam_guarda = Vector3(0, 0.6, 0.85).lerp((f.position + p) * 0.5, 0.45)
+	_zoom = 0.86
 	var magia: bool = e.ab in ["gesso", "bottiglia", "fiamma", "luce", "brodo", "cambio", "clausola", "rinvio"]
 	f.suona("magia" if magia else "colpo", true, "guardia")
 	match e.ab:
@@ -1070,8 +1084,82 @@ func _azione(e: Dictionary) -> void:
 		"brodo":
 			await aspetta(0.35)
 		_:
-			await aspetta(0.2)
+			await _slancio(f, p)
 			Suoni.fx("colpo")
+			_fendente(p + Vector3(0, 0.9, 0.35), signf(p.x - f.position.x), Icone.COL.get(a.get("tipo", ""), Tema.CARTA))
+
+## Chi colpisce da vicino si butta avanti, e torna al suo posto da solo.
+func _slancio(f: Figura, p: Vector3) -> void:
+	var da := f.position
+	var d := (p - da) * Vector3(1, 0, 1)
+	var w := create_tween()
+	w.tween_property(f, "position", da - d.normalized() * 0.16, 0.1).set_ease(Tween.EASE_OUT)
+	w.tween_property(f, "position", da + d.normalized() * minf(0.6, d.length() * 0.45), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await w.finished
+	_polvere(da)
+	var r := create_tween()
+	r.tween_interval(0.16)
+	r.tween_property(f, "position", da, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func _polvere(p: Vector3) -> void:
+	_scintille(self, p + Vector3(0, 0.1, 0.1), Color("8fe6ff") if p.y < livello - 0.02 else Color("cdb692") * 0.7, 6, true, 1.6)
+
+## Materiale per i bagliori disegnati a mano: pieno, senza luci, si spegne con l'alfa.
+func _materiale_lampo(col: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.no_depth_test = true
+	m.disable_fog = true
+	m.albedo_color = col.lerp(Color.WHITE, 0.45) * Color(1.5, 1.5, 1.5, 1.0)
+	return m
+
+## La scia di un colpo: una mezzaluna che si apre e svanisce.
+func _fendente(p: Vector3, verso: float, col: Color) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	for i in 21:
+		var t := i / 20.0
+		var a := lerpf(-1.25, 1.35, t)
+		var largo := 0.3 * sin(t * PI)
+		for r: float in [1.0, 1.0 - largo]:
+			st.add_vertex(Vector3(cos(a) * r, sin(a) * r, 0))
+	_svanisce(st.commit(), p - Vector3(0.55 * verso, 0, 0), Vector3(0.5 * verso, 0.75, 1), Vector3(1.0 * verso, 1.15, 1), 0.24, col, -0.5 * verso)
+
+## L'urto: un anello che si allarga, più grande se il colpo è forte.
+func _urto(p: Vector3, col: Color, grande: float) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	for i in 33:
+		var a := i * TAU / 32.0
+		for r: float in [1.0, 0.82]:
+			st.add_vertex(Vector3(cos(a) * r, sin(a) * r, 0))
+	_svanisce(st.commit(), p, Vector3.ONE * 0.2, Vector3.ONE * grande, 0.26, col)
+	if grande >= 1.0 and Gioco.opzioni.lampi:
+		var raggi := SurfaceTool.new()
+		raggi.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in 8:
+			var a := i * TAU / 8.0 + 0.2
+			var l := 1.0 if i % 2 == 0 else 0.62
+			for q: Vector2 in [Vector2.from_angle(a - 0.12) * 0.24, Vector2.from_angle(a) * l, Vector2.from_angle(a + 0.12) * 0.24]:
+				raggi.add_vertex(Vector3(q.x, q.y, 0))
+		_svanisce(raggi.commit(), p, Vector3.ONE * 0.5, Vector3.ONE * grande * 1.25, 0.2, Color.WHITE)
+
+func _svanisce(mesh: Mesh, p: Vector3, da: Vector3, a: Vector3, t: float, col: Color, gira := 0.0) -> void:
+	var m := MeshInstance3D.new()
+	m.mesh = mesh
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var sm := _materiale_lampo(col)
+	m.material_override = sm
+	m.position = p
+	m.scale = da
+	add_child(m)
+	var w := create_tween().set_parallel()
+	w.tween_property(m, "scale", a, t).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	w.tween_property(m, "rotation:z", gira, t)
+	w.tween_property(sm, "albedo_color:a", 0.0, t).set_ease(Tween.EASE_IN)
+	w.chain().tween_callback(m.queue_free)
 
 func _nemico_colpisce(u: Dictionary, f: Figura, e: Dictionary) -> void:
 	var da_lontano: bool = e.ab.begins_with("Rintocco") or e.colpo in ["fulmine", "fuoco"]
@@ -1162,8 +1250,12 @@ func _danno(e: Dictionary) -> void:
 	var alto := 2.6 if u.dim > 1 else 1.5
 	numero(f.position + Vector3(randf_range(-0.2, 0.2), alto, 0), str(e.n) + ("!" if e.forte else ""), Color("ffe25a") if e.forte else (Color("ff9a88") if u.lato == "eroi" else Tema.CARTA), 54 if e.forte else 44)
 	Suoni.fx("ferita" if u.lato == "eroi" else "colpo", 1.15 if e.forte else 1.0)
+	var tinta: Color = Icone.COL.get(e.tipo, Color("ffd8a0"))
+	_urto(f.position + Vector3(0, 0.9, 0.35), tinta, 1.0 if e.forte else 0.65)
+	if e.forte and u.lato == "nemici":
+		_zoom = 0.8
 	scossa = maxf(scossa, 0.55 if e.forte or u.lato == "eroi" else 0.35)
-	_scintille(self, f.position + Vector3(0, 0.9, 0.3), Icone.COL.get(e.tipo, Color("ffd8a0")), 12)
+	_scintille(self, f.position + Vector3(0, 0.9, 0.3), tinta, 18 if e.forte else 12)
 	# piccolo fermo sul colpo
 	Gioco.fermo_colpo()
 	await aspetta(0.3)

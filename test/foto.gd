@@ -29,6 +29,24 @@ func _vai(a: Dictionary, p: Vector2) -> void:
 	Gioco.vai(a.luogo, p)
 	for i in int(a.get("dopo", "50")):
 		await albero.process_frame
+	# azione=spallata,6,2,5,2 film=/tmp/f: muove il primo eroe, usa l'abilità e salva i fotogrammi
+	if a.has("azione"):
+		var b := albero.current_scene
+		var q: PackedStringArray = a.azione.split(",")
+		var chi: int = b.s.unita.find_custom(func(u: Dictionary) -> bool: return q[0] in u.abilita)
+		var u: Dictionary = b.s.unita[chi]
+		if q.size() > 3:
+			u.c = Vector2i(int(q[3]), int(q[4]))
+			b.fig[chi].position = b.centro(u.c)
+		u.fiato = 5
+		b._pulisci(b.sopra)
+		b.mostra(b.s.usa(u, q[0], Vector2i(int(q[1]), int(q[2]))))
+		for i in int(a.get("n", "24")):
+			await albero.process_frame
+			await RenderingServer.frame_post_draw
+			albero.root.get_texture().get_image().save_png("%s_%03d.png" % [a.film, i])
+		albero.quit()
+		return
 	if a.has("parla"):
 		albero.current_scene.recita(a.parla)
 		for i in 60:
