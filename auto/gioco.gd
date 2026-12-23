@@ -3,11 +3,28 @@ extends Node
 
 const SALVA := "user://salvataggio.json"
 const OPZ := "user://opzioni.json"
-const VERSIONE := 1
+const VERSIONE := 2
+const LUOGHI := ["santa_chiglia", "fondale", "secca", "lanterna", "sala", "nave"]
+const PERLE := {
+	"corallo": {"nome": "Perla di corallo", "testo": "+15% vita", "pv": 0.15},
+	"ambra": {"nome": "Perla d'ambra", "testo": "+12% attacco", "att": 0.12},
+	"madreperla": {"nome": "Madreperla", "testo": "+20% difesa", "dif": 0.2},
+	"vento": {"nome": "Perla di vento", "testo": "+1 passo, turni un po' più rapidi", "mov": 1, "vel": 0.8},
+	"scintilla": {"nome": "Perla di scintilla", "testo": "Il primo colpo diventa fulmine", "tipo": "fulmine"},
+	"respiro": {"nome": "Perla di respiro", "testo": "Comincia con 2 fiati in più", "fiato": 2},
+}
 
 var segni: Dictionary = {}
 var debiti: Array = []
 var brodi := 1
+var gruppo: Array = ["nora", "lina", "ulisse"]     # chi è con Nora
+var squadra: Array = ["nora", "lina", "ulisse"]    # chi scende in campo, al massimo quattro
+var prove := 0                                     # scontri vinti: fanno salire il livello
+var perle: Array = []                              # perle trovate
+var corde: Dictionary = {}                         # chi -> perle legate alla sua arma
+var lettere: Array = []
+var letti: Dictionary = {}                         # voci del Diario già guardate -> righe viste
+var scontro := "campana"
 var luogo := ""
 var punto := Vector2.INF
 var secondi := 0.0
@@ -82,6 +99,33 @@ func vale(cond: String) -> bool:
 			return false
 	return true
 
+func unisci(id: String) -> void:
+	if id not in gruppo:
+		gruppo.append(id)
+	if id not in squadra and squadra.size() < 4:
+		squadra.append(id)
+
+func livello() -> int:
+	return 1 + mini(prove, 9)
+
+## Quello che le perle e il livello cambiano a un eroe.
+func doni(id: String) -> Dictionary:
+	var d := {"pv": 1.0 + 0.08 * (livello() - 1), "att": 1.0 + 0.06 * (livello() - 1), "dif": 1.0 + 0.05 * (livello() - 1), "vel": 0.0, "mov": 0, "fiato": 0, "tipo": ""}
+	for p: String in corde.get(id, []):
+		for k: String in PERLE[p]:
+			if k == "tipo":
+				d.tipo = PERLE[p].tipo
+			elif d.has(k):
+				d[k] += PERLE[p][k]
+	return d
+
+func perle_libere() -> Array:
+	var r := perle.duplicate()
+	for id: String in corde:
+		for p: String in corde[id]:
+			r.erase(p)
+	return r
+
 # --- file ----------------------------------------------------------------------
 
 func _leggi(p: String) -> Variant:
@@ -120,17 +164,18 @@ func salvataggio(p := SALVA) -> Dictionary:
 	return {}
 
 func _valido(d: Variant) -> bool:
-	return d is Dictionary and int(d.get("versione", 0)) >= 1 and d.get("luogo") in ["santa_chiglia", "fondale"] \
+	return d is Dictionary and int(d.get("versione", 0)) >= 1 and d.get("luogo") in LUOGHI \
 		and d.get("segni") is Dictionary and d.get("debiti") is Array and d.get("punto") is Array and d.get("brodi") is float and d.get("secondi") is float
 
 func salva() -> bool:
-	return _scrivi(SALVA, {"versione": VERSIONE, "luogo": luogo, "punto": [punto.x, punto.y] if punto.is_finite() else [], "segni": segni, "debiti": debiti, "brodi": brodi, "secondi": int(secondi)})
+	return _scrivi(SALVA, {"versione": VERSIONE, "luogo": luogo, "punto": [punto.x, punto.y] if punto.is_finite() else [], "segni": segni, "debiti": debiti, "brodi": brodi, "secondi": int(secondi),
+		"gruppo": gruppo, "squadra": squadra, "prove": prove, "perle": perle, "corde": corde, "lettere": lettere, "letti": letti})
 
 func _notification(cosa: int) -> void:
 	# il telefono può chiudere il gioco in qualsiasi momento dopo averlo messo in secondo piano
 	if cosa == NOTIFICATION_APPLICATION_PAUSED and is_inside_tree() and not in_cambio:
 		var l := get_tree().current_scene
-		if l is Luogo and l.name in ["SantaChiglia", "Fondale"] and not l.occupato:
+		if l is Luogo and l.salvabile and not l.occupato:
 			punto = l.pos
 			salva()
 
@@ -139,6 +184,7 @@ func nuova() -> void:
 	debiti = []
 	brodi = 1
 	secondi = 0.0
+	_aggiunte({})
 	punto = Vector2.INF
 	vai("santa_chiglia")
 
@@ -150,8 +196,22 @@ func continua() -> void:
 	debiti = d.debiti
 	brodi = int(d.brodi)
 	secondi = d.secondi
+	_aggiunte(d)
 	var p := Vector2(d.punto[0], d.punto[1]) if d.punto.size() == 2 else Vector2.INF
 	vai(d.luogo, p)
+
+## I campi nati con la versione 2. Un salvataggio della prova li riceve con i valori di partenza.
+func _aggiunte(d: Dictionary) -> void:
+	gruppo = _elenco(d, "gruppo", ["nora", "lina", "ulisse"])
+	squadra = _elenco(d, "squadra", ["nora", "lina", "ulisse"])
+	perle = _elenco(d, "perle", []).filter(func(x: Variant) -> bool: return PERLE.has(x))
+	lettere = _elenco(d, "lettere", [])
+	corde = d.corde if d.get("corde") is Dictionary else {}
+	letti = d.letti if d.get("letti") is Dictionary else {}
+	prove = int(d.prove) if d.get("prove") is float else (1 if segni.has("campana") else 0)
+
+func _elenco(d: Dictionary, k: String, base: Array) -> Array:
+	return d[k] if d.get(k) is Array else base
 
 func salva_opzioni() -> void:
 	_scrivi(OPZ, opzioni)
@@ -159,14 +219,15 @@ func salva_opzioni() -> void:
 
 # --- scene ---------------------------------------------------------------------
 
-const SCENE := {"titolo": "res://ui/titolo.tscn", "santa_chiglia": "res://mondo/santa_chiglia.tscn", "fondale": "res://mondo/fondale.tscn", "battaglia": "res://battaglia/battaglia.tscn", "fine": "res://ui/fine.tscn"}
+const SCENE := {"titolo": "res://ui/titolo.tscn", "santa_chiglia": "res://mondo/santa_chiglia.tscn", "fondale": "res://mondo/fondale.tscn", "secca": "res://mondo/secca.tscn", "lanterna": "res://mondo/lanterna.tscn", "sala": "res://mondo/sala.tscn", "nave": "res://mondo/nave.tscn",
+	"battaglia": "res://battaglia/battaglia.tscn", "duello": "res://battaglia/duello.tscn", "fine": "res://ui/fine.tscn"}
 
 func vai(dove: String, p := Vector2.INF) -> void:
 	if in_cambio:
 		return
 	in_cambio = true
 	await velo(1.0, 0.45)
-	if dove in ["santa_chiglia", "fondale"]:
+	if dove in LUOGHI:
 		luogo = dove
 		punto = p
 	get_tree().paused = false

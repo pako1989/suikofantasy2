@@ -1,0 +1,765 @@
+// Capitolo 1. Formato spiegato in auto/testi.gd
+
+# risveglio
+@pausa 1.2
+: Qualcosa picchia sul vetro. Tre colpi, una pausa, altri tre.
+nora: Baccalà, se è ancora per la focaccia, giuro che...
+@suono passo
+: Il pellicano non guarda te. Guarda il mare.
+@camera 0 8
+@pausa 1.6
+: Al largo, dove un'ora fa c'erano le stelle, ci sono delle sagome. Alberi, vele, scafi. Nessuna luce.
+nora: Navi. Contiamo. Una, due, cinque... nove. Nove navi, zero lanterne, nessuna campana.
+nora: Quando ho paura faccio gli inventari. Va bene. Le cose da fare sono: svegliare tutti, e non farlo a voce alta.
+@camera
+@segna notte_sveglia
+@debito navi | Capire chi c'è su quelle navi senza luci.
+
+# n_ulisse
+?!n_ulisse? ulisse: Chi va là! Ho due lanterne e so usarle entrambe!
+?!n_ulisse? nora: Sono io. Perché due?
+?!n_ulisse? ulisse: Perché una potrebbe spegnersi. Nora, quelle navi non hanno fanali. Nessuno naviga senza fanali. Nemmeno i contrabbandieri: loro almeno li coprono con un panno.
+?!n_ulisse? nora: Il faro le avrà viste.
+?!n_ulisse? ulisse: Il faro stanotte brucia forte come non l'ho mai visto. E loro ci passano sotto come se non le riguardasse.
+@segna n_ulisse
+ulisse: Resto qui a fare luce. Qualcuno deve pur farla.
+
+# n_lina
+?!n_lina? lina: Shh. Piano. Hanno calato le scialuppe.
+?!n_lina? nora: Quanti?
+?!n_lina? lina: Quaranta, forse cinquanta. Camminano sul fondale in fila per due. Nessuno parla. Nessuno inciampa. E poi guarda dove mettono i piedi.
+?!n_lina? nora: Sulla strada lastricata.
+?!n_lina? lina: Quella che ieri non c'era. Sulla mia mappa è un tratteggio con un punto di domanda. Loro ci camminano come se ci andassero a scuola.
+@segna n_lina
+lina: Mirta è uscita da sola col remo. È andata verso la sua porta. Vai tu, io conto.
+
+# n_orso
+orso: Bussano. Hai capito? Con le nocche. Io ho pronto il mattarello, e quelli bussano.
+nora: E tu hai aperto?
+orso: ... Ho detto «è chiuso». Che dovevo dire.
+
+# n_zita
+zita: Sono passati anche da me. Uno si è tolto l'elmo, ha guardato la sedia vuota e mi ha fatto un inchino.
+nora: Non hai avuto paura?
+zita: Alla mia età la paura è una di quelle visite che si fanno sedere. Però quando sei arrivata tu, il lume si è abbassato. Tienilo d'occhio, fa sempre così con te.
+
+# n_soldato
+: Il soldato ha un elmo liscio, senza fessure lucide, senza stemmi. Sulle braccia porta una pila di coperte piegate.
+nora: Ehi. Ehi! Che cosa volete?
+: Lui guarda te. Poi guarda le tue mani, come se le contasse. Posa una coperta sul gradino e passa oltre.
+@segna n_soldato
+
+# n_mirta
+@suono passo
+@muovi berto 5.9 4.4
+@guarda mirta sx
+mirta: Fermo lì. Ho un remo e una pessima giornata.
+: Il soldato si ferma. È l'unico che ha smesso di camminare.
+mirta: Le reti me le avete tagliate voi? Bravi. Con le forbici. E adesso che volete, il resto?
+: Le mani del soldato salgono all'elmo. Ci mettono molto, a toglierlo.
+@pausa 0.8
+@luce_elmo
+berto: ...
+berto: Hai ancora il remo di tuo padre.
+mirta: Io non la conosco.
+berto: No. Certo che no.
+nora: Signore, lei piange.
+berto: È il sale. Fa così, quando si cammina tanto.
+: Posa la coperta ai piedi di Mirta. È blu, rammendata in un angolo con un punto storto, a zig zag.
+berto: Fa freddo, là fuori, da un po'. Non volevamo entrare. Volevamo solo vedere se...
+: Un fischio basso, dal mare. Tutti gli elmi si voltano insieme.
+@muovi berto 9.5 7.4
+@pausa 0.6
+: Se ne vanno come sono venuti. In fila per due, senza una parola.
+mirta: Nora.
+nora: Sì.
+mirta: Quel rammendo lo faccio io. Solo io. Nessuno al mondo cuce così male.
+@pausa 0.6
+mirta: Sei anni fa ho cucito una coperta blu per mio marito. È andata giù con la barca. E con lui.
+nora: Mirta... quell'uomo avrà avuto cinquant'anni. Berto ne aveva trentadue.
+mirta: Lo so quanti ne aveva.
+mirta: Lo so quanti ne aveva, Nora. E ha detto «il remo di tuo padre».
+@segna notte_fine
+@buio 1 1.6
+@pausa 1.0
+@fai alba
+
+# mattino
+@pausa 1.0
+: L'alba arriva grigia e in punta di piedi. Su ogni gradino di Santa Chiglia c'è una coperta piegata.
+tino: Trentuno case, trentuno coperte! Le ho contate due volte! E una cuccia, per Baccalà!
+orso: Hanno portato via qualcosa?
+tino: Niente. Hanno anche chiuso il cancello di Zita, che sbatteva.
+lina: Quindi: nove navi da guerra, cinquanta soldati, nessun ferito, trentuno coperte. Io le equazioni le so fare, ma questa si rifiuta.
+ulisse: Torneranno. E la prossima volta magari non con le coperte. Ci vuole la Compagnia del Faro: hanno uomini, navi, luce.
+nora: E un pedaggio.
+ulisse: E un pedaggio. Ma sono loro a tenere accesi i fari. A Lanterna Prima il Provveditore riceve chiunque.
+lina: «Chiunque» ha una coda di tre ore e un modulo. Ma ci sto: voglio vedere le loro carte nautiche.
+nora: D'accordo. Finisco il giro qui e partiamo con la barca di Mirta.
+@segna mattina
+@fatto navi
+@debito lanterna | Andare a Lanterna Prima e chiedere aiuto alla Compagnia del Faro.
+
+# m_orso
+?!m_orso? orso: Coperta di lana buona. Doppio filo. Chi fa la guerra non piega le coperte così.
+?!m_orso? nora: Tu che ne sai di doppio filo?
+?!m_orso? orso: Niente. Tieni il brodo e cammina.
+?!m_orso? @brodi 2
+@segna m_orso
+orso: Se la Compagnia ti offre dei biscotti, dimmi se sono meglio dei miei. Poi scegli bene le parole.
+
+# m_mirta
+?!m_mirta? mirta: La barca è pronta. Perde un po' a sinistra. Anch'io, stamattina.
+?!m_mirta? nora: Hai dormito?
+?!m_mirta? mirta: Ho riguardato il rammendo. Alla luce, al buio, con la lente di Zita. È il mio. Quella coperta è in fondo al mare, Nora, e ce l'ho sulle ginocchia.
+?!m_mirta? > Lo cerchiamo. Te lo prometto. | m_mirta_si
+?!m_mirta? > Forse qualcuno cuce come te. | m_mirta_no
+mirta: Trattamela bene, la barca. È l'unica cosa che ho in una copia sola.
+
+# m_mirta_si
+mirta: Non promettere. Tu le promesse le scrivi, e poi ti mangiano viva.
+nora: Troppo tardi. Ho già la penna in mano.
+@debito berto | Scoprire chi era l'uomo con la coperta blu. L'ho promesso a Mirta.
+@segna m_mirta
+@segna promessa_mirta
+
+# m_mirta_no
+mirta: Nessuno cuce come me. È il mio unico difetto riconosciuto dalla legge.
+mirta: Ma grazie di averci provato.
+@segna m_mirta
+
+# m_tino
+?!m_tino !orologio? tino: Vicino alla scala c'è una cosa che fa tic. Io non la tocco. L'ultima cosa che faceva tic era un granchio.
+?orologio? tino: Era un orologio? Un orologio che nuota?
+?m_tino orologio? tino: Da grande faccio il recuperante anch'io. Però a cavallo.
+@segna m_tino
+
+# orologio
+: Mezzo sepolto nella sabbia, dove i soldati sono risaliti, c'è un orologio da tasca. La cassa è verde di sale.
+nora: Fermo da chissà quanto. Peccato, è un bel...
+@suono tocco 1.6
+: Tic. Tic. Tic.
+nora: Cammina. Con dentro mezzo mare, cammina.
+lina: Fammi vedere. Segna le sette e undici. Io ho le sette in punto.
+nora: Va avanti di undici minuti.
+lina: Undici. Di nuovo undici.
+: Sul fondo della cassa, a punta di coltello: «Ad Attilio, così torni in orario. Z.»
+@segna orologio
+@debito orologio | Un orologio inciso «Z.». Credo di sapere di chi sia.
+
+# m_zita
+?!orologio? zita: Ha i piedi freddi, chi ha lasciato queste coperte. Si capisce da come le piega: tiene il caldo in mezzo.
+?!orologio? zita: Vai alla scala, prima di partire. Stanotte da lì sono salite le scarpe, e le scarpe perdono sempre qualcosa.
+?orologio !reso_orologio? nora: Zita. Credo che questo sia tuo.
+?orologio !reso_orologio? : Zita non lo prende. Lo ascolta.
+?orologio !reso_orologio? zita: Trentun anni in fondo al mare, e cammina. Quando ce l'aveva lui era sempre fermo. Si dimenticava di caricarlo.
+?orologio !reso_orologio? nora: Va avanti di undici minuti.
+?orologio !reso_orologio? zita: Allora non è indietro. È arrivato prima da un'altra parte.
+?orologio !reso_orologio? : Lo appoggia sul tavolo, davanti alla sedia vuota. Poi ti guarda, un po' troppo a lungo.
+?orologio !reso_orologio? zita: Tu da piccola avevi paura delle lampade accese, lo sapevi? Tuo padre diceva che era una cosa da niente. Lo diceva spesso.
+?orologio !reso_orologio? zita: Prendi questa. Era sul filo della mia corda da pesca. Le perle buone vanno sulle corde di chi parte.
+?orologio !reso_orologio? @perla corallo
+?orologio !reso_orologio? @fatto orologio
+?orologio? @segna reso_orologio
+?reso_orologio? zita: Ora che fa tic, la cena sembra più corta. Va', che il mare non aspetta.
+
+# m_lina
+?!reso_orologio? lina: Prima di partire guarderei vicino alla scala. Tino giura che la sabbia fa tic.
+?!m_mirta? lina: E Mirta ha chiesto di te. Non l'ha detto, ma ha spostato tre volte lo stesso barile.
+lina: La barca c'è, la rotta anche. Passiamo dalla Secca dei Pali, poi Lanterna Prima si vede da sola. È l'unica città che si vede a occhi chiusi.
+> Partiamo. | m_parti
+> Ancora un momento. | attesa2
+
+# attesa2
+lina: Fai con calma. Ho portato da leggere: un orario delle maree. Finisce male.
+
+# m_parti
+ulisse: Tre lanterne, due di riserva. Così, per bellezza.
+@segna in_viaggio
+@luogo secca
+
+// ---------------------------------------------------------------- Secca dei Pali
+
+# secca_inizio
+@pausa 1.4
+lina: Secca dei Pali. La barca resta all'ancora finché non torna l'acqua: di qui in poi si cammina.
+nora: E i pali a che servono?
+ulisse: La Compagnia ci appende i lumi per segnare la via. Ogni palo, un pedaggio.
+lina: Dev'essere per questo che sono spenti. Nessuno ha pagato.
+
+# perle_spiega
+lina: A proposito: la perla di Zita. Se la leghi alla corda della tua arma, lavora per te. Si fa dal menu, alla voce Corde.
+nora: E se sbaglio?
+lina: Sleghi e rileghi. È una corda, non un matrimonio.
+@segna perle_spiega
+
+# secca_scontro1
+nora: Fermi. Quella luce nella pozza non è un lume della Compagnia.
+ulisse: Una medusa lanterna. Quando sta nell'acqua fa scintille. Io con lei ho una questione personale.
+lina: Allora tiriamola all'asciutto. Con l'arpione, e con educazione.
+@scontro secca1
+
+# secca_vinto1
+lina: Visto? Fuori dall'acqua è solo un cappello arrabbiato.
+@segna secca1
+
+# secca_perso
+lina: Un attimo per respirare. Conviene guardare dove cade la scarica, e togliersi di lì.
+
+# lettera_1
+: Un foglio cerato, chiuso in una bottiglia. La grafia è fitta e ordinata.
+@lettera conta_sale
+
+# lettera_2
+: Sotto un sasso, un biglietto ripiegato in quattro. Sembra scritto camminando.
+@lettera strada
+
+# chiave_L
+: Una chiave inglese, mangiata dalla ruggine. Sul manico è incisa una lettera: «L.»
+nora: L come... Lina?
+lina: Io svito solo i barattoli.
+@segna chiave_L
+@debito chiave | Una chiave inglese con incisa una «L.». Chi ripara cose, a Lanterna Prima?
+
+# scrigno_secca
+: Una nassa vecchia. Dentro, invece dell'aragosta, una perla color miele.
+@perla ambra
+@segna scrigno_secca
+
+# rocco_incontro
+: Un uomo pesca seduto su una carena rovesciata. La lenza finisce in una pozza larga come un piatto.
+nora: Scusi, di là si passa per Lanterna Prima?
+rocco: Si passa dove si vuole. Io non do indicazioni.
+lina: E l'amo? Non c'è l'amo.
+rocco: Appunto. Così non decido niente per nessuno.
+ulisse: Quel cappotto è dell'Ammiragliato di Ostro. Mancano i gradi.
+rocco: Mancano perché li ho strappati. Buona giornata.
+@pausa 0.5
+@scossa 0.6
+@suono onda
+rocco: ... Quelle sono razze. Due, sotto la sabbia. Se restate in fila vi prendono tutti in un colpo.
+nora: È un ordine?
+rocco: È un'osservazione. Sentite, io mi sposto a destra. Se a qualcuno viene in mente di spostarsi a sinistra, non sarò io a impedirglielo.
+@unisce rocco
+@scontro secca2
+
+# rocco_dopo
+rocco: Bene. Cioè, non bene. È andata, ecco.
+nora: Per uno che non comanda, avevi ragione su tutto.
+rocco: È così che comincia. Uno ha ragione due volte, e alla terza qualcuno gli ubbidisce.
+: Ritira la lenza. Le mani gli tremano appena, poi smettono.
+rocco: Vado a Lanterna Prima a vendere pesce che non ho pescato. Se facciamo la stessa strada, è un caso.
+lina: Io adoro i casi. Li metto in tabella.
+@segna rocco
+@avviso Rocco Tempesta è con voi
+nora: Al menu c'è posto per scegliere chi scende in campo: siamo di più, adesso.
+rocco: Scegliete voi. Io non ho detto niente.
+
+# palo_spento
+: Un palo della Compagnia. Il lume è spento. Sul cartello: «Luce sospesa per morosità».
+?!palo? ulisse: Una luce sospesa per morosità. È la frase più triste che io abbia mai letto.
+@segna palo
+
+# strada_affiora
+: Fra le alghe affiora una lastra squadrata, poi un'altra. La stessa pietra della strada di Santa Chiglia.
+lina: Ieri notte il faro grande bruciava al massimo. Stamattina, strada nuova. Due notti fa: faro al massimo, strada nuova.
+ulisse: Una coincidenza.
+lina: Due coincidenze fanno una nota a margine. Alla terza apro un quaderno.
+@segna strada_affiora
+
+# secca_uscita
+?!rocco? nora: Prima chiediamo a quell'uomo che pesca. Se la strada è chiusa, meglio saperlo ora.
+?rocco? lina: Là in fondo. Non serve che lo indichi, vero?
+?rocco? ulisse: Lanterna Prima. È... è tutta accesa. È bellissima.
+?rocco? > Entriamo in città. | verso_lanterna
+?rocco? > Restiamo ancora un po' sulla secca. | attesa2
+
+# verso_lanterna
+@segna lanterna
+@luogo lanterna
+
+// ---------------------------------------------------------------- Lanterna Prima
+
+# lanterna_inizio
+@pausa 1.6
+: Lanterna Prima gira su se stessa come una conchiglia, fino al faro. Non c'è un angolo in ombra. Nemmeno sotto i tavoli.
+ulisse: Io mi trasferisco.
+rocco: Aspetta di provare a dormire.
+nora: Cerchiamo il Provveditore, gli raccontiamo tutto e torniamo a casa per cena.
+lina: Vedo un uomo con un timbro, in cima alle scale. Sento già la fame.
+
+# usciere
+?!sandro_visto? usciere: Il prossimo. Numero?
+?!sandro_visto? nora: Non ho un numero. È urgente: nove navi senza luci sono...
+?!sandro_visto? usciere: Per le navi senza luci c'è lo sportello Navi. Per le cose urgenti, lo sportello Urgenze, aperto il giovedì. Lei che cosa sceglie?
+?!sandro_visto? sandro: Se posso. La signorina chiede udienza ai sensi dell'articolo nove, «pericolo comune». Le servono tre firme di residenti e un modulo undici.
+?!sandro_visto? nora: E lei è?
+?!sandro_visto? sandro: Alessandro Quaranta, notaio di bordo. Con timbro proprio. Il timbro è piccolo perché è di precisione.
+?!sandro_visto? usciere: Il nipote del Provveditore.
+?!sandro_visto? sandro: Il *notaio*. Ecco il modulo. Tre residenti che garantiscano per voi. Io aspetto qui: aspettare mi riesce benissimo.
+?!sandro_visto? @debito firme | Raccogliere tre firme a Lanterna Prima, per farsi ricevere dal Provveditore.
+?!sandro_visto? lina: Tre firme. In una città dove non conosciamo nessuno. Comincio dalle facce stanche: sono tutte.
+@segna sandro_visto
+?sandro_visto !firma_ada? usciere: Manca la firma di qualcuno che lavora di notte. Qui è sempre notte, o sempre giorno. Faccia lei.
+?sandro_visto !firma_teo? usciere: Manca la firma di un artigiano dei fari. Sono al cantiere, a destra delle scale.
+?sandro_visto !firma_oreste? usciere: Manca la firma di un uomo di mare. Provi giù ai moli. Parli forte.
+
+# sandro_attesa
+?!firma_ada? sandro: Uno. Qualcuno che accende le lampade. Le lampionaie firmano volentieri, se si reggono in piedi.
+?!firma_teo? sandro: Due. Il riparatore al cantiere. È gentile. Troppo: ieri ha chiesto scusa a una scala.
+?!firma_oreste? sandro: Tre. Il meccanico dei moli. Sente da un orecchio solo, e mai da quello giusto.
+?firma_ada firma_teo firma_oreste? sandro: Tre firme, tre grafie diverse, nessuna macchia. Lei è una persona seria. Prego, dopo di voi.
+?firma_ada firma_teo firma_oreste? @fatto firme
+?firma_ada firma_teo firma_oreste? > Saliamo dal Provveditore. | sala_su
+?firma_ada firma_teo firma_oreste? > Tra un momento. | sandro_aspetta
+
+# sandro_aspetta
+sandro: Mi troverà qui. In piedi. Con dignità.
+
+# sala_su
+@segna udienza
+@luogo sala
+
+# ada
+?!ada? ada: Lampada quarantasette, accesa. Lampada quarantotto, accesa. Lampada quarantanove, sei tu? No, tu sei una persona.
+?!ada? nora: Da quanto non dormi?
+?!ada? ada: Che giorno è? No, non dirmelo, mi viene l'ansia. Qui il buio è vietato dal regolamento. Io lo accendo, il giorno. E poi ci devo dormire dentro.
+?!ada? nora: Se ti trovo un po' di buio, ci fai una firma?
+?!ada? ada: Per un po' di buio ti firmo anche la schiena.
+?!ada? @debito buio | Trovare un po' di buio per Ada, la lampionaia che non dorme.
+@segna ada
+?ada panno !firma_ada? nora: Ecco. Tela da vela, nera, quattro strati. La leghi così, dietro la testa.
+?ada panno !firma_ada? : Ada si lega il panno sugli occhi. Le spalle le scendono di una spanna.
+?ada panno !firma_ada? ada: Oh. Oh, eccolo. Me lo ricordavo più piccolo.
+?ada panno !firma_ada? ada: Firmo. Dov'è la carta? Non importa, dirigi tu la mano. Senti, se un giorno hai un posto dove di notte è notte... io so accendere le cose. E adesso so anche spegnerle.
+?ada panno !firma_ada? @fatto buio
+?ada panno !firma_ada? @segna recluta_ada
+?ada panno !firma_ada? @avviso Ada verrà con voi quando avrete una nave
+?ada panno !firma_ada? @segna firma_ada
+?ada !panno !firma_ada? ada: Lampada cinquanta. Ciao, cinquanta. Come sta la famiglia?
+?firma_ada? ada: Zzz... quarantasette... spenta... zzz...
+
+# mercante
+mercante: Tele, cime, vele usate una volta sola! Il cliente non è più tornato a lamentarsi!
+?ada !panno? nora: Mi serve una tela nera. La più nera che c'è.
+?ada !panno? mercante: Nera? Qui? Signorina, il nero è merce di contrabbando. Posso darle questo ritaglio di vela da lutto, ma non l'ha avuto da me.
+?ada !panno? rocco: Quanto?
+?ada !panno? mercante: Per lei, comandante, niente. Lei una volta ha riportato indietro mio figlio.
+?ada !panno? rocco: ... Si sbaglia. Non sono io.
+?ada !panno? : Il mercante gli mette il panno in mano e gliela stringe con tutte e due le sue.
+?ada !panno? @segna panno
+
+# teo
+?!teo? : Un uomo è appeso a testa in giù dentro una lampada da faro grande come una vasca. Dalla lampada escono un braccio, un cacciavite e una canzone stonata.
+?!teo? teo: Latta! Mi passi la chiave da dodici?
+?!teo? latta: QUESTA È UNA CAROTA.
+?!teo? teo: Perché mi passi una carota?
+?!teo? latta: PERCHÉ NON HAI CENATO.
+?!teo? lina: ...
+?!teo? nora: Lina? Che hai?
+?!teo? lina: Niente. Mi è sembrato di conoscere la canzone.
+?!teo? teo: Scusate, scusate. Teo. Riparo fari. Lui è Latta. Lui ripara me.
+@segna teo
+?!chiave_L !firma_teo? nora: Ci serve la firma di un artigiano dei fari.
+?!chiave_L !firma_teo? teo: Volentieri! Ma ho le mani sporche e il modulo è bianco. Datemi un minuto. Anzi, se passando per la secca vedeste la mia chiave inglese... no, che dico, è qui. La perdo sempre e poi è qui.
+?!chiave_L !firma_teo? latta: LA FIRMA LA REGGO IO. TU MANGIA LA CAROTA.
+?!chiave_L !firma_teo? @segna firma_teo
+?chiave_L !reso_chiave? nora: Questa per caso è tua? L'ho trovata alla Secca dei Pali.
+?chiave_L !reso_chiave? teo: La mia chiave! Con la «L», gliel'ho incisa io, perché diceva che anche le cose devono avere un... aspetta.
+?chiave_L !reso_chiave? : Dalla cintura ne tira fuori un'altra. Uguale. La stessa tacca, la stessa «L» un po' storta.
+?chiave_L !reso_chiave? teo: Ma la mia è qui.
+?chiave_L !reso_chiave? latta: LA TUA HA DUE ANNI DI GRAFFI. QUESTA NE HA DICIOTTO DI RUGGINE.
+?chiave_L !reso_chiave? teo: Io ne ho incisa una sola, nella vita. Una.
+?chiave_L !reso_chiave? lina: Un orologio che va avanti, una coperta affondata, una chiave doppia. Va bene. Apro il quaderno.
+?chiave_L !reso_chiave? teo: Tieni questa, in cambio. È una perla di scintilla: chi la lega alla corda dà la scossa. Io la uso per le lampadine e, una volta, per sbaglio, sul postino.
+?chiave_L !reso_chiave? @perla scintilla
+?chiave_L !reso_chiave? @fatto chiave
+?chiave_L !reso_chiave? @segna reso_chiave
+?reso_chiave !firma_teo? teo: E qua il modulo, firmo subito!
+?reso_chiave !firma_teo? @segna firma_teo
+?firma_teo? latta: AVETE CENATO? CHIEDO PER TUTTI E CINQUE.
+
+# oreste
+?!oreste? oreste: Il motore è a posto! È il rumore che non va!
+?!oreste? nora: Ci servirebbe una firma!
+?!oreste? oreste: Una lima? Ne ho sei!
+?!oreste? nora: Una FIRMA!
+?!oreste? oreste: Ah, la firma! Non posso! Senza il mio fischietto non firmo niente: se poi qualcuno mi chiama, come faccio a dirgli che non ho sentito? Me l'ha rubato un uccellaccio! Bianco! Col cappello!
+?!oreste? lina: Col cappello.
+?!oreste? nora: ... Rosso?
+?!oreste? oreste: Lo conosci?!
+?!oreste? nora: Mai visto in vita mia.
+?!oreste? @debito fischietto | Farsi ridare da Baccalà il fischietto di Oreste. E chiedergli come è arrivato fin qui.
+@segna oreste
+?fischietto !firma_oreste? nora: Il suo fischietto! È un po'... umido!
+?fischietto !firma_oreste? oreste: Funziona ancora! Sa di acciuga! Meglio di prima!
+?fischietto !firma_oreste? @suono luce 1.8
+?fischietto !firma_oreste? oreste: Dammi qua, che firmo. Sei una brava ragazza. Se un giorno compri qualcosa che non dovrebbe galleggiare, chiama me. È la mia specialità.
+?fischietto !firma_oreste? @fatto fischietto
+?fischietto !firma_oreste? @segna recluta_oreste
+?fischietto !firma_oreste? @avviso Oreste verrà con voi quando avrete una nave
+?fischietto !firma_oreste? @segna firma_oreste
+?!fischietto? oreste: L'uccellaccio è andato verso il mercato! Ha pagato, credo!
+?firma_oreste? oreste: Come? Le mucche? Quali mucche?
+
+# baccala_citta
+?!oreste? : Baccalà. Col cappellino. A mezza giornata di barca da casa. Ti guarda come se fossi tu quella fuori posto.
+?!oreste? nora: Da quanto sei nella nostra barca?
+?oreste !fischietto !acciuga? : Baccalà ha un fischietto nel becco. Ogni volta che respira, fischia. Ne sembra molto fiero.
+?oreste !fischietto !acciuga? nora: Dammelo. ... Facciamo uno scambio? No, non il mio dito.
+?oreste !fischietto !acciuga? rocco: Vorrà un'acciuga. Non è un ordine. È un pellicano.
+?oreste !fischietto acciuga? nora: Acciuga fresca. In cambio del fischietto.
+?oreste !fischietto acciuga? : Il becco si apre. Escono, nell'ordine: il fischietto, un bottone, mezzo biscotto e una ricevuta della Compagnia.
+?oreste !fischietto acciuga? nora: Una ricevuta. «Olio di pietra, cento casse, a Lanterna Prima». Olio di pietra?
+?oreste !fischietto acciuga? ulisse: I fari vanno a olio di pesce. Da quando esistono i fari.
+?oreste !fischietto acciuga? @segna ricevuta
+?oreste !fischietto acciuga? @segna fischietto
+?fischietto? : Baccalà digerisce, con molta dignità.
+
+# pescivendola
+pescivendola: Acciughe, sgombri, triglie! Fresche di stanotte, se qui esistesse una stanotte!
+?oreste !acciuga? nora: Un'acciuga sola. È per un amico. Un conoscente.
+?oreste !acciuga? pescivendola: Bianco, cappellino, sguardo da creditore? Mi deve già sei acciughe. Prendi, questa la metto sul suo conto.
+?oreste !acciuga? @segna acciuga
+
+# cittadino_1
+cittadino: Lei dorme? No? Ecco, benvenuta. Io conto le pecore, ma qui le vedo benissimo tutte.
+cittadino: Però d'inverno, prima dei fari, in casa mia mancavano tre piatti a tavola. Adesso non ne manca nessuno. Un po' di sonno lo pago volentieri.
+
+# cittadina_2
+cittadina: I miei bambini sono nati col faro acceso. Hanno paura delle candele: dicono che sono fari malati.
+cittadina: Stanotte bruciava così forte che ho visto le ossa della mano. Bello, eh. Solo che non riuscivo più a ricordare il nome di mia nonna. Poi mi è tornato. Quasi tutto.
+
+# avviso_muro
+: «AVVISO. Le navi senza luci rubano i vivi e i ricordi. Chi vede, avvisi. Chi non paga, non vede. La Compagnia del Faro.»
+?!avviso_muro? rocco: «Rubano i vivi». Chi l'ha scritto non era in mare.
+?!avviso_muro? nora: E tu?
+?!avviso_muro? rocco: Io ero da un'altra parte. Quasi sempre.
+@segna avviso_muro
+
+# lettera_3
+: Infilato tra due pietre delle scale c'è un cartoncino con un disegno a matita: una lampada con le gambe.
+@lettera lampada
+
+# scrigno_lanterna
+: Dietro le casse del molo, un barattolo con l'etichetta «NON TOCCARE», scritta a mano. Il brodo di Orso è arrivato fin qui.
+@brodi 2
+@segna scrigno_lanterna
+
+# perla_mercato
+: Tra le reti del banco, una perla azzurrina che nessuno ha notato. Al tatto è leggera, come se avesse fretta.
+nora: Signora, questa era nella rete.
+pescivendola: E tu me la ridai? Tienila, figliola. In questa città è la cosa più strana che ho visto oggi.
+@perla vento
+@segna perla_mercato
+
+# lanterna_addio
+sandro: La mia valigia è pronta. Tre penne, due timbri, un cuscino.
+lina: Un cuscino?
+sandro: Per i sigilli. Non si appoggiano sul legno nudo. Non siamo bestie.
+> Si torna a Santa Chiglia. | verso_casa
+> Prima un ultimo giro. | sandro_aspetta
+
+# verso_casa
+@segna ritorno
+@luogo nave
+
+// ---------------------------------------------------------------- Sala del Provveditore
+
+# sala_inizio
+@pausa 1.2
+anselmo: Venite, venite! Attenti al tappeto, l'ha scelto mia sorella e ha dei rancori. Biscotto?
+nora: Provveditore, stanotte nove navi...
+anselmo: Prima il biscotto. Le cattive notizie a stomaco vuoto diventano cattive decisioni.
+
+# anselmo
+?!racconto? nora: Nove navi senza luci. Cinquanta soldati. Hanno bussato alle porte e hanno lasciato delle coperte.
+?!racconto? anselmo: Coperte. Sì. A Punta Sale hanno lasciato del pane. La settimana dopo, a Punta Sale, non c'era più nessuno.
+?!racconto? ulisse: Nessuno?
+?!racconto? anselmo: Quarantadue persone. Ho scritto io alle famiglie, una lettera per una. A mano. Le stampate le trovo offensive.
+?!racconto? @segna racconto
+?racconto !patto? anselmo: Vi offro due navi, trenta uomini e un faro da campo. Gratis: ai villaggi piccoli il conto lo pago io. In cambio, soltanto le chiavi.
+?racconto !patto? nora: Le chiavi di che cosa?
+?racconto !patto? anselmo: Delle case. Se dovessimo farvi uscire in fretta, di notte, non vorrei dover buttar giù le porte. È già successo. I bambini se lo ricordano.
+?racconto !patto? > Leggo il contratto. Tutto. | contratto
+?racconto !patto? > E l'olio di pietra che cos'è? | olio | ricevuta
+?racconto !patto? > Va bene. Ecco le chiavi. | patto
+?patto? anselmo: Buon viaggio, cara. E dica alla signora Zita che la sua sedia è una bella storia. Me l'hanno raccontata.
+
+# contratto
+: Undici pagine. A pagina nove, in piccolo: «...ivi compresi i beni mobili, ove il villaggio risulti incustodito».
+nora: Che vuol dire «incustodito»?
+anselmo: Che se scappate tutti, qualcuno deve pur chiudere le finestre.
+sandro: È una formula standard, zio. Però... la correggerei. «Custodito dai residenti», in calce, con sigla.
+anselmo: Mio nipote. Vede le virgole come altri vedono i topi. Siglate pure.
+@segna clausola
+@vai anselmo
+
+# olio
+: Il Provveditore smette di sorridere per il tempo di un battito. Poi ricomincia, uguale a prima.
+anselmo: Un combustibile nuovo. Brucia più forte e costa meno. Se il pesce si offende, pazienza.
+ulisse: E la luce... fa male?
+anselmo: Il buio fa male. L'ho visto. Ho contato i morti di diciannove inverni. Da quando i fari bruciano forte, ne conto un decimo.
+nora: Non sembra una bugia.
+anselmo: Perché non lo è, cara.
+@segna olio
+@vai anselmo
+
+# patto
+: Posi sul tavolo l'anello con trentuno chiavi. Fa un rumore piccolo.
+nora: Me le hanno date perché si fidano di me.
+anselmo: E lei si fida di me. È così che si tiene insieme un arcipelago: con una catena di persone che si fidano. Grazie.
+@suono tocco 0.7
+anselmo: Sandro! Accompagnali tu. Fai un bell'inventario, che è la cosa che ti riesce.
+sandro: Un inventario. Zio, io ho studiato diritto del mare.
+anselmo: E infatti il mare è lì. Vai.
+@fatto lanterna
+@unisce sandro
+@segna sandro
+@segna patto
+@avviso Sandro Quaranta è con voi
+
+# pietra
+?!pietra? : Sul piedistallo c'è una pietra trasparente. Dentro, come in un sogno visto da lontano, qualcuno ride e apparecchia una tavola.
+?!pietra? sandro: Una pietra di memoria. Chi la tocca sente un ricordo di chi l'ha tenuta prima. Provi, è innocua.
+?!pietra? nora: Con due dita.
+@suono luce 0.5
+?!pietra? : La pietra si spegne. Non fa rumore, non fa resistenza. Si spegne e basta.
+?!pietra? sandro: Non... non era mai successo.
+?!pietra? nora: Ho le mani fredde. Mi succede anche con le lampade.
+?!pietra? : Anselmo Quaranta non dice niente. Si annota qualcosa.
+@segna pietra
+?pietra? : La pietra è tornata ad accendersi, adesso che ti sei allontanata di un passo.
+
+# mappa_sala
+: Una carta delle Secche grande come un letto. Dodici fari dorati. Intorno a ogni faro, a matita, qualcuno ha segnato delle strade.
+?!mappa_sala? lina: Queste sono le mie strade. Quelle che riaffiorano. Loro le conoscono già.
+?!mappa_sala? nora: Magari le studiano.
+?!mappa_sala? lina: Allora perché le hanno segnate a matita, e i fari a inchiostro?
+@segna mappa_sala
+
+# finestra_sala
+: La finestra dà sul faro. A guardarlo da qui, gli occhi si riempiono di macchie viola a forma di finestra.
+rocco: Da quassù il mare non si vede. Si vede solo la luce.
+
+# sala_esci
+?!patto? nora: Non ancora. Dobbiamo parlare con il Provveditore.
+?patto? @luogo lanterna 0 -3.2
+
+// ---------------------------------------------------------------- Interludio: la nave senza luci
+
+# nave_inizio
+@pausa 1.5
+: Altrove, la stessa sera. Una nave senza fanali, sul mare fermo.
+ufficiale: ...
+: Nessuno la saluta battendo i tacchi. Si spostano un poco, per farle posto accanto alla stufa.
+@segna nave_inizio
+
+# nave_bambino
+: Un bambino dorme in una cassetta di mele, sotto una giacca da capitano.
+ufficiale: Quante ore?
+soldato: Quattro, signora. È il suo record.
+ufficiale: Allora parliamo piano.
+@segna nave_1
+
+# nave_stufa
+: Una pentola di minestra. Sul coperchio, col gesso, un numero: 412.
+soldato: Quattrocentododici porzioni. Ieri erano quattrocentoquindici.
+ufficiale: Lo so.
+: Prende il gesso. Non cancella il numero vecchio. Ci scrive accanto quello nuovo.
+@segna nave_2
+
+# nave_berto
+berto: Signora. Chiedo scusa per ieri notte. Mi sono tolto l'elmo.
+ufficiale: Ho visto.
+berto: Volevo solo che mi vedesse. Che vedesse che... non lo so. Che ero arrivato.
+ufficiale: E lei?
+berto: Mi ha dato del lei.
+: L'ufficiale guarda il mare. Non c'è niente da vedere, e lei lo guarda bene.
+ufficiale: Aveva ancora il remo?
+berto: Sì, signora.
+ufficiale: È qualcosa.
+@segna nave_3
+
+# nave_vedetta
+?!nave_1? soldato: Tutto fermo, signora. Il bambino di prua si è addormentato, finalmente.
+?!nave_2? soldato: La minestra è pronta. Aspettano che la conti lei.
+?!nave_3? soldato: Berto è a poppa. Non ha toccato cibo.
+?nave_1 nave_2 nave_3? soldato: Signora! Fumo da Santa Chiglia. No, non fumo. Lampade. Tante, che si muovono.
+?nave_1 nave_2 nave_3? ufficiale: Quella gente dorme con una candela per casa.
+?nave_1 nave_2 nave_3? soldato: Carri. Stanno caricando dei carri. Letti, sedie. Una culla.
+?nave_1 nave_2 nave_3? ufficiale: ...
+?nave_1 nave_2 nave_3? ufficiale: Nove navi hanno bussato a trentuno porte, e nessuno è rimasto senza niente. Loro ci hanno messo un giorno.
+?nave_1 nave_2 nave_3? ufficiale: Scialuppe. Ci torniamo.
+?nave_1 nave_2 nave_3? @segna nave_fine
+?nave_1 nave_2 nave_3? @luogo santa_chiglia -10.6 4.6
+
+// ---------------------------------------------------------------- Santa Chiglia, svuotata
+
+# ritorno_inizio
+@pausa 1.6
+nora: Perché è tutto così in silenzio?
+lina: Le finestre. Sono tutte spente.
+: Su ogni porta c'è un sigillo di ceralacca rossa. Sul sigillo, un piccolo faro.
+ulisse: La Compagnia è arrivata prima di noi. Bene! No? ... Non bene.
+@segna ritorno_visto
+
+# porta_sigillo
+: «Bene custodito. Villaggio incustodito. Inventario n. 7: letti due, sedie quattro, culla una.»
+?!porta? nora: Non se le sono portate via le navi senza luci.
+?!porta? rocco: No. Le navi senza luci bussavano.
+?!porta? sandro: Aspetti. Mi faccia vedere la firma.
+?!porta? : In fondo al foglio, piccolo e di precisione, c'è il timbro di Alessandro Quaranta.
+?!porta? sandro: Io questo non l'ho mai firmato. È il mio timbro. Il mio timbro di riserva. L'avevo lasciato... nel cassetto di mio zio.
+?!porta clausola? sandro: E la clausola! «Custodito dai residenti», l'abbiamo siglata! Questo sequestro è nullo. È carta straccia con le rotelle!
+@segna porta
+
+# r_zita
+?!r_zita? zita: Sono stati gentili. Uno mi ha anche chiesto permesso.
+?!r_zita? nora: Dove sono gli altri?
+?!r_zita? zita: Al molo, «per la nostra sicurezza». Io non mi sono alzata. Così hanno portato via la sedia che era vuota.
+?!r_zita? : Sulla sabbia sono rimasti quattro segni piccoli. L'orologio ticchetta per terra, appoggiato alla coperta.
+?!r_zita? zita: Trentun anni. E stasera non so dove guardare.
+?!r_zita? nora: Torno subito.
+?!r_zita? @debito sedia | Riportare a Zita la sua sedia. Stasera.
+@segna r_zita
+?r_zita !tecla? zita: Non correre. Ma nemmeno piano.
+
+# esattori
+esattore: Alt! Zona in custodia. Avete il modulo di rientro?
+nora: Ci abito.
+esattore: Allora le serve il modulo di rientro residenti.
+rocco: Ragazzo, abbassa la lancia. Non è...
+rocco: ... Non è un ordine. È che poi ti fai male.
+esattore: Fermi! In nome della Compagnia!
+sandro: IO sono in nome della Compagnia! ... Oh, insomma. Fatevi da parte, o vi cito.
+@scontro esattori
+
+# esattori_vinto
+sandro: Agli atti: hanno cominciato loro.
+nora: Il molo. Muoviamoci.
+@segna esattori
+
+# r_perso
+ulisse: In piedi, su. Ho ancora una lanterna. E finché ne ho una, si ricomincia.
+
+# tecla
+: Al molo ci sono tre carri, le sedie di mezzo paese e la gente di Santa Chiglia seduta per terra, in fila, con un numero appuntato al petto.
+tino: Nora! Io sono il ventinove! Baccalà non l'hanno preso, ha morso il ventotto!
+tecla: Signorina Marangon. Tecla Ferraris, esattrice capo. Il villaggio risultava incustodito.
+nora: C'erano trenta persone.
+tecla: Incustodito dalla custode. Lei aveva le chiavi, e le ha consegnate. È tutto regolare.
+orso: Regolare! Mi hanno spento il forno!
+tecla: Sarete ospitati a Lanterna Prima. Luce a tutte le ore. Le vostre cose copriranno le spese.
+sandro: Tecla, quel timbro non l'ho messo io.
+tecla: Lo so, signorino. Suo zio dice che le farà bene vedere come si lavora.
+: Nora apre il quaderno. Trentuno chiavi, trentuno nomi. Lo richiude.
+nora: Le ho consegnate io. Quindi me le riprendo io.
+tecla: Le resistenze si pagano a parte.
+@scontro tecla
+
+# tecla_vinta
+tecla: Basta così. Il registro dice trentatré uomini, e io ne conto undici in piedi. Le perdite non convengono.
+nora: Le chiavi.
+: L'esattrice stacca l'anello dalla cintura. Lo posa sulla sabbia, non in mano.
+tecla: Lei crede che siamo i cattivi. Io ho tolto quattro letti a gente che domani sarà viva. Lo chieda a Punta Sale.
+nora: Non posso. Non c'è più nessuno.
+tecla: Esatto.
+: I carri restano. Le lanterne della Compagnia si allontanano lungo la spiaggia, una dopo l'altra.
+@segna tecla
+@buio 1 1.2
+@pausa 0.6
+@fai sera
+
+# dopo_tecla
+@pausa 0.8
+: Ci vogliono due ore per rimettere a posto trentuno case. Nessuno va a dormire: si mangia tutti sulla spiaggia, con i piatti di tutti.
+nora: Zita. La tua sedia.
+zita: Mettila lì. Un po' più a destra. Ecco.
+zita: Ha preso un colpo di freddo, ma sta bene.
+orso: Focaccia. È cruda in mezzo, il forno è offeso. Mangiate e zitti.
+sandro: Io vorrei dire una cosa. Il timbro... Io redigo un esposto.
+orso: Tu mangi.
+sandro: Mangio e redigo.
+mirta: Lina dice che quelle coperte erano una specie di buonasera.
+lina: Ho detto che era un'ipotesi. ... Una specie di buonasera, sì.
+@fatto sedia
+@segna cena
+@pausa 0.4
+: Poi il fuoco si abbassa, tutto insieme, come se qualcuno gli avesse chiesto di fare piano.
+
+# cena_orso
+orso: Allora, quei biscotti?
+nora: Buoni.
+orso: ...
+nora: I tuoi sono più onesti.
+orso: Hm. Prendi un'altra fetta.
+
+# cena_rocco
+rocco: Ho passato la sera a portare sedie. Nessuno mi ha chiesto di farlo.
+nora: Ti è dispiaciuto?
+rocco: No. È questo che mi preoccupa.
+
+# cena_sandro
+sandro: Ho sempre pensato che mio zio mi desse incarichi piccoli perché ero giovane.
+sandro: Invece erano piccoli perché passassero sotto le porte.
+
+# cena_mirta
+?promessa_mirta? mirta: Hai ancora quella promessa nel quaderno?
+?promessa_mirta? nora: È in cima alla pagina.
+?promessa_mirta? mirta: Lasciacela.
+?!promessa_mirta? mirta: Se torna, quello della coperta... stavolta gli do del tu. Tanto per vedere.
+
+# cena_ulisse
+ulisse: Il fuoco si è abbassato. L'hai visto anche tu? Si è abbassato quando ti sei alzata.
+nora: Il vento.
+ulisse: Non c'è vento, Nora.
+
+# cena_zita
+zita: Lui diceva sempre: chi torna in ritardo mangia freddo. Stasera l'orologio va avanti, e la minestra è calda. Vedi tu.
+
+# riva
+lina: Nora? Dove vai?
+nora: A guardare l'acqua. Torno subito.
+> Vado sola. | riva_si
+> Resto ancora qui. | riva_no
+
+# riva_no
+lina: Bene. Ti tengo la focaccia. Quasi tutta.
+
+# riva_si
+@segna riva
+@fai prepara_duello
+
+# duello_prima
+: La strada lastricata è di nuovo lì, asciutta, dritta verso il largo. In mezzo c'è qualcuno.
+@pausa 0.6
+nora: Le coperte. Siete stati voi.
+ufficiale: ...
+nora: La Compagnia ci ha svuotato le case. Dicono che lo fate voi, la settimana dopo. A Punta Sale c'erano quarantadue persone. Dove sono?
+ufficiale: Vive.
+nora: Vive dove?
+: L'ufficiale mette mano alla lancia corta. Non in fretta. Come chi deve sapere una cosa, e conosce un modo solo.
+ufficiale: Fammi vedere come ti muovi.
+@fai duello
+
+# duello_perso
+: La punta della lancia si ferma a un dito dalla gola. Poi si abbassa.
+ufficiale: Ancora.
+
+# duello_vinto
+@suono schianto
+: L'elmo cade. Rotola sulla pietra, una volta, due.
+@pausa 1.4
+: Gli occhi, il naso, la piccola cicatrice sul mento. Quella che ti sei fatta a sette anni, cadendo dal molo.
+nora: ...
+cala: ...
+: È come guardare in una pozza. Solo che la pozza respira.
+nora: Chi sei?
+cala: No.
+@pausa 0.8
+cala: Tu sei annegata.
+@pausa 1.2
+@musica
+@segna cap1
+@fai fine_capitolo

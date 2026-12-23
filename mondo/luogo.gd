@@ -28,6 +28,12 @@ var _vicino: Dictionary = {}
 var _passi := 0.0
 var _bloccato := 0.0
 var _avviso: PanelContainer
+signal mai     # dopo un cambio di scena il resto del copione non prosegue
+var salvabile := true
+var eroe := "nora"                    # chi si muove (negli intermezzi non è Nora)
+var cam_su := 0.5                     # quanto la camera segue i dislivelli
+var cam_fissa: Variant = null         # inquadratura decisa dalla regia
+var con_compagni := true
 
 func quota(_x: float, _z: float) -> float:
 	return 0.0
@@ -36,7 +42,7 @@ func costruisci() -> void:
 	pass
 
 func _ready() -> void:
-	testi = JSON.parse_string(FileAccess.get_file_as_string("res://dati/dialoghi.json"))
+	testi = Testi.tutti()
 	ui = Tema.radice(5, self)
 	comandi = Comandi.new()
 	ui.add_child(comandi)
@@ -48,7 +54,7 @@ func _ready() -> void:
 	c.posa(self)
 	if Gioco.punto.is_finite():
 		pos = Gioco.punto
-	nora = metti("nora", pos)
+	nora = metti(eroe, pos)
 	for i in compagni.size():
 		var q := pos + Vector2(-0.8 * (i + 1), 0.25 - 0.5 * i)
 		compagni[i].position = Vector3(q.x, suolo(q), q.y)
@@ -95,11 +101,11 @@ func metti(id: String, p: Vector2, verso := "giu", scala := 1.0) -> Figura:
 	f.position = Vector3(p.x, suolo(p), p.y)
 	return f
 
-func persona(id: String, p: Vector2, scena: Callable, verso := "giu", verbo := "Parla") -> Figura:
-	var f := metti(id, p, verso)
+func persona(id: String, p: Vector2, scena: Callable, verso := "giu", verbo := "Parla", se := "", aspetto := "") -> Figura:
+	var f := metti(aspetto if aspetto != "" else id, p, verso)
 	gente[id] = {"fig": f, "pos": p, "verso": verso}
 	c.blocca_tondo(p, 0.45)
-	punti.append({"pos": p, "r": 1.9, "testo": verbo, "fa": scena, "chi": id, "alto": 2.35 if id != "tino" else 1.7})
+	punti.append({"pos": p, "r": 1.9, "testo": verbo, "fa": scena, "chi": id, "alto": 2.35 if id != "tino" else 1.7, "se": se})
 	return f
 
 func punto(p: Vector2, r: float, testo: String, fa: Callable, se := "", alto := 1.2) -> Dictionary:
@@ -195,8 +201,10 @@ func _segui(dt: float) -> void:
 		f.position = Vector3(p.x, lerpf(f.position.y, suolo(p), 1.0 - exp(-dt * 21.0)), p.y)
 
 func _camera(k: float) -> void:
-	var m := pos.clamp(limiti_cam.position, limiti_cam.end)
-	var t := Vector3(m.x, suolo(pos) * 0.5 + cam_alza, m.y)
+	var m := (cam_fissa if cam_fissa is Vector2 else pos).clamp(limiti_cam.position, limiti_cam.end) as Vector2
+	var t := Vector3(m.x, suolo(pos) * cam_su + cam_alza, m.y)
+	if cam_fissa is Vector2:
+		k *= 0.45
 	var a := deg_to_rad(cam_pitch)
 	var v := t + Vector3(0, sin(a), cos(a)) * cam_dist
 	cam.position = cam.position.lerp(v, k)
@@ -286,6 +294,8 @@ func _righe(id: String) -> void:
 			Suoni.fx("premio")
 		if r.has("fai"):
 			await call(r.fai)
+		if r.has("regia"):
+			await _regia(r.regia[0], r.regia[1])
 		if r.has("scelta"):
 			var v: Array = r.scelta.filter(func(x: Dictionary) -> bool: return not x.has("se") or Gioco.vale(x.se))
 			var i: int = await dialogo.scegli(v.map(func(x: Dictionary) -> String: return x.t))
@@ -295,6 +305,85 @@ func _righe(id: String) -> void:
 		if r.has("vai"):
 			await _righe(r.vai)
 			return
+
+## Comandi di regia dei testi: movimenti, camera, suoni, cambi di scena.
+func _regia(cosa: String, resto: String) -> void:
+	var p := resto.split(" ", false)
+	match cosa:
+		"pausa":
+			dialogo.nascondi()
+			await get_tree().create_timer(float(resto)).timeout
+		"suono": Suoni.fx(p[0], float(p[1]) if p.size() > 1 else 1.0)
+		"musica": Suoni.musica(resto)
+		"camera": cam_fissa = Vector2(float(p[0]), float(p[1])) if p.size() > 1 else null
+		"guarda":
+			var f := figura(p[0])
+			if f:
+				f.verso = p[1]
+		"anim":
+			var f := figura(p[0])
+			if f:
+				f.suona(p[1])
+		"muovi":
+			dialogo.nascondi()
+			await cammina(p[0], Vector2(float(p[1]), float(p[2])))
+		"via":
+			if gente.has(resto):
+				gente[resto].fig.visible = false
+		"buio": await Gioco.velo(float(p[0]), float(p[1]))
+		"scossa":
+			var w := create_tween()
+			var forza := float(resto) * float([0.0, 0.4, 1.0][int(Gioco.opzioni.scossa)])
+			w.tween_method(func(t: float) -> void: cam.h_offset = sin(t * 60.0) * 0.18 * forza * (1.0 - t), 0.0, 1.0, 0.8)
+		"perla":
+			Gioco.perle.append(resto)
+			Suoni.fx("premio")
+			avviso("Hai trovato: %s (%s)" % [Gioco.PERLE[resto].nome, Gioco.PERLE[resto].testo])
+		"lettera":
+			if resto not in Gioco.lettere:
+				Gioco.lettere.append(resto)
+				Suoni.fx("pagina")
+				avviso("Una pagina per il Diario")
+			var v := Diario.lettera(resto)
+			await dialogo.riga("", v.testo)
+			await dialogo.toccato
+		"unisce": Gioco.unisci(resto)
+		"avviso": avviso(resto)
+		"luogo":
+			dialogo.chiudi()
+			Gioco.vai(p[0], Vector2(float(p[1]), float(p[2])) if p.size() > 2 else Vector2.INF)
+			await mai
+		"scontro":
+			dialogo.chiudi()
+			Gioco.scontro = resto
+			Gioco.punto = pos
+			Gioco.salva()
+			Gioco.vai("battaglia")
+			await mai
+		_: push_error("regia sconosciuta: " + cosa)
+
+func figura(id: String) -> Figura:
+	return nora if id == eroe else (gente[id].fig if gente.has(id) else null)
+
+## Un personaggio va in un punto da solo, durante una scena.
+func cammina(id: String, a: Vector2, v := 2.6) -> void:
+	var f := figura(id)
+	if f == null:
+		return
+	var da := Vector2(f.position.x, f.position.z)
+	f.guarda(a - da)
+	f.suona("cammina")
+	var w := create_tween()
+	w.tween_method(func(q: Vector2) -> void: f.position = Vector3(q.x, suolo(q), q.y), da, a, da.distance_to(a) / v)
+	await w.finished
+	f.suona("fermo")
+	if gente.has(id):
+		gente[id].pos = a
+		for x in punti:
+			if x.get("chi", "") == id:
+				x.pos = a
+	elif f == nora:
+		pos = a
 
 func avviso(t: String) -> void:
 	if is_instance_valid(_avviso):
