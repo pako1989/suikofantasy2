@@ -5,7 +5,7 @@ Questa è la **prova giocabile**: il villaggio di Santa Chiglia, il fondale dura
 
 ## Giocare
 
-- **Android**: scarica l'APK dalla pagina [Releases](https://github.com/pako1989/suikofantasy2/releases) e aprilo. Gli aggiornamenti si installano sopra e tengono il salvataggio.
+- **Android**: apri l'APK e consenti l'installazione. Per ora non è pubblicato qui: si crea con `strumenti/apk.sh`. Gli aggiornamenti si installano sopra la versione precedente.
 - **Comandi**: leva a sinistra e pulsanti sullo schermo; oppure frecce/WASD, E per agire, Esc per il menu; oppure un controller.
 
 ## Com'è fatto
