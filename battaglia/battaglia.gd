@@ -411,11 +411,12 @@ func _scheda() -> Control:
 	var u := chi
 	var p := Control.new()
 	p.custom_minimum_size = Vector2(250, 104)
+	p.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.draw.connect(func() -> void:
 		var f: Font = load("res://ui/AlegreyaSans-Bold.ttf")
 		p.draw_style_box(Tema.riquadro(Color(Tema.INCHIOSTRO, 0.94), Tema.OTTONE, 12, 0), Rect2(Vector2.ZERO, p.size))
-		p.draw_texture_rect_region(load("res://arte/ritratti/%s.png" % u.tipo), Rect2(5, 5, 94, 94), Rect2(125, 40, 300, 300))
+		p.draw_texture_rect_region(load("res://arte/ritratti/%s.png" % u.tipo), Rect2(5, 5, 94, 94), Striscia.VOLTO)
 		p.draw_string(f, Vector2(108, 30), u.nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, Tema.CARTA)
 		p.draw_rect(Rect2(108, 40, 128, 14), Color("3a3560"))
 		p.draw_rect(Rect2(108, 40, 128.0 * u.pv / u.pvmax, 14), Color("7fc96a"))

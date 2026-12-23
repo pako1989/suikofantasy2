@@ -2,5 +2,5 @@
 import{inPixel,tavolozza,dipingi}from'./figura.js';import{corpo,pose,GENTE,CW,CH}from'./corpo.js';import{ritratto}from'./ritratti.js';
 const out=document.createElement('canvas');out.width=2296;out.height=1210;const G=out.getContext('2d');G.imageSmoothingEnabled=false;let i=0;
 for(const id of Object.keys(GENTE)){const C=GENTE[id];['giu','su','lato'].forEach((v,j)=>{const P=pose(C,v),o=(P.guardia||P.cammina)[1];const c=document.createElement('canvas');c.width=CW;c.height=CH;const A=corpo(c.getContext('2d'),C,v,o);const f=inPixel(c,164,144);f.occhi=A.occhi.map(([x,y])=>[x/10,y/10]);G.drawImage(dipingi(f,tavolozza([f]),C.iride),20,0,124,144,i*328,j*288,248*1.3,288)});
-const c=document.createElement('canvas');c.width=360;c.height=420;const g=c.getContext('2d');g.translate(-145,0);ritratto(g,id);G.imageSmoothingEnabled=true;G.drawImage(c,i*328,866,300,350);G.imageSmoothingEnabled=false;i++}
+const c=document.createElement('canvas');c.width=720;c.height=840;const g=c.getContext('2d');g.translate(720,0);g.scale(-1,1);ritratto(g,id);G.imageSmoothingEnabled=true;G.drawImage(c,i*328,866,300,350);G.imageSmoothingEnabled=false;i++}
 document.body.append(out);window.ok=1</script>

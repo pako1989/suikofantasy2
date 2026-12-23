@@ -37,6 +37,7 @@ func _ready() -> void:
 	_ritratto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_ritratto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_ritratto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ritratto.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(_ritratto)
 	_carta = PanelContainer.new()
 	var s := Tema.riquadro(Tema.CARTA, Color("b98a4a"), 16, 24, 4)
@@ -68,8 +69,8 @@ func _disponi() -> void:
 	var w := minf(size.x - 60.0, 1180.0)
 	var x := (size.x - w) * 0.5
 	var con := _ritratto.visible
-	_ritratto.position = Vector2(x - 4, size.y - 372)
-	_ritratto.size = Vector2(300, 350)
+	_ritratto.position = Vector2(x - 22, size.y - 387)
+	_ritratto.size = Vector2(332, 387)
 	var x0 := x + (282.0 if con else 0.0)
 	_carta.position = Vector2(x0, size.y - 206)
 	_carta.size = Vector2(x + w - x0, 182)
