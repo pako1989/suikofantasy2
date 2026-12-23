@@ -1,5 +1,7 @@
 <!doctype html><meta charset=utf8><body style="margin:0;background:#5d6b80"><script type=module>
+// anteprima.html?chi=nora,lina : una posa per vista, ingrandita
 import{inPixel,tavolozza,dipingi}from'./figura.js';import{corpo,pose,GENTE,CW,CH}from'./corpo.js';
-const out=document.createElement('canvas');out.width=2296;out.height=864;const G=out.getContext('2d');G.imageSmoothingEnabled=false;let i=0;
-for(const id of Object.keys(GENTE)){const C=GENTE[id];['giu','su','lato'].forEach((v,j)=>{const P=pose(C,v),o=(P.guardia||P.cammina)[1];const c=document.createElement('canvas');c.width=CW;c.height=CH;const A=corpo(c.getContext('2d'),C,v,o);const f=inPixel(c,164,144);f.occhi=A.occhi.map(([x,y])=>[x/10,y/10]);G.drawImage(dipingi(f,tavolozza([f]),C.iride),20,0,124,144,i*328,j*288,248*1.3,288)});i++}
+const chi=(new URLSearchParams(location.search).get('chi')||'nora').split(','),k=4,V=[['giu','fermo',0],['giu','cammina',2],['lato','fermo',0],['lato','cammina',1],['lato','cammina',4],['su','fermo',0],['lato','guardia',0],['lato','colpo',1]];
+const out=document.createElement('canvas');out.width=V.length*120*k;out.height=chi.length*140*k;const G=out.getContext('2d');G.imageSmoothingEnabled=false;
+chi.forEach((id,j)=>V.forEach(([v,a,i],q)=>{const C=GENTE[id],P=pose(C,v);if(!P[a])return;const o=P[a][i],c=document.createElement('canvas');c.width=CW;c.height=CH;const A=corpo(c.getContext('2d'),C,v,o),f=inPixel(c,164,144);f.occhi=A.occhi.map(([x,y,l])=>[x/10,y/10,l]);f.stile=A.stile;G.drawImage(dipingi(f,tavolozza([f],56),C.iride),20,2,120,140,q*120*k,j*140*k,120*k,140*k)}));
 document.body.append(out);window.ok=1</script>

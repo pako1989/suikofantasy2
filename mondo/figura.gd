@@ -62,7 +62,7 @@ func suona(a: String, una_volta := false, poi := "fermo", v := 0.0) -> void:
 	anim = a
 	_una_volta = una_volta
 	_poi = poi
-	veloce = v if v > 0.0 else {"cammina": 9.0, "colpo": 6.5, "magia": 3.2, "fermo": 3.5, "guardia": 4.0, "gioia": 4.0}.get(a, 5.0)
+	veloce = v if v > 0.0 else {"cammina": 12.0, "colpo": 6.5, "magia": 3.2, "fermo": 3.5, "guardia": 4.0, "gioia": 4.0}.get(a, 5.0)
 	if una_volta:
 		_t = 0.0
 	_mostra()

@@ -84,6 +84,12 @@ export function dipingi(f, pal, iride, chiusi, contorno = '#1d1430') {
   const { w, h, o } = f, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }), I = x.createImageData(w, h);
   o.forEach((p, i) => { if (!p) return; let b = 0, d = 1e9; pal.forEach((q, k) => { const e = (q[0] - p[0]) ** 2 * .9 + (q[1] - p[1]) ** 2 * 1.3 + (q[2] - p[2]) ** 2 * .8; if (e < d) { d = e; b = k; } }); I.data.set([...pal[b].map(v => Math.max(0, Math.min(255, (v - 128) * 1.12 + 134))), 255], i * 4); }); x.putImageData(I, 0, 0);
   x.fillStyle = contorno; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (!o[j * w + i] && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => i + a >= 0 && i + a < w && j + b >= 0 && j + b < h && o[(j + b) * w + i + a])) x.fillRect(i, j, 1, 1);
-  if (f.occhi) for (const [ex, ey] of f.occhi) { const X = Math.round(ex) - 1, Y = Math.round(ey) - 1, d = (a, b, k) => { x.fillStyle = k; x.fillRect(X + a, Y + b, 1, 1); }; if (chiusi) { d(0, 1, '#2a1830'); d(1, 1, '#2a1830'); } else { d(0, 0, '#1d1430'); d(1, 0, '#1d1430'); d(0, 1, '#ffffff'); d(1, 1, iride); d(0, 2, iride); d(1, 2, '#231a38'); } }
+  if (f.occhi) { const st = f.stile || {}, cil = st.ciglia || '#1d1430', scuro = '#1d1430', chiara = mx(iride, '#ffffff', .4), fonda = mx(iride, '#140c28', .5);
+    for (const [ex, ey, l] of f.occhi) { const X = Math.round(ex), Y = Math.round(ey), s = st.lato ? 1 : l, d = (a, b, k) => { x.fillStyle = typeof k === 'string' ? k : cs(k); x.fillRect(X + a * s, Y + b, 1, 1); }; // a > 0: verso l'esterno del viso
+      const alti = st.fem ? 2 : 1;
+      if (chiusi) { for (const a of [-1, 0, 1]) d(a, 1, scuro); if (st.fem) d(2, 1, scuro); }
+      else if (st.lato) { d(-1, -1, scuro); d(0, -1, scuro); if (st.fem) d(-2, -1, scuro); d(0, 0, scuro); d(-1, 0, '#ffffff'); d(0, 1, fonda); d(-1, 1, '#ffffff'); if (alti > 1) { d(0, 1, iride); d(0, 2, chiara); d(-1, 2, '#e8e0ea'); } else if (!st.eta) d(0, 1, iride); }
+      else { for (const a of [-1, 0, 1]) d(a, -1, scuro); if (st.fem) d(2, 0, scuro); d(1, 0, '#ffffff'); d(0, 0, scuro); d(-1, 0, fonda); d(1, 1, alti > 1 ? '#f2ecf4' : '#e8e0ea'); d(0, 1, iride); d(-1, 1, iride); if (alti > 1) { d(0, 2, chiara); d(-1, 2, chiara); d(0, 0, '#ffffff'); d(1, 0, scuro); d(-1, 0, scuro); } }
+      const sy = st.fem ? -3 : st.severo ? -2 : -3; for (const a of st.lato ? [-1, 0] : [-1, 0, 1]) d(a, sy + (st.severo && a < 0 ? 1 : 0) + (st.eta && a > 0 ? 1 : 0), cil); } }
   return c;
 }
