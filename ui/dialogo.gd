@@ -9,6 +9,8 @@ const NOMI := {"nora": "Nora", "lina": "Lina", "ulisse": "Ulisse", "zita": "Zita
 const COLORI := {"nora": "b8701c", "lina": "3f6aa8", "ulisse": "2f4f78", "zita": "7a4a86", "orso": "a04438", "mirta": "3f7f6a", "tino": "b06a20",
 	"sandro": "2f6a50", "rocco": "5a6474", "anselmo": "9a7a2a", "tecla": "3a3440", "ada": "a85a2a", "oreste": "2f6280", "teo": "8a6238", "latta": "6a7a86",
 	"ufficiale": "2a3358", "berto": "2a3358", "soldato": "2a3358", "cala": "2a3358"}
+## Le espressioni dei ritratti: arte/ritratti/<chi>_<umore>.png. Se manca, si usa il ritratto normale.
+const UMORI := ["sorriso", "triste", "arrabbiato", "sorpreso", "pianto"]
 static var storia: Array = []     # ultime battute, per Rileggi
 var _carta: PanelContainer
 var _testo: RichTextLabel
@@ -125,12 +127,14 @@ func nascondi() -> void:
 	for n: Control in [_carta, _nome, _ritratto]:
 		n.visible = false
 
-func riga(chi: String, testo: String) -> void:
+func riga(chi: String, testo: String, umore := "") -> void:
 	_carta.visible = true
 	storia.append([chi, testo])
 	if storia.size() > 80:
 		storia.pop_front()
-	var faccia := "res://arte/ritratti/%s.png" % chi
+	var faccia := "res://arte/ritratti/%s_%s.png" % [chi, umore]
+	if umore == "" or not ResourceLoader.exists(faccia):
+		faccia = "res://arte/ritratti/%s.png" % chi
 	_ritratto.visible = chi != "" and ResourceLoader.exists(faccia)
 	_nome.visible = chi != ""
 	if chi != "":

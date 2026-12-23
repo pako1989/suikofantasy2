@@ -2,7 +2,7 @@ class_name Testi
 extends RefCounted
 ## Legge i dialoghi: dialoghi.json (la prova) e i capitoli in testo semplice.
 ## # id            inizia una scena
-## chi: battuta     (": testo" è narrazione)
+## chi: battuta     (": testo" è narrazione; "chi(umore): battuta" cambia il ritratto, vedi Dialogo.UMORI)
 ## ?cond cond? …    la riga vale solo se i segni sono veri (! davanti nega)
 ## > voce | scena | cond   scelta; voci consecutive formano un solo gruppo
 ## @comando …       regia, vedi Luogo._regia
@@ -66,5 +66,9 @@ static func leggi(testo: String) -> Dictionary:
 		var i := l.find(":")
 		x.c = l.substr(0, i).strip_edges()
 		x.t = l.substr(i + 1).strip_edges()
+		var u: int = x.c.find("(")
+		if u > 0:
+			x.u = x.c.substr(u + 1).trim_suffix(")")
+			x.c = x.c.substr(0, u)
 		scena.append(x)
 	return r

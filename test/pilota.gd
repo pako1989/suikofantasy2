@@ -26,6 +26,18 @@ static func scegli(s: Scontro, u: Dictionary) -> Dictionary:
 					if chi.pv < chi.pvmax * 0.45:
 						_prova(top, {"p": base + 45.0, "c": c, "ab": id, "b": b})
 					continue
+				if id == "cambio":
+					var amico := k.chi_in(b)
+					_prova(top, {"p": base + (pericolo.get(b, 0.0) - pericolo.get(c, 0.0)) * 0.5 - 2.0 + (4.0 if amico.pv < amico.pvmax * 0.4 else 0.0), "c": c, "ab": id, "b": b})
+					continue
+				if id == "clausola" or id == "rinvio":
+					var n := 0
+					var chi3 := k.chi_in(b)
+					for q in s.zona(chi3):
+						if not s.chi_in(q).is_empty() and s.chi_in(q).lato == "eroi":
+							n += 1
+					_prova(top, {"p": base + (6.0 + n * 9.0 if id == "clausola" else 8.0 + n * 6.0), "c": c, "ab": id, "b": b})
+					continue
 				if id == "luce":
 					_prova(top, {"p": base + (14.0 if u.pv > u.pvmax * 0.5 else 0.0), "c": c, "ab": id, "b": b})
 					continue
@@ -47,7 +59,7 @@ static func scegli(s: Scontro, u: Dictionary) -> Dictionary:
 						p += 30.0
 					elif e.e == "ko":
 						p += 20.0
-				_prova(top, {"p": base + p - int(s.ab(id).costo) * 3.0, "c": c, "ab": id, "b": b})
+				_prova(top, {"p": base + p - int(s.ab(id, u).costo) * 3.0, "c": c, "ab": id, "b": b})
 	return top
 
 static func _prova(top: Dictionary, x: Dictionary) -> void:

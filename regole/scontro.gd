@@ -11,6 +11,8 @@ const URTO_CONTRO := 14
 const DANNO_FUOCO := 10
 
 var dati: Dictionary
+var piano: Dictionary = {}      # la voce di "scontri" da cui nasce la battaglia
+var con_capo := false           # se c'è un capo, sconfitto lui è finita
 var alt: PackedInt32Array = []
 var unita: Array[Dictionary] = []
 var gesso: Dictionary = {}      # casella -> turni di marea rimasti
@@ -28,10 +30,12 @@ var _annulla: Dictionary = {}
 static func carica_dati() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string("res://dati/scontro.json"))
 
-static func crea(nome: String, brodi_portati := 1, facile := false) -> Scontro:
+## squadra = chi scende in campo; doni(id) = quello che livello e perle cambiano (vedi Gioco.doni).
+static func crea(nome: String, brodi_portati := 1, facile := false, squadra: Array = ["nora", "lina", "ulisse"], doni := Callable()) -> Scontro:
 	var s := Scontro.new()
 	s.dati = carica_dati()
 	var d: Dictionary = s.dati.scontri[nome]
+	s.piano = d
 	for riga: String in d.altezze:
 		for c in riga:
 			s.alt.append(int(c))
@@ -40,11 +44,27 @@ static func crea(nome: String, brodi_portati := 1, facile := false) -> Scontro:
 	s.periodo_marea = 1000.0 / float(d.vel_marea)
 	s.t_marea = s.periodo_marea
 	s.brodi = brodi_portati
-	for u: Array in d.unita:
+	for i in mini(squadra.size(), d.eroi.size()):
+		var u := s.aggiungi(squadra[i], Vector2i(int(d.eroi[i][0]), int(d.eroi[i][1])))
+		if doni.is_valid():
+			s._dona(u, doni.call(squadra[i]))
+	for u: Array in d.nemici:
 		s.aggiungi(u[0], Vector2i(int(u[1]), int(u[2])), facile)
+	s.con_capo = s.unita.any(func(u: Dictionary) -> bool: return u.capo)
 	for u in s.nemici():
 		s._pianifica(u)
 	return s
+
+func _dona(u: Dictionary, d: Dictionary) -> void:
+	u.pvmax = roundi(u.pvmax * d.pv)
+	u.pv = u.pvmax
+	u.att *= d.att
+	u.dif *= d.dif
+	u.vel += d.vel
+	u.t = 1000.0 / u.vel
+	u.mov += int(d.mov)
+	u.fiato = mini(FIATO_MAX, u.fiato + int(d.fiato))
+	u.primo = d.tipo
 
 func aggiungi(tipo: String, c: Vector2i, facile := false) -> Dictionary:
 	var b: Dictionary = dati.unita[tipo]
@@ -54,6 +74,7 @@ func aggiungi(tipo: String, c: Vector2i, facile := false) -> Dictionary:
 		"guardia": int(b.get("guardia", 0)), "guardiamax": int(b.get("guardia", 0)), "deboli": b.get("deboli", []),
 		"abilita": b.get("abilita", []), "fiato": 2, "rotta": false, "riparo": false, "luce": false, "acquatico": b.get("acquatico", false),
 		"pesante": b.get("pesante", false), "capo": b.get("capo", false), "mosso": false, "intento": {}, "conta": 0, "furia": false,
+		"riparo_da": -1, "fiacco": false, "rinviato": false, "primo": "", "mosse": b.get("mosse", []), "alla_meta": b.get("alla_meta", {}), "vicino": int(b.get("vicino", 1)),
 		"t": 1000.0 / float(b.vel),
 	}
 	if facile and u.lato == "nemici":
@@ -158,8 +179,13 @@ func ordine(n := 8) -> Array[int]:
 
 # --- azioni degli eroi ---------------------------------------------------------
 
-func ab(id: String) -> Dictionary:
-	return dati.abilita[id]
+## Un'abilità come la usa "u": una perla può cambiare il tipo del suo primo colpo.
+func ab(id: String, u: Dictionary = {}) -> Dictionary:
+	var a: Dictionary = dati.abilita[id]
+	if u.get("primo", "") != "" and u.abilita[0] == id and a.has("tipo"):
+		a = a.duplicate()
+		a.tipo = u.primo
+	return a
 
 func puo_usare(u: Dictionary, id: String) -> bool:
 	var a := ab(id)
@@ -171,6 +197,11 @@ func bersagli(u: Dictionary, id: String, da: Vector2i = u.c) -> Array[Vector2i]:
 	var r: Array[Vector2i] = []
 	if a.has("luce"):
 		return [da]
+	if a.has("scambio"):
+		for v in eroi():
+			if v.i != u.i and distanza(da, v) <= g:
+				r.append(v.c)
+		return r
 	if a.has("cura"):
 		for v in eroi():
 			if v.pv < v.pvmax and (distanza(da, v) <= g or v.i == u.i):
@@ -184,6 +215,8 @@ func bersagli(u: Dictionary, id: String, da: Vector2i = u.c) -> Array[Vector2i]:
 					r.append(c)
 		return r
 	for v in nemici():
+		if (a.has("rinvio") and v.rinviato) or (a.has("clausola") and v.fiacco):
+			continue
 		for c in caselle(v):
 			var d := absi(da.x - c.x) + absi(da.y - c.y)
 			if d > g:
@@ -222,9 +255,11 @@ func danno(u: Dictionary, v: Dictionary, pot: float, tipo: String) -> int:
 		d *= 1.5
 	if tipo == "fuoco" and bagnata(v):
 		d *= 0.5
+	if u.fiacco:
+		d *= 0.6
+	if v.riparo:
+		d *= 0.6
 	if v.lato == "eroi":
-		if v.riparo:
-			d *= 0.6
 		if caselle(v).any(func(c: Vector2i) -> bool: return gesso.has(c)):
 			d *= 0.6
 	return maxi(1, roundi(d))
@@ -241,6 +276,7 @@ func anteprima(u: Dictionary, id: String, c: Vector2i) -> Dictionary:
 			"sposta": r.arrivo[e.u] = e.a
 			"rotta": r.rotte.append(e.u)
 			"ko": r.ko.append(e.u)
+	r.rinvio = [] if s.ordine(8) == ordine(8) else s.ordine(8)
 	return r
 
 func copia() -> Scontro:
@@ -248,6 +284,8 @@ func copia() -> Scontro:
 	s.dati = dati
 	s.alt = alt
 	s.unita = unita.duplicate(true)
+	s.piano = piano
+	s.con_capo = con_capo
 	s.gesso = gesso.duplicate()
 	s.fuoco = fuoco.duplicate()
 	s.marea = marea
@@ -290,7 +328,7 @@ func percorso(u: Dictionary, c: Vector2i) -> Array[Vector2i]:
 	return via
 
 func usa(u: Dictionary, id: String, c: Vector2i) -> Array[Dictionary]:
-	var a := ab(id)
+	var a := ab(id, u)
 	var ev: Array[Dictionary] = [{"e": "azione", "u": u.i, "ab": id, "c": c}]
 	u.fiato = clampi(u.fiato - int(a.costo) + int(a.get("ridai", 0)), 0, FIATO_MAX)
 	if a.has("cura"):
@@ -299,12 +337,27 @@ func usa(u: Dictionary, id: String, c: Vector2i) -> Array[Dictionary]:
 		var n := mini(int(a.cura), v.pvmax - v.pv)
 		v.pv += n
 		ev.append({"e": "cura", "u": v.i, "n": n})
+	elif a.has("scambio"):
+		var v := chi_in(c)
+		var mio: Vector2i = u.c
+		u.c = v.c
+		v.c = mio
+		_ripara(v, u, ev)
+		ev.append({"e": "scambio", "u": u.i, "v": v.i})
+	elif a.has("clausola"):
+		var v := chi_in(c)
+		v.fiacco = true
+		ev.append({"e": "fiacco", "u": v.i})
+	elif a.has("rinvio"):
+		var v := chi_in(c)
+		v.rinviato = true
+		v.t += float(a.rinvio) * 1000.0 / v.vel
+		ev.append({"e": "rinvio", "u": v.i})
 	elif a.has("luce"):
 		u.luce = true
 		for v in eroi():
 			if distanza(u.c, v) <= 1:
-				v.riparo = true
-				ev.append({"e": "riparo", "u": v.i})
+				_ripara(v, u, ev)
 		for v in nemici():
 			if v.intento.get("tipo", "") == "insegue":
 				v.intento.u = u.i
@@ -331,6 +384,11 @@ func usa(u: Dictionary, id: String, c: Vector2i) -> Array[Dictionary]:
 			ev.append({"e": "terreno"})
 	_controlla(ev)
 	return ev
+
+func _ripara(v: Dictionary, da: Dictionary, ev: Array[Dictionary]) -> void:
+	v.riparo = true
+	v.riparo_da = da.i
+	ev.append({"e": "riparo", "u": v.i})
 
 func _direzione(da: Vector2i, a: Vector2i) -> Vector2i:
 	var d := a - da
@@ -409,10 +467,11 @@ func inizia_eroe(u: Dictionary) -> Array[Dictionary]:
 	var ev: Array[Dictionary] = []
 	u.mosso = false
 	u.fiato = mini(FIATO_MAX, u.fiato + 1)
-	if u.luce:
-		u.luce = false
-		for v in unita:
+	u.luce = false
+	for v in unita:
+		if v.riparo_da == u.i:
 			v.riparo = false
+			v.riparo_da = -1
 	_scotta(u, ev)
 	_controlla(ev)
 	return ev
@@ -432,14 +491,19 @@ func passo_automatico() -> Array[Dictionary]:
 	else:
 		_scotta(u, ev)
 		if u.pv > 0:
+			if u.riparo_da == u.i:
+				u.riparo = false
+				u.riparo_da = -1
 			if u.rotta:
 				u.rotta = false
 				u.guardia = u.guardiamax
 				ev.append({"e": "riprende", "u": u.i})
 			else:
 				_agisci(u, ev)
+			u.fiacco = false
+			u.rinviato = false
 			if u.pv > 0:
-				if u.capo:
+				if u.capo or not u.mosse.is_empty():
 					_avvicina(u, ev)
 				_pianifica(u)
 				ev.append({"e": "intento", "u": u.i})
@@ -474,7 +538,7 @@ func _controlla(ev: Array[Dictionary]) -> void:
 		return
 	if eroi().is_empty():
 		esito = "persa"
-	elif nemici().is_empty() or not unita.any(func(u: Dictionary) -> bool: return u.capo and u.pv > 0):
+	elif nemici().is_empty() or con_capo and not unita.any(func(u: Dictionary) -> bool: return u.capo and u.pv > 0):
 		esito = "vinta"
 	if esito != "":
 		ev.append({"e": "fine", "esito": esito})
@@ -497,6 +561,9 @@ func _pianifica(u: Dictionary) -> void:
 	if h.is_empty():
 		u.intento = {}
 		return
+	if not u.mosse.is_empty():
+		_pianifica_mosse(u, h)
+		return
 	if not u.capo:
 		u.intento = {"tipo": "insegue", "u": h.i, "nome": "Tenaglia", "pot": 1.0}
 		return
@@ -514,6 +581,38 @@ func _pianifica(u: Dictionary) -> void:
 	else:
 		u.intento = {"tipo": "zona", "nome": "Martellata", "pot": 1.35, "celle": _davanti(d)}
 
+## Nemici descritti nei dati: ripetono in ordine le loro "mosse"; a metà vita, una volta sola, "alla_meta".
+func _pianifica_mosse(u: Dictionary, h: Dictionary) -> void:
+	var m: Dictionary = u.mosse[u.conta % u.mosse.size()]
+	if not u.alla_meta.is_empty() and u.pv < u.pvmax * 0.5 and not u.furia:
+		u.furia = true
+		m = u.alla_meta
+	else:
+		u.conta += 1
+	var d := _verso(u, h)
+	u.intento = {"tipo": "zona", "nome": m.nome, "pot": float(m.pot), "colpo": m.get("colpo", "zona"), "celle": []}
+	for k: String in ["fiato", "guardia", "arriva", "carica"]:
+		if m.has(k):
+			u.intento[k] = m[k]
+	if m.has("spinta"):
+		u.intento.spinta = d
+	match m.forma:
+		"insegue":
+			u.intento = {"tipo": "insegue", "u": h.i, "nome": m.nome, "pot": float(m.pot)}
+		"croce":     # cade dove sta l'eroe adesso, se è a tiro
+			var q: Vector2i = h.c
+			while absi(q.x - u.c.x) + absi(q.y - u.c.y) > int(m.gittata):
+				q -= _direzione(u.c, q)
+			for c in croce(q):
+				if c != u.c:
+					u.intento.celle.append(c - u.c)
+		"linea": u.intento.celle = _striscia(d, u.dim)
+		"davanti": u.intento.celle = _davanti(d, u.dim)
+		"spazzata":  # tre caselle affiancate davanti, più larga che lunga
+			for s in [-1, 0, 1]:
+				u.intento.celle.append(d + Vector2i(d.y, d.x) * s)
+		"intorno": u.intento.celle = _intorno(int(m.get("raggio", 1)), u.dim)
+
 func _verso(u: Dictionary, h: Dictionary) -> Vector2i:
 	var m := Vector2i.LEFT
 	var v := 99
@@ -525,32 +624,32 @@ func _verso(u: Dictionary, h: Dictionary) -> Vector2i:
 				m = d
 	return m
 
-func _davanti(d: Vector2i) -> Array[Vector2i]:
+func _davanti(d: Vector2i, dim := 2) -> Array[Vector2i]:
 	var r: Array[Vector2i] = []
 	for k in [1, 2]:
-		for s in [-0, 1]:
+		for s in dim:
 			if d.x != 0:
-				r.append(Vector2i(-k if d.x < 0 else 1 + k, s))
+				r.append(Vector2i(-k if d.x < 0 else dim - 1 + k, s))
 			else:
-				r.append(Vector2i(s, -k if d.y < 0 else 1 + k))
+				r.append(Vector2i(s, -k if d.y < 0 else dim - 1 + k))
 	return r
 
-func _striscia(d: Vector2i) -> Array[Vector2i]:
+func _striscia(d: Vector2i, dim := 2) -> Array[Vector2i]:
 	var r: Array[Vector2i] = []
 	for k in range(1, L):
-		for s in 2:
+		for s in dim:
 			if d.x != 0:
-				r.append(Vector2i(-k if d.x < 0 else 1 + k, s))
+				r.append(Vector2i(-k if d.x < 0 else dim - 1 + k, s))
 			else:
-				r.append(Vector2i(s, -k if d.y < 0 else 1 + k))
+				r.append(Vector2i(s, -k if d.y < 0 else dim - 1 + k))
 	return r
 
-func _intorno(n: int) -> Array[Vector2i]:
+func _intorno(n: int, dim := 2) -> Array[Vector2i]:
 	var r: Array[Vector2i] = []
-	for y in range(-n, 2 + n):
-		for x in range(-n, 2 + n):
-			var fx := maxi(maxi(-x, x - 1), 0)
-			var fy := maxi(maxi(-y, y - 1), 0)
+	for y in range(-n, dim + n):
+		for x in range(-n, dim + n):
+			var fx := maxi(maxi(-x, x - dim + 1), 0)
+			var fy := maxi(maxi(-y, y - dim + 1), 0)
 			if fx + fy > 0 and fx + fy <= n:
 				r.append(Vector2i(x, y))
 	return r
@@ -567,14 +666,16 @@ func _avvicina(u: Dictionary, ev: Array[Dictionary]) -> void:
 	if h.is_empty():
 		return
 	var meglio: Vector2i = u.c
-	var v := distanza(h.c, u) * 10
+	# chi tira da lontano non viene addosso: cerca la sua distanza
+	var v := absi(distanza(h.c, u) - u.vicino) * 10
 	var r := raggiungibili(u)
 	for c: Vector2i in r:
 		var k: int = 99
 		for q in caselle(u, c):
 			k = mini(k, absi(q.x - h.c.x) + absi(q.y - h.c.y))
-		if k * 10 + r[c] < v:
-			v = k * 10 + r[c]
+		k = absi(k - u.vicino) * 10 + r[c]
+		if k < v:
+			v = k
 			meglio = c
 	if meglio != u.c:
 		ev.append({"e": "cammina", "u": u.i, "da": u.c, "a": meglio, "via": percorso(u, meglio)})
@@ -597,7 +698,18 @@ func _agisci(u: Dictionary, ev: Array[Dictionary]) -> void:
 			_colpisci(u, h, n.pot, "punta", ev)
 		return
 	var z := zona(u)
-	ev.append({"e": "azione", "u": u.i, "ab": n.nome, "c": u.c, "celle": z})
+	ev.append({"e": "azione", "u": u.i, "ab": n.nome, "c": u.c, "celle": z, "colpo": n.get("colpo", "zona")})
+	if n.get("guardia", false):
+		_ripara(u, u, ev)
+	for q: Array in n.get("arriva", []):
+		for c: Vector2i in [Vector2i(7, 0), Vector2i(7, 4), Vector2i(6, 0), Vector2i(6, 4), Vector2i(7, 2)]:
+			if chi_in(c).is_empty():
+				var g := aggiungi(q[0], c)
+				g.t += u.t
+				g.att *= float(q[1])
+				_pianifica(g)
+				ev.append({"e": "arriva", "u": g.i})
+				break
 	if n.get("piena", false):
 		fase = ciclo.find(2)
 		_livello(2, ev)
@@ -613,11 +725,18 @@ func _agisci(u: Dictionary, ev: Array[Dictionary]) -> void:
 	for v in unita.duplicate():
 		if v.i == u.i or v.pv <= 0 or not caselle(v).any(func(c: Vector2i) -> bool: return c in z):
 			continue
-		_colpisci(u, v, n.pot, "urto" if v.lato == "nemici" else "zona", ev)
+		_colpisci(u, v, n.pot, "urto" if v.lato == "nemici" and n.get("colpo", "zona") == "zona" else n.get("colpo", "zona"), ev)
 		if n.has("fiato") and v.lato == "eroi":
-			v.fiato = maxi(0, v.fiato - 1)
+			v.fiato = maxi(0, v.fiato - int(n.fiato))
 		if n.has("spinta") and v.pv > 0:
 			_spingi(v, n.spinta, 2, ev)
+	if n.get("carica", false) and u.pv > 0:
+		var da: Vector2i = u.c
+		for q in z:
+			if chi_in(q, u.i).is_empty():
+				u.c = q
+		if u.c != da:
+			ev.append({"e": "sposta", "u": u.i, "da": da, "a": u.c})
 
 func _avvicina_a(u: Dictionary, h: Dictionary, ev: Array[Dictionary]) -> void:
 	var r := raggiungibili(u)

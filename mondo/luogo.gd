@@ -11,6 +11,7 @@ var pos := Vector2.ZERO
 var gente: Dictionary = {}           # id -> {fig, pos}
 var punti: Array[Dictionary] = []    # {pos, r, testo, fa: Callable, se: String, alto: float}
 var passerelle: Array[Dictionary] = []  # {r: Rect2, y}
+var inneschi: Array[Dictionary] = []
 var limiti := Rect2(-16, -9, 32, 20)
 var cam: Camera3D
 var cam_dist := 15.4
@@ -77,6 +78,33 @@ func _ready() -> void:
 	_camera(1.0)
 	Gioco.applica_opzioni()
 	Gioco.salva()
+	if Gioco.dopo != "":
+		occupato = true
+		_seguito.call_deferred()
+
+## La scena che segue uno scontro o un cambio di luogo. Resta nel salvataggio finché non è finita.
+func _seguito() -> void:
+	while Gioco.in_cambio:
+		await get_tree().process_frame
+	var id := Gioco.dopo
+	await recita(id)
+	if Gioco.dopo == id:
+		Gioco.dopo = ""
+		Gioco.punto = pos
+		Gioco.salva()
+
+## Una scena che parte da sola quando Nora entra nel riquadro.
+func innesco(r: Rect2, scena: String, se: String) -> void:
+	inneschi.append({"r": r, "scena": scena, "se": se})
+
+func _controlla_inneschi() -> void:
+	if occupato or Gioco.in_cambio or Gioco.dopo != "":
+		return
+	for x in inneschi:
+		if x.r.has_point(pos) and Gioco.vale(x.se):
+			meta = null
+			recita(x.scena)
+			return
 
 func ambiente(o: Dictionary) -> void:
 	var w := Costruttore.ambiente(self, o)
@@ -103,10 +131,23 @@ func metti(id: String, p: Vector2, verso := "giu", scala := 1.0) -> Figura:
 
 func persona(id: String, p: Vector2, scena: Callable, verso := "giu", verbo := "Parla", se := "", aspetto := "") -> Figura:
 	var f := metti(aspetto if aspetto != "" else id, p, verso)
-	gente[id] = {"fig": f, "pos": p, "verso": verso}
 	c.blocca_tondo(p, 0.45)
+	gente[id] = {"fig": f, "pos": p, "verso": verso, "ingombro": c.ostacoli[-1]}
 	punti.append({"pos": p, "r": 1.9, "testo": verbo, "fa": scena, "chi": id, "alto": 2.35 if id != "tino" else 1.7, "se": se})
 	return f
+
+## Chi cammina dietro a Nora.
+func seguaci(chi: Array) -> void:
+	for id: String in chi:
+		compagni.append(metti(id, pos + Vector2(-0.7 - compagni.size() * 0.7, 0.2)))
+
+## Qualcuno che era fermo nel luogo si mette a seguirla.
+func unisci_seguace(id: String) -> void:
+	compagni.append(gente[id].fig)
+	gente.erase(id)
+	for x in punti.duplicate():
+		if x.get("chi", "") == id:
+			punti.erase(x)
 
 func punto(p: Vector2, r: float, testo: String, fa: Callable, se := "", alto := 1.2) -> Dictionary:
 	var d := {"pos": p, "r": r, "testo": testo, "fa": fa, "se": se, "alto": alto}
@@ -149,6 +190,7 @@ func _process(dt: float) -> void:
 	_segui(dt)
 	_camera(1.0 - exp(-dt * 5.0))
 	_cerca()
+	_controlla_inneschi()
 
 func _muovi(d: Vector2, dt: float) -> void:
 	if d.length() < 0.05:
@@ -187,7 +229,7 @@ func _segui(dt: float) -> void:
 		var f := compagni[i]
 		var m := scia[mini((i + 1) * 9, scia.size() - 1)]
 		# da fermi si aprono ai lati di Nora, invece di stare in fila uno sull'altro
-		var lato := m + Vector2(-0.75 if i == 0 else 0.75, -0.3 - 0.1 * i)
+		var lato := m + Vector2([-0.75, 0.75, -1.45, 1.45][i % 4], -0.3 - 0.12 * i)
 		if nora.anim != "cammina" and libero(lato):
 			m = lato
 		var p := Vector2(f.position.x, f.position.z)
@@ -276,7 +318,7 @@ func _righe(id: String) -> void:
 		if r.has("se") and not Gioco.vale(r.se):
 			continue
 		if r.has("t") and r.has("c"):
-			await dialogo.riga(r.c, r.t)
+			await dialogo.riga(r.c, r.t, r.get("u", ""))
 			await dialogo.toccato
 		if r.has("segna"):
 			Gioco.segna(r.segna)
@@ -330,6 +372,11 @@ func _regia(cosa: String, resto: String) -> void:
 		"via":
 			if gente.has(resto):
 				gente[resto].fig.visible = false
+				gente[resto].ingombro.c = Vector2.INF
+		"luce_elmo":
+			Suoni.fx("tonfo", 1.6, 0.5)
+			if gente.has("berto"):
+				gente.berto.fig.cambia("berto")
 		"buio": await Gioco.velo(float(p[0]), float(p[1]))
 		"scossa":
 			var w := create_tween()
@@ -342,6 +389,7 @@ func _regia(cosa: String, resto: String) -> void:
 		"lettera":
 			if resto not in Gioco.lettere:
 				Gioco.lettere.append(resto)
+				Gioco.segna("lettera_" + resto)
 				Suoni.fx("pagina")
 				avviso("Una pagina per il Diario")
 			var v := Diario.lettera(resto)
@@ -351,12 +399,14 @@ func _regia(cosa: String, resto: String) -> void:
 		"avviso": avviso(resto)
 		"luogo":
 			dialogo.chiudi()
+			Gioco.dopo = ""
 			Gioco.vai(p[0], Vector2(float(p[1]), float(p[2])) if p.size() > 2 else Vector2.INF)
 			await mai
 		"scontro":
 			dialogo.chiudi()
 			Gioco.scontro = resto
 			Gioco.punto = pos
+			Gioco.dopo = ""
 			Gioco.salva()
 			Gioco.vai("battaglia")
 			await mai
@@ -379,6 +429,7 @@ func cammina(id: String, a: Vector2, v := 2.6) -> void:
 	f.suona("fermo")
 	if gente.has(id):
 		gente[id].pos = a
+		gente[id].ingombro.c = a
 		for x in punti:
 			if x.get("chi", "") == id:
 				x.pos = a

@@ -5,7 +5,7 @@ extends Control
 const VOLTO := Rect2(175, 118, 385, 385)   # il riquadro del viso dentro i ritratti
 var b: Node
 var ordine: Array[int] = []
-var _facce: Dictionary = {}
+static var _facce: Dictionary = {}
 
 func _init(battaglia: Node) -> void:
 	b = battaglia
@@ -14,15 +14,18 @@ func _init(battaglia: Node) -> void:
 	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 func aggiorna() -> void:
-	ordine = b.s.ordine(8)
+	ordine = b.ante.rinvio if not b.ante.get("rinvio", []).is_empty() else b.s.ordine(8)
 	queue_redraw()
 
-func _faccia(u: Dictionary) -> Array:
+## Il viso di un'unità: il ritratto se c'è, altrimenti un pezzo dello sprite.
+static func faccia(u: Dictionary, dati: Dictionary) -> Array:
 	if not _facce.has(u.tipo):
-		if u.lato == "eroi":
-			_facce[u.tipo] = [load("res://arte/ritratti/%s.png" % u.tipo), VOLTO]
+		var p := "res://arte/ritratti/%s.png" % u.tipo
+		if ResourceLoader.exists(p):
+			_facce[u.tipo] = [load(p), VOLTO]
 		else:
-			_facce[u.tipo] = [load("res://arte/sprite/%s.png" % u.tipo), Rect2(0, 6, 92, 70) if u.tipo == "granchio" else Rect2(60, 60, 120, 120)]
+			var q: Array = dati.unita[u.tipo].get("faccia", [56, 30, 42, 42])
+			_facce[u.tipo] = [load("res://arte/sprite/%s.png" % u.tipo), Rect2(q[0], q[1], q[2], q[3])]
 	return _facce[u.tipo]
 
 func _draw() -> void:
@@ -41,6 +44,6 @@ func _draw() -> void:
 			var n: int = b.s.prossima_marea()
 			draw_string(f, Vector2(x + 4, l - 6), "sale" if n > b.s.marea else "scende", HORIZONTAL_ALIGNMENT_CENTER, l - 8, 18, Color("d8f6ff"))
 		else:
-			var q := _faccia(b.s.unita[i])
+			var q := faccia(b.s.unita[i], b.s.dati)
 			draw_texture_rect_region(q[0], r.grow(-5), q[1])
 		x += l + 8

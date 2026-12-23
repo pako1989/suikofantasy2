@@ -23,7 +23,7 @@ func _ready() -> void:
 	c.add_child(t)
 	t.add_child(Tema.titolo("Suikofantasy", 44, Tema.OTTONE))
 	t.add_child(Tema.titolo("L'Altra Riva", 104))
-	var l := Tema.etichetta("Prova giocabile  %s" % ProjectSettings.get_setting("application/config/version"), 26)
+	var l := Tema.etichetta("Capitolo 1   ·   versione %s" % ProjectSettings.get_setting("application/config/version"), 26)
 	l.add_theme_color_override("font_outline_color", Tema.INCHIOSTRO)
 	l.add_theme_constant_override("outline_size", 8)
 	t.add_child(l)

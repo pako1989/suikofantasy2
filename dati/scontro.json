@@ -1,28 +1,41 @@
 {
  "abilita": {
-  "fiocina":   {"nome":"Fiocina","testo":"Una stoccata lunga. Ridà 1 fiato.","costo":0,"ridai":1,"gittata":2,"pot":1.0,"tipo":"punta"},
-  "arpione":   {"nome":"Arpione","testo":"In linea retta: aggancia e tira verso Nora di 2 caselle.","costo":1,"gittata":4,"linea":true,"pot":0.9,"tipo":"punta","spinta":-2},
-  "spallata":  {"nome":"Spallata","testo":"Spinge via di 2 caselle. Chi sbatte si fa male.","costo":1,"gittata":1,"pot":1.0,"tipo":"urto","spinta":2},
-  "asta":      {"nome":"Colpo d'asta","testo":"Spinge via di 1 casella. Ridà 1 fiato.","costo":0,"ridai":1,"gittata":1,"pot":0.8,"tipo":"urto","spinta":1},
-  "gesso":     {"nome":"Cerchio di gesso","testo":"Chi ci sta sopra subisce meno danni. L'acqua lo cancella.","costo":1,"gittata":3,"terreno":"gesso"},
+  "fiocina": {"nome":"Fiocina","testo":"Una stoccata lunga. Ridà 1 fiato.","costo":0,"ridai":1,"gittata":2,"pot":1.0,"tipo":"punta"},
+  "arpione": {"nome":"Arpione","testo":"In linea retta: aggancia e tira verso Nora di 2 caselle.","costo":1,"gittata":4,"linea":true,"pot":0.9,"tipo":"punta","spinta":-2},
+  "spallata": {"nome":"Spallata","testo":"Spinge via di 2 caselle. Chi sbatte si fa male.","costo":1,"gittata":1,"pot":1.0,"tipo":"urto","spinta":2},
+  "asta": {"nome":"Colpo d'asta","testo":"Spinge via di 1 casella. Ridà 1 fiato.","costo":0,"ridai":1,"gittata":1,"pot":0.8,"tipo":"urto","spinta":1},
+  "gesso": {"nome":"Cerchio di gesso","testo":"Chi ci sta sopra subisce meno danni. L'acqua lo cancella.","costo":1,"gittata":3,"terreno":"gesso"},
   "bottiglia": {"nome":"Fulmine in bottiglia","testo":"Se il bersaglio è nell'acqua fa molto più male e passa ai vicini bagnati, amici compresi.","costo":2,"gittata":4,"pot":1.15,"tipo":"fulmine"},
-  "lanterna":  {"nome":"Lanternata","testo":"Un colpo che scotta. Ridà 1 fiato.","costo":0,"ridai":1,"gittata":1,"pot":0.9,"tipo":"fuoco"},
-  "fiamma":    {"nome":"Fiamma del faro","testo":"Brucia il bersaglio e la sua casella. Nell'acqua vale la metà.","costo":2,"gittata":3,"pot":1.45,"tipo":"fuoco","terreno":"fuoco"},
-  "luce":      {"nome":"Luce del faro","testo":"Attira i nemici su Ulisse e protegge lui e chi gli sta accanto fino al suo prossimo turno.","costo":1,"gittata":0,"luce":true},
-  "brodo":     {"nome":"Brodo di Orso","testo":"Ridà 55 punti vita a un amico vicino.","costo":0,"gittata":1,"cura":55,"oggetto":"brodo"}
+  "lanterna": {"nome":"Lanternata","testo":"Un colpo che scotta. Ridà 1 fiato.","costo":0,"ridai":1,"gittata":1,"pot":0.9,"tipo":"fuoco"},
+  "fiamma": {"nome":"Fiamma del faro","testo":"Brucia il bersaglio e la sua casella. Nell'acqua vale la metà.","costo":2,"gittata":3,"pot":1.45,"tipo":"fuoco","terreno":"fuoco"},
+  "luce": {"nome":"Luce del faro","testo":"Attira i nemici su Ulisse e protegge lui e chi gli sta accanto fino al suo prossimo turno.","costo":1,"gittata":0,"luce":true},
+  "brodo": {"nome":"Brodo di Orso","testo":"Ridà 55 punti vita a un amico vicino.","costo":0,"gittata":1,"cura":55,"oggetto":"brodo"},
+  "fendente": {"nome":"Fendente","testo":"Un taglio pulito. Ridà 1 fiato.","costo":0,"ridai":1,"gittata":1,"pot":1.05,"tipo":"punta"},
+  "scudata": {"nome":"Scudo avanti","testo":"Spinge via di 3 caselle. Chi sbatte si fa male.","costo":2,"gittata":1,"pot":1.0,"tipo":"urto","spinta":3},
+  "cambio": {"nome":"Cambio di posto","testo":"Scambia di posto Rocco e un amico, che resta riparato fino al prossimo turno di Rocco.","costo":1,"gittata":4,"scambio":true},
+  "penna": {"nome":"Penna rossa","testo":"Una correzione da lontano. Ridà 1 fiato.","costo":0,"ridai":1,"gittata":3,"pot":0.85,"tipo":"punta"},
+  "clausola": {"nome":"Clausola","testo":"La prossima mossa del nemico fa il 40% di danni in meno.","costo":1,"gittata":4,"clausola":true},
+  "rinvio": {"nome":"Rinvio d'udienza","testo":"Il nemico agisce più tardi: guarda la fila dei turni.","costo":2,"gittata":3,"rinvio":0.7}
  },
  "unita": {
-  "nora":     {"nome":"Nora","lato":"eroi","pv":130,"att":24,"dif":14,"vel":11,"mov":3,"abilita":["fiocina","arpione","spallata","brodo"]},
-  "lina":     {"nome":"Lina","lato":"eroi","pv":105,"att":22,"dif":11,"vel":10,"mov":3,"abilita":["asta","gesso","bottiglia","brodo"]},
-  "ulisse":   {"nome":"Ulisse","lato":"eroi","pv":160,"att":21,"dif":19,"vel":8,"mov":3,"abilita":["lanterna","luce","fiamma","brodo"]},
-  "granchio": {"nome":"Granchio","lato":"nemici","pv":60,"att":22,"dif":12,"vel":9,"mov":3,"guardia":2,"deboli":["urto","fulmine"],"acquatico":true},
-  "paguro":   {"nome":"Paguro Campanaro","lato":"nemici","pv":560,"att":27,"dif":16,"vel":9,"mov":2,"guardia":5,"deboli":["fuoco","fulmine"],"acquatico":true,"dim":2,"pesante":true,"capo":true}
+  "nora": {"nome":"Nora","lato":"eroi","pv":130,"att":24,"dif":14,"vel":11,"mov":3,"abilita":["fiocina","arpione","spallata","brodo"]},
+  "lina": {"nome":"Lina","lato":"eroi","pv":105,"att":22,"dif":11,"vel":10,"mov":3,"abilita":["asta","gesso","bottiglia","brodo"]},
+  "ulisse": {"nome":"Ulisse","lato":"eroi","pv":160,"att":21,"dif":19,"vel":8,"mov":3,"abilita":["lanterna","luce","fiamma","brodo"]},
+  "granchio": {"nome":"Granchio","lato":"nemici","pv":60,"att":22,"dif":12,"vel":9,"mov":3,"guardia":2,"deboli":["urto","fulmine"],"acquatico":true,"faccia":[0,6,92,70]},
+  "paguro": {"nome":"Paguro Campanaro","lato":"nemici","pv":560,"att":27,"dif":16,"vel":9,"mov":2,"guardia":5,"deboli":["fuoco","fulmine"],"acquatico":true,"dim":2,"pesante":true,"capo":true,"faccia":[60,60,120,120]},
+  "rocco": {"nome":"Rocco","lato":"eroi","pv":150,"att":23,"dif":20,"vel":9,"mov":3,"abilita":["fendente","scudata","cambio","brodo"]},
+  "sandro": {"nome":"Sandro","lato":"eroi","pv":100,"att":21,"dif":11,"vel":10.5,"mov":3,"abilita":["penna","clausola","rinvio","brodo"]},
+  "medusa": {"nome":"Medusa lanterna","lato":"nemici","pv":78,"att":24,"dif":10,"vel":8.5,"mov":2,"guardia":3,"deboli":["punta","urto"],"acquatico":true,"alto":2.3,"vicino":3,"faccia":[14,14,62,62],"mosse":[{"nome":"Scarica","forma":"croce","gittata":4,"pot":0.85,"colpo":"fulmine"},{"nome":"Scarica","forma":"croce","gittata":4,"pot":0.85,"colpo":"fulmine"},{"nome":"Tentacoli","forma":"intorno","pot":1.0,"spinta":true}]},
+  "razza": {"nome":"Razza di secca","lato":"nemici","pv":120,"att":27,"dif":14,"vel":9,"mov":3,"guardia":3,"deboli":["fuoco","punta"],"acquatico":true,"alto":1.3,"vicino":3,"faccia":[4,6,70,62],"mosse":[{"nome":"Carica","forma":"linea","pot":1.05,"carica":true},{"nome":"Colpo di coda","forma":"davanti","pot":1.1,"spinta":true}]},
+  "esattore": {"nome":"Esattore","lato":"nemici","pv":125,"att":28,"dif":18,"vel":8.5,"mov":3,"guardia":3,"deboli":["urto","fulmine"],"alto":2.15,"faccia":[56,30,42,42],"mosse":[{"nome":"Affondo","forma":"insegue","pot":1.0},{"nome":"Lancia in asta","forma":"davanti","pot":1.15,"guardia":true}]},
+  "lampista": {"nome":"Lampista","lato":"nemici","pv":95,"att":26,"dif":12,"vel":9.5,"mov":3,"guardia":2,"deboli":["punta","fulmine"],"alto":2.15,"vicino":3,"faccia":[56,30,42,42],"mosse":[{"nome":"Olio acceso","forma":"croce","gittata":4,"pot":0.8,"colpo":"fuoco"}]},
+  "tecla": {"nome":"Tecla Ferraris","lato":"nemici","pv":640,"att":30,"dif":19,"vel":10,"mov":3,"guardia":6,"deboli":["fulmine","urto"],"capo":true,"alto":2.3,"faccia":[56,30,42,42],"mosse":[{"nome":"Timbro","forma":"davanti","pot":1.35},{"nome":"Notifica","forma":"croce","gittata":5,"pot":0.8,"fiato":1},{"nome":"Pignoramento","forma":"linea","pot":0.95,"fiato":2},{"nome":"Sgombero","forma":"intorno","raggio":2,"pot":0.7,"spinta":true}],"alla_meta":{"nome":"Rinforzi","forma":"intorno","raggio":1,"pot":0.6,"guardia":true,"arriva":[["esattore",0.85],["lampista",0.85]]}}
  },
  "scontri": {
-  "campana": {
-   "altezze": ["22100112","21000001","10011000","21000001","22110012"],
-   "marea": [0,1,2,1], "vel_marea": 6,
-   "unita": [["nora",2,2],["lina",1,1],["ulisse",1,3],["granchio",5,0],["granchio",5,4],["paguro",6,2]]
-  }
+  "campana": {"altezze":["22100112","21000001","10011000","21000001","22110012"],"marea":[0,1,2,1],"vel_marea":6,"eroi":[[2,2],[1,1],[1,3],[0,2]],"nemici":[["granchio",5,0],["granchio",5,4],["paguro",6,2]],"campo":"fondale","musica":"battaglia","annuncio":"Il Paguro Campanaro!","rotta":"Guardia rotta: perde il turno e subisce metà danni in più. È il momento di picchiare.","perso_luogo":["fondale",30.5,2.0]},
+  "secca1": {"altezze":["11000112","10001000","10000001","20011001","21001012"],"marea":[1,0,1,1],"vel_marea":6,"eroi":[[2,2],[1,1],[1,4],[0,2]],"nemici":[["medusa",5,1],["medusa",5,3],["granchio",4,0]],"campo":"secca","musica":"battaglia","annuncio":"Meduse lanterna!","dopo":"secca_vinto1","perso":"secca_perso"},
+  "secca2": {"altezze":["10110011","00000001","11001000","00000001","10011011"],"marea":[0,1,0,1],"vel_marea":5.5,"eroi":[[2,2],[1,1],[1,3],[2,3]],"nemici":[["razza",6,1],["razza",6,3],["medusa",7,2]],"campo":"secca","musica":"battaglia","annuncio":"Razze sotto la sabbia!","dopo":"rocco_dopo","perso":"secca_perso"},
+  "esattori": {"altezze":["21100112","11000011","11001111","11000011","21100112"],"marea":[0,0,1,0],"vel_marea":5,"eroi":[[2,2],[1,1],[1,3],[0,2]],"nemici":[["esattore",5,1],["esattore",5,3],["lampista",7,2]],"campo":"spiaggia","musica":"battaglia","annuncio":"Esattori della Compagnia","dopo":"esattori_vinto","perso":"r_perso"},
+  "tecla": {"altezze":["11100001","11000101","22110011","11000101","11100001"],"marea":[0,1,2,1],"vel_marea":5.5,"eroi":[[2,2],[1,1],[1,3],[0,2]],"nemici":[["tecla",6,2],["esattore",5,0],["esattore",5,4]],"campo":"molo","musica":"capo","annuncio":"Tecla Ferraris, esattrice capo","dopo":"tecla_vinta","perso":"r_perso"}
  }
 }

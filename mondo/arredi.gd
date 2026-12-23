@@ -274,3 +274,94 @@ static func polvere(padre: Node3D, area: Vector3, centro: Vector3, col: Color, n
 	p.color_ramp = g
 	padre.add_child(p)
 	return p
+
+## Palo della Compagnia sulla secca, con il lume spento.
+static func palo_secca(c: Costruttore, x: float, z: float, y: float, seme := 0) -> void:
+	var pende := Vector3(sin(seme * 1.7) * 0.07, 0, cos(seme * 2.3) * 0.08)
+	var o := T(Vector3(x, y, z), pende)
+	c.cilindro(0.1, 0.16, 4.2, "legno", TRAVE, o * T(Vector3(0, 1.9, 0)), 8)
+	c.cilindro(0.17, 0.19, 0.7, "roccia", Color("5f7a6a"), o * T(Vector3(0, 0.3, 0)), 8)
+	c.scatola(Vector3(0.9, 0.09, 0.09), "legno", TRAVE, o * T(Vector3(0.3, 3.75, 0)))
+	c.cilindro(0.13, 0.15, 0.34, "tela", Color("39405a"), o * T(Vector3(0.65, 3.4, 0)), 6)
+	c.cilindro(0.03, 0.24, 0.18, "metallo", FERRO, o * T(Vector3(0.65, 3.66, 0)), 6)
+	c.scatola(Vector3(0.6, 0.36, 0.05), "assi", ROSSO, o * T(Vector3(0, 2.3, 0.13)))
+	c.blocca_tondo(Vector2(x, z), 0.2)
+
+static func carro(c: Costruttore, x: float, z: float, y: float, ry: float) -> void:
+	var o := T(Vector3(x, y, z), Vector3(0, ry, 0))
+	c.scatola(Vector3(3.0, 0.14, 1.5), "assi", LEGNO, o * T(Vector3(0, 0.75, 0)))
+	for s: float in [-1.0, 1.0]:
+		c.scatola(Vector3(3.0, 0.4, 0.08), "assi", ROSSO, o * T(Vector3(0, 1.0, s * 0.74)))
+		c.tratto(o * Vector3(1.4, 0.7, s * 0.4), o * Vector3(3.0, 0.45, s * 0.4), 0.05, 0.05, "legno", TRAVE)
+		for q: float in [-0.9, 0.9]:
+			c.anello(0.42, 0.52, "legno", TRAVE, o * T(Vector3(q, 0.5, s * 0.88), Vector3(PI / 2, 0, 0)))
+			for k in 3:
+				c.scatola(Vector3(0.9, 0.06, 0.05), "legno", LEGNO, o * T(Vector3(q, 0.5, s * 0.88), Vector3(0, 0, k * PI / 3)))
+	# letti, sedie, un baule: la roba di qualcuno
+	c.scatola(Vector3(1.3, 0.5, 1.0), "tela", Color("e8dcc0"), o * T(Vector3(-0.6, 1.1, 0)))
+	c.scatola(Vector3(1.3, 0.16, 1.02), "tela", BLU, o * T(Vector3(-0.6, 1.4, 0)))
+	c.scatola(Vector3(0.8, 0.6, 0.8), "assi", Color("8f5f46"), o * T(Vector3(0.7, 1.12, 0)))
+	sedia(c, o * T(Vector3(0.6, 1.42, 0), Vector3(0.3, 0.5, PI * 0.9)))
+	c.blocca(Vector2(x, z), Vector2(1.6, 0.95), ry)
+
+static func sedia(c: Costruttore, o: Transform3D) -> void:
+	c.scatola(Vector3(0.5, 0.08, 0.5), "legno", LEGNO, o * T(Vector3(0, 0.5, 0)))
+	c.scatola(Vector3(0.5, 0.55, 0.06), "legno", TRAVE, o * T(Vector3(0, 0.85, -0.22)))
+	for a: float in [-0.2, 0.2]:
+		for b: float in [-0.2, 0.2]:
+			c.scatola(Vector3(0.06, 0.5, 0.06), "legno", TRAVE, o * T(Vector3(a, 0.25, b)))
+
+## Ceralacca della Compagnia, appesa a una porta.
+static func sigillo(c: Costruttore, p: Vector3, ry := 0.0) -> void:
+	var o := T(p, Vector3(0, ry, 0))
+	c.scatola(Vector3(0.6, 0.78, 0.03), "tela", Color("f4ead2"), o)
+	c.scatola(Vector3(1.3, 0.12, 0.04), "tela", Color("c23a3a"), o * T(Vector3(0, 0.05, -0.02), Vector3(0, 0, 0.5)))
+	c.scatola(Vector3(1.3, 0.12, 0.04), "tela", Color("c23a3a"), o * T(Vector3(0, 0.05, -0.02), Vector3(0, 0, -0.5)))
+	c.cilindro(0.16, 0.16, 0.06, "biolume", Color("c8302c"), o * T(Vector3(0, -0.2, 0.04), Vector3(PI / 2, 0, 0)), 12)
+
+## Casa-torre di Lanterna Prima: pietra chiara, tetto a cono o a terrazza, finestre sempre accese.
+static func torre(c: Costruttore, p: Vector3, w: float, h: float, col: Color, ry := 0.0, seme := 0, davanti := true) -> void:
+	var o := T(p, Vector3(0, ry, 0))
+	c.scatola(Vector3(w, h, w * 0.8), "intonaco", col, o * T(Vector3(0, h * 0.5, 0)))
+	c.scatola(Vector3(w + 0.3, 0.25, w * 0.8 + 0.3), "pietra", PIETRA, o * T(Vector3(0, h, 0)))
+	c.scatola(Vector3(w + 0.12, 0.5, w * 0.8 + 0.12), "pietra", PIETRA, o * T(Vector3(0, 0.2, 0)))
+	var tetto: Color = [ROSSO, BLU, VERDE, OCRA][seme % 4]
+	if seme % 3:
+		c.cilindro(0.05, w * 0.72, w * 0.62, "scafo", tetto, o * T(Vector3(0, h + w * 0.42, 0), Vector3(0, PI / 4, 0)), 4)
+	else:
+		c.scafo(w * 1.15, w * 0.95, w * 0.42, 1.0, tetto, o * T(Vector3(0, h + 0.1, 0)))
+	var piani := maxi(1, int(h / 1.5))
+	var file := maxi(1, int(w / 1.15))
+	for i in piani:
+		for k in file:
+			if davanti and i == 0 and k == file / 2:
+				continue
+			var x := (k - (file - 1) * 0.5) * 1.05
+			c.scatola(Vector3(0.5, 0.74, 0.08), "legno", TRAVE, o * T(Vector3(x, 0.95 + i * 1.45, w * 0.4 + 0.02)))
+			c.scatola(Vector3(0.36, 0.6, 0.08), "vetro", Color("ffd98a"), o * T(Vector3(x, 0.95 + i * 1.45, w * 0.4 + 0.05)))
+	if davanti:
+		c.scatola(Vector3(0.9, 1.6, 0.1), "legno", TRAVE, o * T(Vector3((file / 2 - (file - 1) * 0.5) * 1.05, 0.95, w * 0.4 + 0.03)))
+		c.scatola(Vector3(0.7, 1.42, 0.1), "assi", tetto.darkened(0.15), o * T(Vector3((file / 2 - (file - 1) * 0.5) * 1.05, 0.88, w * 0.4 + 0.07)))
+
+## Lampione di città: colonna di ferro e globo.
+static func globo(c: Costruttore, x: float, z: float, y: float, luce := true) -> void:
+	c.cilindro(0.06, 0.1, 2.7, "metallo", FERRO, T(Vector3(x, y + 1.35, z)), 8)
+	c.cilindro(0.18, 0.24, 0.2, "metallo", FERRO, T(Vector3(x, y + 0.1, z)), 8)
+	c.sfera(0.25, "lume", Color("fff0c8"), T(Vector3(x, y + 2.9, z)), 10)
+	c.alone(Vector3(x, y + 2.9, z + 0.2), 3.0, Color(1, 0.86, 0.6, 0.5))
+	if luce:
+		c.luce(Vector3(x, y + 2.8, z + 0.4), Color("ffe0a8"), 1.7, 6.0)
+	c.blocca_tondo(Vector2(x, z), 0.16)
+
+## Nave senza luci, lontana: una sagoma.
+static func nave_muta(c: Costruttore, p: Vector3, l := 9.0, ry := 0.0) -> void:
+	var o := T(p, Vector3(0, ry, 0))
+	var scuro := Color("171a34")
+	c.scafo(l, l * 0.3, l * 0.28, -1.0, scuro, o * T(Vector3(0, l * 0.22, 0)))
+	for i in 3:
+		var x := (i - 1) * l * 0.26
+		var h := l * (0.95 if i == 1 else 0.76)
+		c.cilindro(l * 0.006, l * 0.012, h, "legno", scuro, o * T(Vector3(x, l * 0.2 + h * 0.5, 0)), 6)
+		for k in 3:
+			var a := l * (0.24 - k * 0.05)
+			c.scatola(Vector3(a, h * 0.2, 0.05), "tela", scuro.lightened(0.05 + 0.03 * k), o * T(Vector3(x, l * 0.36 + h * 0.23 * k, 0.1)))

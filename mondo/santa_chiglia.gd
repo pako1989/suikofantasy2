@@ -2,6 +2,9 @@ extends Luogo
 ## Santa Chiglia: un villaggio di navi capovolte sulla spiaggia della Marea Lunga.
 
 const POZZE := [Vector4(-3.6, 6.8, 2.9, 1.5), Vector4(5.6, 7.6, 3.6, 1.2), Vector4(-6.6, 3.9, 1.6, 0.9), Vector4(1.2, -0.75, 6.0, 1.25), Vector4(-12.6, 7.0, 2.2, 1.1), Vector4(13.4, 0.9, 1.8, 0.9)]
+enum {TRAMONTO, FESTA, BUIO, MATTINA, VUOTO, CENA}
+const SEDUTI := [["orso", 12.2, 6.8], ["mirta", 10.9, 7.4], ["tino", 13.4, 7.2]]
+var ora := TRAMONTO
 var notte := false
 var fascio: Node3D
 var berretto: Node3D
@@ -29,12 +32,19 @@ func _init() -> void:
 	_n.frequency = 0.02
 
 func costruisci() -> void:
-	notte = Gioco.vale("campana")
+	ora = CENA if Gioco.vale("tecla") else VUOTO if Gioco.vale("nave_fine") else MATTINA if Gioco.vale("notte_fine") else BUIO if Gioco.vale("dormito") else FESTA if Gioco.vale("campana") else TRAMONTO
+	notte = ora in [FESTA, BUIO, CENA]
 	limiti = Rect2(-15.4, -4.5, 31.4, 14.2)
 	limiti_cam = Rect2(-9.5, -0.6, 19.0, 6.6)
 	if pos == Vector2.ZERO:
 		pos = Vector2(-10.6, 4.6)
-	if notte:
+	if ora == BUIO:
+		ambiente({"alto": Color("060920"), "mezzo": Color("141d44"), "basso": Color("2c3c6c"), "sole_col": Color("a8b8f0"), "sole": Vector3(-0.35, 0.34, -1), "stelle": 1.4, "ambiente": Color("6c7ec8"), "forza_ambiente": 0.5, "nebbia": Color("1a2650"), "luce": Color("8ea4f4"), "forza": 0.5, "angolo": Vector3(-44, -32, 0)})
+	elif ora == MATTINA:
+		ambiente({"alto": Color("7f93ac"), "mezzo": Color("c2ccd0"), "basso": Color("f4e0cc"), "sole_col": Color("fff0dc"), "sole": Vector3(0.5, 0.08, -1), "stelle": 0.05, "ambiente": Color("c4cedc"), "forza_ambiente": 0.8, "nebbia": Color("ccd2d2"), "luce": Color("ffeedc"), "forza": 1.3, "angolo": Vector3(-34, 50, 0), "densita": 0.85})
+	elif ora == VUOTO:
+		ambiente({"alto": Color("2a2f5c"), "mezzo": Color("8a5468"), "basso": Color("e09a70"), "sole_col": Color("ffcf9a"), "sole": Vector3(-0.42, 0.04, -1), "stelle": 0.35, "ambiente": Color("b4a4bc"), "forza_ambiente": 0.8, "nebbia": Color("9a7078"), "luce": Color("f0a078"), "forza": 1.5, "angolo": Vector3(-30, -62, 0)})
+	elif notte:
 		ambiente({"alto": Color("0b1030"), "mezzo": Color("1c2a5a"), "basso": Color("3a4f86"), "sole_col": Color("b8c8ff"), "sole": Vector3(-0.35, 0.34, -1), "stelle": 1.1, "ambiente": Color("7d8fd8"), "forza_ambiente": 0.55, "nebbia": Color("26356a"), "luce": Color("9db4ff"), "forza": 0.55, "angolo": Vector3(-44, -32, 0)})
 	else:
 		ambiente({"alto": Color("39417e"), "mezzo": Color("d9695c"), "basso": Color("ffc670"), "sole_col": Color("ffe3a0"), "sole": Vector3(-0.42, 0.1, -1), "stelle": 0.12, "ambiente": Color("d8b0b4"), "forza_ambiente": 0.95, "nebbia": Color("e39a72"), "luce": Color("ffbe82"), "forza": 2.1, "angolo": Vector3(-36, -58, 0)})
@@ -47,14 +57,18 @@ func costruisci() -> void:
 		a.set_shader_parameter("basso", Color("1d4a6a"))
 		a.set_shader_parameter("fondo", Color("0c1c3c"))
 		a.set_shader_parameter("schiuma", Color("a8bce8"))
+	elif ora == MATTINA:
+		a.set_shader_parameter("cielo", Color("dce4e4"))
+		a.set_shader_parameter("basso", Color("6aa8a6"))
 	else:
 		a.set_shader_parameter("cielo", Color("ff9d68"))
-	Arredi.casa(c, -7.6, -3.6, 0.1, Arredi.BLU, 8.0, 4.8, 2.5, 1.95, 0.16)
-	Arredi.casa(c, 2.2, -5.6, 0.1, Arredi.ROSSO, 9.4, 5.2, 3.0, 2.4, 0.0)
-	Arredi.casa(c, 11.2, -3.2, 0.1, Arredi.VERDE, 7.4, 4.6, 2.4, 1.95, -0.3)
-	Arredi.casa(c, -14.2, 1.6, 0.1, Arredi.OCRA, 6.8, 4.4, 2.3, 1.9, 0.75)
-	Arredi.casa(c, -3.6, -12.4, 0.0, Arredi.VERDE, 7.4, 4.6, 2.4, 1.95, 0.1, false)
-	Arredi.casa(c, 9.6, -12.0, 0.0, Arredi.OCRA, 7.4, 4.6, 2.4, 1.95, -0.2, false)
+	var accese := ora not in [BUIO, VUOTO]
+	Arredi.casa(c, -7.6, -3.6, 0.1, Arredi.BLU, 8.0, 4.8, 2.5, 1.95, 0.16, true, accese)
+	Arredi.casa(c, 2.2, -5.6, 0.1, Arredi.ROSSO, 9.4, 5.2, 3.0, 2.4, 0.0, true, accese)
+	Arredi.casa(c, 11.2, -3.2, 0.1, Arredi.VERDE, 7.4, 4.6, 2.4, 1.95, -0.3, true, accese)
+	Arredi.casa(c, -14.2, 1.6, 0.1, Arredi.OCRA, 6.8, 4.4, 2.3, 1.9, 0.75, true, accese)
+	Arredi.casa(c, -3.6, -12.4, 0.0, Arredi.VERDE, 7.4, 4.6, 2.4, 1.95, 0.1, false, accese)
+	Arredi.casa(c, 9.6, -12.0, 0.0, Arredi.OCRA, 7.4, 4.6, 2.4, 1.95, -0.2, false, accese)
 	c.zona += 1
 	Arredi.barca(c, 10.4, 6.2, 0.1, 0.3)
 	Arredi.bancarella(c, 4.6, -1.9 + 0.0, 0.15)
@@ -65,12 +79,15 @@ func costruisci() -> void:
 	Arredi.lampione(c, 6.6, 2.6, 0.15)
 	Arredi.lampione(c, -9.2, 6.6, 0.1)
 	Arredi.lampione(c, 14.2, 3.4, 0.1)
+	if ora == VUOTO:
+		_sigilli()
 	for p: Vector2 in [Vector2(-5.4, -1.6), Vector2(7.4, -1.2), Vector2(-11.0, 2.6)]:
 		c.cilindro(0.09, 0.14, 4.7, "legno", Arredi.TRAVE, Arredi.T(Vector3(p.x, 2.3, p.y)), 8)
 		c.blocca_tondo(p, 0.15)
-	Arredi.festone(c, Vector3(-5.4, 4.5, -1.6), Vector3(7.4, 4.5, -1.2), 20, 0.9)
-	Arredi.festone(c, Vector3(-5.4, 4.5, -1.6), Vector3(-11.0, 4.4, 2.6), 12, 0.7)
-	c.luce(Vector3(1.0, 3.2, -0.6), Color("ffbe70"), 1.4, 6.5)
+	Arredi.festone(c, Vector3(-5.4, 4.5, -1.6), Vector3(7.4, 4.5, -1.2), 20, 0.9, accese)
+	Arredi.festone(c, Vector3(-5.4, 4.5, -1.6), Vector3(-11.0, 4.4, 2.6), 12, 0.7, accese)
+	if accese:
+		c.luce(Vector3(1.0, 3.2, -0.6), Color("ffbe70"), 1.4, 6.5)
 	for q: Array in [[-4.3, -1.7], [8.0, -1.0], [8.7, -0.7], [-11.6, 5.2]]:
 		Arredi.barile(c, q[0], q[1], 0.12)
 	Arredi.cassa(c, 13.2, 1.9 + 0.6, 0.1, 0.9, 0.3)
@@ -99,7 +116,9 @@ func costruisci() -> void:
 	fascio = Arredi.fascio(self, Vector3(17, 10.7, -46))
 	Arredi.polvere(self, Vector3(14, 2, 7), Vector3(0, 2, 2), Color(1, 0.86, 0.6, 0.6) if not notte else Color(0.75, 0.9, 1, 0.5), 45)
 	_gente()
-	Suoni.musica("notte" if notte else "villaggio")
+	Suoni.musica(["villaggio", "notte", "silenzio", "villaggio", "silenzio", "notte"][ora])
+	if ora == VUOTO and not Gioco.vale("ritorno_visto"):
+		Gioco.dopo = "ritorno_inizio"
 	if not Gioco.vale("arrivo"):
 		Gioco.segna("arrivo")
 		cartello("Santa Chiglia", "Ora della bassa marea")
@@ -109,6 +128,8 @@ func _tavola_di_zita() -> void:
 	c.cilindro(0.75, 0.75, 0.08, "legno", Arredi.LEGNO, Arredi.T(p + Vector3(0, 0.78, 0)), 14)
 	c.cilindro(0.1, 0.2, 0.78, "legno", Arredi.TRAVE, Arredi.T(p + Vector3(0, 0.39, 0)), 8)
 	for s: float in [-1.0, 1.0]:
+		if ora == VUOTO and s > 0:
+			continue   # la sedia vuota l'hanno portata via
 		c.cilindro(0.2, 0.16, 0.03, "intonaco", Color("f6f2e8"), Arredi.T(p + Vector3(s * 0.38, 0.84, 0.05)), 12)
 		c.cilindro(0.06, 0.05, 0.14, "intonaco", Color("bfe0e4"), Arredi.T(p + Vector3(s * 0.24, 0.89, -0.3)), 8)
 		c.scatola(Vector3(0.5, 0.08, 0.5), "legno", Arredi.LEGNO, Arredi.T(p + Vector3(s * 1.25, 0.5, 0)))
@@ -129,7 +150,145 @@ func _molo() -> void:
 	c.scatola(Vector3(0.16, 0.5, 2.9), "assi", Color("d8b070"), Arredi.T(Vector3(15.6, 2.35, 3.2)))
 	Arredi.festone(c, Vector3(15.6, 2.2, 1.85), Vector3(15.6, 2.2, 4.55), 6, 0.25, false)
 
+func _sigilli() -> void:
+	c.zona += 1
+	for q: Array in [[-7.6, -3.6, 4.8, 0.16, 1.55], [2.2, -5.6, 5.2, 0.0, 1.55], [11.2, -3.2, 4.6, -0.3, 1.5], [-14.2, 1.6, 4.4, 0.75, 1.5]]:
+		var o := Arredi.T(Vector3(q[0], 0.1, q[1]), Vector3(0, q[3], 0))
+		Arredi.sigillo(c, o * Vector3(0, q[4] - 0.2, q[2] * 0.37 + 0.2), q[3])
+
+func _navi_mute() -> void:
+	c.zona += 1
+	for i in 9:
+		Arredi.nave_muta(c, Vector3(-38 + i * 9.4, 0.4, -40.0 - (i * 5 % 4) * 6.0), 10.0, 0.4 - i * 0.1)
+
+## Gli abitanti nelle ore del capitolo 1.
+func _gente_buio() -> void:
+	_navi_mute()
+	persona("ulisse", Vector2(-3.0, 3.6), recita.bind("n_ulisse"), "dx")
+	persona("lina", Vector2(3.6, 1.4), recita.bind("n_lina"), "su")
+	persona("orso", Vector2(1.0, -1.9), recita.bind("n_orso"), "giu")
+	persona("zita", Vector2(-9.6, 1.0), recita.bind("n_zita"), "giu")
+	persona("mirta", Vector2(8.4, 4.0), recita.bind("n_mirta"), "sx", "Parla", "n_lina")
+	persona("berto", Vector2(4.2, 6.4), func() -> void: pass, "dx", "", "mai", "soldato")
+	persona("soldato", Vector2(-4.6, -2.0), recita.bind("n_soldato"), "su", "Ferma", "!n_soldato")
+	for q: Array in [[12.4, 0.6, "sx"], [13.4, 1.2, "sx"], [14.6, 1.0, "su"], [9.0, -0.8, "su"], [-12.0, 3.8, "su"], [6.4, -1.2, "su"]]:
+		metti("soldato", Vector2(q[0], q[1]), q[2])
+		c.blocca_tondo(Vector2(q[0], q[1]), 0.4)
+	_baccala(Vector2(-6.6, 6.7))
+
+func _gente_mattina() -> void:
+	persona("orso", Vector2(3.0, -2.1), recita.bind("m_orso"), "giu")
+	persona("mirta", Vector2(7.4, 4.5), recita.bind("m_mirta"), "sx")
+	persona("tino", Vector2(-3.4, 4.6), recita.bind("m_tino"), "dx")
+	persona("zita", Vector2(-9.6, 1.0), recita.bind("m_zita"), "giu")
+	persona("lina", Vector2(12.8, 4.9), recita.bind("m_lina"), "sx")
+	metti("ulisse", Vector2(13.9, 5.8), "sx")
+	c.blocca_tondo(Vector2(13.9, 5.8), 0.45)
+	_baccala(Vector2(-6.6, 6.7))
+	for q: Array in [[-7.4, -0.9], [2.3, -2.6], [10.6, -0.7], [-12.4, 3.1]]:
+		c.scatola(Vector3(0.6, 0.2, 0.45), "tela", Color("4a5a9a"), Arredi.T(Vector3(q[0], 0.38, q[1]), Vector3(0, q[0], 0)))
+		c.scatola(Vector3(0.6, 0.06, 0.46), "tela", Color("7f90c8"), Arredi.T(Vector3(q[0], 0.44, q[1]), Vector3(0, q[0], 0)))
+	var p := Vector2(14.6, 2.3)
+	punto(p, 1.8, "Raccogli", recita.bind("orologio"), "!orologio", 0.8)
+	if not Gioco.vale("orologio"):
+		c.cilindro(0.13, 0.13, 0.05, "metallo", Color("7fa890"), Arredi.T(Vector3(p.x, quota(p.x, p.y) + 0.1, p.y), Vector3(0.6, 0, 0.3)), 12)
+		c.alone(Vector3(p.x, quota(p.x, p.y) + 0.25, p.y + 0.2), 1.4, Color(1, 0.9, 0.6, 0.5))
+
+func _gente_vuoto() -> void:
+	persona("zita", Vector2(-9.6, 1.0), recita.bind("r_zita"), "giu")
+	punto(Vector2(2.2, -3.2), 1.9, "Leggi", recita.bind("porta_sigillo"), "", 2.4)
+	punto(Vector2(-7.4, -1.2), 1.7, "Leggi", recita.bind("porta_sigillo"), "", 2.4)
+	c.zona += 1
+	Arredi.carro(c, 13.6, -0.4, 0.15, 0.2)
+	Arredi.carro(c, 9.4, -0.6, 0.15, -0.15)
+	if not Gioco.vale("esattori"):
+		for q: Array in [["esattore", 6.4, 2.0], ["esattore", 6.2, 4.0], ["lampista", 7.6, 3.0]]:
+			metti(q[0], Vector2(q[1], q[2]), "sx")
+			c.blocca_tondo(Vector2(q[1], q[2]), 0.4)
+	innesco(Rect2(3.4, -5, 1.6, 16), "prima_zita", "ritorno_visto !r_zita")
+	innesco(Rect2(3.4, -5, 1.6, 16), "esattori", "ritorno_visto r_zita !esattori")
+	innesco(Rect2(9.2, -5, 1.4, 16), "tecla", "esattori !tecla_visto")
+	innesco(Rect2(9.2, -5, 1.4, 16), "tecla_ancora", "esattori tecla_visto !tecla")
+	metti("tecla", Vector2(12.6, 3.6), "sx")
+	c.blocca_tondo(Vector2(12.6, 3.6), 0.4)
+	for q: Array in [["esattore", 14.4, 4.8], ["esattore", 14.6, 2.6]]:
+		metti(q[0], Vector2(q[1], q[2]), "sx")
+		c.blocca_tondo(Vector2(q[1], q[2]), 0.4)
+	for q: Array in SEDUTI:
+		metti(q[0], Vector2(q[1], q[2]), "sx")
+		c.blocca_tondo(Vector2(q[1], q[2]), 0.4)
+	seguaci(["lina", "ulisse", "rocco", "sandro"])
+
+func _gente_cena() -> void:
+	c.zona += 1
+	# una tavola lunga fatta con le porte, e il fuoco
+	c.scatola(Vector3(5.6, 0.12, 1.1), "assi", Arredi.LEGNO, Arredi.T(Vector3(-4.6, 0.95, 3.6)))
+	for x: float in [-6.8, -4.6, -2.4]:
+		c.scatola(Vector3(0.14, 0.9, 0.9), "legno", Arredi.TRAVE, Arredi.T(Vector3(x, 0.5, 3.6)))
+	for i in 9:
+		c.cilindro(0.19, 0.15, 0.04, "intonaco", [Color("f6f2e8"), Color("bfe0e4"), Color("e8c8a8")][i % 3], Arredi.T(Vector3(-7.0 + i * 0.6, 1.04, 3.6 + (0.28 if i % 2 else -0.28))), 12)
+	for x: float in [-6.2, -3.2]:
+		c.forma(Arredi._uovo(), "sabbia", Color("cf8f46"), Arredi.T(Vector3(x, 1.12, 3.6)))
+		Arredi.lanterna(c, Vector3(x + 0.8, 1.24, 3.6))
+	c.luce(Vector3(-4.6, 2.0, 4.2), Color("ffb860"), 2.2, 7.0)
+	c.blocca(Vector2(-4.6, 3.6), Vector2(2.9, 0.6))
+	var p := Vector3(2.6, 0.2, 3.4)
+	for i in 7:
+		var a := i * TAU / 7
+		c.roccia(p + Vector3(cos(a) * 0.6, 0, sin(a) * 0.6), 0.2, Color("8a8490"), i)
+		c.tratto(p + Vector3(cos(a) * 0.4, 0, sin(a) * 0.4), p + Vector3(0, 0.5, 0), 0.07, 0.05, "brace" if i % 2 else "legno", Color("d8602a") if i % 2 else Arredi.TRAVE)
+	c.alone(p + Vector3(0, 0.5, 0.5), 4.0, Color(1, 0.6, 0.3, 0.6))
+	c.luce(p + Vector3(0, 1.0, 0.6), Color("ff9a50"), 3.0, 8.0)
+	c.blocca_tondo(Vector2(p.x, p.z), 0.8)
+	Arredi.polvere(self, Vector3(0.4, 0.4, 0.4), p + Vector3(0, 0.7, 0), Color(1, 0.6, 0.25, 0.9), 24, 0.07).gravity = Vector3(0, 0.5, 0)
+	persona("orso", Vector2(0.9, 1.5), recita.bind("cena_orso"), "giu")
+	persona("rocco", Vector2(4.6, 2.4), recita.bind("cena_rocco"), "sx")
+	persona("sandro", Vector2(4.2, 5.0), recita.bind("cena_sandro"), "sx")
+	persona("mirta", Vector2(-1.0, 4.0), recita.bind("cena_mirta"), "sx")
+	persona("ulisse", Vector2(1.0, 5.2), recita.bind("cena_ulisse"), "dx")
+	persona("zita", Vector2(-9.6, 1.0), recita.bind("cena_zita"), "giu")
+	persona("tino", Vector2(-4.4, 5.0), recita.bind("cena_tino"), "su")
+	persona("lina", Vector2(-7.9, 5.0), recita.bind("cena_lina"), "dx")
+	_baccala(Vector2(-6.6, 6.9), func() -> void: await recita("cena_baccala" if _mancano() else "cena_baccala_2"))
+	punto(Vector2(14.8, 3.2), 2.2, "Strada", recita.bind("riva"), "cena", 1.6)
+
+func _mancano() -> bool:
+	return ["conta_sale", "strada", "lampada"].any(func(x: String) -> bool: return x not in Gioco.lettere)
+
+## Le lettere non trovate per strada le ha raccolte il pellicano: nessuna si perde.
+func pagine_perse() -> void:
+	for x: String in ["conta_sale", "strada", "lampada"]:
+		if x not in Gioco.lettere:
+			await _regia("lettera", x)
+
+## Cambia ora del giorno ricaricando il villaggio, e continua con un'altra scena.
+func _nuova_ora(scena: String, p: Vector2) -> void:
+	dialogo.chiudi()
+	Gioco.dopo = scena
+	Gioco.vai("santa_chiglia", p)
+	await mai
+
+func alba() -> void:
+	await _nuova_ora("mattino", Vector2(-0.6, 4.4))
+
+func sera() -> void:
+	await _nuova_ora("dopo_tecla", Vector2(-0.6, 5.6))
+
+func prepara_duello() -> void:
+	dialogo.chiudi()
+	Gioco.dopo = "duello_prima"
+	Gioco.vai("strada")
+	await mai
+
 func _gente() -> void:
+	if ora == BUIO:
+		return _gente_buio()
+	if ora == MATTINA:
+		return _gente_mattina()
+	if ora == VUOTO:
+		return _gente_vuoto()
+	if ora == CENA:
+		return _gente_cena()
 	if notte:
 		persona("orso", Vector2(-1.7, 3.4), recita.bind("festa_orso"), "dx")
 		persona("mirta", Vector2(2.6, 4.5), recita.bind("festa_mirta"), "sx")
@@ -158,7 +317,7 @@ func _gente() -> void:
 	berretto.visible = not Gioco.vale("cappellino")
 	add_child(berretto)
 
-func _baccala(p: Vector2) -> void:
+func _baccala(p: Vector2, fa := Callable()) -> void:
 	c.cilindro(0.2, 0.24, 1.0, "legno", Arredi.TRAVE, Arredi.T(Vector3(p.x, 0.5, p.y)), 9)
 	c.anello(0.18, 0.26, "tela", Arredi.CORDA, Arredi.T(Vector3(p.x, 0.75, p.y)))
 	c.blocca_tondo(p, 0.3)
@@ -166,7 +325,7 @@ func _baccala(p: Vector2) -> void:
 	f.position.y = 1.0
 	f.suona("cappello" if Gioco.vale("reso") else "fermo")
 	f.name = "Baccala"
-	punti.append({"pos": p, "r": 1.6, "testo": "Saluta", "fa": func() -> void: await recita("baccala"), "alto": 2.0})
+	punti.append({"pos": p, "r": 1.6, "testo": "Saluta", "fa": fa if fa.is_valid() else recita.bind("baccala"), "alto": 2.0})
 
 func _trova() -> void:
 	nora.guarda(Vector2(-6.6, 3.9) - pos)
@@ -186,8 +345,8 @@ func scendi() -> void:
 	Gioco.vai("fondale")
 
 func finisci() -> void:
-	dialogo.chiudi()
-	Gioco.vai("fine")
+	Gioco.segna("dormito")
+	await _nuova_ora("risveglio", Vector2(-10.6, 4.6))
 
 func _process(dt: float) -> void:
 	super(dt)

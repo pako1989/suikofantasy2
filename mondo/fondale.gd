@@ -229,6 +229,7 @@ func _scontro() -> void:
 	occupato = true
 	Gioco.punto = Vector2(30.5, 2.0)
 	Gioco.salva()
+	Gioco.scontro = "campana"
 	Gioco.vai("battaglia")
 
 func _process(dt: float) -> void:

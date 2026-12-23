@@ -4,7 +4,7 @@ extends Node
 const SALVA := "user://salvataggio.json"
 const OPZ := "user://opzioni.json"
 const VERSIONE := 2
-const LUOGHI := ["santa_chiglia", "fondale", "secca", "lanterna", "sala", "nave"]
+const LUOGHI := ["santa_chiglia", "fondale", "secca", "lanterna", "sala", "nave", "strada"]
 const PERLE := {
 	"corallo": {"nome": "Perla di corallo", "testo": "+15% vita", "pv": 0.15},
 	"ambra": {"nome": "Perla d'ambra", "testo": "+12% attacco", "att": 0.12},
@@ -25,6 +25,7 @@ var corde: Dictionary = {}                         # chi -> perle legate alla su
 var lettere: Array = []
 var letti: Dictionary = {}                         # voci del Diario già guardate -> righe viste
 var scontro := "campana"
+var dopo := ""                                     # scena da recitare appena si arriva nel prossimo luogo
 var luogo := ""
 var punto := Vector2.INF
 var secondi := 0.0
@@ -169,7 +170,7 @@ func _valido(d: Variant) -> bool:
 
 func salva() -> bool:
 	return _scrivi(SALVA, {"versione": VERSIONE, "luogo": luogo, "punto": [punto.x, punto.y] if punto.is_finite() else [], "segni": segni, "debiti": debiti, "brodi": brodi, "secondi": int(secondi),
-		"gruppo": gruppo, "squadra": squadra, "prove": prove, "perle": perle, "corde": corde, "lettere": lettere, "letti": letti})
+		"gruppo": gruppo, "squadra": squadra, "prove": prove, "perle": perle, "corde": corde, "lettere": lettere, "letti": letti, "dopo": dopo})
 
 func _notification(cosa: int) -> void:
 	# il telefono può chiudere il gioco in qualsiasi momento dopo averlo messo in secondo piano
@@ -197,6 +198,9 @@ func continua() -> void:
 	brodi = int(d.brodi)
 	secondi = d.secondi
 	_aggiunte(d)
+	if segni.has("cap1"):   # il capitolo dopo non c'è ancora
+		luogo = d.luogo
+		return vai("fine")
 	var p := Vector2(d.punto[0], d.punto[1]) if d.punto.size() == 2 else Vector2.INF
 	vai(d.luogo, p)
 
@@ -208,6 +212,7 @@ func _aggiunte(d: Dictionary) -> void:
 	lettere = _elenco(d, "lettere", [])
 	corde = d.corde if d.get("corde") is Dictionary else {}
 	letti = d.letti if d.get("letti") is Dictionary else {}
+	dopo = d.dopo if d.get("dopo") is String else ""
 	prove = int(d.prove) if d.get("prove") is float else (1 if segni.has("campana") else 0)
 
 func _elenco(d: Dictionary, k: String, base: Array) -> Array:
@@ -219,8 +224,8 @@ func salva_opzioni() -> void:
 
 # --- scene ---------------------------------------------------------------------
 
-const SCENE := {"titolo": "res://ui/titolo.tscn", "santa_chiglia": "res://mondo/santa_chiglia.tscn", "fondale": "res://mondo/fondale.tscn", "secca": "res://mondo/secca.tscn", "lanterna": "res://mondo/lanterna.tscn", "sala": "res://mondo/sala.tscn", "nave": "res://mondo/nave.tscn",
-	"battaglia": "res://battaglia/battaglia.tscn", "duello": "res://battaglia/duello.tscn", "fine": "res://ui/fine.tscn"}
+const SCENE := {"titolo": "res://ui/titolo.tscn", "santa_chiglia": "res://mondo/santa_chiglia.tscn", "fondale": "res://mondo/fondale.tscn", "secca": "res://mondo/secca.tscn", "lanterna": "res://mondo/lanterna.tscn", "sala": "res://mondo/sala.tscn", "nave": "res://mondo/nave.tscn", "strada": "res://mondo/strada.tscn",
+	"battaglia": "res://battaglia/battaglia.tscn", "fine": "res://ui/fine.tscn"}
 
 func vai(dove: String, p := Vector2.INF) -> void:
 	if in_cambio:

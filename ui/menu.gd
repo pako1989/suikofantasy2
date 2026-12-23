@@ -4,6 +4,7 @@ extends Control
 
 var in_gioco := true
 var _corpo: VBoxContainer
+var _scorri: ScrollContainer
 var _nato := 0
 var _sotto: Array[Control] = []
 var _fuoco: Control
@@ -34,23 +35,29 @@ func _ready() -> void:
 	contenuto(p)
 
 func contenuto(p: PanelContainer) -> void:
-	p.custom_minimum_size = Vector2(1020, 640)
+	p.custom_minimum_size = Vector2(1190, 640)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 26)
 	p.add_child(h)
 	var s := VBoxContainer.new()
 	h.add_child(s)
+	s.add_theme_constant_override("separation", 7)
 	s.add_child(Tema.titolo("Pausa" if in_gioco else "Opzioni", 44, Tema.OTTONE))
-	var voci: Array = [["Quaderno", quaderno], ["Salva", salva], ["Opzioni", opzioni], ["Torna al titolo", func() -> void:
+	var voci: Array = [["Quaderno", quaderno], ["Diario" + ("  •" if Diario.novita() else ""), diario], ["Squadra", squadra], ["Corde" + ("  •" if not Gioco.perle_libere().is_empty() else ""), corde], ["Salva", salva], ["Opzioni", opzioni], ["Torna al titolo", func() -> void:
 		Gioco.salva()
 		Gioco.vai("titolo")]] if in_gioco else []
 	for x: Array in voci:
-		s.add_child(Tema.bottone(x[0], x[1], 270, 78))
-	var r := Tema.bottone("Riprendi" if in_gioco else "Chiudi", chiudi, 270, 78)
+		s.add_child(Tema.bottone(x[0], x[1], 250, 66))
+	var r := Tema.bottone("Riprendi" if in_gioco else "Chiudi", chiudi, 250, 66)
 	s.add_child(r)
 	_corpo = VBoxContainer.new()
 	_corpo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	h.add_child(_corpo)
+	_scorri = ScrollContainer.new()
+	_scorri.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scorri.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scorri.follow_focus = true
+	h.add_child(_scorri)
+	_scorri.add_child(_corpo)
 	r.grab_focus.call_deferred()
 	if in_gioco:
 		get_tree().paused = true
@@ -81,6 +88,7 @@ func chiudi() -> void:
 	queue_free()
 
 func _pulisci() -> void:
+	_scorri.scroll_vertical = 0
 	for n in _corpo.get_children():
 		_corpo.remove_child(n)
 		n.queue_free()
@@ -88,7 +96,86 @@ func _pulisci() -> void:
 func _paragrafo(t: String, col := Tema.CARTA, corpo := 28) -> void:
 	var l := Tema.etichetta(t, corpo, col)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.mouse_filter = Control.MOUSE_FILTER_PASS
 	_corpo.add_child(l)
+
+func diario() -> void:
+	_pulisci()
+	_corpo.add_child(Diario.new())
+
+func _scheda(id: String, sotto: String, acceso: bool, fa: Callable) -> Button:
+	var b := Tema.bottone("", fa, 0, 100)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.custom_minimum_size.x = 410
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	if acceso:
+		b.add_theme_stylebox_override("normal", Tema.riquadro(Color("5a4a2a"), Tema.OTTONE, 12, 14))
+	b.draw.connect(func() -> void:
+		var f: Font = load("res://ui/AlegreyaSans-Bold.ttf")
+		var v := Striscia.faccia({"tipo": id}, Scontro.carica_dati())
+		b.draw_texture_rect_region(v[0], Rect2(8, 8, 84, 84), v[1])
+		b.draw_string(f, Vector2(106, 44), Dialogo.NOMI[id], HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Tema.CARTA)
+		b.draw_string(f, Vector2(106, 76), sotto, HORIZONTAL_ALIGNMENT_LEFT, b.size.x - 116, 22, Tema.OTTONE if acceso else Color("b9bbd6")))
+	return b
+
+func _griglia() -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 12)
+	g.add_theme_constant_override("v_separation", 12)
+	_corpo.add_child(g)
+	return g
+
+## Chi scende in campo: al massimo quattro, Nora sempre.
+func squadra() -> void:
+	_pulisci()
+	_paragrafo("Chi scende in campo   (livello %d)" % Gioco.livello(), Tema.OTTONE, 34)
+	var g := _griglia()
+	for id: String in Gioco.gruppo:
+		var dentro: bool = id in Gioco.squadra
+		var u: Dictionary = Scontro.carica_dati().unita[id]
+		var d := Gioco.doni(id)
+		g.add_child(_scheda(id, ("in campo" if dentro else "di riserva") + "   vita %d  att. %d" % [roundi(u.pv * d.pv), roundi(u.att * d.att)], dentro, func() -> void:
+			if id == "nora":
+				return
+			if id in Gioco.squadra:
+				Gioco.squadra.erase(id)
+			elif Gioco.squadra.size() < 4:
+				Gioco.squadra.append(id)
+			squadra()))
+	_paragrafo("Tocca un compagno per farlo entrare o uscire. In campo si va al massimo in quattro." if Gioco.squadra.size() < 4 else "Squadra al completo: per far entrare qualcuno, fai uscire un altro.", Color("b9bbd6"), 25)
+
+## Le perle legate alla corda di ogni arma: tre posti a testa.
+func corde(chi := "nora") -> void:
+	_pulisci()
+	_paragrafo("Corde e perle", Tema.OTTONE, 34)
+	var g := _griglia()
+	for id: String in Gioco.gruppo:
+		g.add_child(_scheda(id, "%d perle su 3" % Gioco.corde.get(id, []).size(), id == chi, corde.bind(id)))
+	var sue: Array = Gioco.corde.get(chi, [])
+	_paragrafo("Sulla corda di %s:" % Dialogo.NOMI[chi] if not sue.is_empty() else "La corda di %s è vuota." % Dialogo.NOMI[chi], Tema.MARE, 28)
+	for p: String in sue:
+		_perla(p, "Slega", func() -> void:
+			Gioco.corde[chi].erase(p)
+			corde(chi))
+	var libere := Gioco.perle_libere()
+	_paragrafo("Da legare:" if not libere.is_empty() else ("Nessuna perla libera." if not Gioco.perle.is_empty() else "Non hai ancora perle."), Tema.MARE, 28)
+	for p: String in libere:
+		_perla(p, "Lega", func() -> void:
+			if Gioco.corde.get(chi, []).size() < 3:
+				if not Gioco.corde.has(chi):
+					Gioco.corde[chi] = []
+				Gioco.corde[chi].append(p)
+				Suoni.fx("mira")
+			corde(chi))
+
+func _perla(p: String, verbo: String, fa: Callable) -> void:
+	var b := Tema.bottone("%s:  %s   (%s)" % [verbo, Gioco.PERLE[p].nome, Gioco.PERLE[p].testo], fa, 0, 66)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	b.add_theme_font_size_override("font_size", 25)
+	_corpo.add_child(b)
 
 func quaderno() -> void:
 	_pulisci()

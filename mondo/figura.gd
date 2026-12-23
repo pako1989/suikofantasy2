@@ -46,6 +46,13 @@ static func crea(chi: String, scala := 1.0) -> Figura:
 	f.suona("fermo")
 	return f
 
+## Cambia disegno restando dov'è (un elmo tolto, un vestito diverso). Funziona fra fogli con la stessa cella.
+func cambia(chi: String) -> void:
+	id = chi
+	foglio = fogli()[chi]
+	mat.set_shader_parameter("foglio", load("res://arte/sprite/%s.png" % chi))
+	_mostra()
+
 func ha(a: String) -> bool:
 	return foglio.anim.has(a + "_lato") or foglio.anim.has(a) or foglio.anim.has(a + "_giu")
 
