@@ -106,11 +106,11 @@ export function pose(C, vista) {
   return out;
 }
 export const GENTE = {
-  nora: { pelle: '#e2a27a', capelli: '#24454f', iride: '#2aa79a', taglio: 'vento', occhialoni: 1, abito: 'cappotto', sopra: '#dd8f2a', maglia: '#e4ece8', righe: '#2f7f8a', pant: '#2c4654', stiv: '#6d4530', stivAlti: 1, guanti: '#5a3b30', tracolla: '#d8bf8c', arma: 'arpione', lotta: 1 },
-  lina: { h: .96, largo: .92, pelle: '#f2c6a2', capelli: '#dba03e', iride: '#4a86d0', taglio: 'treccia', lenti: 1, abito: 'gonna', sopra: '#4f78b4', maglia: '#f6efe0', gonna: '#c9584e', bordo: '#f2d9a0', pant: '#4a3a52', stiv: '#7a5236', tracolla: '#8a5a38', borsa: '#a8703f', arma: 'asta', lotta: 1, orlo: .5 },
+  nora: { pelle: '#e2a27a', capelli: '#1f5a66', iride: '#2aa79a', taglio: 'vento', occhialoni: 1, abito: 'cappotto', sopra: '#dd8f2a', maglia: '#e4ece8', righe: '#2f7f8a', pant: '#2c4654', stiv: '#6d4530', stivAlti: 1, guanti: '#5a3b30', tracolla: '#d8bf8c', arma: 'arpione', lotta: 1 },
+  lina: { h: .96, largo: .92, pelle: '#f2c6a2', capelli: '#e3a83c', iride: '#4a86d0', taglio: 'treccia', lenti: 1, abito: 'gonna', sopra: '#4f78b4', maglia: '#f6efe0', gonna: '#c9584e', bordo: '#f2d9a0', pant: '#4a3a52', stiv: '#7a5236', tracolla: '#8a5a38', borsa: '#a8703f', arma: 'asta', lotta: 1, orlo: .5 },
   ulisse: { h: .98, largo: 1.3, testa: 1.02, pelle: '#c98f68', capelli: '#e4e2dc', barba: '#ebe8e0', iride: '#4f8fb0', taglio: 'corti', cappello: 'marinaio', capp: '#27405c', abito: 'giaccone', sopra: '#2f4f78', pant: '#3a3a4c', stiv: '#332a34', polso: '#d9b45c', arma: 'lanterna', lotta: 1, mano: undefined },
   zita: { h: .82, largo: 1.12, pelle: '#d9a884', capelli: '#d8d4d8', iride: '#5a6a5a', taglio: 'crocchia', cappello: 'fazzoletto', capp: '#b8484a', abito: 'gonna', sopra: '#6a5a86', maglia: '#e8dcc0', gonna: '#4a5a76', bordo: '#c9b184', orlo: .72, pant: '#3a3444', stiv: '#4a3430', arma: 'bastone' },
-  orso: { h: 1.08, largo: 1.42, pelle: '#b97f58', capelli: '#3a2a26', barba: '#4a342c', iride: '#5a4030', taglio: 'corti', abito: 'maglia', maglia: '#ece4d2', righe: '#b84a40', grembiule: '#d8ccb0', pant: '#4b4438', stiv: '#3a2a22', manica: '#ece4d2' },
-  mirta: { h: .97, largo: .95, pelle: '#8f5c40', capelli: '#2c2230', iride: '#c98a3a', taglio: 'coda', abito: 'maglia', maglia: '#5f9a86', gilet: '#e0a050', pant: '#6a4a52', stiv: '#5a3b2a', arma: 'remo' },
-  tino: { h: .66, largo: .86, testa: .98, pelle: '#f0c09a', capelli: '#b8582c', iride: '#4a7a4a', taglio: 'corti', abito: 'maglia', maglia: '#f0d060', righe: '#e08a3a', pant: '#4a6a8a', stiv: '#6a4a32', arma: 'secchio', sciarpa: '#c8433a' },
+  orso: { h: 1.08, largo: 1.42, pelle: '#b97f58', capelli: '#5a3826', barba: '#4a342c', iride: '#5a4030', taglio: 'corti', abito: 'maglia', maglia: '#ece4d2', righe: '#b84a40', grembiule: '#d8ccb0', pant: '#4b4438', stiv: '#3a2a22', manica: '#ece4d2' },
+  mirta: { h: .97, largo: .95, pelle: '#8f5c40', capelli: '#3b2b46', iride: '#c98a3a', taglio: 'coda', abito: 'maglia', maglia: '#5f9a86', gilet: '#e0a050', pant: '#6a4a52', stiv: '#5a3b2a', arma: 'remo' },
+  tino: { h: .66, largo: .86, testa: .98, pelle: '#f0c09a', capelli: '#d2602a', iride: '#4a7a4a', taglio: 'corti', abito: 'maglia', maglia: '#f0d060', righe: '#e08a3a', pant: '#4a6a8a', stiv: '#6a4a32', arma: 'secchio', sciarpa: '#c8433a' },
 };

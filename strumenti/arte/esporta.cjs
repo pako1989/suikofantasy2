@@ -1,4 +1,4 @@
-// node strumenti/arte/esporta.cjs : ridisegna sprite e ritratti dentro arte/ (serve playwright)
+// node strumenti/arte/esporta.cjs : ridisegna gli sprite dentro arte/sprite/ (serve playwright)
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 (async () => {
   const qui = __dirname, fuori = path.join(qui, '../../arte'), s = http.createServer((q, r) => { const f = path.join(qui, path.basename(q.url.split('?')[0])); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : 'text/html' }); r.end(fs.readFileSync(f)); }).listen(0);

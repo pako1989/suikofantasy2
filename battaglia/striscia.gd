@@ -2,6 +2,7 @@ class_name Striscia
 extends Control
 ## Ordine dei turni, con la marea al suo posto.
 
+const VOLTO := Rect2(175, 118, 385, 385)   # il riquadro del viso dentro i ritratti
 var b: Node
 var ordine: Array[int] = []
 var _facce: Dictionary = {}
@@ -10,6 +11,7 @@ func _init(battaglia: Node) -> void:
 	b = battaglia
 	custom_minimum_size = Vector2(620, 104)
 	mouse_filter = MOUSE_FILTER_IGNORE
+	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 func aggiorna() -> void:
 	ordine = b.s.ordine(8)
@@ -18,7 +20,7 @@ func aggiorna() -> void:
 func _faccia(u: Dictionary) -> Array:
 	if not _facce.has(u.tipo):
 		if u.lato == "eroi":
-			_facce[u.tipo] = [load("res://arte/ritratti/%s.png" % u.tipo), Rect2(130, 40, 290, 290)]
+			_facce[u.tipo] = [load("res://arte/ritratti/%s.png" % u.tipo), VOLTO]
 		else:
 			_facce[u.tipo] = [load("res://arte/sprite/%s.png" % u.tipo), Rect2(0, 6, 92, 70) if u.tipo == "granchio" else Rect2(60, 60, 120, 120)]
 	return _facce[u.tipo]
