@@ -5,7 +5,7 @@ extends Node
 
 # correzione in dB per portare ogni brano a -18 LUFS (misurati con ffmpeg ebur128)
 const PAREGGIO := {"battaglia": -3.6, "capo": -4.2, "fondale": -6.0, "lanterna": -4.2, "notte": -7.0, "silenzio": -4.0, "villaggio": -5.4,
-	"bracciamare": -2.8, "bracciamare_sera": -5.9, "schiena": -6.1, "buonanotte": -5.0}
+	"bracciamare": -2.8, "bracciamare_sera": -5.9, "schiena": -6.1, "buonanotte": -5.0, "leggenda": -2.2}
 
 var _musica: AudioStreamPlayer
 var _altra: AudioStreamPlayer

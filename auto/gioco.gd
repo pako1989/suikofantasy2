@@ -15,6 +15,7 @@ const PERLE := {
 }
 
 var segni: Dictionary = {}
+var dopo_intro := "santa_chiglia"                    # dove si va finita l'introduzione
 var debiti: Array = []
 var brodi := 1
 var gruppo: Array = ["nora", "lina", "ulisse"]     # chi è con Nora
@@ -187,7 +188,12 @@ func nuova() -> void:
 	secondi = 0.0
 	_aggiunte({})
 	punto = Vector2.INF
-	vai("santa_chiglia")
+	introduzione("santa_chiglia")
+
+## La storia fin qui, poi si va nel luogo indicato. Dal titolo si rivede senza toccare la partita.
+func introduzione(poi: String) -> void:
+	dopo_intro = poi
+	vai("introduzione")
 
 ## Il capitolo a cui si è arrivati.
 func capitolo() -> int:
@@ -236,7 +242,7 @@ func salva_opzioni() -> void:
 
 const SCENE := {"titolo": "res://ui/titolo.tscn", "santa_chiglia": "res://mondo/santa_chiglia.tscn", "fondale": "res://mondo/fondale.tscn", "secca": "res://mondo/secca.tscn", "lanterna": "res://mondo/lanterna.tscn", "sala": "res://mondo/sala.tscn", "nave": "res://mondo/nave.tscn", "strada": "res://mondo/strada.tscn",
 	"via": "res://mondo/via.tscn", "bracciamare": "res://mondo/bracciamare.tscn", "relitto": "res://mondo/relitto.tscn", "buonanotte": "res://mondo/buonanotte.tscn",
-	"battaglia": "res://battaglia/battaglia.tscn", "fine": "res://ui/fine.tscn"}
+	"battaglia": "res://battaglia/battaglia.tscn", "fine": "res://ui/fine.tscn", "introduzione": "res://ui/introduzione.tscn"}
 
 func vai(dove: String, p := Vector2.INF) -> void:
 	if in_cambio:

@@ -1,0 +1,21 @@
+// Prologo. Formato spiegato in auto/testi.gd. Il resto della prima sera sta in dialoghi.json
+
+# apertura
+@pausa 2.8
+@muovi tino -8.9 4.7
+@guarda nora dx
+tino: Altolà! Io sono Aren Solvane, e questa è la mia torre!
+nora: Quello è il palo di Baccalà, Tino.
+tino: È una torre bianca. Tu fai finta. E io ho la sciarpa rossa, guarda!
+nora(sorriso): Quella è di tua madre.
+tino: L'ho presa in prestito. Come fa il mare.
+nora: Di tutte le storie, proprio quella.
+tino: Ma è vera! Diciotto anni fa, su nella Marca! La torre, la campana, il bambino di latta e la cena tutti insieme! Lina viene da lì. Aveva sei anni.
+nora: Sei e tre quarti. E come va a finire?
+tino: Dipende da chi la racconta. Mirta la finisce in un modo, Zita in un altro. Ulisse si addormenta prima.
+tino: Però la nostra campana, quella della boa, da stamattina non suona. Lina dice che bisogna scendere prima che torni l'acqua. Ti aspetta alla scala, laggiù in fondo, con Ulisse.
+nora: Arrivo. Tu tieni d'occhio la torre.
+tino(sorriso): Agli ordini! Cioè, no: gli ordini li do io!
+@muovi tino -5.4 5.6
+@guarda tino dx
+@segna apertura

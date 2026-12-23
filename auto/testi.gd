@@ -8,7 +8,7 @@ extends RefCounted
 ## @comando …       regia, vedi Luogo._regia
 ## // commento
 
-const FILE := ["res://dati/capitolo1.txt", "res://dati/capitolo2.txt"]
+const FILE := ["res://dati/prologo.txt", "res://dati/capitolo1.txt", "res://dati/capitolo2.txt"]
 static var _tutti: Dictionary = {}
 
 static func tutti() -> Dictionary:

@@ -45,6 +45,7 @@ func _ready() -> void:
 		b.add_child(primo)
 	var n := Tema.bottone("Nuova partita", _nuova, 340, 84)
 	b.add_child(n)
+	b.add_child(Tema.bottone("La storia fin qui", Gioco.introduzione.bind("titolo"), 340, 84))
 	b.add_child(Tema.bottone("Opzioni", func() -> void: ui.add_child(MenuGioco.new(false)), 340, 84))
 	(primo if primo else n).grab_focus.call_deferred()
 	Suoni.musica("villaggio")

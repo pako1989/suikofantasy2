@@ -131,6 +131,15 @@
   {"id":"santa_chiglia","nome":"Santa Chiglia","righe":[
    {"t":"Trentuno case, e ogni tetto è una nave capovolta. Quando piove sembra di essere ancora in mare, ma all'asciutto."},
    {"se":"tecla","t":"Ci hanno messo un giorno a svuotarla e due ore a rimetterla a posto. Nessuno è andato a dormire prima."}]},
+  {"id":"marca","nome":"La Marca","righe":[
+   {"t":"Una terra molto più a nord, stretta fra l'Impero di Kharsa e la Lega di Valmora. Lina viene da lì."},
+   {"t":"Diciotto anni fa si faceva luce con gli ecoliti: cristalli che scaldavano le case e muovevano le macchine. Ulisse li ha visti, da giovane, e non si è fidato."}]},
+  {"id":"torre","nome":"La storia della torre","righe":[
+   {"t":"La preferita di Tino. Aren Solvane, un ragazzo con la sciarpa rossa, sogna una torre bianca e una campana, e parte a cercarle insieme a gente che nessuno avrebbe messo alla stessa tavola."},
+   {"t":"Il finale cambia secondo chi racconta. La tavola, invece, c'è sempre."},
+   {"se":"quadratini","t":"Lina si ricorda un muro, un pezzo di gesso e una sciarpa rossa. Il resto no. Le ho lasciato una riga vuota."},
+   {"se":"teo","t":"Nella storia c'è un bambino di latta. Latta sostiene di essere lui, e di essere venuto più basso."},
+   {"se":"gratis","t":"Dragan sogna una torre e una tavola lunghissima, e giura di non esserci mai stato. Lo segno qui vicino, senza commenti."}]},
   {"id":"marea","nome":"La Marea Lunga","righe":[
    {"t":"Due volte al mese il mare si ritira per un giorno intero e il fondale diventa terra. Quando torna, torna in fretta."},
    {"t":"Si dice: il mare non ruba. Prende in prestito e non ha memoria."},

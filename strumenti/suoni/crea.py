@@ -191,6 +191,16 @@ def buonanotte():  # la nave che galleggia: storta, ma allegra
     A = 'F#4:1.5 G4:.5 A4:1 C#5:2 A4:1 B4:1.5 A4:.5 G4:1 F#4:3 D5:1.5 C#5:.5 B4:1 A4:1 F#4:1 C#4:1 D4:1 G4:1 B4:1 A4:3 F#4:1.5 G4:.5 A4:1 E5:2 C#5:1 D5:1.5 B4:.5 G4:1 F#4:3 G4:1 B4:1 D5:1 C#5:1 B4:1 A4:1 D5:3 -:3 '
     B_ = 'D5:2 C#5:1 B4:2 G4:1 A4:1 F#4:1 D4:1 E4:3 D5:2 C#5:1 B4:1 D5:1 G5:1 F#5:1 E5:1 B4:1 C#5:3 D5:1 B4:1 G4:1 E5:1 C#5:1 A4:1 C#5:1 A4:1 F#4:1 B4:3 G4:1 B4:1 E5:1 D5:1 C#5:1 E5:1 D5:3 -:3 '
     b.melodia(mantice, A, 0, .15, .1); b.melodia(flauto, B_, 48, .13, .05); b.melodia(archi, B_, 48, .06, -.25); b.fine('buonanotte')
+def leggenda():  # introduzione: il tema del primo Suikofantasy, ricordato da lontano
+    b = Brano(76, 16, 4); giro = 'Am F C G Am Dm G E Am F G Em F G A A'.split()
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 4; d = 4 * b.q
+        for x in n: b.metti(archi(hz(x), d * 1.05), q, .05, rng.uniform(-.4, .4))
+        for j, k in enumerate([0, 1, 2, 3, 2, 1, 2, 1]): b.metti(corda(hz(n[k]) * 2, 1.6), q + j * .5, .06 if j else .09, -.3 + j * .08)
+        if i % 8 == 0: b.metti(campana(220, 5), q, .12)
+    A = 'E5:2 D5:.5 C5:1.5 A4:3 C5:1 G5:2 E5:2 D5:3 B4:1 E5:2 F5:.5 E5:1.5 D5:1.5 C5:.5 B4:1 A4:1 B4:4 G#4:4 '
+    B_ = 'A5:2 G5:1 F5:1 A5:2 F5:2 D5:2 G5:2 E5:1.5 G5:.5 B5:2 C6:1.5 B5:.5 A5:1 G5:1 B5:1.5 A5:.5 G5:1 D5:1 E5:4 C#5:2 E5:2 '
+    b.melodia(celesta, A, 0, .15, .1); b.melodia(flauto, A, 0, .06, -.1); b.melodia(archi, B_, 32, .13, .1); b.melodia(celesta, B_, 32, .08, .3); b.fine('leggenda', .4, 3.0)
 def norm(x, v=.8): return x / np.abs(x).max() * v
 def soffio(d, a, b, e): t = t_(d); return filtra(rng.normal(0, 1, len(t)), a, b) * e(t)
 def somma(*L):
@@ -214,5 +224,5 @@ FX = {
  'vittoria': lambda: norm(somma(*[(mantice(hz(n), d), q, 1) for n, q, d in (('D4', 0, .18), ('F#4', .2, .18), ('A4', .4, .18), ('D5', .6, .55), ('B4', 1.2, .18), ('D5', 1.4, 1.4), ('A4', 1.4, 1.4), ('F#4', 1.4, 1.4))], (tamburo(), 0, .8), (tamburo(), .6, .8), (tamburo(), 1.4, 1)), .75),
 }
 if __name__ == '__main__':
-    M = dict(villaggio=villaggio, notte=notte, fondale=fondale, battaglia=battaglia, silenzio=silenzio, lanterna=lanterna, capo=capo, bracciamare=bracciamare, bracciamare_sera=bracciamare_sera, schiena=schiena, buonanotte=buonanotte)
+    M = dict(villaggio=villaggio, notte=notte, fondale=fondale, battaglia=battaglia, silenzio=silenzio, lanterna=lanterna, capo=capo, bracciamare=bracciamare, bracciamare_sera=bracciamare_sera, schiena=schiena, buonanotte=buonanotte, leggenda=leggenda)
     for n in sys.argv[1:] or [*M, *FX]: M[n]() if n in M else salva(n, FX[n]())

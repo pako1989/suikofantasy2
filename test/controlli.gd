@@ -70,7 +70,7 @@ func shader(dove: String) -> void:
 			e(not (load(dove.path_join(f)) as Shader).get_shader_uniform_list().is_empty(), "shader " + f)
 
 # personaggi ancora senza ritratto: qui si tolgono quando il file arriva
-const SENZA_RITRATTO := ["iride", "marosa", "pepe", "tessitrice", "nomade", "dragan", "gemma", "nico", "profugo", "profuga", "dottoressa", "falco", "capolampista"]
+const SENZA_RITRATTO := ["tessitrice", "nomade", "profugo", "profuga", "capolampista"]
 
 func arrivi_scontro(nome: String, arrivi: Dictionary) -> void:
 	var d: Dictionary = Scontro.carica_dati().scontri[nome]

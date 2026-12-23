@@ -367,6 +367,9 @@ mercante: Tele, cime, vele usate una volta sola! Il cliente non è più tornato 
 ?!teo? nora: Lina? Che hai?
 ?!teo? lina(triste): Niente. Mi è sembrato di conoscere la canzone.
 ?!teo? teo(sorriso): Scusate, scusate. Teo. Riparo fari. Lui è Latta. Lui ripara me.
+?!teo? nora: Un bambino di latta. Come nella storia della torre.
+?!teo? latta: È LA MIA STORIA. NEL LIBRO SONO PIÙ ALTO.
+?!teo? teo: Lo dice a tutti. Io la conosco come la conoscono tutti, a pezzi. Però la parte della cena, certe notti, me la sogno.
 @segna teo
 ?!chiave_L !firma_teo? nora: Ci serve la firma di un artigiano dei fari.
 ?!chiave_L !firma_teo? teo: Volentieri! Ma ho le mani sporche e il modulo è bianco. Datemi un minuto. Anzi, se passando per la secca vedeste la mia chiave inglese... no, che dico, è qui. La perdo sempre e poi è qui.

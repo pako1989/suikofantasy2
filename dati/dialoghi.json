@@ -33,6 +33,7 @@
   {"se":"!zita", "c":"nora", "t":"Zita, sulla sedia non c'è nessuno."},
   {"se":"!zita", "c":"zita", "u":"triste", "t":"Lo so benissimo. Sono trentun anni che apparecchio per due. Il mare non mi ha mai detto di no."},
   {"se":"!zita", "c":"zita", "t":"Nemmeno di sì, a essere precisi."},
+  {"se":"!zita", "c":"zita", "u":"sorriso", "t":"Tino vuole sempre la storia della torre. Io gliela finisco con la cena: una tavola lunghissima, e quel ragazzo con la sciarpa rossa che non vuole sedersi finché non ci sono tutti."},
   {"se":"!zita", "c":"nora", "t":"..."},
   {"segna":"zita"},
   {"se":"cappellino", "c":"zita", "t":"Che bella lana. I ferri li ho regalati anni fa, a uno che voleva imparare e non voleva dirlo. Mi paga ancora in pagnotte."},
@@ -42,7 +43,8 @@
  "ulisse": [
   {"c":"ulisse", "t":"Io non ho paura del buio. Porto la lanterna perché al buio serve luce. È logica."},
   {"c":"nora", "t":"È ancora giorno, Ulisse."},
-  {"c":"ulisse", "u":"sorriso", "t":"Appunto. Mi porto avanti."}
+  {"c":"ulisse", "u":"sorriso", "t":"Appunto. Mi porto avanti."},
+  {"c":"ulisse", "t":"Da giovane, nella Marca, ho visto i cristalli che fanno luce da soli. Ecoliti, li chiamavano. Non mi sono mai fidato di una lampada che non ha fame."}
  ],
  "baccala": [
   {"c":"", "t":"Baccalà ti guarda con un occhio, poi con l'altro. Sembra voler vedere i tuoi documenti."},
@@ -168,6 +170,11 @@
  ],
  "festa_lina": [
   {"c":"lina", "t":"Ho aggiornato la mappa: «boa campanara, funzionante». E accanto ho disegnato un paguro piccolo piccolo."},
+  {"se":"!quadratini", "c":"nora", "t":"E sul bordo i soliti quadratini gialli."},
+  {"se":"!quadratini", "c":"lina", "t":"Vengono da soli. Da bambina, nella Marca, ne ho riempito un muro col gesso. Mi ricordo il muro, il gesso e una sciarpa rossa. Perché lo facessi, no."},
+  {"se":"!quadratini", "c":"nora", "t":"Una sciarpa rossa come quella della storia?"},
+  {"se":"!quadratini", "c":"lina", "u":"sorriso", "t":"Nella Marca, dopo, ce l'avevano tutti. Era di moda."},
+  {"segna":"quadratini"},
   {"c":"lina", "u":"sorpreso", "t":"C'è una cosa che non torna, però. L'acqua è risalita undici minuti prima dei miei conti. Undici, Nora. Io non sbaglio di undici."},
   {"c":"nora", "t":"Magari ha sbagliato il mare."},
   {"c":"lina", "u":"triste", "t":"È proprio quello che mi preoccupa."},
