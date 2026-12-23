@@ -322,7 +322,7 @@ static func sigillo(c: Costruttore, p: Vector3, ry := 0.0) -> void:
 	c.cilindro(0.16, 0.16, 0.06, "biolume", Color("c8302c"), o * T(Vector3(0, -0.2, 0.04), Vector3(PI / 2, 0, 0)), 12)
 
 ## Casa-torre di Lanterna Prima: pietra chiara, tetto a cono o a terrazza, finestre sempre accese.
-static func torre(c: Costruttore, p: Vector3, w: float, h: float, col: Color, ry := 0.0, seme := 0, davanti := true) -> void:
+static func torre(c: Costruttore, p: Vector3, w: float, h: float, col: Color, ry := 0.0, seme := 0, davanti := true, accesa := true) -> void:
 	var o := T(p, Vector3(0, ry, 0))
 	c.scatola(Vector3(w, h, w * 0.8), "intonaco", col, o * T(Vector3(0, h * 0.5, 0)))
 	c.scatola(Vector3(w + 0.3, 0.25, w * 0.8 + 0.3), "pietra", PIETRA, o * T(Vector3(0, h, 0)))
@@ -340,7 +340,7 @@ static func torre(c: Costruttore, p: Vector3, w: float, h: float, col: Color, ry
 				continue
 			var x := (k - (file - 1) * 0.5) * 1.05
 			c.scatola(Vector3(0.5, 0.74, 0.08), "legno", TRAVE, o * T(Vector3(x, 0.95 + i * 1.45, w * 0.4 + 0.02)))
-			c.scatola(Vector3(0.36, 0.6, 0.08), "vetro", Color("ffd98a"), o * T(Vector3(x, 0.95 + i * 1.45, w * 0.4 + 0.05)))
+			c.scatola(Vector3(0.36, 0.6, 0.08), "vetro" if accesa else "metallo", Color("ffd98a") if accesa else Color("2a3454"), o * T(Vector3(x, 0.95 + i * 1.45, w * 0.4 + 0.05)))
 	if davanti:
 		c.scatola(Vector3(0.9, 1.6, 0.1), "legno", TRAVE, o * T(Vector3((file / 2 - (file - 1) * 0.5) * 1.05, 0.95, w * 0.4 + 0.03)))
 		c.scatola(Vector3(0.7, 1.42, 0.1), "assi", tetto.darkened(0.15), o * T(Vector3((file / 2 - (file - 1) * 0.5) * 1.05, 0.88, w * 0.4 + 0.07)))
@@ -441,3 +441,37 @@ static func tenda(c: Costruttore, p: Vector3, r: float, h: float, col: Color) ->
 		var a := i * 2.1 + 0.3
 		c.tratto(p + Vector3(0, h - 0.15, 0), p + Vector3(cos(a) * 0.35, h + 0.6, sin(a) * 0.35), 0.045, 0.03, "legno", TRAVE, 5)
 	c.anello(r * 0.96, r * 1.06, "tela", CORDA, T(p + Vector3(0, 0.05, 0)))
+
+## La parete dell'officina: lamiere, scaffali e la sagoma di ogni attrezzo. Alcune sono piccole, da bambino.
+static func parete_officina(c: Costruttore, z: float, mezza: float, g: RandomNumberGenerator) -> void:
+	c.zona += 1
+	var n := int(mezza)
+	for i in n:
+		c.scatola(Vector3(1.96, 7.0, 0.5), "metallo", Color("4a5668").darkened(fposmod(i * 0.37, 0.2)), T(Vector3(-mezza + 1.0 + i * 2.0, 2.4, z)))
+		c.cilindro(0.08, 0.08, 7.0, "metallo", Color("6a7688"), T(Vector3(-mezza + i * 2.0, 2.4, z + 0.3)), 6)
+	c.zona += 1
+	for i in 26:
+		var p := Vector3(-mezza + 0.8 + i * (mezza * 2.0 - 1.6) / 25.0, 1.3 + (i * 7 % 5) * 0.72, z + 0.3)
+		var k := 0.5 if i % 5 == 0 else 1.0
+		c.scatola(Vector3(0.16, 0.9, 0.04) * k, "metallo", Color("1c2230"), T(p, Vector3(0, 0, g.randf_range(-0.2, 0.2))))
+		if i % 3:
+			c.scatola(Vector3(0.44, 0.2, 0.05) * k, "metallo", Color("1c2230"), T(p + Vector3(0, 0.42 * k, 0)))
+		if i % 4 == 1:
+			c.scatola(Vector3(0.12, 0.84, 0.08), "legno", LEGNO, T(p + Vector3(0, 0, 0.06)))
+			c.scatola(Vector3(0.4, 0.18, 0.1), "metallo", Color("b8c4cc"), T(p + Vector3(0, 0.42, 0.06)))
+
+## L'argano alto come una casa, con il filo d'oro che scende dal soffitto.
+static func argano(c: Costruttore, p: Vector3, filo := true) -> void:
+	for s: float in [-1.0, 1.0]:
+		c.tratto(p + Vector3(s * 2.0, 0, 0.8), p + Vector3(s * 1.5, 4.6, 0), 0.2, 0.14, "metallo", Color("7a6a58"))
+		c.tratto(p + Vector3(s * 2.0, 0, -0.8), p + Vector3(s * 1.5, 4.6, 0), 0.2, 0.14, "metallo", Color("7a6a58"))
+		c.cilindro(1.7, 1.7, 0.24, "metallo", Color("a07a48"), T(p + Vector3(s * 1.1, 3.0, 0), Vector3(0, 0, PI / 2)), 18)
+		for i in 6:
+			var a := i * TAU / 6
+			c.tratto(p + Vector3(s * 1.3, 3.0, 0), p + Vector3(s * 1.3, 3.0 + sin(a) * 1.6, cos(a) * 1.6), 0.08, 0.08, "metallo", Color("c8a060"), 5)
+	c.cilindro(0.8, 0.8, 2.2, "metallo", Color("5a4a40"), T(p + Vector3(0, 3.0, 0), Vector3(0, 0, PI / 2)), 14)
+	if filo:
+		for i in 7:
+			c.anello(0.8, 0.9, "lume", Color("ffd97a"), T(p + Vector3(-0.8 + i * 0.26, 3.0, 0), Vector3(0, 0, PI / 2)))
+		c.tratto(p + Vector3(0, 3.2, 0.8), p + Vector3(0.8, 14.0, 0.4), 0.05, 0.05, "lume", Color("ffd97a"), 5)
+		c.alone(p + Vector3(0, 3.2, 1.2), 5.0, Color(1, 0.85, 0.5, 0.45))

@@ -108,7 +108,7 @@ func unisci(id: String) -> void:
 		squadra.append(id)
 
 func livello() -> int:
-	return 1 + mini(prove, 9)
+	return 1 + mini(prove, 15)
 
 ## Quello che le perle e il livello cambiano a un eroe.
 func doni(id: String) -> Dictionary:

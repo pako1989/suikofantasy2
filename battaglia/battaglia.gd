@@ -15,6 +15,9 @@ const CONSIGLI := {
 	"notaio": "Sandro fa poco male, ma può indebolire la prossima mossa di un nemico o rimandarla.",
 	"ricci": "I ricci non inseguono nessuno, ma chi ci finisce contro si punge. Vale per voi e vale per le murene.",
 	"ritmo": "Iride batte il tempo: l'amico che scegli agisce subito dopo di lei. La sua onda, invece, spinge da lontano.",
+	"cuore": "Il cuore è aperto: fino al suo prossimo turno i colpi fanno il doppio di quando è chiuso.",
+	"scudo": "I provini si riparano a vicenda. Portane uno lontano dagli altri con una spinta, poi colpisci.",
+	"due_mani": "Cala e Nora possono colpire insieme: basta che siano tutte e due vicine allo stesso bersaglio.",
 	"fascio": "Il fascio brucia tutta una riga. Chi ha i piedi nell'acqua si scotta la metà.",
 	"rotta": "Guardia rotta: perde il turno e subisce metà danni in più. È il momento di picchiare.",
 }
@@ -87,6 +90,8 @@ func _quota(x: float, z: float) -> float:
 	var d := maxf(absf(x) - 4.0 * LX, absf(z) - 2.5 * LZ)
 	var h := 0.05 + _n.get_noise_2d(x * 9.0, z * 9.0) * 0.5
 	h = lerpf(-0.05, h, smoothstep(0.0, 1.2, d))
+	if CAMPI[s.piano.campo].get("liscio", false):   # sul ponte di una nave o al chiuso il fondo sta sotto
+		return -1.6
 	h += smoothstep(-6.0, -12.0, z) * 2.6 - smoothstep(-14.0, -24.0, z) * 5.0
 	return h - smoothstep(7.0, 12.0, z) * 1.5
 
@@ -105,6 +110,14 @@ const CAMPI := {
 		"cielo": {"alto": Color("4a5670"), "mezzo": Color("8c98a8"), "basso": Color("d8c8b8"), "sole_col": Color("ffe8c8"), "sole": Vector3(-0.5, 0.12, -1), "stelle": 0.0, "ambiente": Color("b0bccc"), "forza_ambiente": 0.95, "nebbia": Color("98a2ae"), "luce": Color("ffe4c4"), "forza": 1.35, "angolo": Vector3(-44, -36, 0), "da": 24.0, "a": 84.0}},
 	"faro": {"scuro": "2c2f4a", "chiaro": "6a6a86", "caselle": ["5c607e", "7c7c96", "585c80"], "acqua": ["6a6aac", "1e4a70", "0a1636"],
 		"cielo": {"alto": Color("070a22"), "mezzo": Color("1c2450"), "basso": Color("6a4a5a"), "sole_col": Color("ffcf80"), "sole": Vector3(0.5, 0.02, -1), "stelle": 1.2, "ambiente": Color("8c94d0"), "forza_ambiente": 0.75, "nebbia": Color("2c3060"), "luce": Color("ffc880"), "forza": 1.5, "angolo": Vector3(-34, -64, 0), "da": 24.0, "a": 84.0}},
+	"varco": {"scuro": "2a2f58", "chiaro": "6a5a78", "caselle": ["a8845e", "bc9668", "8a6a50"], "acqua": ["6a78d0", "24407c", "0c1440"], "liscio": true, "mat": ["assi", "assi", "assi"],
+		"cielo": {"alto": Color("0a0826"), "mezzo": Color("3a2468"), "basso": Color("7a6ab0"), "sole_col": Color("ffe9b0"), "sole": Vector3(0.1, 0.24, -1), "stelle": 2.0, "ambiente": Color("9a90dc"), "forza_ambiente": 0.8, "nebbia": Color("3a3070"), "luce": Color("ffd8a0"), "forza": 1.3, "angolo": Vector3(-46, 24, 0), "da": 24.0, "a": 84.0}},
+	"cantina": {"scuro": "2c2838", "chiaro": "5a5060", "caselle": ["7c7078", "968678", "6a6070"], "acqua": ["5a7a80", "1e4e58", "0c2430"], "liscio": true, "mat": ["pietra", "pietra", "roccia"],
+		"cielo": {"alto": Color("0c0a16"), "mezzo": Color("161222"), "basso": Color("241c2c"), "sole_col": Color("241c2c"), "sole": Vector3(0, -0.5, -1), "stelle": 0.0, "ambiente": Color("a090a8"), "forza_ambiente": 0.75, "nebbia": Color("1a1624"), "luce": Color("ffc890"), "forza": 1.2, "angolo": Vector3(-54, 20, 0), "da": 22.0, "a": 60.0}},
+	"officina": {"scuro": "2a3040", "chiaro": "4e5868", "caselle": ["76808c", "98a0a4", "5e6874"], "acqua": ["5a8aa8", "1c4a68", "0c1c34"], "liscio": true, "mat": ["metallo", "metallo", "metallo"],
+		"cielo": {"alto": Color("0a0e18"), "mezzo": Color("141c2a"), "basso": Color("202c3c"), "sole_col": Color("202c3c"), "sole": Vector3(0, -0.5, -1), "stelle": 0.0, "ambiente": Color("a0b0c4"), "forza_ambiente": 0.85, "nebbia": Color("18202e"), "luce": Color("ffe0a8"), "forza": 1.5, "angolo": Vector3(-56, -26, 0), "da": 22.0, "a": 60.0}},
+	"ponte": {"scuro": "1e2648", "chiaro": "4c5478", "caselle": ["8a7a6c", "a08c74", "6c6470"], "acqua": ["5a70b8", "183c64", "081230"], "liscio": true, "mat": ["assi", "ciottoli", "pietra"],
+		"cielo": {"alto": Color("050720"), "mezzo": Color("141c48"), "basso": Color("34406e"), "sole_col": Color("c0cce8"), "sole": Vector3(-0.4, 0.3, -1), "stelle": 1.5, "ambiente": Color("8492d0"), "forza_ambiente": 0.75, "nebbia": Color("1a2450"), "luce": Color("ffdc98"), "forza": 1.4, "angolo": Vector3(-46, 34, 0), "da": 24.0, "a": 80.0}},
 }
 
 func _colore(x: float, z: float, y: float) -> Color:
@@ -127,12 +140,12 @@ func _arena() -> void:
 			var p := centro(Vector2i(x, y))
 			var col := Color(tema.caselle[h])
 			col = col.lightened(0.05 if (x + y) % 2 else 0.0)
-			c.scatola(Vector3(LX * 0.97, 0.7, LZ * 0.97), ["sabbia", "ciottoli", "roccia"][h], col, Arredi.T(Vector3(p.x, p.y - 0.35, p.z)))
+			c.scatola(Vector3(LX * 0.97, 0.7, LZ * 0.97), tema.get("mat", ["sabbia", "ciottoli", "roccia"])[h], col, Arredi.T(Vector3(p.x, p.y - 0.35, p.z)))
 			for k in 2:
 				var r := g.randf_range(0.05, 0.13)
 				c.roccia(p + Vector3(g.randf_range(-0.7, 0.7), 0, (-0.66 if k else 0.68)), r, Color("efdccc") if g.randf() < 0.3 else col.darkened(0.2), x * 7 + y)
 	c.zona = 1
-	for i in 16:
+	for i in (0 if tema.get("liscio", false) else 16):
 		var a := i * TAU / 16.0 + 0.2
 		var p := Vector3(cos(a) * g.randf_range(9.5, 12.5), 0, sin(a) * g.randf_range(6.6, 9.0) - 0.6)
 		if p.z > 4.4 or (s.piano.campo in ["spiaggia", "molo", "via"] and p.z < -3.0):
@@ -140,7 +153,7 @@ func _arena() -> void:
 		var r := g.randf_range(0.7, 1.9) * (1.0 if s.piano.campo in ["fondale", "scogliera", "faro"] else 0.6)
 		c.roccia(Vector3(p.x, _quota(p.x, p.z) + r * 0.2, p.z), r, Color(tema.scuro), i, 0.95)
 	c.zona = 2
-	for q: Array in [[-8.2, -4.6], [8.3, -4.7]]:
+	for q: Array in ([] if tema.get("liscio", false) else [[-8.2, -4.6], [8.3, -4.7]]):
 		var y := _quota(q[0], q[1])
 		c.cilindro(0.06, 0.09, 1.9, "legno", Arredi.TRAVE, Arredi.T(Vector3(q[0], y + 0.9, q[1])), 6)
 		if s.piano.campo not in ["secca", "scogliera"]:
@@ -250,6 +263,75 @@ func _scena_faro(c: Costruttore, _g: RandomNumberGenerator) -> void:
 		Arredi.carro_olio(c, q[0], -6.4, _quota(q[0], -6.4), q[1])
 	c.luce(Vector3(5.2, 3.4, 0.4), Color("ffd890"), 3.4, 12.0)
 
+## In mare aperto, fra le due rive: il ponte della nave e l'aria che si sfilaccia.
+func _scena_varco(c: Costruttore, g: RandomNumberGenerator) -> void:
+	c.scafo(27.0, 11.5, 3.0, -1.0, Color("a85a40"), Arredi.T(Vector3(0, -0.5, 0)))
+	c.zona = 3
+	for z: float in [-4.6, 4.5]:
+		c.scatola(Vector3(18.0, 0.14, 0.16), "legno", Arredi.TRAVE, Arredi.T(Vector3(0, 1.0 if z < 0 else 0.3, z)))
+		for i in 13:
+			c.scatola(Vector3(0.12, 1.1 if z < 0 else 0.4, 0.12), "legno", Arredi.TRAVE, Arredi.T(Vector3(-9.0 + i * 1.5, 0.45 if z < 0 else 0.1, z)))
+	c.cilindro(0.2, 0.3, 12.0, "legno", Arredi.TRAVE, Arredi.T(Vector3(-3.4, 5.6, -5.2), Vector3(0, 0, 0.05)), 10)
+	c.scatola(Vector3(6.4, 0.18, 0.18), "legno", Arredi.TRAVE, Arredi.T(Vector3(-3.6, 6.8, -5.1)))
+	c.scatola(Vector3(5.8, 3.6, 0.06), "tela", Color("d8b890"), Arredi.T(Vector3(-3.6, 4.9, -5.06)))
+	Arredi.lanterna(c, Vector3(2.4, 2.6, -4.8))
+	c.luce(Vector3(2.4, 2.4, -4.0), Color("ffb25a"), 3.0, 10.0)
+	_fili(c, g, 26)
+
+## Fili d'oro che scendono da dove il cielo è strappato.
+func _fili(c: Costruttore, g: RandomNumberGenerator, n: int) -> void:
+	c.zona = 4
+	for i in n:
+		var p := Vector3(g.randf_range(-20, 20), g.randf_range(3, 7), g.randf_range(-26, -9))
+		var q := p + Vector3(g.randf_range(-3, 3), g.randf_range(6, 14), g.randf_range(-3, 0))
+		var m := (p + q) * 0.5 + Vector3(g.randf_range(-1.5, 1.5), 0, 0)
+		for k: Array in [[p, m], [m, q]]:
+			c.tratto(k[0], k[1], 0.035, 0.035, "lume", Color("ffd97a"), 4)
+		c.alone(p, 1.6, Color(1, 0.85, 0.5, 0.5))
+
+## Sotto la locanda: volte di pietra, botti e una finestrella.
+func _scena_cantina(c: Costruttore, _g: RandomNumberGenerator) -> void:
+	for i in 14:
+		for k in 5:
+			c.scatola(Vector3(1.9, 1.0, 0.8), "pietra", Color("6a5e66").darkened(fposmod(i * 0.31 + k * 0.17, 0.22)), Arredi.T(Vector3(-13.2 + i * 1.96 + (0.9 if k % 2 else 0.0), -0.4 + k * 1.02, -6.4)))
+	c.zona = 3
+	for i in 4:
+		var x := -9.6 + i * 6.4
+		c.cilindro(0.55, 0.7, 5.6, "pietra", Color("8a7a78"), Arredi.T(Vector3(x, 1.2, -5.4)), 10)
+		c.cilindro(1.0, 0.6, 0.6, "pietra", Color("9a8a84"), Arredi.T(Vector3(x, 4.0, -5.4)), 10)
+	for i in 6:
+		var x := -7.6 + i * 3.0 + (0.6 if i > 2 else 0.0)
+		c.cilindro(0.95, 0.95, 1.6, "legno", Color("8a5a38"), Arredi.T(Vector3(x, 0.5, -5.0), Vector3(PI / 2, 0, 0)), 14)
+		for z: float in [-4.5, -5.3]:
+			c.cilindro(1.0, 1.0, 0.12, "metallo", Arredi.FERRO, Arredi.T(Vector3(x, 0.5, z), Vector3(PI / 2, 0, 0)), 14)
+	for s: float in [-1.0, 1.0]:
+		c.scatola(Vector3(1.2, 6.0, 14.0), "pietra", Color("4e4450"), Arredi.T(Vector3(s * 9.4, 0.6, -0.4)))
+		Arredi.lanterna(c, Vector3(s * 6.4, 3.0, -5.0))
+		c.luce(Vector3(s * 6.0, 3.0, -4.0), Color("ffb25a"), 3.4, 10.0)
+
+## Sotto la diga: scaffali, sagome sul muro e l'argano con il filo.
+func _scena_officina(c: Costruttore, g: RandomNumberGenerator) -> void:
+	Arredi.parete_officina(c, -7.0, 13.0, g)
+	c.zona = 4
+	Arredi.argano(c, Vector3(0.8, -0.2, -5.9))
+	for s: float in [-1.0, 1.0]:
+		c.luce(Vector3(s * 5.4, 4.0, -3.6), Color("ffd8a0"), 3.0, 11.0)
+		c.scatola(Vector3(1.0, 6.0, 13.0), "metallo", Color("3a4454"), Arredi.T(Vector3(s * 9.6, 0.6, -0.4)))
+
+## In mezzo al ponte di Ponteluce, di notte. L'unica luce viene da una finestra.
+func _scena_ponte(c: Costruttore, g: RandomNumberGenerator) -> void:
+	c.scatola(Vector3(40.0, 1.2, 9.4), "pietra", Color("5a5468"), Arredi.T(Vector3(0, -0.95, 0)))
+	c.zona = 3
+	for i in 16:
+		c.scatola(Vector3(0.24, 1.2, 0.24), "legno", Arredi.TRAVE, Arredi.T(Vector3(-15.0 + i * 2.0, 0.4, -4.7)))
+	c.scatola(Vector3(32.0, 0.16, 0.2), "legno", Arredi.TRAVE, Arredi.T(Vector3(0, 1.0, -4.7)))
+	c.zona = 5
+	for i in 9:
+		Arredi.torre(c, Vector3(-20.0 + i * 5.0, -1.4, -15.0 - (i * 5 % 3) * 2.0), 4.0 + (i % 3) * 0.6, 4.0 + (i * 7 % 4) * 1.2, Color("7a80a8").darkened(0.1 * (i % 3)), 0.0, i, false, i == 3)
+	c.alone(Vector3(-5.0, 1.6, -13.0), 9.0, Color(1.0, 0.8, 0.45, 0.7))
+	c.luce(Vector3(-4.6, 2.4, -4.0), Color("ffce80"), 3.2, 13.0)
+	_fili(c, g, 14)
+
 func _livello(y: float) -> void:
 	livello = y
 	acqua_n.position.y = y
@@ -277,6 +359,8 @@ func fogli_da_eroe(tipo: String) -> bool:
 func _riposo(u: Dictionary) -> String:
 	if vis.has(u.i) and vis[u.i].rotta and fig[u.i].ha("rotto"):
 		return "rotto"
+	if u.aperto:
+		return "aperto"
 	return "guardia" if fig[u.i].ha("guardia") else "fermo"
 
 func _process(dt: float) -> void:
@@ -591,6 +675,10 @@ func _turno_eroe(u: Dictionary) -> void:
 		consiglia("ricci")
 	elif s.nemici().any(func(v: Dictionary) -> bool: return v.tipo == "faro") and not Gioco.vale("consiglio_fascio"):
 		consiglia("fascio")
+	elif u.tipo == "cala":
+		consiglia("due_mani")
+	elif s.nemici().any(func(v: Dictionary) -> bool: return v.tipo == "provino") and not Gioco.vale("consiglio_scudo"):
+		consiglia("scudo")
 	elif u.tipo == "iride":
 		consiglia("ritmo")
 	elif u.tipo == "rocco":
@@ -904,7 +992,7 @@ func _vinta() -> void:
 
 func _persa() -> void:
 	Suoni.musica("")
-	annuncia("L'acqua vi riporta a riva..." if s.piano.campo in ["fondale", "secca", "via"] else "Un passo indietro, e si respira...", Tema.CARTA, 2.0)
+	annuncia("L'acqua vi riporta a riva..." if s.piano.campo in ["fondale", "secca", "via", "cantina", "ponte"] else "Un passo indietro, e si respira...", Tema.CARTA, 2.0)
 	await aspetta(2.4)
 	if s.piano.has("dopo"):
 		Gioco.dopo = s.piano.perso
@@ -951,6 +1039,24 @@ func _mostra_eventi(ev: Array[Dictionary]) -> void:
 			"fiacco", "rinvio", "anticipo":
 				numero(fig[e.u].position + Vector3(0, 1.7, 0), {"fiacco": "−40% danni", "rinvio": "più tardi", "anticipo": "tocca a te!"}[e.e], Color("ffd98a"), 38)
 				await aspetta(0.5)
+			"inchioda":
+				numero(fig[e.u].position + Vector3(0, 1.7, 0), "inchiodato", Color("ffd98a"), 38)
+				Suoni.fx("tonfo")
+				await aspetta(0.4)
+			"insieme":
+				inquadra(fig[e.v].position)
+				numero(fig[e.u].position + Vector3(0, 2.2, 0), "Insieme!", Color("ffe25a"), 42)
+				fig[e.u].suona("colpo", true, "guardia")
+				_verso(s.unita[e.u], fig[e.v].position)
+				await _slancio(fig[e.u], fig[e.v].position)
+				Suoni.fx("colpo", 1.15)
+				_fendente(fig[e.v].position + Vector3(0, 1.1, 0.4), -1.0, Color("ffe6a0"))
+			"apre":
+				fig[e.u].suona("aperto")
+				_scintille(self, fig[e.u].position + Vector3(0, 2.0, 0.6), Color("ffd97a"), 40)
+				Suoni.fx("tamburo", 0.6)
+				consiglia("cuore")
+				await aspetta(0.4)
 			"riprende":
 				vis[e.u].rotta = false
 				vis[e.u].guardia = s.unita[e.u].guardiamax
