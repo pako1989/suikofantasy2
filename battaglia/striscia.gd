@@ -2,7 +2,7 @@ class_name Striscia
 extends Control
 ## Ordine dei turni, con la marea al suo posto.
 
-const VOLTO := Rect2(150, 100, 430, 430)   # il riquadro del viso dentro i ritratti
+const VOLTO := Rect2(175, 118, 385, 385)   # il riquadro del viso dentro i ritratti
 var b: Node
 var ordine: Array[int] = []
 var _facce: Dictionary = {}

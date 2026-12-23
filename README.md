@@ -18,9 +18,9 @@ Questa è la **prova giocabile**: il villaggio di Santa Chiglia, il fondale dura
 | `ui/`, `auto/` | Interfaccia, salvataggio, suoni, opzioni |
 | `dati/` | Dialoghi e numeri della battaglia |
 | `test/` | Prove automatiche |
-| `strumenti/` | Programmi che disegnano sprite, ritratti e trame e creano musica ed effetti |
+| `strumenti/` | Programmi che disegnano sprite e trame e creano musica ed effetti |
 
-Tutta la grafica, la musica e gli effetti nascono dal codice in `strumenti/`. I caratteri sono Alegreya e Alegreya Sans (licenza OFL, `ui/OFL.txt`).
+Sprite, mondo, musica ed effetti nascono dal codice in `strumenti/`. I ritratti in `arte/ritratti/` sono stati generati con Gemini e poi ritagliati. I caratteri sono Alegreya e Alegreya Sans (licenza OFL, `ui/OFL.txt`).
 
 ## Prove
 
