@@ -506,6 +506,7 @@ func relitto() -> void:
 	await scena("Fine")
 	await fermi(20)
 	await scatta("fine 2")
+	e(Gioco.salvataggio().segni.has("cap2"), "la fine del capitolo 2 è nel salvataggio")
 	e(Gioco.vale("cap2") and Gioco.lettere.size() == 9, "capitolo 2 chiuso, nove lettere (%d)" % Gioco.lettere.size())
 
 ## Dal menu: lega una perla alla corda di Nora.
