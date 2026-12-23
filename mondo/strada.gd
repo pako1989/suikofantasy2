@@ -46,7 +46,7 @@ func costruisci() -> void:
 
 func _ready() -> void:
 	super()
-	if Gioco.dopo == "":
+	if Gioco.dopo == "" and not sfondo:
 		Gioco.dopo = "duello_prima"
 		occupato = true
 		_seguito.call_deferred()

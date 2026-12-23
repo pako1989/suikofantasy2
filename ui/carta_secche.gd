@@ -18,11 +18,16 @@ func viaggia() -> void:
 		queue_redraw(), 0.0, 1.0, 5.0)
 	queue_redraw()
 
+## Già tutta disegnata, senza viaggio.
+func intera() -> void:
+	_q = 1.0
+	queue_redraw()
+
 func _p(x: float, y: float) -> Vector2:
 	return Vector2(x * size.x, y * size.y)
 
 ## Una costa: la spezzata viene arrotondata e increspata.
-func _costa(punti: Array, seme: int) -> PackedVector2Array:
+func _costa(punti: Array, seme: int, onde := 16.0) -> PackedVector2Array:
 	var n := FastNoiseLite.new()
 	n.seed = seme
 	n.frequency = 0.02
@@ -34,12 +39,12 @@ func _costa(punti: Array, seme: int) -> PackedVector2Array:
 	v.add_point(v.get_point_position(0), v.get_point_in(0), Vector2.ZERO)
 	var r := PackedVector2Array()
 	for p in v.tessellate_even_length(5, 9.0):
-		r.append(p + Vector2(n.get_noise_2d(p.x, p.y), n.get_noise_2d(p.y + 500.0, p.x)) * 16.0)
+		r.append(p + Vector2(n.get_noise_2d(p.x, p.y), n.get_noise_2d(p.y + 500.0, p.x)) * onde)
 	r.resize(r.size() - 1)
 	return r
 
-func _terra(punti: Array, seme: int, col: Color) -> void:
-	var r := _costa(punti, seme)
+func _terra(punti: Array, seme: int, col: Color, onde := 16.0) -> void:
+	var r := _costa(punti, seme, onde)
 	draw_colored_polygon(r, col)
 	r.append(r[0])
 	for k in 3:

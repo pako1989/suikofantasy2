@@ -17,6 +17,7 @@ func _ready() -> void:
 	audio()
 	shader("res://shader")
 	dialoghi()
+	mappe()
 	await tempo()
 	await finestre()
 	print("Controlli: %d fatti, %d falliti" % [fatti, errori])
@@ -49,6 +50,15 @@ func salvataggi() -> void:
 	e(Gioco.salvataggio(P).is_empty(), "contenuto senza senso rifiutato")
 	DirAccess.remove_absolute(P)
 	Gioco.avviso_salva = ""
+
+func mappe() -> void:
+	for id: String in Mappe.LUOGHI:
+		e(id in Gioco.LUOGHI and ResourceLoader.exists("res://arte/mappe/%s.webp" % id), "mappa di " + id)
+		for p: Array in Mappe.LUOGHI[id].punti:
+			e(Rect2(-40, -60, 960, 520).has_point(Mappe.sulla_mappa(id, p[1], p[2], p[3], Vector2(880, 400))), "%s fuori dalla mappa di %s" % [p[0], id])
+	for r: String in Gioco.RACCONTI:
+		for q: String in Gioco.RACCONTI[r].quadri:
+			e(load("res://ui/introduzione.gd").TESTI.has(q), "testo del quadro " + q)
 
 func audio() -> void:
 	for x: Array in [["Musica", "Sordina"], ["Sordina", "Master"], ["Effetti", "Master"]]:
@@ -159,10 +169,10 @@ func finestre() -> void:
 	Gioco.squadra = ["nora", "lina", "ulisse", "rocco"]
 	Gioco.perle = ["corallo", "ambra", "vento", "scintilla"]
 	Gioco.corde = {"nora": ["corallo"]}
-	for x: String in ["cap1", "sandro", "rocco", "tecla", "teo", "ada", "oreste", "berto"]:
+	for x: String in ["cap1", "sandro", "rocco", "tecla", "teo", "ada", "oreste", "berto", "secca_vista", "lanterna_vista", "via_vista", "braccia_vista", "c2"]:
 		Gioco.segna(x)
 	for mis: Vector2i in [Vector2i(1280, 720), Vector2i(1584, 720), Vector2i(1280, 960)]:
-		for che: String in ["menu", "diario", "squadra", "corde", "opzioni", "conferma", "fine"]:
+		for che: String in ["menu", "diario", "mappe", "mappa", "terre", "rileggi", "squadra", "corde", "opzioni", "conferma", "fine"]:
 			var v := SubViewport.new()
 			v.size = mis
 			add_child(v)
@@ -175,18 +185,28 @@ func finestre() -> void:
 			sotto.grab_focus()
 			var n: Control
 			match che:
-				"menu", "diario", "squadra", "corde": n = MenuGioco.new(true)
+				"menu", "diario", "mappe", "mappa", "terre", "rileggi", "squadra", "corde": n = MenuGioco.new(true)
 				"opzioni": n = MenuGioco.new(false)
 				"conferma": n = Conferma.new("Ricominciare da capo?", "Il salvataggio attuale verrà sostituito.", "Ricomincia", func() -> void: pass)
 				"fine": n = load("res://ui/fine.tscn").instantiate()
 			c.add_child(n)
 			if che in ["diario", "squadra", "corde"]:
 				n.call(che)
+			if che in ["mappe", "mappa", "terre", "rileggi"]:
+				n.diario()
+				var di: Diario = n.find_children("*", "Diario", true, false)[0]
+				di._apri("rileggi" if che == "rileggi" else "mappe")
+				if che == "mappa":
+					di.find_children("*", "Mappe", true, false)[0].luogo("via")
+				elif che == "terre":
+					di.find_children("*", "Mappe", true, false)[0].terre()
 			for i in 4:
 				await get_tree().process_frame
 			var schermo := Rect2(Vector2.ZERO, Vector2(mis))
 			for x: Control in n.find_children("*", "Control", true, false):
 				# quello che sta in un elenco che scorre può uscire in basso, ma non di lato
+				if x.has_meta("carta"):
+					continue   # ritagliata dal suo riquadro
 				if _scorre(x, n):
 					var g := x.get_global_rect()
 					e(g.position.x >= 0 and g.end.x <= mis.x, "%s troppo largo a %s: %s %s" % [che, mis, x.get_class(), g])
