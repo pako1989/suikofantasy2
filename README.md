@@ -1,0 +1,36 @@
+# L'Altra Riva
+
+Secondo capitolo di Suikofantasy: un JRPG in Godot 4.8 con personaggi in pixel in un mondo 3D.
+Questa è la **prova giocabile**: il villaggio di Santa Chiglia, il fondale durante la bassa marea e una battaglia. Niente anticipazioni sulla storia.
+
+## Giocare
+
+- **Android**: scarica l'APK dalla pagina [Releases](https://github.com/pako1989/suikofantasy2/releases) e aprilo. Gli aggiornamenti si installano sopra e tengono il salvataggio.
+- **Comandi**: leva a sinistra e pulsanti sullo schermo; oppure frecce/WASD, E per agire, Esc per il menu; oppure un controller.
+
+## Com'è fatto
+
+| Cartella | Contenuto |
+| --- | --- |
+| `regole/` | Le regole della battaglia, senza grafica |
+| `battaglia/` | La battaglia in scena |
+| `mondo/` | Luoghi, personaggi e costruzione del mondo 3D |
+| `ui/`, `auto/` | Interfaccia, salvataggio, suoni, opzioni |
+| `dati/` | Dialoghi e numeri della battaglia |
+| `test/` | Prove automatiche |
+| `strumenti/` | Programmi che disegnano sprite, ritratti e trame e creano musica ed effetti |
+
+Tutta la grafica, la musica e gli effetti nascono dal codice in `strumenti/`. I caratteri sono Alegreya e Alegreya Sans (licenza OFL, `ui/OFL.txt`).
+
+## Prove
+
+```
+godot --headless --path . --import
+godot --headless --path . --script res://test/prove.gd                 # regole
+godot --headless --path . --fixed-fps 30 res://test/giro.tscn          # partita intera, con tocchi sullo schermo
+```
+
+## APK
+
+`strumenti/apk.sh` crea `build/altra-riva.apk`. Servono i modelli di esportazione di Godot 4.8, JDK 17, l'SDK Android e la chiave di firma, che non sta nella repo. La chiave deve restare sempre la stessa: se cambia, Android rifiuta l'aggiornamento.
+A ogni uscita aumentare `version/code` e `version/name` in `export_presets.cfg` e `config/version` in `project.godot`.

@@ -1,0 +1,1065 @@
+extends Node3D
+## La battaglia in scena: mostra gli eventi delle regole (Scontro) e raccoglie le scelte del giocatore.
+## Al massimo tre tocchi per azione: abilità, bersaglio, conferma.
+
+const LX := 1.72
+const LZ := 1.6
+const GRADINO := 0.44
+const CONSIGLI := {
+	"mossa": "Le caselle azzurre sono quelle che puoi raggiungere. Prima ci si muove, poi si sceglie l'azione.",
+	"rosso": "Le caselle rosse dicono dove colpirà il Paguro. Spostati, oppure sposta lui con l'arpione.",
+	"marea": "La marea ha il suo turno, in alto a sinistra. Le caselle tratteggiate cambieranno alla prossima.",
+	"bagnato": "Il fulmine vale molto di più su chi sta nell'acqua. Il fuoco, invece, vale la metà.",
+	"rotta": "Guardia rotta: perde il turno e subisce metà danni in più. È il momento di picchiare.",
+}
+
+var s: Scontro
+var fig: Dictionary = {}
+var vis: Dictionary = {}       # quello che si vede ora: pv, guardia, rotta, riparo
+var intenti: Dictionary = {}
+var ante: Dictionary = {}
+var cam: Camera3D
+var cam_pos: Vector3
+var cam_guarda := Vector3(0, 0.6, 0.85)
+var scossa := 0.0
+var acqua_n: Node3D
+var acqua_m: ShaderMaterial
+var livello := -0.3
+var sotto: Dictionary = {}     # casella -> quadro (zone e marea)
+var sopra: Dictionary = {}     # casella -> quadro (scelta)
+var terreni: Dictionary = {}
+var ui: Control
+var hud: Control
+var striscia: Striscia
+var cartiglio: PanelContainer
+var azioni: HBoxContainer
+var descr: PanelContainer
+var descr_l: RichTextLabel
+var conferma_b: Button
+var consiglio: PanelContainer
+var dialogo: Dialogo
+var chi: Dictionary = {}       # eroe di turno
+var sel := ""
+var mira := Vector2i(-1, -1)
+var pronte: Array[Vector2i] = []
+var in_attesa := false
+var cursore := Vector2i(3, 2)
+var _n := FastNoiseLite.new()
+var _visti: Dictionary = {}
+var _guarda_ora := Vector3.ZERO
+signal scelta_fatta
+
+func _ready() -> void:
+	_n.seed = 5
+	_n.frequency = 0.02
+	s = Scontro.crea("campana", Gioco.brodi, Gioco.opzioni.facile)
+	_arena()
+	_interfaccia()
+	for u in s.unita:
+		_nuova_figura(u)
+	_aggiorna_tutto()
+	Gioco.applica_opzioni()
+	Suoni.musica("battaglia")
+	_ciclo.call_deferred()
+
+# --- campo ---------------------------------------------------------------------
+
+func centro(c: Vector2i, dim := 1) -> Vector3:
+	var o := (dim - 1) * 0.5
+	var h := 0.0
+	for y in dim:
+		for x in dim:
+			h = maxf(h, s.altezza(c + Vector2i(x, y)) * GRADINO)
+	return Vector3((c.x + o - 3.5) * LX, h, (c.y + o - 2.0) * LZ)
+
+func _quota(x: float, z: float) -> float:
+	var c := Vector2i(roundi(x / LX + 3.5), roundi(z / LZ + 2.0))
+	if s.dentro(c):
+		return s.altezza(c) * GRADINO
+	var d := maxf(absf(x) - 4.0 * LX, absf(z) - 2.5 * LZ)
+	var h := 0.05 + _n.get_noise_2d(x * 9.0, z * 9.0) * 0.5
+	h = lerpf(-0.05, h, smoothstep(0.0, 1.2, d))
+	h += smoothstep(-6.0, -12.0, z) * 2.6 - smoothstep(-14.0, -24.0, z) * 5.0
+	return h - smoothstep(7.0, 12.0, z) * 1.5
+
+func _colore(x: float, z: float, y: float) -> Color:
+	var a := Color("7d7084").lerp(Color("b9a494"), _n.get_noise_2d(x * 12.0 + 50.0, z * 12.0) * 0.5 + 0.5)
+	return Color("4f5068").lerp(a, smoothstep(-0.2, 0.25, y))
+
+func _arena() -> void:
+	var w := Costruttore.ambiente(self, {"alto": Color("141a46"), "mezzo": Color("5a3f7a"), "basso": Color("d9788a"), "sole_col": Color("ffb0a0"), "sole": Vector3(-0.7, 0.03, -1), "stelle": 0.9, "ambiente": Color("bcb0dc"), "forza_ambiente": 1.0, "nebbia": Color("6a5488"), "luce": Color("ffcfa8"), "forza": 2.1, "angolo": Vector3(-48, 34, 0), "da": 24.0, "a": 80.0})
+	w.add_to_group("ambiente")
+	get_node("Sole").add_to_group("sole")
+	var c := Costruttore.new()
+	Costruttore.distesa(self, Costruttore.assi(-14, 14, 0.4, 160), Costruttore.assi(-12, 9, 0.4, 160), func(x: float, z: float) -> float: return _quota(x, z) - (0.12 if absf(x) < 4.0 * LX and absf(z) < 2.5 * LZ else 0.0), _colore, "sabbia", 4)
+	var g := RandomNumberGenerator.new()
+	g.seed = 9
+	for y in Scontro.A:
+		for x in Scontro.L:
+			var h := s.altezza(Vector2i(x, y))
+			var p := centro(Vector2i(x, y))
+			var col: Color = [Color("c4ac98"), Color("e0c8a8"), Color("c0b4c8")][h]
+			col = col.lightened(0.05 if (x + y) % 2 else 0.0)
+			c.scatola(Vector3(LX * 0.97, 0.7, LZ * 0.97), ["sabbia", "ciottoli", "roccia"][h], col, Arredi.T(Vector3(p.x, p.y - 0.35, p.z)))
+			for k in 2:
+				var r := g.randf_range(0.05, 0.13)
+				c.roccia(p + Vector3(g.randf_range(-0.7, 0.7), 0, (-0.66 if k else 0.68)), r, Color("efdccc") if g.randf() < 0.3 else col.darkened(0.2), x * 7 + y)
+	c.zona = 1
+	for i in 16:
+		var a := i * TAU / 16.0 + 0.2
+		var p := Vector3(cos(a) * g.randf_range(9.5, 12.5), 0, sin(a) * g.randf_range(6.6, 9.0) - 0.6)
+		if p.z > 4.4:
+			continue
+		var r := g.randf_range(0.7, 1.9)
+		c.roccia(Vector3(p.x, _quota(p.x, p.z) + r * 0.2, p.z), r, Color("7d7490"), i, 0.95)
+	c.zona = 2
+	var tinte := [Color("ef7f78"), Color("d65f96"), Color("7fd6c8"), Color("9f7fe0")]
+	for i in 14:
+		var x := g.randf_range(-12, 12)
+		var z := g.randf_range(-7.5, -5.0) if i % 4 else 5.4
+		if i % 4 == 0:
+			x = signf(x) * g.randf_range(7.6, 10.0)
+		Arredi.corallo(c, x, z, _quota(x, z), g.randf_range(0.6, 1.2), tinte[i % 4], i, i % 4 >= 2)
+		if i % 4 >= 2:
+			c.alone(Vector3(x, _quota(x, z) + 0.8, z + 0.3), 3.0, Color(tinte[i % 4], 0.3))
+	c.zona = 3
+	c.scafo(18.0, 6.5, 5.4, -1.0, Color("7a5560"), Arredi.T(Vector3(-5.5, 5.6, -13.5), Vector3(0.35, 0.16, -0.1)))
+	c.cilindro(0.2, 0.32, 9.0, "legno", Arredi.TRAVE, Arredi.T(Vector3(-4.0, 9.0, -13.5), Vector3(0.1, 0, -0.25)), 8)
+	for q: Array in [[-8.2, -4.6], [8.3, -4.7]]:
+		var y := _quota(q[0], q[1])
+		c.cilindro(0.06, 0.09, 1.9, "legno", Arredi.TRAVE, Arredi.T(Vector3(q[0], y + 0.9, q[1])), 6)
+		Arredi.lanterna(c, Vector3(q[0], y + 1.95, q[1]))
+		c.luce(Vector3(q[0], y + 2.0, q[1] + 0.4), Color("ffb25a"), 2.4, 7.5)
+	var p := Vector3(10.6, 0.0, -3.4)
+	for i in 4:
+		var a := i * PI / 2 + PI / 4
+		c.tratto(p + Vector3(cos(a) * 1.3, 0, sin(a) * 1.3), p + Vector3(cos(a) * 0.35, 3.6, sin(a) * 0.35), 0.1, 0.08, "metallo", Color("b0584a"))
+	c.posa(self)
+	acqua_n = Node3D.new()
+	add_child(acqua_n)
+	acqua_m = Costruttore.acqua(acqua_n, Costruttore.assi(-14, 14, 0.4, 160), Costruttore.assi(-12, 9, 0.4, 160), _quota, 2)
+	acqua_m.set_shader_parameter("cielo", Color("b884b0"))
+	acqua_m.set_shader_parameter("basso", Color("2f8f9c"))
+	acqua_m.set_shader_parameter("fondo", Color("12305a"))
+	_livello(-0.3)
+	var q := PlaneMesh.new()
+	q.size = Vector2(LX * 0.95, LZ * 0.95)
+	for y in Scontro.A:
+		for x in Scontro.L:
+			var k := Vector2i(x, y)
+			for d: Dictionary in [sotto, sopra]:
+				var m := MeshInstance3D.new()
+				m.mesh = q
+				var sm := ShaderMaterial.new()
+				sm.shader = load("res://shader/casella.gdshader")
+				sm.render_priority = 2 if d == sotto else 3
+				m.material_override = sm
+				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				m.visible = false
+				add_child(m)
+				d[k] = m
+	Arredi.polvere(self, Vector3(9, 2, 5), Vector3(0, 2, 0), Color(0.7, 0.95, 1.0, 0.6), 40, 0.06)
+	cam = Camera3D.new()
+	cam.fov = 30.0
+	cam.far = 300.0
+	add_child(cam)
+	var a := deg_to_rad(31.0)
+	cam_pos = Vector3(0, sin(a), cos(a)) * 19.0
+	_guarda_ora = cam_guarda
+	cam.position = cam_pos + cam_guarda
+	cam.rotation = Vector3(-a, 0, 0)
+
+func _livello(y: float) -> void:
+	livello = y
+	acqua_n.position.y = y
+	acqua_m.set_shader_parameter("quota", y)
+	for i: int in fig:
+		fig[i].mat.set_shader_parameter("acqua", y)
+
+func quota_marea(n: int) -> float:
+	return -0.3 if n == 0 else n * GRADINO - 0.14
+
+func _nuova_figura(u: Dictionary) -> void:
+	var f := Figura.crea(u.tipo, 1.05 if u.lato == "eroi" else (1.0 if not u.capo else 0.95))
+	add_child(f)
+	f.verso = "dx" if u.lato == "eroi" else "sx"
+	f.position = centro(u.c, u.dim)
+	f.mat.set_shader_parameter("acqua", livello)
+	f.suona(_riposo(u))
+	fig[u.i] = f
+	vis[u.i] = {"pv": u.pv, "guardia": u.guardia, "rotta": false, "riparo": false}
+	intenti[u.i] = u.intento.duplicate(true)
+
+func _riposo(u: Dictionary) -> String:
+	if vis.has(u.i) and vis[u.i].rotta and fig[u.i].ha("rotto"):
+		return "rotto"
+	return "guardia" if u.lato == "eroi" else "fermo"
+
+func _process(dt: float) -> void:
+	scossa = maxf(0.0, scossa - dt * 2.6)
+	_guarda_ora = _guarda_ora.lerp(cam_guarda, 1.0 - exp(-dt * 5.0))
+	var t := Time.get_ticks_msec() * 0.06
+	cam.position = cam_pos + _guarda_ora + Vector3(sin(t * 1.3), cos(t * 1.7), 0) * scossa * scossa * 0.35
+
+func inquadra(p: Vector3) -> void:
+	cam_guarda = Vector3(0, 0.6, 0.85).lerp(p, 0.15)
+
+# --- colori delle caselle ------------------------------------------------------
+
+func _tingi(d: Dictionary, c: Vector2i, col: Color, pieno := 0.25, tratt := false, batte := false) -> void:
+	var m: MeshInstance3D = d[c]
+	m.visible = true
+	m.position = centro(c)
+	m.position.y = maxf(m.position.y, livello) + (0.05 if d == sotto else 0.075)
+	var sm: ShaderMaterial = m.material_override
+	sm.set_shader_parameter("tinta", col)
+	sm.set_shader_parameter("pieno", pieno)
+	sm.set_shader_parameter("tratteggio", 1.0 if tratt else 0.0)
+	sm.set_shader_parameter("battito", 1.0 if batte else 0.0)
+
+func _pulisci(d: Dictionary) -> void:
+	for c: Vector2i in d:
+		d[c].visible = false
+
+func _aggiorna_tutto() -> void:
+	for u in s.unita:
+		if vis.has(u.i):
+			vis[u.i].riparo = u.riparo
+			vis[u.i].guardia = u.guardia
+			vis[u.i].rotta = u.rotta
+			intenti[u.i] = u.intento.duplicate(true)
+	_pulisci(sotto)
+	var poi := s.prossima_marea()
+	for y in Scontro.A:
+		for x in Scontro.L:
+			var c := Vector2i(x, y)
+			if s.allagata(c) != s.allagata(c, poi):
+				_tingi(sotto, c, Color("7fe6ff") if poi > s.marea else Color("f2dca0"), 0.0, true)
+	for v in s.nemici():
+		for c in s.zona(v):
+			_tingi(sotto, c, Color("ff4a3c"), 0.3, false, true)
+	_mostra_terreni()
+	striscia.aggiorna()
+
+func _mostra_terreni() -> void:
+	for c: Vector2i in terreni.keys():
+		if (terreni[c].tipo == "gesso" and not s.gesso.has(c)) or (terreni[c].tipo == "fuoco" and not s.fuoco.has(c)):
+			terreni[c].n.queue_free()
+			terreni.erase(c)
+	for c: Vector2i in s.gesso:
+		if not terreni.has(c):
+			var m := MeshInstance3D.new()
+			var q := PlaneMesh.new()
+			q.size = Vector2(LX, LZ) * 0.92
+			m.mesh = q
+			var sm := StandardMaterial3D.new()
+			sm.albedo_texture = load("res://arte/gesso.png")
+			sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			sm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+			sm.render_priority = 1
+			m.material_override = sm
+			m.position = centro(c) + Vector3(0, 0.03, 0)
+			add_child(m)
+			terreni[c] = {"tipo": "gesso", "n": m}
+	for c: Vector2i in s.fuoco:
+		if terreni.has(c) and terreni[c].tipo == "fuoco":
+			continue
+		if terreni.has(c):
+			terreni[c].n.queue_free()
+		var n := Node3D.new()
+		n.position = centro(c)
+		add_child(n)
+		_scintille(n, Vector3(0, 0.1, 0), Color(1.0, 0.55, 0.2), 22, false, 1.6)
+		var l := OmniLight3D.new()
+		l.light_color = Color("ff8a3c")
+		l.light_energy = 2.0
+		l.omni_range = 3.5
+		l.position.y = 0.7
+		n.add_child(l)
+		terreni[c] = {"tipo": "fuoco", "n": n}
+
+func _scintille(padre: Node, p: Vector3, col: Color, n: int, una_volta := true, forza := 3.0) -> void:
+	var q := CPUParticles3D.new()
+	q.amount = n
+	q.lifetime = 0.7
+	q.one_shot = una_volta
+	q.explosiveness = 0.95 if una_volta else 0.0
+	q.direction = Vector3.UP
+	q.spread = 75.0 if una_volta else 12.0
+	q.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	q.emission_sphere_radius = 0.2 if una_volta else 0.5
+	q.gravity = Vector3(0, -7, 0) if una_volta else Vector3.ZERO
+	q.initial_velocity_min = forza * 0.5
+	q.initial_velocity_max = forza
+	var m := QuadMesh.new()
+	m.size = Vector2(0.12, 0.12)
+	var sm := StandardMaterial3D.new()
+	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	sm.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	sm.vertex_color_use_as_albedo = true
+	m.material = sm
+	q.mesh = m
+	q.color = col * 1.5
+	var cu := Curve.new()
+	cu.add_point(Vector2(0, 1))
+	cu.add_point(Vector2(1, 0))
+	q.scale_amount_curve = cu
+	q.position = p
+	padre.add_child(q)
+	q.emitting = true
+	if una_volta:
+		get_tree().create_timer(1.2).timeout.connect(q.queue_free)
+
+# --- interfaccia ---------------------------------------------------------------
+
+func _interfaccia() -> void:
+	ui = Tema.radice(5, self)
+	ui.add_child(SopraCampo.new(self))
+	hud = Tema.margine(ui)
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.add_child(c)
+	striscia = Striscia.new(self)
+	c.add_child(striscia)
+	var m := Tema.bottone("Menu", _menu, 130, 72)
+	m.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	m.offset_left = -130
+	m.focus_mode = Control.FOCUS_NONE
+	c.add_child(m)
+	azioni = HBoxContainer.new()
+	azioni.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	azioni.offset_top = -112
+	azioni.offset_bottom = 0
+	azioni.alignment = BoxContainer.ALIGNMENT_CENTER
+	azioni.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.add_child(azioni)
+	descr = PanelContainer.new()
+	descr.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	descr.offset_top = -226
+	descr.offset_bottom = -124
+	descr.offset_right = 760
+	descr.visible = false
+	descr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.add_child(descr)
+	descr_l = RichTextLabel.new()
+	descr_l.bbcode_enabled = true
+	descr_l.fit_content = true
+	descr_l.scroll_active = false
+	descr_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	descr_l.add_theme_font_size_override("normal_font_size", 26)
+	descr_l.add_theme_font_size_override("bold_font_size", 28)
+	descr.add_child(descr_l)
+	conferma_b = Tema.bottone("Conferma", conferma, 250, 100)
+	conferma_b.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	conferma_b.offset_left = -250
+	conferma_b.offset_top = -226
+	conferma_b.offset_bottom = -124
+	conferma_b.focus_mode = Control.FOCUS_NONE
+	conferma_b.add_theme_stylebox_override("normal", Tema.riquadro(Color("b8701c"), Tema.CARTA, 16, 14, 3))
+	conferma_b.add_theme_font_size_override("font_size", 34)
+	conferma_b.visible = false
+	c.add_child(conferma_b)
+	dialogo = Dialogo.new()
+	ui.add_child(dialogo)
+
+func _bottoni() -> void:
+	for n in azioni.get_children():
+		azioni.remove_child(n)
+		n.queue_free()
+	if chi.is_empty():
+		return
+	azioni.add_child(_scheda())
+	for id: String in chi.abilita:
+		var a := s.ab(id)
+		var b := Tema.bottone("", premi.bind(id), 178, 104)
+		b.name = id
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.size_flags_stretch_ratio = 1.0
+		b.focus_mode = Control.FOCUS_NONE
+		b.disabled = not s.puo_usare(chi, id)
+		if sel == id:
+			b.add_theme_stylebox_override("normal", Tema.riquadro(Color("5a4a2a"), Tema.OTTONE, 12, 14, 5))
+		var nome: String = a.nome
+		b.draw.connect(func() -> void:
+			var f: Font = load("res://ui/AlegreyaSans-Bold.ttf")
+			var col := Tema.CARTA if not b.disabled else Color("8a8ca6")
+			var corpo := 25
+			var righe: Array = [nome]
+			if f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, corpo).x > b.size.x - 20:
+				var sp := nome.rfind(" ")
+				righe = [nome.substr(0, sp), nome.substr(sp + 1)]
+			for i in righe.size():
+				b.draw_string(f, Vector2(10, (36 if righe.size() == 1 else 28) + i * 26), righe[i], HORIZONTAL_ALIGNMENT_CENTER, b.size.x - 20, corpo, col)
+			var y := b.size.y - 24
+			if a.has("tipo"):
+				Icone.disegna(b, a.tipo, Vector2(28, y), 15)
+			if a.has("oggetto"):
+				b.draw_string(f, Vector2(10, y + 9), "×%d" % s.brodi, HORIZONTAL_ALIGNMENT_CENTER, b.size.x - 20, 25, Tema.OTTONE)
+			for i in int(a.costo):
+				b.draw_circle(Vector2(b.size.x - 22 - i * 22, y), 8, Tema.MARE if chi.get("fiato", 0) > i else Color("5a5c7c"))
+			if a.has("ridai"):
+				b.draw_arc(Vector2(b.size.x - 22, y), 8, 0, TAU, 20, Tema.MARE, 2.5, true)
+				b.draw_string(f, Vector2(b.size.x - 52, y + 8), "+", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Tema.MARE))
+		azioni.add_child(b)
+	var torna: bool = chi.mosso
+	azioni.add_child(Tema.bottone("Torna\nindietro" if torna else "Passa", annulla if torna else passa, 140, 104))
+	if torna:
+		azioni.add_child(Tema.bottone("Passa", passa, 110, 104))
+
+func _scheda() -> Control:
+	var u := chi
+	var p := Control.new()
+	p.custom_minimum_size = Vector2(250, 104)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.draw.connect(func() -> void:
+		var f: Font = load("res://ui/AlegreyaSans-Bold.ttf")
+		p.draw_style_box(Tema.riquadro(Color(Tema.INCHIOSTRO, 0.94), Tema.OTTONE, 12, 0), Rect2(Vector2.ZERO, p.size))
+		p.draw_texture_rect_region(load("res://arte/ritratti/%s.png" % u.tipo), Rect2(5, 5, 94, 94), Rect2(125, 40, 300, 300))
+		p.draw_string(f, Vector2(108, 30), u.nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, Tema.CARTA)
+		p.draw_rect(Rect2(108, 40, 128, 14), Color("3a3560"))
+		p.draw_rect(Rect2(108, 40, 128.0 * u.pv / u.pvmax, 14), Color("7fc96a"))
+		p.draw_string(f, Vector2(108, 74), "%d / %d" % [u.pv, u.pvmax], HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Tema.CARTA)
+		for i in Scontro.FIATO_MAX:
+			p.draw_circle(Vector2(116 + i * 24, 88), 8, Tema.MARE if i < u.fiato else Color("45476a")))
+	return p
+
+func _menu() -> void:
+	if not dialogo.aperto and not Gioco.in_cambio:
+		var m := MenuBattaglia.new()
+		m.b = self
+		ui.add_child(m)
+
+func consiglia(id: String) -> void:
+	if _visti.has(id) or Gioco.segni.has("consiglio_" + id):
+		return
+	_visti[id] = true
+	Gioco.segna("consiglio_" + id)
+	if is_instance_valid(consiglio):
+		consiglio.queue_free()
+	consiglio = PanelContainer.new()
+	consiglio.add_theme_stylebox_override("panel", Tema.riquadro(Tema.CARTA, Color("b98a4a"), 14, 16))
+	consiglio.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := Tema.etichetta(CONSIGLI[id], 26, Color("2a2135"))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 900
+	consiglio.add_child(l)
+	ui.add_child(consiglio)
+	consiglio.reset_size()
+	consiglio.position = Vector2((ui.size.x - consiglio.size.x) * 0.5, ui.size.y - 142 - consiglio.size.y)
+	var c := consiglio
+	var w := c.create_tween()
+	c.modulate.a = 0.0
+	w.tween_property(c, "modulate:a", 1.0, 0.25)
+	w.tween_interval(6.5)
+	w.tween_property(c, "modulate:a", 0.0, 0.5)
+	w.tween_callback(c.queue_free)
+
+func annuncia(t: String, col := Tema.CARTA, tempo := 0.9) -> void:
+	if is_instance_valid(cartiglio):
+		cartiglio.queue_free()
+	cartiglio = PanelContainer.new()
+	cartiglio.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cartiglio.add_child(Tema.etichetta(t, 34, col, true))
+	ui.add_child(cartiglio)
+	cartiglio.reset_size()
+	cartiglio.position = Vector2((ui.size.x - cartiglio.size.x) * 0.5, 104)
+	var c := cartiglio
+	var w := c.create_tween()
+	w.tween_interval(tempo)
+	w.tween_property(c, "modulate:a", 0.0, 0.3)
+	w.tween_callback(c.queue_free)
+
+func numero(p: Vector3, t: String, col: Color, corpo := 46) -> void:
+	var l := Tema.etichetta(t, corpo, col, true)
+	l.add_theme_color_override("font_outline_color", Tema.INCHIOSTRO)
+	l.add_theme_constant_override("outline_size", 12)
+	ui.add_child(l)
+	l.reset_size()
+	l.position = cam.unproject_position(p) - l.size * 0.5
+	l.pivot_offset = l.size * 0.5
+	l.scale = Vector2.ONE * 1.6
+	var w := l.create_tween()
+	w.tween_property(l, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	w.parallel().tween_property(l, "position:y", l.position.y - 46, 0.5).set_ease(Tween.EASE_OUT)
+	w.tween_property(l, "modulate:a", 0.0, 0.35).set_delay(0.25)
+	w.tween_callback(l.queue_free)
+
+# --- scelte del giocatore ------------------------------------------------------
+
+func _turno_eroe(u: Dictionary) -> void:
+	chi = u
+	in_attesa = true
+	cursore = u.c
+	inquadra(fig[u.i].position)
+	fig[u.i].bordo(Color(1.0, 0.82, 0.4, 1.0))
+	_deseleziona()
+	if s.turno < 2:
+		consiglia("mossa")
+	elif not s.nemici().filter(func(v: Dictionary) -> bool: return u.c in s.zona(v)).is_empty():
+		consiglia("rosso")
+	elif s.ordine(3).has(-1):
+		consiglia("marea")
+	elif s.marea > 0 and u.tipo == "lina":
+		consiglia("bagnato")
+	await scelta_fatta
+	in_attesa = false
+	fig[u.i].bordo(Color(1, 0.8, 0.4, 0))
+	chi = {}
+	_pulisci(sopra)
+	_bottoni()
+
+func _deseleziona() -> void:
+	sel = ""
+	mira = Vector2i(-1, -1)
+	ante = {}
+	pronte.clear()
+	descr.visible = false
+	conferma_b.visible = false
+	_pulisci(sopra)
+	if not chi.mosso:
+		for c: Vector2i in s.raggiungibili(chi):
+			if c != chi.c:
+				_tingi(sopra, c, Color("6fb8ff"), 0.2)
+	_bottoni()
+
+func premi(id: String) -> void:
+	if not in_attesa or not s.puo_usare(chi, id):
+		return
+	if sel == id:
+		_deseleziona()
+		return
+	sel = id
+	mira = Vector2i(-1, -1)
+	ante = {}
+	var a := s.ab(id)
+	pronte = s.bersagli(chi, id)
+	_pulisci(sopra)
+	var amico: bool = a.has("cura") or a.has("terreno") and not a.has("pot") or a.has("luce")
+	if not amico:
+		for y in Scontro.A:
+			for x in Scontro.L:
+				var c := Vector2i(x, y)
+				var d: Vector2i = c - chi.c
+				if c != chi.c and absi(d.x) + absi(d.y) <= int(a.gittata) and (not a.get("linea", false) or d.x == 0 or d.y == 0):
+					_tingi(sopra, c, Color("f2c46a"), 0.06)
+	for c in pronte:
+		_tingi(sopra, c, Color("8fe08a") if amico else Color("ffb03c"), 0.4)
+	if is_instance_valid(consiglio):
+		consiglio.queue_free()
+	descr.visible = true
+	var t: String = "[b]%s[/b]   %s" % [a.nome, a.testo]
+	if pronte.is_empty():
+		t += "\n[color=#ffb08a]%s[/color]" % ("Nessuno ne ha bisogno qui vicino." if a.has("cura") else "Nessun bersaglio da qui: prova a spostarti prima.")
+	elif pronte.size() > 1:
+		t += "\n[color=#ffd98a]Scegli il bersaglio.[/color]"
+	descr_l.text = t
+	conferma_b.visible = false
+	_bottoni()
+	var presi := {}
+	for c in pronte:
+		var v := s.chi_in(c)
+		presi[v.i if not v.is_empty() else -1 - c.x - c.y * 8] = c
+	if presi.size() == 1:
+		punta(pronte[0])
+
+func punta(c: Vector2i) -> void:
+	mira = c
+	cursore = c
+	ante = s.anteprima(chi, sel, c)
+	premi_colori()
+	conferma_b.visible = true
+	var a := s.ab(sel)
+	var t: String = "[b]%s[/b]   %s" % [a.nome, a.testo]
+	var pezzi: Array[String] = []
+	for i: int in ante.danni:
+		pezzi.append("%s −%d%s" % [s.unita[i].nome, ante.danni[i], " (KO)" if i in ante.ko else (" (guardia rotta)" if i in ante.rotte else "")])
+	for i: int in ante.cure:
+		pezzi.append("%s +%d" % [s.unita[i].nome, ante.cure[i]])
+	if not pezzi.is_empty():
+		t += "\n[color=#ffd98a]%s[/color]" % ",  ".join(pezzi)
+	descr_l.text = t
+	Suoni.fx("mira", 1.0, 0.6)
+
+func premi_colori() -> void:
+	for c in pronte:
+		_tingi(sopra, c, Color("ffb03c"), 0.18)
+	if s.ab(sel).get("terreno", "") == "gesso":
+		for c in s.croce(mira):
+			if not s.allagata(c):
+				_tingi(sopra, c, Color.WHITE, 0.4)
+	else:
+		_tingi(sopra, mira, Color("fff0b0"), 0.55, false, true)
+	for i: int in ante.get("arrivo", {}):
+		for c in s.caselle(s.unita[i], ante.arrivo[i]):
+			_tingi(sopra, c, Color("e08aff"), 0.35, true)
+
+func tocca(c: Vector2i) -> void:
+	if not in_attesa or not s.dentro(c):
+		return
+	cursore = c
+	if sel != "":
+		if c == mira:
+			conferma()
+			return
+		if c in pronte:
+			punta(c)
+			return
+		var v := s.chi_in(c)
+		if not v.is_empty():
+			for q in pronte:
+				if q in s.caselle(v):
+					if mira in s.caselle(v):
+						conferma()
+					else:
+						punta(q)
+					return
+		_deseleziona()
+		return
+	if not chi.mosso and s.raggiungibili(chi).has(c) and c != chi.c:
+		in_attesa = false
+		_pulisci(sopra)
+		Suoni.fx("tocco", 1.2)
+		await mostra(s.muovi(chi, c))
+		in_attesa = true
+		_deseleziona()
+		return
+	var u := s.chi_in(c)
+	if not u.is_empty():
+		_informa(u)
+
+func _informa(u: Dictionary) -> void:
+	descr.visible = true
+	var t := "[b]%s[/b]   Vita %d su %d. " % [u.nome, u.pv, u.pvmax]
+	if u.lato == "nemici":
+		t += "Teme: %s." % " e ".join(u.deboli)
+		if u.intento.get("tipo", "") == "zona":
+			t += "\nProssima mossa: %s, nelle caselle rosse." % u.intento.nome
+		elif u.intento.get("tipo", "") == "insegue":
+			t += "\nVuole raggiungere %s." % s.unita[u.intento.u].nome
+	else:
+		t += "Fiato %d." % u.fiato
+	descr_l.text = t
+
+func conferma() -> void:
+	if not in_attesa or sel == "" or mira.x < 0:
+		return
+	in_attesa = false
+	var id := sel
+	var c := mira
+	sel = ""
+	ante = {}
+	descr.visible = false
+	conferma_b.visible = false
+	_pulisci(sopra)
+	azioni.visible = false
+	await mostra(s.usa(chi, id, c))
+	azioni.visible = true
+	scelta_fatta.emit()
+
+func annulla() -> void:
+	if in_attesa and s.annulla_mossa(chi):
+		fig[chi.i].position = centro(chi.c)
+		_deseleziona()
+
+func passa() -> void:
+	if in_attesa:
+		ante = {}
+		descr.visible = false
+		conferma_b.visible = false
+		scelta_fatta.emit()
+
+func _unhandled_input(e: InputEvent) -> void:
+	if not in_attesa:
+		return
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		var c := casella_sotto(e.position)
+		if c.x >= 0:
+			tocca(c)
+		elif sel != "":
+			_deseleziona()
+	elif e.is_action_pressed("conferma"):
+		tocca(cursore)
+	elif e.is_action_pressed("annulla"):
+		if sel != "":
+			_deseleziona()
+		else:
+			annulla()
+	elif e.is_action_pressed("menu"):
+		_menu()
+	elif e is InputEventKey and e.pressed and e.physical_keycode >= KEY_1 and e.physical_keycode <= KEY_4:
+		premi(chi.abilita[e.physical_keycode - KEY_1])
+	elif e is InputEventJoypadButton and e.pressed and e.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+		var i: int = chi.abilita.find(sel) + (1 if e.button_index == JOY_BUTTON_RIGHT_SHOULDER else -1)
+		premi(chi.abilita[posmod(i, chi.abilita.size())])
+	else:
+		for k: Array in [["sinistra", Vector2i.LEFT], ["destra", Vector2i.RIGHT], ["alto", Vector2i.UP], ["basso", Vector2i.DOWN]]:
+			if e.is_action_pressed(k[0]) and s.dentro(cursore + k[1]):
+				if sel == "":
+					_deseleziona()
+				else:
+					if mira.x >= 0:
+						premi_colori()
+				cursore += k[1]
+				_tingi(sopra, cursore, Color.WHITE, 0.1, false, true)
+
+## Casella sotto il dito. In mira vince il personaggio toccato, anche se la figura copre altre caselle.
+func casella_sotto(p: Vector2) -> Vector2i:
+	if sel != "":
+		for c in pronte:
+			var v := s.chi_in(c)
+			if v.is_empty():
+				continue
+			var q: Vector3 = fig[v.i].position
+			var a := cam.unproject_position(q)
+			var b := cam.unproject_position(q + Vector3(0, 3.2 if v.capo else 1.7, 0))
+			var l := (a.y - b.y) * 0.45
+			if Rect2(a.x - l, b.y, l * 2.0, a.y - b.y).has_point(p):
+				return mira if mira in s.caselle(v) else c
+	var o := cam.project_ray_origin(p)
+	var d := cam.project_ray_normal(p)
+	var meglio := Vector2i(-1, -1)
+	var vicino := 1e9
+	for y in Scontro.A:
+		for x in Scontro.L:
+			var c := Vector2i(x, y)
+			var m := centro(c)
+			m.y = maxf(m.y, livello)
+			var t := (m.y - o.y) / d.y
+			var q := o + d * t
+			if absf(q.x - m.x) <= LX * 0.5 and absf(q.z - m.z) <= LZ * 0.5 and t < vicino:
+				vicino = t
+				meglio = c
+	return meglio
+
+# --- svolgimento ---------------------------------------------------------------
+
+func aspetta(t: float) -> void:
+	await get_tree().create_timer(t, false).timeout
+
+func _ciclo() -> void:
+	await aspetta(0.9)
+	annuncia("Il Paguro Campanaro!", Tema.OTTONE, 1.6)
+	Suoni.fx("campana", 0.8)
+	scossa = 0.7
+	await aspetta(1.6)
+	while s.esito == "":
+		var u := s.corrente()
+		striscia.aggiorna()
+		if u.lato == "eroi":
+			await mostra(s.inizia_eroe(u))
+			_aggiorna_tutto()
+			if u.pv > 0 and s.esito == "":
+				await _turno_eroe(u)
+			s.fine_turno(u)
+		else:
+			if u.i >= 0:
+				inquadra(fig[u.i].position)
+			await aspetta(0.25)
+			await mostra(s.passo_automatico())
+		_aggiorna_tutto()
+	await aspetta(0.8)
+	if s.esito == "vinta":
+		_vinta()
+	else:
+		_persa()
+
+func _vinta() -> void:
+	Suoni.musica("")
+	Suoni.fx("vittoria")
+	annuncia("Vittoria!", Tema.OTTONE, 1.8)
+	for u in s.eroi():
+		fig[u.i].suona("gioia")
+	hud.visible = false
+	_pulisci(sotto)
+	inquadra(Vector3.ZERO)
+	await aspetta(2.4)
+	dialogo.apri()
+	var testi: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dati/dialoghi.json"))
+	for r: Dictionary in testi.vittoria:
+		if r.c == "":
+			Suoni.fx("campana", 0.55, 1.2)
+			scossa = 0.5
+		await dialogo.riga(r.c, r.t)
+		await dialogo.toccato
+	Gioco.brodi = s.brodi
+	Gioco.segna("campana")
+	Gioco.vai("santa_chiglia", Vector2(0.0, 6.6))
+
+func _persa() -> void:
+	Suoni.musica("")
+	annuncia("L'acqua vi riporta a riva...", Tema.CARTA, 2.0)
+	await aspetta(2.4)
+	Gioco.segna("perso")
+	Gioco.vai("fondale", Vector2(30.5, 2.0))
+
+func mostra(ev: Array[Dictionary]) -> void:
+	for e in ev:
+		match e.e:
+			"cammina": await _cammina(e)
+			"azione": await _azione(e)
+			"danno": await _danno(e)
+			"guardia":
+				vis[e.u].guardia = e.resta
+			"rotta":
+				vis[e.u].rotta = true
+				intenti[e.u] = {}
+				var f: Figura = fig[e.u]
+				numero(f.position + Vector3(0, 2.4, 0), "GUARDIA ROTTA!", Color("ffe25a"), 40)
+				Suoni.fx("rotta")
+				scossa = 0.8
+				_scintille(self, f.position + Vector3(0, 1, 0.3), Color("ffe25a"), 30)
+				f.suona(_riposo(s.unita[e.u]))
+				if s.unita[e.u].capo:
+					consiglia("rotta")
+				await aspetta(0.6)
+			"riprende":
+				vis[e.u].rotta = false
+				vis[e.u].guardia = s.unita[e.u].guardiamax
+				fig[e.u].suona("fermo")
+				annuncia("%s si rimette in guardia" % s.unita[e.u].nome)
+				await aspetta(0.8)
+			"sposta":
+				var u := s.unita[e.u]
+				Suoni.fx("tira", 1.2, 0.7)
+				var w := create_tween()
+				w.tween_property(fig[e.u], "position", centro(e.a, u.dim), 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+				await w.finished
+			"ko":
+				var f: Figura = fig[e.u]
+				var u := s.unita[e.u]
+				f.suona("ko")
+				Suoni.fx("ko")
+				if u.lato == "nemici":
+					await aspetta(0.5)
+					var w := create_tween()
+					w.tween_method(func(x: float) -> void: f.mat.set_shader_parameter("opaco", x), 1.0, 0.0, 0.7)
+					if u.capo:
+						for v in s.unita:
+							if v.lato == "nemici" and v.pv > 0:
+								v.pv = 0
+								vis[v.i].pv = 0
+								var h: Figura = fig[v.i]
+								w.parallel().tween_property(h, "position:x", h.position.x + 9.0, 0.9)
+					await w.finished
+					f.visible = false
+				else:
+					await aspetta(0.5)
+			"cura":
+				vis[e.u].pv = s.unita[e.u].pv
+				numero(fig[e.u].position + Vector3(0, 2, 0), "+%d" % e.n, Color("a8f08a"))
+				_scintille(self, fig[e.u].position + Vector3(0, 0.8, 0.3), Color("a8f08a"), 24)
+				Suoni.fx("cura")
+				await aspetta(0.5)
+			"riparo":
+				vis[e.u].riparo = true
+				fig[e.u].lampo(Color("ffe6a0"), 0.5)
+			"terreno": _mostra_terreni()
+			"marea": await _marea(e)
+			"intento": intenti[e.u] = s.unita[e.u].intento.duplicate(true)
+			"arriva":
+				_nuova_figura(s.unita[e.u])
+				var f: Figura = fig[e.u]
+				var p := f.position
+				f.position = p + Vector3(3 * signf(p.x), 0, 0)
+				f.suona("cammina")
+				annuncia("Arriva un altro granchio!")
+				var w := create_tween()
+				w.tween_property(f, "position", p, 0.7)
+				await w.finished
+				f.suona("fermo")
+
+func _cammina(e: Dictionary) -> void:
+	var u := s.unita[e.u]
+	var f: Figura = fig[e.u]
+	f.suona("cammina")
+	for c: Vector2i in e.via.slice(1):
+		var a := centro(c, u.dim)
+		var d := a - f.position
+		if u.lato == "eroi" or absf(d.x) > 0.1:
+			f.guarda(Vector2(d.x, d.z if u.lato == "eroi" else 0.0))
+		var w := create_tween()
+		w.tween_property(f, "position", a, 0.17 if u.lato == "eroi" else 0.2)
+		await w.finished
+		Suoni.fx("acqua" if s.allagata(c) else "passo", 1.0, 0.4)
+	f.verso = "dx" if u.lato == "eroi" else "sx"
+	f.suona(_riposo(u))
+	inquadra(f.position)
+
+func _verso(u: Dictionary, p: Vector3) -> void:
+	var f: Figura = fig[u.i]
+	if absf(p.x - f.position.x) > 0.3:
+		f.guarda(Vector2(p.x - f.position.x, 0))
+
+func _azione(e: Dictionary) -> void:
+	var u := s.unita[e.u]
+	var f: Figura = fig[e.u]
+	var p := centro(e.c)
+	inquadra(p)
+	_verso(u, p)
+	if u.lato == "nemici":
+		if e.has("celle"):
+			annuncia(e.ab, Color("ff9a80"), 1.0)
+			var campana: bool = e.ab.begins_with("Rintocco")
+			f.suona("magia" if campana else "colpo", true, "fermo")
+			await aspetta(0.45)
+			Suoni.fx("campana" if campana else ("onda" if e.ab == "Ondata" else "schianto"))
+			scossa = 1.0
+			for c: Vector2i in e.celle:
+				_scintille(self, centro(c) + Vector3(0, 0.2, 0), Color("8fe6ff") if s.allagata(c) or e.ab == "Ondata" else Color("e8c8a0"), 8, true, 4.0)
+			_pulisci(sotto)
+		else:
+			f.suona("colpo", true, "fermo")
+			await aspetta(0.28)
+		return
+	var a := s.ab(e.ab)
+	annuncia(a.nome, Tema.CARTA, 0.7)
+	var magia: bool = e.ab in ["gesso", "bottiglia", "fiamma", "luce", "brodo"]
+	f.suona("magia" if magia else "colpo", true, "guardia")
+	match e.ab:
+		"arpione":
+			Suoni.fx("arpione")
+			await aspetta(0.16)
+			await _corda(f.position + Vector3(0.5 * signf(p.x - f.position.x), 1.0, 0.1), p + Vector3(0, 0.8, 0.1))
+		"bottiglia":
+			await aspetta(0.3)
+			await _lancio(f.position + Vector3(0, 1.6, 0.1), p + Vector3(0, 0.6, 0.1), Color("8fe0ff"))
+			Suoni.fx("fulmine")
+			scossa = 0.8
+			_fulmine(p + Vector3(0, 9, 0), p)
+			var prima := p
+			for i: int in e.get("catena", []):
+				_fulmine(prima + Vector3(0, 0.7, 0.1), fig[i].position + Vector3(0, 0.6, 0.1))
+				prima = fig[i].position
+		"fiamma":
+			await aspetta(0.35)
+			await _lancio(f.position + Vector3(0.4, 1.9, 0.1), p + Vector3(0, 0.8, 0.1), Color("ff9a4a"))
+			Suoni.fx("fuoco")
+			_scintille(self, p + Vector3(0, 0.5, 0.2), Color("ff8a3c"), 40, true, 5.0)
+		"gesso":
+			await aspetta(0.35)
+			Suoni.fx("gesso")
+			await aspetta(0.25)
+		"luce":
+			Suoni.fx("luce")
+			var l := OmniLight3D.new()
+			l.light_color = Color("ffd98a")
+			l.omni_range = 9.0
+			l.light_energy = 0.0
+			l.position = f.position + Vector3(0.4, 2.2, 0.3)
+			add_child(l)
+			var w := create_tween()
+			w.tween_property(l, "light_energy", 7.0, 0.3)
+			w.tween_property(l, "light_energy", 0.0, 0.9)
+			w.tween_callback(l.queue_free)
+			await aspetta(0.6)
+		"brodo":
+			await aspetta(0.35)
+		_:
+			await aspetta(0.2)
+			Suoni.fx("colpo")
+
+func _corda(a: Vector3, b: Vector3) -> void:
+	var m := MeshInstance3D.new()
+	var sm := StandardMaterial3D.new()
+	sm.albedo_color = Color("f0dcae")
+	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.material_override = sm
+	var k := BoxMesh.new()
+	k.size = Vector3(0.06, 0.06, 1.0)
+	m.mesh = k
+	add_child(m)
+	var tira := func(t: float) -> void:
+		var q := a.lerp(b, t)
+		if a.distance_to(q) > 0.05:
+			m.look_at_from_position((a + q) * 0.5, q, Vector3.UP)
+			m.scale = Vector3(1, 1, a.distance_to(q))
+	var w := create_tween()
+	w.tween_method(tira, 0.02, 1.0, 0.14)
+	await w.finished
+	var w2 := create_tween()
+	w2.tween_interval(0.1)
+	w2.tween_method(tira, 1.0, 0.05, 0.3)
+	w2.tween_callback(m.queue_free)
+
+func _lancio(a: Vector3, b: Vector3, col: Color) -> void:
+	var n := Node3D.new()
+	add_child(n)
+	var m := MeshInstance3D.new()
+	var k := SphereMesh.new()
+	k.radius = 0.14
+	k.height = 0.28
+	var sm := StandardMaterial3D.new()
+	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	sm.albedo_color = col * 1.6
+	m.mesh = k
+	m.material_override = sm
+	n.add_child(m)
+	var l := OmniLight3D.new()
+	l.light_color = col
+	l.omni_range = 4.0
+	l.light_energy = 2.5
+	n.add_child(l)
+	var w := create_tween()
+	w.tween_method(func(t: float) -> void: n.position = a.lerp(b, t) + Vector3(0, sin(t * PI) * 1.2, 0), 0.0, 1.0, 0.34)
+	await w.finished
+	n.queue_free()
+
+func _fulmine(a: Vector3, b: Vector3) -> void:
+	var c := Costruttore.new()
+	var g := RandomNumberGenerator.new()
+	var p := a
+	for i in 7:
+		var q := a.lerp(b, (i + 1) / 7.0)
+		if i < 6:
+			q += Vector3(g.randf_range(-0.35, 0.35), g.randf_range(-0.2, 0.2), 0)
+		c.tratto(p, q, 0.05, 0.05, "lume", Color("cfeaff"), 4)
+		p = q
+	var n := Node3D.new()
+	add_child(n)
+	c.posa(n)
+	var l := OmniLight3D.new()
+	l.light_color = Color("bfe4ff")
+	l.light_energy = 6.0
+	l.omni_range = 7.0
+	l.position = b + Vector3(0, 1, 0.5)
+	n.add_child(l)
+	var w := create_tween()
+	for i in 4:
+		w.tween_callback(func() -> void: n.visible = not n.visible).set_delay(0.06)
+	w.tween_callback(n.queue_free)
+
+func _danno(e: Dictionary) -> void:
+	var u := s.unita[e.u]
+	var f: Figura = fig[e.u]
+	vis[e.u].pv = e.pv
+	f.lampo(Color.WHITE, 0.2)
+	if f.ha("colpito") and not vis[e.u].rotta:
+		f.suona("colpito", true, _riposo(u))
+	var alto := 2.6 if u.capo else 1.5
+	numero(f.position + Vector3(randf_range(-0.2, 0.2), alto, 0), str(e.n) + ("!" if e.forte else ""), Color("ffe25a") if e.forte else (Color("ff9a88") if u.lato == "eroi" else Tema.CARTA), 54 if e.forte else 44)
+	Suoni.fx("ferita" if u.lato == "eroi" else "colpo", 1.15 if e.forte else 1.0)
+	scossa = maxf(scossa, 0.55 if e.forte or u.lato == "eroi" else 0.35)
+	_scintille(self, f.position + Vector3(0, 0.9, 0.3), Icone.COL.get(e.tipo, Color("ffd8a0")), 12)
+	# piccolo fermo sul colpo
+	Engine.time_scale = 0.08
+	await get_tree().create_timer(0.055, true, false, true).timeout
+	Engine.time_scale = 1.0
+	await aspetta(0.3)
+
+func _marea(e: Dictionary) -> void:
+	inquadra(Vector3.ZERO)
+	annuncia("La marea sale" if e.a > e.da else ("La marea si ritira" if e.a < e.da else "L'acqua resta alta"), Color("a8ecff"), 1.2)
+	Suoni.fx("onda")
+	_pulisci(sotto)
+	var w := create_tween()
+	w.tween_method(_livello, livello, quota_marea(e.a), 1.2).set_trans(Tween.TRANS_SINE)
+	await w.finished
+	_mostra_terreni()
+
+func _notification(cosa: int) -> void:
+	if cosa == NOTIFICATION_WM_GO_BACK_REQUEST and in_attesa:
+		_menu()
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0

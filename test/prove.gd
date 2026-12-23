@@ -1,0 +1,195 @@
+extends SceneTree
+## godot --headless --path . --script res://test/prove.gd
+
+var ok := 0
+var no := 0
+
+func _initialize() -> void:
+	for t: String in ["t_dati", "t_acqua", "t_arpione", "t_urto", "t_fulmine", "t_fuoco", "t_guardia", "t_zona_si_sposta", "t_luce", "t_gesso", "t_ordine", "t_annulla", "t_anteprima", "t_partite"]:
+		if call(t) != true:
+			no += 1
+			printerr("ROTTA ", t)
+	print("Prove: %d riuscite, %d fallite" % [ok, no])
+	quit(1 if no > 0 else 0)
+
+func e(a, b, che: String) -> void:
+	if a == b:
+		ok += 1
+	else:
+		no += 1
+		printerr("FALLITA %s: atteso %s, avuto %s" % [che, b, a])
+
+func campo(altezze: Array, chi: Array) -> Scontro:
+	var s := Scontro.new()
+	s.dati = Scontro.carica_dati()
+	for r: String in altezze:
+		for c in r:
+			s.alt.append(int(c))
+	s.ciclo = [0, 1, 2, 1]
+	for u: Array in chi:
+		s.aggiungi(u[0], Vector2i(u[1], u[2]))
+	return s
+
+func piatto(chi: Array) -> Scontro:
+	return campo(["00000000", "00000000", "00000000", "00000000", "00000000"], chi)
+
+func t_dati() -> bool:
+	var s := Scontro.crea("campana")
+	e(s.alt.size(), 40, "campo 8x5")
+	for u in s.unita:
+		e(s.caselle(u).all(func(c: Vector2i) -> bool: return s.dentro(c) and s.chi_in(c, u.i).is_empty()), true, "posto libero per " + u.nome)
+		for a: String in u.abilita:
+			e(s.dati.abilita.has(a), true, "abilità " + a)
+	return true
+
+func t_acqua() -> bool:
+	var s := piatto([["nora", 3, 2], ["granchio", 7, 0]])
+	e(s.raggiungibili(s.unita[0]).size(), 23, "passi all'asciutto")
+	s.marea = 1
+	e(s.raggiungibili(s.unita[0]).size(), 5, "nell'acqua si va piano")
+	e(s.raggiungibili(s.unita[1]).size() > 5, true, "il granchio nell'acqua no")
+	return true
+
+func t_arpione() -> bool:
+	var s := piatto([["nora", 1, 2], ["granchio", 5, 2], ["granchio", 3, 4]])
+	e(Vector2i(5, 2) in s.bersagli(s.unita[0], "arpione"), true, "in linea")
+	e(Vector2i(3, 4) in s.bersagli(s.unita[0], "arpione"), false, "fuori linea")
+	s.usa(s.unita[0], "arpione", Vector2i(5, 2))
+	e(s.unita[1].c, Vector2i(3, 2), "tirato di 2")
+	s.usa(s.unita[0], "arpione", Vector2i(3, 2))
+	e(s.unita[1].c, Vector2i(2, 2), "si ferma davanti a Nora")
+	var g := piatto([["nora", 1, 1], ["paguro", 4, 1]])
+	g.usa(g.unita[0], "arpione", Vector2i(4, 1))
+	e(g.unita[1].c, Vector2i(3, 1), "il paguro è pesante: 1 casella")
+	return true
+
+func t_urto() -> bool:
+	var s := piatto([["nora", 5, 2], ["granchio", 6, 2], ["granchio", 0, 0]])
+	var ev := s.usa(s.unita[0], "spallata", Vector2i(6, 2))
+	e(s.unita[1].c, Vector2i(7, 2), "spinto fino al bordo")
+	e(ev.filter(func(x: Dictionary) -> bool: return x.e == "danno").size(), 2, "colpo più urto")
+	e(s.unita[1].rotta, true, "debolezza e urto rompono la guardia da 2")
+	return true
+
+func t_fulmine() -> bool:
+	var s := piatto([["lina", 0, 0], ["granchio", 3, 0], ["granchio", 4, 0], ["nora", 3, 1], ["ulisse", 0, 4]])
+	var a := s.danno(s.unita[0], s.unita[1], 1.15, "fulmine")
+	s.marea = 1
+	e(s.danno(s.unita[0], s.unita[1], 1.15, "fulmine") > a * 1.4, true, "l'acqua conduce")
+	s.usa(s.unita[0], "bottiglia", Vector2i(3, 0))
+	e(s.unita[2].pv < 60, true, "passa al granchio vicino")
+	e(s.unita[3].pv < 130, true, "passa anche a Nora")
+	e(s.unita[4].pv, 160, "non a chi è lontano")
+	return true
+
+func t_fuoco() -> bool:
+	var s := piatto([["ulisse", 2, 2], ["paguro", 4, 2]])
+	var a := s.danno(s.unita[0], s.unita[1], 1.45, "fuoco")
+	s.usa(s.unita[0], "fiamma", Vector2i(4, 2))
+	e(s.fuoco.has(Vector2i(4, 2)), true, "la casella brucia")
+	var ev: Array[Dictionary] = []
+	s._livello(1, ev)
+	e(s.fuoco.is_empty(), true, "l'acqua spegne")
+	e(s.danno(s.unita[0], s.unita[1], 1.45, "fuoco") < a * 0.6, true, "nell'acqua vale la metà")
+	return true
+
+func t_guardia() -> bool:
+	var s := piatto([["ulisse", 3, 2], ["paguro", 4, 2]])
+	s._pianifica(s.unita[1])
+	for i in 5:
+		s.usa(s.unita[0], "lanterna", Vector2i(4, 2))
+	e(s.unita[1].rotta, true, "5 colpi giusti rompono la guardia")
+	e(s.unita[1].intento.is_empty(), true, "e la mossa salta")
+	s.unita[1].t = 0.0
+	var pv: int = s.unita[0].pv
+	s.passo_automatico()
+	e(s.unita[0].pv, pv, "turno perso")
+	e(s.unita[1].guardia, 5, "guardia rifatta")
+	return true
+
+func t_zona_si_sposta() -> bool:
+	var s := piatto([["nora", 0, 2], ["paguro", 4, 2]])
+	s._pianifica(s.unita[1])
+	var z := s.zona(s.unita[1])
+	s.usa(s.unita[0], "arpione", Vector2i(4, 2))
+	e(s.zona(s.unita[1])[0], z[0] + Vector2i.LEFT, "la zona segue il paguro")
+	return true
+
+func t_luce() -> bool:
+	var s := piatto([["ulisse", 1, 2], ["nora", 5, 2], ["lina", 1, 1], ["granchio", 6, 2]])
+	s._pianifica(s.unita[3])
+	e(s.unita[3].intento.u, 1, "mira la più vicina")
+	s.usa(s.unita[0], "luce", Vector2i(1, 2))
+	e(s.unita[3].intento.u, 0, "attirato da Ulisse")
+	e([s.unita[2].riparo, s.unita[1].riparo], [true, false], "ripara chi è accanto")
+	s.inizia_eroe(s.unita[0])
+	e(s.unita[2].riparo, false, "finisce al turno di Ulisse")
+	return true
+
+func t_gesso() -> bool:
+	var s := piatto([["lina", 1, 1], ["granchio", 6, 2]])
+	var a := s.danno(s.unita[1], s.unita[0], 1.0, "punta")
+	s.usa(s.unita[0], "gesso", Vector2i(1, 1))
+	e(s.gesso.size(), 5, "croce di 5 caselle")
+	e(s.danno(s.unita[1], s.unita[0], 1.0, "punta") < a, true, "il gesso ripara")
+	var ev: Array[Dictionary] = []
+	s._livello(1, ev)
+	e(s.gesso.size(), 0, "l'acqua lava il gesso")
+	return true
+
+func t_ordine() -> bool:
+	var s := Scontro.crea("campana")
+	var previsto := s.ordine(6)
+	var vero: Array[int] = []
+	for i in 6:
+		var u := s.corrente()
+		vero.append(u.i)
+		if u.i < 0:
+			s.t_marea += s.periodo_marea
+		else:
+			s.fine_turno(u)
+	e(vero, previsto, "la striscia dei turni dice il vero")
+	e(-1 in s.ordine(8), true, "la marea è nell'ordine")
+	return true
+
+func t_annulla() -> bool:
+	var s := piatto([["nora", 1, 1], ["granchio", 6, 2]])
+	e(s.muovi(s.unita[0], Vector2i(7, 4)).is_empty(), true, "troppo lontano")
+	s.muovi(s.unita[0], Vector2i(3, 1))
+	e(s.annulla_mossa(s.unita[0]), true, "si può ripensare")
+	e(s.unita[0].c, Vector2i(1, 1), "torna indietro")
+	return true
+
+func t_anteprima() -> bool:
+	var s := piatto([["nora", 1, 2], ["granchio", 4, 2]])
+	var a := s.anteprima(s.unita[0], "arpione", Vector2i(4, 2))
+	e([s.unita[1].pv, s.unita[1].c, s.unita[0].fiato], [60, Vector2i(4, 2), 2], "l'anteprima non cambia nulla")
+	s.usa(s.unita[0], "arpione", Vector2i(4, 2))
+	e(60 - s.unita[1].pv, a.danni[1], "danno annunciato uguale a quello vero")
+	e(s.unita[1].c, a.arrivo[1], "arrivo annunciato uguale a quello vero")
+	return true
+
+func t_partite() -> bool:
+	for k in [["normale", 3, false], ["senza brodo", 0, false], ["facile", 3, true]]:
+		var s := Scontro.crea("campana", k[1], k[2])
+		var giri := 0
+		var usate := {}
+		while s.esito == "" and giri < 300:
+			giri += 1
+			var u := s.corrente()
+			if u.lato != "eroi":
+				s.passo_automatico()
+				continue
+			s.inizia_eroe(u)
+			if u.pv > 0 and s.esito == "":
+				var m := Pilota.scegli(s, u)
+				s.muovi(u, m.c)
+				if m.ab != "":
+					usate[m.ab] = usate.get(m.ab, 0) + 1
+					s.usa(u, m.ab, m.b)
+			s.fine_turno(u)
+		print("  %s: %s in %d turni, vita %s, abilità %s" % [k[0], s.esito, s.turno, s.unita.map(func(x: Dictionary) -> int: return x.pv), usate])
+		e(s.esito != "", true, "la battaglia finisce")
+		if k[1] > 0:
+			e(s.esito, "vinta", "vincibile: " + k[0])
+	return true

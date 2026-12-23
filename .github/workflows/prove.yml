@@ -1,0 +1,25 @@
+name: Prove
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Godot 4.8
+        run: |
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          sudo mv /tmp/godot/Godot_v4.8-stable_linux.x86_64 /usr/local/bin/godot
+      - run: godot --headless --path . --import
+      - name: Regole della battaglia
+        run: godot --headless --path . --script res://test/prove.gd
+      - name: Partita intera
+        run: |
+          set -o pipefail
+          godot --headless --path . --fixed-fps 30 res://test/giro.tscn 2>&1 | tee giro.log
+          ! grep -E "SCRIPT ERROR" giro.log

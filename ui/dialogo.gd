@@ -1,0 +1,147 @@
+class_name Dialogo
+extends Control
+## Finestra dei dialoghi: carta di bordo, ritratto, scelte. Un tocco completa la riga, un altro va avanti.
+
+const NOMI := {"nora": "Nora", "lina": "Lina", "ulisse": "Ulisse", "zita": "Zita", "orso": "Orso", "mirta": "Mirta", "tino": "Tino", "": ""}
+const COLORI := {"nora": "b8701c", "lina": "3f6aa8", "ulisse": "2f4f78", "zita": "7a4a86", "orso": "a04438", "mirta": "3f7f6a", "tino": "b06a20"}
+var _carta: PanelContainer
+var _testo: RichTextLabel
+var _nome: PanelContainer
+var _nome_l: Label
+var _ritratto: TextureRect
+var _avanti: Label
+var _scelte: VBoxContainer
+var _tween: Tween
+var _attesa := false
+var aperto := false
+signal toccato
+signal scelto(i: int)
+
+func _init() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	visible = false
+
+func _ready() -> void:
+	var sfuma := TextureRect.new()
+	var g := GradientTexture2D.new()
+	g.gradient = Gradient.new()
+	g.gradient.colors = PackedColorArray([Color(0.05, 0.04, 0.1, 0), Color(0.05, 0.04, 0.1, 0.75)])
+	g.fill_to = Vector2(0, 1)
+	sfuma.texture = g
+	sfuma.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	sfuma.offset_top = -330
+	sfuma.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(sfuma)
+	_ritratto = TextureRect.new()
+	_ritratto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_ritratto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_ritratto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_ritratto)
+	_carta = PanelContainer.new()
+	var s := Tema.riquadro(Tema.CARTA, Color("b98a4a"), 16, 24, 4)
+	s.shadow_color = Color(0, 0, 0, 0.35)
+	s.shadow_size = 10
+	_carta.add_theme_stylebox_override("panel", s)
+	_carta.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_carta)
+	_testo = RichTextLabel.new()
+	_testo.bbcode_enabled = true
+	_testo.scroll_active = false
+	_testo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_testo.add_theme_font_size_override("normal_font_size", 32)
+	_testo.add_theme_font_size_override("bold_font_size", 32)
+	_testo.add_theme_color_override("default_color", Color("2a2135"))
+	_carta.add_child(_testo)
+	_nome = PanelContainer.new()
+	_nome.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_nome)
+	_nome_l = Tema.etichetta("", 28, Tema.CARTA, true)
+	_nome.add_child(_nome_l)
+	_avanti = Tema.etichetta("▼", 26, Tema.CORALLO)
+	add_child(_avanti)
+	_scelte = VBoxContainer.new()
+	add_child(_scelte)
+	resized.connect(_disponi)
+
+func _disponi() -> void:
+	var w := minf(size.x - 60.0, 1180.0)
+	var x := (size.x - w) * 0.5
+	var con := _ritratto.visible
+	_ritratto.position = Vector2(x - 4, size.y - 372)
+	_ritratto.size = Vector2(300, 350)
+	var x0 := x + (282.0 if con else 0.0)
+	_carta.position = Vector2(x0, size.y - 206)
+	_carta.size = Vector2(x + w - x0, 182)
+	_nome.position = Vector2(x0 + 22, size.y - 234)
+	_avanti.position = Vector2(x + w - 50, size.y - 62)
+	_scelte.position = Vector2(x + w - 560, size.y - 226 - _scelte.get_combined_minimum_size().y)
+	_scelte.size = Vector2(560, 0)
+
+func _process(_dt: float) -> void:
+	_avanti.visible = _attesa and _scelte.get_child_count() == 0
+	_avanti.position.y = size.y - 64 + sin(Time.get_ticks_msec() * 0.006) * 4.0
+
+func _input(e: InputEvent) -> void:
+	if not aperto or _scelte.get_child_count() > 0:
+		return
+	if e.is_action_pressed("conferma"):
+		get_viewport().set_input_as_handled()
+		avanti()
+
+func _gui_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		avanti()
+
+func avanti() -> void:
+	if _tween and _tween.is_running():
+		_tween.custom_step(99.0)
+	elif _attesa:
+		Suoni.fx("pagina", 1.0, 0.5)
+		toccato.emit()
+
+func apri() -> void:
+	aperto = true
+	visible = true
+	modulate.a = 0.0
+	create_tween().tween_property(self, "modulate:a", 1.0, 0.15)
+
+func chiudi() -> void:
+	aperto = false
+	visible = false
+
+func riga(chi: String, testo: String) -> void:
+	_ritratto.visible = chi != ""
+	_nome.visible = chi != ""
+	if chi != "":
+		_ritratto.texture = load("res://arte/ritratti/%s.png" % chi)
+		_nome_l.text = NOMI[chi]
+		_nome.add_theme_stylebox_override("panel", Tema.riquadro(Color(COLORI[chi]), Tema.CARTA, 10, 8, 2))
+		_nome.reset_size()
+	_disponi()
+	_testo.text = testo if chi != "" else "[i]%s[/i]" % testo
+	_testo.visible_ratio = 0.0
+	_attesa = false
+	var n := _testo.get_total_character_count()
+	var v: float = [40.0, 70.0, 9999.0][int(Gioco.opzioni.testo)]
+	_tween = create_tween()
+	_tween.tween_property(_testo, "visible_ratio", 1.0, n / v)
+	await _tween.finished
+	_attesa = true
+
+func scegli(voci: Array) -> int:
+	for v in _scelte.get_children():
+		_scelte.remove_child(v)
+		v.queue_free()
+	for i in voci.size():
+		var b := Tema.bottone(voci[i], func() -> void: scelto.emit(i), 560, 72)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_scelte.add_child(b)
+		if i == 0:
+			b.grab_focus.call_deferred()
+	_disponi()
+	var r: int = await scelto
+	for v in _scelte.get_children():
+		_scelte.remove_child(v)
+		v.queue_free()
+	return r

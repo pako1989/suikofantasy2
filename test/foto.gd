@@ -1,0 +1,37 @@
+extends Node
+## Avvia una scena in uno stato preciso e salva immagini. Uso:
+## godot --path . res://test/foto.tscn -- luogo=santa_chiglia pos=0,3 segni=arrivo,campana dopo=60 file=/tmp/x.png
+
+func _ready() -> void:
+	var a := {}
+	for s in OS.get_cmdline_user_args():
+		var k := s.split("=")
+		a[k[0]] = k[1]
+	for s: String in a.get("segni", "").split(",", false):
+		Gioco.segna(s)
+	Gioco.opzioni.qualita = int(a.get("qualita", "2"))
+	var p := Vector2.INF
+	if a.has("pos"):
+		var q: PackedStringArray = a.pos.split(",")
+		p = Vector2(float(q[0]), float(q[1]))
+	get_parent().remove_child.call_deferred(self)
+	await get_tree().process_frame
+	_vai.call_deferred(a, p)
+
+func _vai(a: Dictionary, p: Vector2) -> void:
+	var albero := Engine.get_main_loop() as SceneTree
+	albero.root.add_child(self)
+	Gioco.vai(a.luogo, p)
+	for i in int(a.get("dopo", "50")):
+		await albero.process_frame
+	if a.has("parla"):
+		albero.current_scene.recita(a.parla)
+		for i in 60:
+			await albero.process_frame
+	Gioco._velo.visible = false
+	await albero.process_frame
+	await albero.process_frame
+	await RenderingServer.frame_post_draw
+	albero.root.get_texture().get_image().save_png(a.get("file", "/tmp/foto.png"))
+	print("chiamate di disegno ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), ", triangoli ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+	albero.quit()

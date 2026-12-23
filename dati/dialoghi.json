@@ -1,0 +1,185 @@
+{
+ "cappellino": [
+  {"c":"", "t":"Qualcosa di rosso galleggia nella pozza. È un cappellino di lana, grande come un pugno."},
+  {"c":"nora", "t":"Punto a maglia stretto, due nastri per legarlo sotto. Sotto a cosa, però? Un neonato ha la testa più grande."},
+  {"c":"nora", "t":"E va bene. Trovato in mare, quindi non è mio. Lo scrivo nel quaderno."},
+  {"segna":"cappellino", "fai":"raccogli"},
+  {"debito":"Restituire il cappellino rosso. Di chi è? Chiedere in giro.", "id":"cappellino"}
+ ],
+ "tino": [
+  {"se":"!cappellino", "c":"tino", "t":"Nora! C'è una cosa rossa nella pozza grande, ma l'acqua è fredda e io ho i piedi."},
+  {"se":"!cappellino", "c":"nora", "t":"Tutti abbiamo i piedi, Tino."},
+  {"se":"!cappellino", "c":"tino", "t":"Sì, ma i miei li uso."},
+  {"se":"cappellino", "c":"nora", "t":"Questo cappellino ti dice qualcosa?"},
+  {"se":"cappellino", "c":"tino", "t":"È troppo piccolo per me. Però Baccalà ieri starnutiva, e oggi no! E sa di pane. Un pellicano che sa di pane."},
+  {"se":"cappellino", "c":"tino", "t":"Secondo me di notte va a dormire in un posto caldo. Beato lui, io devo dormire a casa."},
+  {"se":"cappellino", "segna":"indizio_tino"}
+ ],
+ "tino_dopo": [
+  {"c":"tino", "t":"Hai visto Baccalà? È elegante! Adesso voglio un cappello anch'io. E un becco."}
+ ],
+ "mirta": [
+  {"se":"!cappellino", "c":"mirta", "t":"Tre reti tagliate in una notte. Tagliate, non strappate. E la boa campanara è muta da stamattina."},
+  {"se":"!cappellino", "c":"nora", "t":"Può essere la corrente."},
+  {"se":"!cappellino", "c":"mirta", "t":"La corrente non ha le forbici."},
+  {"se":"cappellino", "c":"nora", "t":"Tu che conosci i nodi: chi li fa così?"},
+  {"se":"cappellino", "c":"mirta", "t":"Fammi vedere i nastri. Questo non è un nodo da marinaio: tiene poco e si scioglie con una mano sola."},
+  {"se":"cappellino", "c":"mirta", "t":"Così si chiudono i sacchi di farina. Chi l'ha fatto ha le mani grosse e molta pazienza."},
+  {"se":"cappellino", "segna":"indizio_mirta"},
+  {"c":"mirta", "t":"Se scendi al fondale, occhio alle pozze. Senza campana nessuno ti avvisa quando torna l'acqua."}
+ ],
+ "zita": [
+  {"c":"zita", "t":"Siediti, se vuoi. Non su quella sedia: quella è occupata."},
+  {"se":"!zita", "c":"nora", "t":"Zita, sulla sedia non c'è nessuno."},
+  {"se":"!zita", "c":"zita", "t":"Lo so benissimo. Sono trentun anni che apparecchio per due. Il mare non mi ha mai detto di no."},
+  {"se":"!zita", "c":"zita", "t":"Nemmeno di sì, a essere precisi."},
+  {"se":"!zita", "c":"nora", "t":"..."},
+  {"segna":"zita"},
+  {"se":"cappellino", "c":"zita", "t":"Che bella lana. I ferri li ho regalati anni fa, a uno che voleva imparare e non voleva dirlo. Mi paga ancora in pagnotte."},
+  {"se":"cappellino", "segna":"indizio_zita"},
+  {"se":"!cappellino", "c":"zita", "t":"La sera ascolto la campana della boa. Oggi non suona, e la minestra sa di meno."}
+ ],
+ "ulisse": [
+  {"c":"ulisse", "t":"Io non ho paura del buio. Porto la lanterna perché al buio serve luce. È logica."},
+  {"c":"nora", "t":"È ancora giorno, Ulisse."},
+  {"c":"ulisse", "t":"Appunto. Mi porto avanti."}
+ ],
+ "baccala": [
+  {"c":"", "t":"Baccalà ti guarda con un occhio, poi con l'altro. Sembra voler vedere i tuoi documenti."},
+  {"se":"reso", "c":"", "t":"Il cappellino gli dona. Lui lo sa."}
+ ],
+ "orso": [
+  {"se":"!cappellino", "c":"orso", "t":"Pane finito. Focaccia finita. Buonumore finito ieri."},
+  {"se":"!cappellino", "c":"nora", "t":"Buonasera anche a te, Orso."},
+  {"se":"cappellino", "c":"nora", "t":"Orso, ho trovato questo nella pozza."},
+  {"se":"cappellino", "c":"orso", "t":"Un cappellino. E perché lo chiedi a me? Io faccio il pane."},
+  {"se":"cappellino", "scelta":[
+    {"t":"L'hai fatto tu. Ti ho scoperto.", "se":"indizio_tino indizio_mirta", "vai":"orso_scoperto"},
+    {"t":"L'hai fatto tu. Ti ho scoperto.", "se":"indizio_tino indizio_zita !indizio_mirta", "vai":"orso_scoperto"},
+    {"t":"L'hai fatto tu. Ti ho scoperto.", "se":"indizio_mirta indizio_zita !indizio_tino", "vai":"orso_scoperto"},
+    {"t":"È di Tino?", "vai":"orso_no"},
+    {"t":"Niente, scusa. Chiedo ancora in giro.", "vai":"orso_poi"}
+  ]}
+ ],
+ "orso_no": [
+  {"c":"orso", "t":"Tino ha una testa così. Quello è un cappellino per una testa così. Impara a misurare."},
+  {"c":"nora", "t":"Per non saperne niente, ne sai parecchio."},
+  {"c":"orso", "t":"... Ho da fare. Il lievito si offende."}
+ ],
+ "orso_poi": [
+  {"c":"orso", "t":"Ecco. Chiedi in giro. Ma non a voce troppo alta."}
+ ],
+ "orso_scoperto": [
+  {"c":"nora", "t":"Nodo da sacco di farina, i vecchi ferri di Zita, e un pellicano che profuma di pane."},
+  {"c":"orso", "t":"..."},
+  {"c":"orso", "t":"La notte Baccalà ha freddo al becco. Viene a dormire vicino al forno. Che dovevo fare, guardarlo?"},
+  {"c":"nora", "t":"È un bel cappellino."},
+  {"c":"orso", "t":"È il quarto. I primi tre li ha mangiati."},
+  {"segna":"reso", "fatto":"cappellino", "fai":"cappello_reso"},
+  {"c":"orso", "t":"Prendi questo brodo e scendi tranquilla. E se in paese qualcuno viene a sapere della maglia, da domani solo pane nero."},
+  {"brodi":2},
+  {"c":"nora", "t":"Quale maglia?"},
+  {"c":"orso", "t":"Brava."}
+ ],
+ "orso_dopo": [
+  {"c":"orso", "t":"Il brodo va bevuto caldo. Se lo bevi freddo, almeno non dirmelo."}
+ ],
+ "partenza": [
+  {"se":"!lina", "c":"lina", "t":"Nora! Ho rifatto i conti tre volte: l'acqua resta bassa ancora un'ora, più o meno dieci minuti. Detesto il più o meno."},
+  {"se":"!lina", "c":"ulisse", "t":"La boa campanara sta appena oltre il relitto. Se non suona, le barche di stanotte non sanno dove finisce la secca."},
+  {"se":"!lina", "c":"nora", "t":"Scendiamo, la facciamo suonare e risaliamo. Un lavoretto."},
+  {"se":"!lina", "c":"lina", "t":"L'ultima volta che hai detto lavoretto ho perso una scarpa."},
+  {"se":"!lina", "segna":"lina"},
+  {"debito":"Far suonare di nuovo la boa campanara, prima che torni l'acqua.", "id":"boa"},
+  {"se":"cappellino !reso", "c":"lina", "t":"Hai la faccia di chi deve ancora restituire qualcosa. Vuoi finire prima il giro?"},
+  {"c":"lina", "t":"Il fondale ci aspetta. Andiamo?"},
+  {"scelta":[
+    {"t":"Andiamo.", "vai":"discesa"},
+    {"t":"Dammi ancora un momento.", "vai":"attesa"}
+  ]}
+ ],
+ "discesa": [
+  {"c":"ulisse", "t":"Lanterna accesa. Così, per bellezza."},
+  {"fai":"scendi"}
+ ],
+ "attesa": [
+  {"c":"lina", "t":"Certo. Intanto conto i gradini. Sono ventidue. Li riconto."}
+ ],
+ "fondale_inizio": [
+  {"c":"lina", "t":"Ogni volta mi fa effetto. Stamattina qui c'erano otto metri d'acqua."},
+  {"c":"nora", "t":"E stanotte ci saranno di nuovo. Passo svelto."}
+ ],
+ "relitto": [
+  {"c":"nora", "t":"Il passaggio è allagato, ma quel pezzo di scafo galleggia. Con l'arpione lo tiro fin qui."}
+ ],
+ "relitto_fatto": [
+  {"c":"nora", "t":"Ecco il ponte. Non è bello, ma nemmeno noi."}
+ ],
+ "scrigno": [
+  {"c":"", "t":"Una cassetta incrostata. Dentro, avvolto nella tela cerata, un barattolo ancora sigillato."},
+  {"c":"ulisse", "t":"Brodo di Orso. Riconosco l'etichetta: «Non toccare». L'avevo perso io in primavera."},
+  {"c":"nora", "t":"Allora è tuo."},
+  {"c":"ulisse", "t":"È nostro. Ma non dirgli che l'ho perso."},
+  {"segna":"scrigno", "brodi":1}
+ ],
+ "nome_sullo_scafo": [
+  {"c":"", "t":"Sul legno si legge ancora mezzo nome: «...ina di Zita». Il resto l'ha preso il sale."},
+  {"c":"nora", "t":"Trentun anni."},
+  {"c":"lina", "t":"Glielo diciamo?"},
+  {"c":"nora", "t":"Lo sa. Glielo dico lo stesso, ma domani. Stasera la minestra la deve mangiare calda."},
+  {"segna":"scafo"}
+ ],
+ "campana_trovata": [
+  {"c":"ulisse", "t":"Eccola, la campana. Però io la ricordavo più in alto. E senza zampe."},
+  {"c":"lina", "t":"È un paguro. Un paguro enorme. Si è messo in casa la nostra campana."},
+  {"c":"nora", "t":"Allora gli tocca il trasloco. L'acqua sta già salendo: usiamola."}
+ ],
+ "sconfitta": [
+  {"c":"lina", "t":"Tutti interi? Più o meno? Detesto il più o meno."},
+  {"c":"nora", "t":"Ci riproviamo. Guardiamo dove l'acqua sale e dove picchia lui, poi decidiamo."}
+ ],
+ "vittoria": [
+  {"c":"nora", "t":"Fuori di casa, senza rancore. Lina, quella conchiglia grande laggiù?"},
+  {"c":"lina", "t":"Misura perfetta. Guarda, ci è già entrato. Mi sembra quasi contento."},
+  {"c":"ulisse", "t":"Tiro io la corda. Copritevi le orecchie, che questa si sente fino a..."},
+  {"c":"", "t":"La campana suona. Una volta sola, lunga. In paese si accendono le finestre, una dopo l'altra."},
+  {"c":"nora", "t":"Fatto. E adesso su, che torna il mare."}
+ ],
+ "festa_orso": [
+  {"c":"orso", "t":"Focaccia per tutti. Una a testa. Baccalà due, ma non chiedere perché."}
+ ],
+ "festa_mirta": [
+  {"c":"mirta", "t":"Un paguro. Tre reti per un paguro. Se lo rivedo gli faccio il conto."},
+  {"c":"nora", "t":"Lo segno nel quaderno. Debitore: paguro."}
+ ],
+ "festa_tino": [
+  {"c":"tino", "t":"L'ho sentita! Ha fatto DONG e Baccalà è caduto dal palo! È stata la sera più bella della mia vita."}
+ ],
+ "festa_ulisse": [
+  {"c":"ulisse", "t":"Vedi quante stelle? Con tutta questa luce, il buio praticamente non esiste."},
+  {"c":"nora", "t":"Dormi con la lanterna accesa anche stanotte?"},
+  {"c":"ulisse", "t":"Per le barche, Nora. Per le barche."}
+ ],
+ "festa_zita": [
+  {"c":"zita", "t":"L'ho sentita suonare. Stasera la minestra è venuta bene."},
+  {"se":"scafo", "c":"nora", "t":"Zita, domani posso passare da te? Devo raccontarti una cosa che ho visto."},
+  {"se":"scafo", "c":"zita", "t":"Passa quando vuoi. Apparecchio per tre."},
+  {"se":"!scafo", "c":"zita", "t":"Siediti cinque minuti. Sì, anche su quella sedia. Solo per stasera."}
+ ],
+ "festa_lina": [
+  {"c":"lina", "t":"Ho aggiornato la mappa: «boa campanara, funzionante». E accanto ho disegnato un paguro piccolo piccolo."},
+  {"c":"lina", "t":"C'è una cosa che non torna, però. L'acqua è risalita undici minuti prima dei miei conti. Undici, Nora. Io non sbaglio di undici."},
+  {"c":"nora", "t":"Magari ha sbagliato il mare."},
+  {"c":"lina", "t":"È proprio quello che mi preoccupa."},
+  {"scelta":[
+    {"t":"Andiamo a dormire. Domani ci pensiamo.", "vai":"chiusura"},
+    {"t":"Faccio ancora un giro.", "vai":"giro"}
+  ]}
+ ],
+ "giro": [
+  {"c":"lina", "t":"Io resto qui a guardare l'acqua. Tanto lei guarda me."}
+ ],
+ "chiusura": [
+  {"fatto":"boa", "fai":"finisci"}
+ ]
+}
