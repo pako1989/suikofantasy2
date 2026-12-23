@@ -1,6 +1,6 @@
 class_name MenuGioco
 extends Control
-## Pausa: quaderno dei debiti, salvataggio, opzioni.
+## Pausa: quaderno, Diario, squadra, corde, salvataggio, opzioni.
 
 var in_gioco := true
 var _corpo: VBoxContainer

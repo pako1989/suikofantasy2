@@ -85,8 +85,8 @@ func costruisci() -> void:
 	c.blocca_tondo(Vector2(2.6, -2.2), 0.4)
 	punto(Vector2(4.6, -1.8), 1.8, "Guarda", recita.bind("pietra"), "", 2.0)
 	punto(Vector2(-5.3, -3.4), 1.9, "Guarda", recita.bind("mappa_sala"), "", 3.2)
-	punto(Vector2(3.4, -3.5), 1.4, "Guarda", recita.bind("finestra_sala"), "", 2.6)
-	punto(Vector2(0, 4.6), 1.4, "Esci", recita.bind("sala_esci"), "", 1.4)
+	punto(Vector2(3.4, -3.5), 1.7, "Guarda", recita.bind("finestra_sala"), "", 2.6)
+	punto(Vector2(0, 4.6), 1.9, "Esci", recita.bind("sala_esci"), "", 1.4)
 	seguaci(["lina", "ulisse", "rocco"])
 	Suoni.musica("lanterna")
 	if not Gioco.vale("sala_vista"):

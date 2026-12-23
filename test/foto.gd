@@ -9,6 +9,11 @@ func _ready() -> void:
 		a[k[0]] = k[1]
 	for s: String in a.get("segni", "").split(",", false):
 		Gioco.segna(s)
+	Gioco.scontro = a.get("scontro", "campana")
+	if a.has("squadra"):
+		Gioco.squadra = Array(a.squadra.split(","))
+		Gioco.gruppo = Gioco.squadra.duplicate()
+	Gioco.perle = Array(a.get("perle", "").split(",", false))
 	Gioco.opzioni.qualita = int(a.get("qualita", "2"))
 	var p := Vector2.INF
 	if a.has("pos"):
@@ -29,8 +34,10 @@ func _vai(a: Dictionary, p: Vector2) -> void:
 		for i in 60:
 			await albero.process_frame
 	if a.has("finestra"):   # opzioni, conferma
-		var f: Control = MenuGioco.new(false) if a.finestra == "opzioni" else Conferma.new("Ricominciare da capo?", "Il salvataggio attuale verrà sostituito.", "Ricomincia", func() -> void: pass)
+		var f: Control = MenuGioco.new(false) if a.finestra == "opzioni" else MenuGioco.new(true) if a.finestra != "conferma" else Conferma.new("Ricominciare da capo?", "Il salvataggio attuale verrà sostituito.", "Ricomincia", func() -> void: pass)
 		albero.current_scene.ui.add_child(f)
+		if a.finestra in ["diario", "squadra", "corde"]:
+			f.call(a.finestra)
 		for i in 6:
 			await albero.process_frame
 	Gioco._velo.visible = false

@@ -88,8 +88,8 @@ func _quota(x: float, z: float) -> float:
 const CAMPI := {
 	"fondale": {"scuro": "7d7084", "chiaro": "b9a494", "caselle": ["c4ac98", "e0c8a8", "c0b4c8"], "acqua": ["b884b0", "2f8f9c", "12305a"],
 		"cielo": {"alto": Color("141a46"), "mezzo": Color("5a3f7a"), "basso": Color("d9788a"), "sole_col": Color("ffb0a0"), "sole": Vector3(-0.7, 0.03, -1), "stelle": 0.9, "ambiente": Color("bcb0dc"), "forza_ambiente": 1.0, "nebbia": Color("6a5488"), "luce": Color("ffcfa8"), "forza": 2.1, "angolo": Vector3(-48, 34, 0), "da": 24.0, "a": 80.0}},
-	"secca": {"scuro": "8d9290", "chiaro": "d2c7ae", "caselle": ["c8bc9e", "e6d8b4", "b4b8b6"], "acqua": ["c4d8dc", "4fa8a6", "1c4c62"],
-		"cielo": {"alto": Color("6a8fb0"), "mezzo": Color("b8cfd0"), "basso": Color("f4e2c0"), "sole_col": Color("fff2d0"), "sole": Vector3(0.6, 0.2, -1), "stelle": 0.0, "ambiente": Color("c4d2dc"), "forza_ambiente": 0.95, "nebbia": Color("c2d0cc"), "luce": Color("fff0d2"), "forza": 1.9, "angolo": Vector3(-46, 40, 0), "da": 24.0, "a": 90.0}},
+	"secca": {"scuro": "b09c80", "chiaro": "f0dcb0", "caselle": ["dcc8a0", "f4e2b8", "c8c0b0"], "acqua": ["c4d8dc", "4fa8a6", "1c4c62"],
+		"cielo": {"alto": Color("6a8fb0"), "mezzo": Color("b8cfd0"), "basso": Color("f4e2c0"), "sole_col": Color("fff2d0"), "sole": Vector3(0.6, 0.2, -1), "stelle": 0.0, "ambiente": Color("c4d2dc"), "forza_ambiente": 0.95, "nebbia": Color("c2d0cc"), "luce": Color("fff0d2"), "forza": 1.45, "angolo": Vector3(-46, 40, 0), "da": 24.0, "a": 90.0}},
 	"spiaggia": {"scuro": "8a6f68", "chiaro": "e0b98c", "caselle": ["caa684", "ecc99a", "b8a4a0"], "acqua": ["e0906c", "2f7c8a", "142c50"],
 		"cielo": {"alto": Color("2a2c62"), "mezzo": Color("a24e60"), "basso": Color("f2a060"), "sole_col": Color("ffd49a"), "sole": Vector3(-0.5, 0.05, -1), "stelle": 0.35, "ambiente": Color("c8a8b4"), "forza_ambiente": 0.9, "nebbia": Color("a8687a"), "luce": Color("ffb27c"), "forza": 1.9, "angolo": Vector3(-42, -48, 0), "da": 26.0, "a": 90.0}},
 	"molo": {"scuro": "4f4a66", "chiaro": "a08a94", "caselle": ["9a8a94", "c0a890", "8a8aa4"], "acqua": ["5a5a9c", "245a78", "0e2044"],
@@ -238,8 +238,8 @@ func _nuova_figura(u: Dictionary) -> void:
 	f.verso = "dx" if u.lato == "eroi" else "sx"
 	f.position = centro(u.c, u.dim)
 	f.mat.set_shader_parameter("acqua", livello)
-	f.suona(_riposo(u))
 	fig[u.i] = f
+	f.suona(_riposo(u))
 	vis[u.i] = {"pv": u.pv, "guardia": u.guardia, "rotta": false, "riparo": false}
 	intenti[u.i] = u.intento.duplicate(true)
 
@@ -852,7 +852,8 @@ func _vinta() -> void:
 	Gioco.prove += 1
 	if s.piano.has("dopo"):
 		Gioco.dopo = s.piano.dopo
-		return Gioco.vai(Gioco.luogo, Gioco.punto)
+		Gioco.vai(Gioco.luogo, Gioco.punto)
+		return
 	dialogo.apri()
 	var testi: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dati/dialoghi.json"))
 	for r: Dictionary in testi.vittoria:
@@ -870,7 +871,10 @@ func _persa() -> void:
 	await aspetta(2.4)
 	if s.piano.has("dopo"):
 		Gioco.dopo = s.piano.perso
-		return Gioco.vai(Gioco.luogo, Gioco.punto)
+		# un po' più indietro: lo scontro riparte quando si torna avanti, non appena si arriva
+		var q: Array = s.piano.perso_punto
+		Gioco.vai(Gioco.luogo, Vector2(q[0], q[1]))
+		return
 	Gioco.segna("perso")
 	Gioco.vai("fondale", Vector2(30.5, 2.0))
 

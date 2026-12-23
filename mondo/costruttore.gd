@@ -34,7 +34,8 @@ static func materiale(m: String) -> Material:
 	s.vertex_color_use_as_albedo = true
 	s.vertex_color_is_srgb = true
 	s.roughness = 0.92
-	s.metallic_specular = 0.25
+	# con i riflessi accesi il renderer mobile a volte perde quasi tutta la luce del sole (Godot 4.8)
+	s.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
 	if LUMINOSI.has(m):
 		s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		var e: float = LUMINOSI[m]

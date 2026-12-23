@@ -340,6 +340,8 @@ func _righe(id: String) -> void:
 			await _regia(r.regia[0], r.regia[1])
 		if r.has("scelta"):
 			var v: Array = r.scelta.filter(func(x: Dictionary) -> bool: return not x.has("se") or Gioco.vale(x.se))
+			if v.is_empty():
+				continue
 			var i: int = await dialogo.scegli(v.map(func(x: Dictionary) -> String: return x.t))
 			if v[i].has("vai"):
 				await _righe(v[i].vai)

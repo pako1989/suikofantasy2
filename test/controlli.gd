@@ -34,6 +34,10 @@ func salvataggi() -> void:
 	e(Gioco._scrivi(P, uno) and Gioco._scrivi(P, due), "scrittura")
 	var d := Gioco.salvataggio(P)
 	e(d.get("brodi", 0) == 2 and d.punto == [1.5, -2.0] and d.segni.has("lina"), "rilettura")
+	# un salvataggio della prova (versione 1) riceve i campi nuovi
+	Gioco._aggiunte(d)
+	e(Gioco.gruppo == ["nora", "lina", "ulisse"] and Gioco.squadra.size() == 3 and Gioco.perle.is_empty() and Gioco.prove == 0 and Gioco.dopo == "", "salvataggio vecchio: campi di partenza")
+	e(Gioco._valido(d) and d.luogo in Gioco.LUOGHI, "salvataggio vecchio ancora buono")
 	_butta(P, "{\"versione\": 1, \"luo")
 	e(Gioco.salvataggio(P).get("brodi", 0) == 3 and Gioco.avviso_salva != "", "file rovinato: si usa la copia, e lo si dice")
 	e(Gioco._scrivi(P, due) and Gioco._leggi(P + ".bak").brodi == 3, "un file rovinato non sostituisce la copia buona")
@@ -65,8 +69,29 @@ func shader(dove: String) -> void:
 		if f.ends_with(".gdshader"):
 			e(not (load(dove.path_join(f)) as Shader).get_shader_uniform_list().is_empty(), "shader " + f)
 
+# personaggi del capitolo 1 ancora senza ritratto: qui si tolgono quando il file arriva
+const SENZA_RITRATTO := ["sandro", "rocco", "anselmo", "tecla", "ada", "oreste"]
+
+func arrivi_scontro(nome: String, arrivi: Dictionary) -> void:
+	var d: Dictionary = Scontro.carica_dati().scontri[nome]
+	arrivi[d.dopo] = true
+	arrivi[d.perso] = true
+
+func _regia(id: String, r: Array, codice: String, _t: Dictionary) -> void:
+	e(codice.contains('\t\t"%s":' % r[0]), "regia sconosciuta in %s: %s" % [id, r[0]])
+	var p: PackedStringArray = r[1].split(" ", false)
+	match r[0]:
+		"luogo": e(p[0] in Gioco.LUOGHI, "luogo in " + id)
+		"scontro": e(Scontro.carica_dati().scontri.has(r[1]), "scontro in " + id)
+		"perla": e(Gioco.PERLE.has(r[1]), "perla in " + id)
+		"lettera": e(not Diario.lettera(r[1]).is_empty(), "lettera in " + id)
+		"suono": e(ResourceLoader.exists("res://suoni/%s.wav" % p[0]), "suono in %s: %s" % [id, p[0]])
+		"unisce": e(Scontro.carica_dati().unita.has(r[1]), "compagno in " + id)
+		"muovi": e(p.size() == 3, "movimento in " + id)
+
 func dialoghi() -> void:
-	var t: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dati/dialoghi.json"))
+	var t := Testi.tutti()
+	var regia := FileAccess.get_file_as_string("res://mondo/luogo.gd")
 	var codice := ""
 	for c in ["res://mondo", "res://battaglia"]:
 		for f in DirAccess.get_files_at(c):
@@ -83,11 +108,21 @@ func dialoghi() -> void:
 			if r.has("vai"):
 				arrivi[r.vai] = true
 			if r.has("c"):
-				e(Dialogo.NOMI.has(r.c) and (r.c == "" or ResourceLoader.exists("res://arte/ritratti/%s.png" % r.c)), "chi parla in %s: %s" % [id, r.c])
+				e(Dialogo.NOMI.has(r.c), "chi parla in %s: %s" % [id, r.c])
+				e(r.c in ["", "usciere", "mercante", "pescivendola", "cittadino", "cittadina", "esattore", "soldato"] or r.c in SENZA_RITRATTO or ResourceLoader.exists("res://arte/ritratti/%s.png" % r.c), "ritratto di " + r.c)
+				e(r.get("u", "") in [""] + Dialogo.UMORI, "umore in %s: %s" % [id, r.get("u", "")])
+				e(not r.t.contains("?") or not r.t.begins_with("?"), "condizione scritta male in " + id)
+			if r.has("regia"):
+				_regia(id, r.regia, regia, t)
+				if r.regia[0] == "scontro":
+					arrivi_scontro(r.regia[1], arrivi)
+				if r.regia[0] == "lettera":
+					messi["lettera_" + r.regia[1]] = true
 			if r.has("fai"):
 				e(codice.contains("func %s(" % r.fai), "azione %s in %s" % [r.fai, id])
 			if r.has("scelta"):
-				e(r.scelta.any(func(x: Dictionary) -> bool: return not x.has("se")), "scelta sempre possibile in " + id)
+				# almeno una voce deve valere ogni volta che vale una delle altre
+				e(r.scelta.any(func(x: Dictionary) -> bool: return r.scelta.all(func(y: Dictionary) -> bool: return Array(x.get("se", "").split(" ", false)).all(func(k: String) -> bool: return k in y.get("se", "").split(" ", false)))), "scelta sempre possibile in " + id)
 			for x: Dictionary in [r] + r.get("scelta", []):
 				if x.has("vai"):
 					arrivi[x.vai] = true
@@ -96,7 +131,7 @@ func dialoghi() -> void:
 	for a: String in arrivi:
 		e(t.has(a), "destinazione inesistente: " + a)
 	for id: String in t:
-		e(arrivi.has(id) or codice.contains('"%s"' % id) or codice.contains("testi.%s" % id) or id.begins_with("festa_"), "dialogo mai raggiunto: " + id)
+		e(arrivi.has(id) or codice.contains('"%s"' % id) or codice.contains("testi.%s" % id) or id.begins_with("festa_") or id.begins_with("gesto_"), "dialogo mai raggiunto: " + id)
 	for s: String in chiesti:
 		e(messi.has(s) or codice.contains('segna("%s")' % s), "segno mai messo: %s (in %s)" % [s, chiesti[s]])
 
@@ -109,9 +144,22 @@ func tempo() -> void:
 	await get_tree().create_timer(0.1, true, false, true).timeout
 	e(Engine.time_scale == 1.0, "il tempo torna normale")
 
+func _scorre(x: Node, fino: Node) -> bool:
+	while x != fino:
+		x = x.get_parent()
+		if x is ScrollContainer:
+			return true
+	return false
+
 func finestre() -> void:
+	Gioco.gruppo = ["nora", "lina", "ulisse", "rocco", "sandro"]
+	Gioco.squadra = ["nora", "lina", "ulisse", "rocco"]
+	Gioco.perle = ["corallo", "ambra", "vento", "scintilla"]
+	Gioco.corde = {"nora": ["corallo"]}
+	for x: String in ["cap1", "sandro", "rocco", "tecla", "teo", "ada", "oreste", "berto"]:
+		Gioco.segna(x)
 	for mis: Vector2i in [Vector2i(1280, 720), Vector2i(1584, 720), Vector2i(1280, 960)]:
-		for che: String in ["menu", "opzioni", "conferma", "fine"]:
+		for che: String in ["menu", "diario", "squadra", "corde", "opzioni", "conferma", "fine"]:
 			var v := SubViewport.new()
 			v.size = mis
 			add_child(v)
@@ -124,16 +172,22 @@ func finestre() -> void:
 			sotto.grab_focus()
 			var n: Control
 			match che:
-				"menu": n = MenuGioco.new(true)
+				"menu", "diario", "squadra", "corde": n = MenuGioco.new(true)
 				"opzioni": n = MenuGioco.new(false)
 				"conferma": n = Conferma.new("Ricominciare da capo?", "Il salvataggio attuale verrà sostituito.", "Ricomincia", func() -> void: pass)
 				"fine": n = load("res://ui/fine.tscn").instantiate()
 			c.add_child(n)
+			if che in ["diario", "squadra", "corde"]:
+				n.call(che)
 			for i in 4:
 				await get_tree().process_frame
 			var schermo := Rect2(Vector2.ZERO, Vector2(mis))
 			for x: Control in n.find_children("*", "Control", true, false):
-				if x.is_visible_in_tree():
+				# quello che sta in un elenco che scorre può uscire in basso, ma non di lato
+				if _scorre(x, n):
+					var g := x.get_global_rect()
+					e(g.position.x >= 0 and g.end.x <= mis.x, "%s troppo largo a %s: %s %s" % [che, mis, x.get_class(), g])
+				elif x.is_visible_in_tree():
 					e(schermo.encloses(x.get_global_rect()), "%s fuori schermo a %s: %s %s" % [che, mis, x.get_class(), x.get_global_rect()])
 				if x is Button:
 					e(x.size.y >= 64, "%s: pulsante troppo basso, %s" % [che, x.text])

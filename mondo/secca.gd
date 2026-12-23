@@ -19,16 +19,16 @@ func quota(x: float, z: float) -> float:
 
 func colore_suolo(x: float, z: float, y: float) -> Color:
 	var k := _n.get_noise_2d(x * 9.0 + 50.0, z * 9.0) * 0.5 + 0.5
-	var a := Color("c4b492").lerp(Color("eadcb6"), k)
-	a = a.lerp(Color("90a07c"), smoothstep(0.66, 0.84, _n.get_noise_2d(x * 14.0, z * 14.0 + 80.0) * 0.5 + 0.5) * 0.5)
-	return Color("7f7a70").lerp(a, smoothstep(-0.1, 0.18, y))
+	var a := Color("ecd2a0").lerp(Color("fff0cc"), k)
+	a = a.lerp(Color("a9ba84"), smoothstep(0.66, 0.84, _n.get_noise_2d(x * 14.0, z * 14.0 + 80.0) * 0.5 + 0.5) * 0.5)
+	return Color("a08c74").lerp(a, smoothstep(-0.1, 0.18, y))
 
 func costruisci() -> void:
 	limiti = Rect2(-25.4, -4.4, 55.4, 12.0)
 	limiti_cam = Rect2(-19, -0.4, 43, 5.4)
 	if pos == Vector2.ZERO:
 		pos = Vector2(-23.6, 2.4)
-	ambiente({"alto": Color("5f86ac"), "mezzo": Color("b4ccd0"), "basso": Color("f6e4c2"), "sole_col": Color("fff4d8"), "sole": Vector3(0.45, 0.16, -1), "stelle": 0.0, "ambiente": Color("bccedc"), "forza_ambiente": 0.85, "nebbia": Color("ccd8d0"), "luce": Color("fff0d0"), "forza": 1.9, "angolo": Vector3(-40, 42, 0), "da": 22.0, "a": 95.0, "densita": 0.85})
+	ambiente({"alto": Color("5f86ac"), "mezzo": Color("b4ccd0"), "basso": Color("f6e4c2"), "sole_col": Color("fff4d8"), "sole": Vector3(0.45, 0.16, -1), "stelle": 0.0, "ambiente": Color("bccedc"), "forza_ambiente": 0.85, "nebbia": Color("ccd8d0"), "luce": Color("fff0d0"), "forza": 1.55, "angolo": Vector3(-40, 42, 0), "da": 22.0, "a": 95.0, "densita": 0.85})
 	Costruttore.distesa(self, Costruttore.assi(-31, 36, 0.42, 200), Costruttore.assi(-16, 12, 0.42, 200), quota, colore_suolo, "sabbia", 7)
 	var a := Costruttore.acqua(self, Costruttore.assi(-31, 36, 0.6, 200), Costruttore.assi(-16, 12, 0.6, 200), quota, 4)
 	a.set_shader_parameter("cielo", Color("d4e2e2"))
@@ -52,7 +52,7 @@ func costruisci() -> void:
 		var z := g.randf_range(-10, -5.2) if i % 3 else g.randf_range(8.2, 10.0)
 		zone.call(x)
 		var r := g.randf_range(0.3, 1.1) if z < 0 else g.randf_range(0.2, 0.5)
-		c.roccia(Vector3(x, quota(x, z) + r * 0.15, z), r, Color("a8a49c").lightened(g.randf() * 0.12), i, 0.7)
+		c.roccia(Vector3(x, quota(x, z) + r * 0.15, z), r, Color("cdbfae").lightened(g.randf() * 0.12), i, 0.7)
 		c.blocca_tondo(Vector2(x, z), r * 0.9)
 	for i in 40:
 		var x := g.randf_range(-28, 34)
@@ -144,9 +144,10 @@ func _cose() -> void:
 	punto(n, 1.7, "Apri", recita.bind("scrigno_secca"), "!scrigno_secca", 1.1)
 	punto(Vector2(11.2, 2.2), 1.9, "Guarda", recita.bind("strada_affiora"), "!strada_affiora", 0.8)
 	if not Gioco.vale("rocco"):
-		persona("rocco", Vector2(17.4, 1.9), recita.bind("rocco_incontro"), "dx", "Parla", "!secca2")
+		persona("rocco", Vector2(17.4, 1.9), func() -> void: await recita("rocco_ancora" if Gioco.vale("rocco_visto") else "rocco_incontro"), "dx")
 		if Gioco.dopo != "rocco_dopo":
-			innesco(Rect2(15.2, -5, 1.4, 14), "rocco_incontro", "!rocco")
+			innesco(Rect2(14.6, -5, 1.4, 14), "rocco_incontro", "!rocco_visto")
+			innesco(Rect2(14.6, -5, 1.4, 14), "rocco_ancora", "rocco_visto !rocco")
 	punto(Vector2(28.6, 2.2), 2.4, "Prosegui", recita.bind("secca_uscita"), "", 1.8)
 
 func bottiglia(p: Vector2, scena: String, id: String) -> void:

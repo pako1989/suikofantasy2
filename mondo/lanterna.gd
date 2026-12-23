@@ -20,7 +20,7 @@ func costruisci() -> void:
 	cam_su = 0.8
 	if pos == Vector2.ZERO:
 		pos = Vector2(-8.4, 7.6)
-	ambiente({"alto": Color("4a5f9c"), "mezzo": Color("e8a878"), "basso": Color("ffe2a8"), "sole_col": Color("fff0c0"), "sole": Vector3(0.0, 0.22, -1), "stelle": 0.0, "ambiente": Color("e8d8c8"), "forza_ambiente": 0.95, "nebbia": Color("f0cfa4"), "luce": Color("ffe4b4"), "forza": 1.5, "angolo": Vector3(-52, 20, 0), "da": 26.0, "a": 120.0, "densita": 0.6})
+	ambiente({"alto": Color("4a5f9c"), "mezzo": Color("e8a878"), "basso": Color("ffe2a8"), "sole_col": Color("fff0c0"), "sole": Vector3(0.0, 0.22, -1), "stelle": 0.0, "ambiente": Color("e8d8c8"), "forza_ambiente": 0.95, "nebbia": Color("f0cfa4"), "luce": Color("ffe4b4"), "forza": 1.05, "angolo": Vector3(-52, 20, 0), "da": 26.0, "a": 120.0, "densita": 0.6})
 	var a := Costruttore.acqua(self, Costruttore.assi(-20, 20, 0.8, 200), Costruttore.assi(9, 16, 0.6, 60), func(_x: float, _z: float) -> float: return -1.4, 2)
 	a.set_shader_parameter("cielo", Color("ffd8a0"))
 	a.set_shader_parameter("basso", Color("4a9a9c"))
@@ -192,9 +192,9 @@ func _gente() -> void:
 	f.suona("cappello")
 	punto(b, 1.7, "Saluta", recita.bind("baccala_citta"), "", 2.0)
 	punto(Vector2(-5.2, -5.2), 1.7, "Leggi", recita.bind("avviso_muro"), "", 2.4)
-	punto(Vector2(3.5, 2.3), 1.3, "Guarda", recita.bind("lettera_3"), "!lettera_lampada", 1.0)
+	punto(Vector2(3.5, 2.3), 1.6, "Guarda", recita.bind("lettera_3"), "!lettera_lampada", 1.0)
 	punto(Vector2(-13.4, 3.6), 1.6, "Apri", recita.bind("scrigno_lanterna"), "!scrigno_lanterna", 1.6)
-	punto(Vector2(-9.0, 3.0), 1.3, "Raccogli", recita.bind("perla_mercato"), "!perla_mercato", 0.8)
+	punto(Vector2(-9.0, 3.0), 1.7, "Raccogli", recita.bind("perla_mercato"), "!perla_mercato", 0.8)
 	punto(Vector2(-8.4, 8.2), 1.8, "Barca", recita.bind("lanterna_addio"), "patto", 1.6)
 
 func _process(dt: float) -> void:

@@ -1,11 +1,11 @@
 # L'Altra Riva
 
 Secondo capitolo di Suikofantasy: un JRPG in Godot 4.8 con personaggi in pixel in un mondo 3D.
-Questa è la **prova giocabile**: il villaggio di Santa Chiglia, il fondale durante la bassa marea e una battaglia. Niente anticipazioni sulla storia.
+La versione 0.2.0 contiene il prologo e il **capitolo 1**: cinque luoghi nuovi, cinque battaglie, un duello, compagni da reclutare, perle da legare alle armi e il Diario. Niente anticipazioni sulla storia.
 
 ## Giocare
 
-- **Android**: apri l'APK e consenti l'installazione. Per ora non è pubblicato qui: si crea con `strumenti/apk.sh`. Gli aggiornamenti si installano sopra la versione precedente.
+- **Android**: apri l'APK e consenti l'installazione. Si scarica dal ramo [`scarica`](https://github.com/pako1989/suikofantasy2/tree/scarica). Gli aggiornamenti si installano sopra la versione precedente.
 - **Comandi**: leva a sinistra e pulsanti sullo schermo; oppure frecce/WASD, E per agire, Esc per il menu; oppure un controller.
 
 ## Com'è fatto
@@ -16,11 +16,11 @@ Questa è la **prova giocabile**: il villaggio di Santa Chiglia, il fondale dura
 | `battaglia/` | La battaglia in scena |
 | `mondo/` | Luoghi, personaggi e costruzione del mondo 3D |
 | `ui/`, `auto/` | Interfaccia, salvataggio, suoni, opzioni |
-| `dati/` | Dialoghi e numeri della battaglia |
+| `dati/` | Dialoghi, Diario e numeri della battaglia (contengono la storia: meglio non leggerli prima di giocare) |
 | `test/` | Prove automatiche |
 | `strumenti/` | Programmi che disegnano sprite e trame e creano musica ed effetti |
 
-Sprite, mondo, musica ed effetti nascono dal codice in `strumenti/`. I ritratti in `arte/ritratti/` sono stati generati con Gemini e poi ritagliati. I caratteri sono Alegreya e Alegreya Sans (licenza OFL, `ui/OFL.txt`).
+Sprite, mondo, musica ed effetti nascono dal codice in `strumenti/`. I ritratti in `arte/ritratti/` sono stati generati con Gemini o con il modello Z-Anime (Apache 2.0) e poi ritagliati; espressioni e palpebre si ricavano con `strumenti/arte/umori.py` e `palpebre.py`. I caratteri sono Alegreya e Alegreya Sans (licenza OFL, `ui/OFL.txt`).
 
 ## Prove
 
