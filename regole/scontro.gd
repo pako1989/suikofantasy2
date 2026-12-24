@@ -25,6 +25,7 @@ var t_marea := 0.0
 var periodo_marea := 160.0
 var legati: Array = []           # i due eroi cuciti insieme: quello che sente uno, a metà lo sente l'altro
 var brodi := 1
+var ascolta := -1                # chi tiene la mano a terra: finché dura, il buio non nasconde niente
 var turno := 0                  # quanti turni di unità sono passati
 var esito := ""                 # "", "vinta", "persa"
 var _annulla: Dictionary = {}
@@ -220,7 +221,7 @@ func bersagli(u: Dictionary, id: String, da: Vector2i = u.c) -> Array[Vector2i]:
 	var a := ab(id)
 	var g := int(a.gittata)
 	var r: Array[Vector2i] = []
-	if a.has("luce"):
+	if a.has("luce") or a.has("ascolto"):
 		return [da]
 	if a.has("scambio") or a.has("anticipo"):
 		for v in eroi():
@@ -322,6 +323,7 @@ func copia() -> Scontro:
 	s.periodo_marea = periodo_marea
 	s.brodi = brodi
 	s.legati = legati.duplicate()
+	s.ascolta = ascolta
 	s.turno = turno
 	return s
 
@@ -385,6 +387,12 @@ func usa(u: Dictionary, id: String, c: Vector2i) -> Array[Dictionary]:
 		v.rinviato = true
 		v.t += float(a.rinvio) * 1000.0 / v.vel
 		ev.append({"e": "rinvio", "u": v.i})
+	elif a.has("ascolto"):
+		ascolta = u.i
+		for v in eroi():
+			if distanza(u.c, v) <= 2:
+				_ripara(v, u, ev)
+		ev.append({"e": "ascolta", "u": u.i})
 	elif a.has("luce"):
 		u.luce = true
 		for v in eroi():
@@ -565,6 +573,8 @@ func inizia_eroe(u: Dictionary) -> Array[Dictionary]:
 	u.mosso = false
 	u.fiato = mini(FIATO_MAX, u.fiato + 1)
 	u.luce = false
+	if ascolta == u.i:
+		ascolta = -1
 	for v in unita:
 		if v.riparo_da == u.i:
 			v.riparo = false
@@ -791,6 +801,10 @@ func zona(u: Dictionary) -> Array[Vector2i]:
 		if dentro(u.c + c):
 			r.append(u.c + c)
 	return r
+
+## Nel buio la mossa di un nemico si vede solo da vicino, o con una mano a terra.
+func si_vede(u: Dictionary) -> bool:
+	return not piano.get("buio", false) or ascolta >= 0 or eroi().any(func(h: Dictionary) -> bool: return distanza(h.c, u) <= 2)
 
 func _avvicina(u: Dictionary, ev: Array[Dictionary]) -> void:
 	var h := _preda(u)

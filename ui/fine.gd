@@ -37,16 +37,23 @@ func _ready() -> void:
 			["Suikofantasy: L'Altra Riva. Grazie di aver aspettato la cena." if quale == "nodo" else "Il filo si può ancora riprendere in mano.", 30, Tema.CARTA], ["Finali visti: %d su %d. Si rileggono nel Diario." % [visti, FINALI.size()], 26, Tema.MARE]]
 	righe.append_array([["Tempo di gioco: %d minuti.  In viaggio con Nora: %d.  Lettere: %d." % [m, Gioco.gruppo.size() - 1, Gioco.lettere.size()], 26, Tema.MARE],
 		["Debiti ancora aperti nel quaderno: %d." % aperti, 26, Tema.MARE]])
+	if Gioco.storia != "":
+		var tavole := range(1, 5).filter(func(i: int) -> bool: return Gioco.vale("ir_tavola%d" % i)).size()
+		righe = [["Fine", 34, Tema.OTTONE], [Gioco.STORIE[Gioco.storia].nome, 76, Tema.CARTA], ["Grazie di aver camminato sul fondo.", 30, Tema.CARTA],
+			["Tempo di gioco: %d minuti.  Perle trovate: %d.  Tavole con le mani: %d su 4." % [m, Gioco.perle.size(), tavole], 26, Tema.MARE]]
 	for r: Array in righe:
 		var l := Tema.titolo(r[0], r[1], r[2]) if r[1] > 30 else Tema.etichetta(r[0], r[1], r[2])
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(l)
-	var avanti := Tema.bottone("Torna al nodo", Gioco.torna_al_nodo, 420, 90) if finito \
-		else Tema.bottone("Continua: capitolo %d" % (n + 1), [Gioco.capitolo_due, Gioco.capitolo_tre, Gioco.capitolo_quattro, Gioco.capitolo_cinque][n - 1], 420, 90)
-	avanti.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(avanti)
-	avanti.grab_focus.call_deferred()
+	if Gioco.storia == "":
+		var avanti := Tema.bottone("Torna al nodo", Gioco.torna_al_nodo, 420, 90) if finito \
+			else Tema.bottone("Continua: capitolo %d" % (n + 1), [Gioco.capitolo_due, Gioco.capitolo_tre, Gioco.capitolo_quattro, Gioco.capitolo_cinque][n - 1], 420, 90)
+		avanti.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		v.add_child(avanti)
+		avanti.grab_focus.call_deferred()
 	var b := Tema.bottone("Torna al titolo", func() -> void: Gioco.vai("titolo"), 360, 90)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(b)
-	Suoni.musica("nodo_finale" if finito else "notte")
+	if Gioco.storia != "":
+		b.grab_focus.call_deferred()
+	Suoni.musica("guscio" if Gioco.storia != "" else "nodo_finale" if finito else "notte")

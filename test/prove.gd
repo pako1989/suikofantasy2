@@ -1,11 +1,11 @@
 extends SceneTree
-## godot --headless --path . --script res://test/prove.gd
+## godot --headless --path . --script res://test/prove.gd [-- ir_]   (con un nome: solo le partite che cominciano così)
 
 var ok := 0
 var no := 0
 
 func _initialize() -> void:
-	for t: String in ["t_dati", "t_acqua", "t_arpione", "t_urto", "t_fulmine", "t_fuoco", "t_guardia", "t_zona_si_sposta", "t_luce", "t_gesso", "t_ordine", "t_annulla", "t_anteprima", "t_nuove", "t_capitolo2", "t_capitolo3", "t_capitolo4", "t_capitolo5", "t_partite"]:
+	for t: String in ["t_dati", "t_acqua", "t_arpione", "t_urto", "t_fulmine", "t_fuoco", "t_guardia", "t_zona_si_sposta", "t_luce", "t_gesso", "t_ordine", "t_annulla", "t_anteprima", "t_nuove", "t_capitolo2", "t_capitolo3", "t_capitolo4", "t_capitolo5", "t_iride", "t_partite"]:
 		if call(t) != true:
 			no += 1
 			printerr("ROTTA ", t)
@@ -282,6 +282,30 @@ func t_capitolo5() -> bool:
 	e(s.fermata(t) > 0, true, "al telaio resta un po' di vita")
 	return true
 
+## La strada di Iride: il buio, la mano a terra e il corno.
+func t_iride() -> bool:
+	var s := Scontro.crea("ir_buio1", 1, false, ["iride15", "tazio", "nerina", "ottavio"])
+	var rana: Dictionary = s.unita.filter(func(u: Dictionary) -> bool: return u.tipo == "rana")[0]
+	e(s.si_vede(rana), false, "da lontano, al buio, non si vede")
+	s.unita[1].c = rana.c + Vector2i(-2, 0)
+	e(s.si_vede(rana), true, "da due caselle sì")
+	s.unita[1].c = Vector2i(0, 0)
+	s.unita[2].c = Vector2i(2, 3)
+	s.usa(s.unita[0], "ascolto", s.unita[0].c)
+	e(s.si_vede(rana), true, "con la mano a terra si vede tutto")
+	e([s.unita[0].riparo, s.unita[2].riparo, s.unita[1].riparo], [true, true, false], "ripara chi è entro due caselle")
+	e(s.copia().si_vede(rana), true, "anche nell'anteprima")
+	s.inizia_eroe(s.unita[0])
+	e([s.si_vede(rana), s.unita[2].riparo], [false, false], "finisce al suo turno dopo")
+	e(Scontro.crea("ir_canne1").si_vede(Scontro.crea("ir_canne1").nemici()[0]), true, "di giorno si vede sempre")
+	var a := Scontro.crea("ir_testuggine", 1, false, ["iride15", "tazio", "nerina", "ottavio"])
+	var t := a.nemici()[0]
+	a._ferisci(t, 99999, [] as Array[Dictionary])
+	e(t.pv, ceili(t.pvmax * 0.3), "la testuggine non si uccide")
+	a._controlla([] as Array[Dictionary])
+	e(a.esito, "vinta", "stanca è già abbastanza")
+	return true
+
 func t_partite() -> bool:
 	var tre := ["nora", "lina", "ulisse"]
 	var casi := [["campana", tre, 0, 3, false], ["campana", tre, 0, 0, false], ["campana", tre, 0, 3, true], ["secca1", tre, 1, 0, false], ["secca2", tre + ["rocco"], 2, 0, false]]
@@ -295,7 +319,12 @@ func t_partite() -> bool:
 		casi.append_array([["contabile", sq, 15, 2, false], ["insonni", sq, 16, 2, false], ["echi", sq, 17, 2, false], ["ago", sq, 18, 2, false], ["ago_pieno", sq, 18, 2, false]])
 	for sq: Array in [["nora", "lina", "ulisse", "rocco"], ["nora", "sandro", "rocco", "iride"], ["nora", "lina", "ulisse", "iride"]]:
 		casi.append_array([["punti", sq, 20, 2, false], ["rocchetti", sq, 21, 2, false], ["lampada", sq, 22, 2, false], ["lampada_dura", sq, 22, 2, false], ["telaio", sq, 23, 2, false]])
+	var ir := ["iride15", "tazio", "nerina", "ottavio"]
+	casi.append_array([["ir_ancore1", ir.slice(0, 3), 3, 1, false], ["ir_ancore1", ir.slice(0, 3), 3, 0, true], ["ir_canne1", ir, 4, 1, false], ["ir_oche1", ir, 5, 1, false], ["ir_oche1", ir, 5, 0, true], ["ir_buio1", ir, 5, 2, false], ["ir_corsa1", ir, 6, 1, false], ["ir_testuggine", ir, 7, 2, false], ["ir_testuggine", ir, 7, 0, true]])
+	var solo: PackedStringArray = OS.get_cmdline_user_args()
 	for k: Array in casi:
+		if not solo.is_empty() and not k[0].begins_with(solo[0]):
+			continue
 		var lv: int = k[2]
 		var s := Scontro.crea(k[0], k[3], k[4], k[1], func(_id: String) -> Dictionary: return {"pv": 1.0 + 0.08 * lv, "att": 1.0 + 0.06 * lv, "dif": 1.0 + 0.05 * lv, "vel": 0.0, "mov": 0, "fiato": 0, "tipo": ""})
 		var giri := 0

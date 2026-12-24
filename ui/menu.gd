@@ -43,7 +43,7 @@ func contenuto(p: PanelContainer) -> void:
 	h.add_child(s)
 	s.add_theme_constant_override("separation", 7)
 	s.add_child(Tema.titolo("Pausa" if in_gioco else "Opzioni", 44, Tema.OTTONE))
-	var voci: Array = [["Quaderno", quaderno], ["Diario" + ("  •" if Diario.novita() else ""), diario], ["Squadra", squadra], ["Corde" + ("  •" if not Gioco.perle_libere().is_empty() else ""), corde], ["Salva", salva], ["Opzioni", opzioni], ["Torna al titolo", func() -> void:
+	var voci: Array = [["Nodi" if Gioco.storia != "" else "Quaderno", quaderno], ["Diario" + ("  •" if Diario.novita() else ""), diario], ["Squadra", squadra], ["Corde" + ("  •" if not Gioco.perle_libere().is_empty() else ""), corde], ["Salva", salva], ["Opzioni", opzioni], ["Torna al titolo", func() -> void:
 		Gioco.salva()
 		Gioco.vai("titolo")]] if in_gioco else []
 	for x: Array in voci:
@@ -127,7 +127,7 @@ func _griglia() -> GridContainer:
 	_corpo.add_child(g)
 	return g
 
-## Chi scende in campo: al massimo quattro, Nora sempre.
+## Chi scende in campo: al massimo quattro, chi guida la storia sempre.
 func squadra() -> void:
 	_pulisci()
 	_paragrafo("Chi scende in campo   (livello %d)" % Gioco.livello(), Tema.OTTONE, 34)
@@ -137,7 +137,7 @@ func squadra() -> void:
 		var u: Dictionary = Scontro.carica_dati().unita[id]
 		var d := Gioco.doni(id)
 		g.add_child(_scheda(id, ("in campo" if dentro else "di riserva") + "   vita %d  att. %d" % [roundi(u.pv * d.pv), roundi(u.att * d.att)], dentro, func() -> void:
-			if id == "nora":
+			if id == Gioco.eroe():
 				return
 			if id in Gioco.squadra:
 				Gioco.squadra.erase(id)
@@ -147,7 +147,7 @@ func squadra() -> void:
 	_paragrafo("Tocca un compagno per farlo entrare o uscire. In campo si va al massimo in quattro." if Gioco.squadra.size() < 4 else "Squadra al completo: per far entrare qualcuno, fai uscire un altro.", Color("b9bbd6"), 25)
 
 ## Le perle legate alla corda di ogni arma: tre posti a testa.
-func corde(chi := "nora") -> void:
+func corde(chi := Gioco.eroe()) -> void:
 	_pulisci()
 	_paragrafo("Corde e perle", Tema.OTTONE, 34)
 	var g := _griglia()
@@ -179,12 +179,18 @@ func _perla(p: String, verbo: String, fa: Callable) -> void:
 
 func quaderno() -> void:
 	_pulisci()
-	_paragrafo("Quaderno dei debiti di Nora", Tema.OTTONE, 34)
-	if Gioco.debiti.is_empty():
+	var nodi := Gioco.storia != ""
+	_paragrafo(Gioco.STORIE[Gioco.storia].quaderno if nodi else "Quaderno dei debiti di Nora", Tema.OTTONE, 34)
+	if nodi:
+		_paragrafo("Un nodo nero per quello che resta da fare, uno bianco per quello che è fatto.", Color("b9bbd6"), 24)
+	elif Gioco.debiti.is_empty():
 		_paragrafo("Pagina bianca. Strano, ma piacevole.")
 	for d: Dictionary in Gioco.debiti:
+		if nodi:
+			_paragrafo(("○  " if d.get("fatto", false) else "●  ") + d.t, Color("f4ecd8") if d.get("fatto", false) else Color("aab0d0"), 26)
+			continue
 		_paragrafo(("✓  " if d.get("fatto", false) else "•  ") + d.t, Color("9fb0a0") if d.get("fatto", false) else Tema.CARTA, 26)
-	_paragrafo("Brodo di Orso: %d" % Gioco.brodi, Tema.MARE)
+	_paragrafo("%s: %d" % [Gioco.cibo(), Gioco.brodi], Tema.MARE)
 
 func salva() -> void:
 	_pulisci()

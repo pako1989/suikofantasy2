@@ -7,6 +7,9 @@ func _ready() -> void:
 	for s in OS.get_cmdline_user_args():
 		var k := s.split("=")
 		a[k[0]] = k[1]
+	Gioco.storia = a.get("storia", "")
+	if Gioco.storia != "":
+		Gioco._aggiunte({})
 	for s: String in a.get("segni", "").split(",", false):
 		Gioco.segna(s)
 	Gioco.dopo = a.get("scena", "")
@@ -91,6 +94,7 @@ func _vai(a: Dictionary, p: Vector2) -> void:
 	await albero.process_frame
 	await albero.process_frame
 	await RenderingServer.frame_post_draw
+	print("PESO triangoli %d, disegni %d" % [Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME), Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)])
 	albero.root.get_texture().get_image().save_png(a.get("file", "/tmp/foto.png"))
 	print("chiamate di disegno ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), ", triangoli ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 	albero.quit()

@@ -323,27 +323,10 @@ static func sigillo(c: Costruttore, p: Vector3, ry := 0.0) -> void:
 
 ## Casa-torre di Lanterna Prima: pietra chiara, tetto a cono o a terrazza, finestre sempre accese.
 static func torre(c: Costruttore, p: Vector3, w: float, h: float, col: Color, ry := 0.0, seme := 0, davanti := true, accesa := true) -> void:
-	var o := T(p, Vector3(0, ry, 0))
-	c.scatola(Vector3(w, h, w * 0.8), "intonaco", col, o * T(Vector3(0, h * 0.5, 0)))
-	c.scatola(Vector3(w + 0.3, 0.25, w * 0.8 + 0.3), "pietra", PIETRA, o * T(Vector3(0, h, 0)))
-	c.scatola(Vector3(w + 0.12, 0.5, w * 0.8 + 0.12), "pietra", PIETRA, o * T(Vector3(0, 0.2, 0)))
-	var tetto: Color = [ROSSO, BLU, VERDE, OCRA][seme % 4]
-	if seme % 3:
-		c.cilindro(0.05, w * 0.72, w * 0.62, "scafo", tetto, o * T(Vector3(0, h + w * 0.42, 0), Vector3(0, PI / 4, 0)), 4)
-	else:
-		c.scafo(w * 1.15, w * 0.95, w * 0.42, 1.0, tetto, o * T(Vector3(0, h + 0.1, 0)))
-	var piani := maxi(1, int(h / 1.5))
-	var file := maxi(1, int(w / 1.15))
-	for i in piani:
-		for k in file:
-			if davanti and i == 0 and k == file / 2:
-				continue
-			var x := (k - (file - 1) * 0.5) * 1.05
-			c.scatola(Vector3(0.5, 0.74, 0.08), "legno", TRAVE, o * T(Vector3(x, 0.95 + i * 1.45, w * 0.4 + 0.02)))
-			c.scatola(Vector3(0.36, 0.6, 0.08), "vetro" if accesa else "metallo", Color("ffd98a") if accesa else Color("2a3454"), o * T(Vector3(x, 0.95 + i * 1.45, w * 0.4 + 0.05)))
-	if davanti:
-		c.scatola(Vector3(0.9, 1.6, 0.1), "legno", TRAVE, o * T(Vector3((file / 2 - (file - 1) * 0.5) * 1.05, 0.95, w * 0.4 + 0.03)))
-		c.scatola(Vector3(0.7, 1.42, 0.1), "assi", tetto.darkened(0.15), o * T(Vector3((file / 2 - (file - 1) * 0.5) * 1.05, 0.88, w * 0.4 + 0.07)))
+	var k := clampf(w / 4.2, 0.55, 1.2)
+	Citta.palazzo(c, p, w / k, w * 0.85 / k, clampi(roundi((h / k - 2.35) / 1.95) + 1, 2, 4), seme, {
+		"ry": ry, "scala": k, "sfondo": true, "muro": col, "tetto": [ROSSO, BLU, VERDE, OCRA][seme % 4], "porta": 0.0 if davanti else false,
+		"cieca": not davanti, "fronte": seme % 3 == 1, "accese": 1 if accesa else 0, "spento": Color("2a3454")})
 
 ## Lampione di città: colonna di ferro e globo.
 static func globo(c: Costruttore, x: float, z: float, y: float, luce := true) -> void:
@@ -609,3 +592,62 @@ static func due_fili(c: Costruttore, p: Vector3, h: float) -> void:
 			var t := (i + 1) / 7.0
 			c.alone(p + Vector3(s * pow(t, 0.8) * h * 0.95, pow(t, 1.5) * h, -t * 4.0 + 0.5), 3.6, Color(vivo, 0.32))
 	c.alone(p, 4.0, Color(1.0, 0.92, 0.8, 0.6))
+
+## Il mare lontano, in piedi come un muro.
+static func mare_in_piedi(padre: Node3D, chiaro := Color("6cc4cc"), scuro := Color("1a5f8c"), schiuma := Color("e8fbf4")) -> void:
+	var g := GradientTexture2D.new()
+	g.gradient = Gradient.new()
+	g.gradient.offsets = PackedFloat32Array([0.0, 0.05, 0.12, 1.0])
+	g.gradient.colors = PackedColorArray([Color(1, 1, 1, 0), schiuma, chiaro, scuro])
+	g.fill_to = Vector2(0, 1)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_texture = g
+	m.disable_fog = true
+	for i in 9:
+		var q := MeshInstance3D.new()
+		var k := QuadMesh.new()
+		k.size = Vector2(26, 19.0 + (i * 5 % 4) * 0.7)
+		q.mesh = k
+		q.material_override = m
+		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		q.position = Vector3(-88 + i * 23.0, 5.0, -58.0 - (i % 2) * 2.0)
+		q.rotation.y = 0.12 * (1 if i % 2 else -1)
+		padre.add_child(q)
+
+## Un'àncora grande. o porta al centro del fusto, k è l'altezza.
+static func ancora(c: Costruttore, o: Transform3D, k: float, col := Color("7a4a38"), ceppo := true) -> void:
+	c.cilindro(0.045 * k, 0.06 * k, k, "metallo", col, o, 8)
+	c.anello(0.07 * k, 0.11 * k, "metallo", col.darkened(0.2), o * T(Vector3(0, 0.57 * k, 0), Vector3(PI / 2, 0, 0)))
+	if ceppo:
+		c.scatola(Vector3(0.62 * k, 0.07 * k, 0.07 * k), "legno", TRAVE.lightened(0.1), o * T(Vector3(0, 0.36 * k, 0), Vector3(0, PI / 2, 0)))
+	var prima := Vector3(0, -0.5 * k, 0)
+	for s: float in [-1.0, 1.0]:
+		prima = Vector3(0, -0.5 * k, 0)
+		for i in 4:
+			var a := (i + 1) * 0.34
+			var q := Vector3(s * sin(a) * 0.46 * k, -0.5 * k + (1.0 - cos(a)) * 0.46 * k, 0)
+			c.tratto(o * prima, o * q, (0.06 - i * 0.006) * k, (0.054 - i * 0.006) * k, "metallo", col.lightened(0.03 * i), 7)
+			prima = q
+		c.scatola(Vector3(0.17 * k, 0.045 * k, 0.15 * k), "metallo", col.lightened(0.08), o * T(prima, Vector3(0, 0, s * 0.95)))
+
+## Catena posata fra due punti: anelli uno dritto e uno di piatto.
+static func catena(c: Costruttore, a: Vector3, b: Vector3, r := 0.16, col := Color("6a5048")) -> void:
+	var n := maxi(1, int(a.distance_to(b) / (r * 1.5)))
+	var g := atan2(-(b.z - a.z), b.x - a.x)
+	for i in n + 1:
+		c.anello(r * 0.55, r, "metallo", col.darkened(0.12 * (i % 3)), T(a.lerp(b, float(i) / n), Vector3(PI / 2 * (i % 2) * 0.8, g, 0)))
+
+## Tavola di legno con le mani incise dalle carovane.
+static func tavola_segni(c: Costruttore, x: float, z: float, y: float, ry := 0.0) -> void:
+	var o := T(Vector3(x, y, z), Vector3(0, ry, 0.06))
+	for s: float in [-0.42, 0.42]:
+		c.cilindro(0.05, 0.07, 1.5, "legno", TRAVE, o * T(Vector3(s, 0.7, -0.04)), 6)
+	c.scatola(Vector3(1.15, 0.72, 0.09), "assi", Color("7f9a78"), o * T(Vector3(0, 1.05, 0)))
+	for q: Array in [[-0.28, 0.0], [0.24, 0.05]]:   # due mani aperte
+		var m := o * T(Vector3(q[0], 1.02 + q[1], 0.06))
+		c.scatola(Vector3(0.15, 0.16, 0.02), "tela", Color("f0e4c0"), m)
+		for i in 4:
+			c.scatola(Vector3(0.028, 0.15, 0.02), "tela", Color("f0e4c0"), m * T(Vector3(-0.058 + i * 0.039, 0.14, 0), Vector3(0, 0, 0.12 - i * 0.08)))
+		c.scatola(Vector3(0.03, 0.12, 0.02), "tela", Color("f0e4c0"), m * T(Vector3(0.1, 0.03, 0), Vector3(0, 0, -0.8)))

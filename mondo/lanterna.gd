@@ -97,17 +97,18 @@ func _piani() -> void:
 func _citta() -> void:
 	# le case della terrazza, poi la città che sale girando intorno al faro
 	c.zona = 4
-	var muri := [Color("f6e8cc"), Color("f0d8b8"), Color("e8dcc8"), Color("f8e0c0")]
-	for q: Array in [[-13.2, 4.0, 5.4], [-8.6, 3.6, 4.4], [8.8, 3.8, 5.0], [13.2, 4.0, 4.2]]:
-		Arredi.torre(c, Vector3(q[0], ALTO, -7.6), q[1], q[2], muri[int(absf(q[0])) % 4], 0.0, int(absf(q[0])))
+	Citta.palazzo(c, Vector3(-13.4, ALTO, -7.8), 4.4, 3.6, 3, 1, {"porta": 0.5, "accese": 1, "tetto": Citta.TETTI[3]})
+	Citta.palazzo(c, Vector3(-8.4, ALTO, -7.6), 4.0, 3.4, 2, 2, {"porta": -0.5, "accese": 1, "fronte": true, "tetto": Citta.TETTI[2]})
+	Citta.palazzo(c, Vector3(8.4, ALTO, -7.6), 4.0, 3.4, 3, 3, {"porta": 0.5, "accese": 1, "tetto": Citta.TETTI[1]})
+	Citta.palazzo(c, Vector3(13.4, ALTO, -7.8), 4.6, 3.6, 2, 4, {"porta": 0.0, "accese": 1, "fronte": true, "tetto": Citta.TETTI[0]})
 	for i in 46:
-		c.zona = 5 + i / 12
+		c.zona = 5 + i / 8
 		var a := i * 0.36 + 0.3
 		var r := 24.0 - i * 0.34
 		var p := FARO + Vector3(cos(a) * r, 1.0 + i * 0.42, sin(a) * r * 0.8)
-		if p.z < FARO.z - 7.0:
+		if p.z < FARO.z - 4.0:
 			continue
-		Arredi.torre(c, p, 3.4 + (i % 3) * 0.5, 4.0 + (i * 7 % 5) * 0.6, muri[i % 4], 0.0, i, false)
+		Citta.palazzo(c, p, 3.7 + (i % 3) * 0.5, 3.4, 2 + i * 7 % 5 / 3, i + 1, {"porta": false, "cieca": true, "accese": 1, "fronte": i % 3 == 0})
 	c.zona = 12
 	c.cilindro(20.0, 27.0, 14.0, "roccia", Color("c8b498"), Arredi.T(FARO + Vector3(0, 1.0, 0)), 24)
 
@@ -143,8 +144,8 @@ func _moli() -> void:
 
 func _mercato() -> void:
 	c.zona = 21
-	Arredi.bancarella(c, -7.0, 2.6, 0.3)
-	Arredi.bancarella(c, 6.0, 2.6, 0.3)
+	Citta.banco(c, Vector3(-7.0, 0.3, 2.6), Color("d5553f"), "frutta")
+	Citta.banco(c, Vector3(6.0, 0.3, 2.6), Color("4d8fb8"), "stoffe")
 	for i in 6:
 		c.scatola(Vector3(0.5, 1.4, 0.06), "tela", [Arredi.ROSSO, Color("f1e6cc"), Arredi.BLU, Color("2a2636"), Arredi.VERDE, Arredi.OCRA][i], Arredi.T(Vector3(4.3 + i * 0.62, 1.7, 1.95)))
 	Arredi.festone(c, Vector3(-9.0, 3.4, 3.4), Vector3(-2.75, 3.2, 1.9), 12, 0.5)
@@ -169,17 +170,39 @@ func _cantiere() -> void:
 func _terrazza() -> void:
 	c.zona = 23
 	# il palazzo della Compagnia
-	c.scatola(Vector3(9.4, 6.4, 3.4), "intonaco", Color("f8ecd2"), Arredi.T(Vector3(0, ALTO + 3.2, -7.6)))
-	c.scatola(Vector3(10.0, 0.4, 4.0), "pietra", Color("d8a848"), Arredi.T(Vector3(0, ALTO + 6.4, -7.6)))
-	c.scatola(Vector3(3.4, 0.3, 1.2), "pietra", Color("d8a848"), Arredi.T(Vector3(0, ALTO + 3.1, -5.6)))
-	for x: float in [-3.6, -2.2, 2.2, 3.6]:
-		c.scatola(Vector3(0.7, 1.5, 0.1), "vetro", Color("ffe2a0"), Arredi.T(Vector3(x, ALTO + 1.6, -5.88)))
-		c.scatola(Vector3(0.7, 1.5, 0.1), "vetro", Color("ffe2a0"), Arredi.T(Vector3(x, ALTO + 4.4, -5.88)))
+	var oro := Color("d8a848")
+	var bianca := Color("efe4d4")
+	c.scatola(Vector3(9.4, 3.1, 3.4), "pietra", Color("d9c8b4"), Arredi.T(Vector3(0, ALTO + 1.55, -7.6)))
+	c.scatola(Vector3(9.3, 3.3, 3.3), "intonaco", Color("e9a98a"), Arredi.T(Vector3(0, ALTO + 4.75, -7.6)))
+	c.scatola(Vector3(9.8, 0.5, 3.8), "pietra", Color("a8978c"), Arredi.T(Vector3(0, ALTO + 0.2, -7.6)))
+	c.scatola(Vector3(9.8, 0.26, 3.8), "pietra", bianca, Arredi.T(Vector3(0, ALTO + 3.15, -7.6)))
+	c.scatola(Vector3(10.0, 0.34, 4.0), "pietra", bianca, Arredi.T(Vector3(0, ALTO + 6.35, -7.6)))
+	for i in 24:   # la dentellatura sotto il cornicione
+		c.scatola(Vector3(0.2, 0.2, 0.2), "pietra", oro, Arredi.T(Vector3(-4.7 + i * 0.409, ALTO + 6.08, -5.78)))
+	for x: float in [-4.62, -1.62, 1.62, 4.62]:   # le lesene
+		c.scatola(Vector3(0.34, 3.1, 0.16), "pietra", bianca, Arredi.T(Vector3(x, ALTO + 4.7, -5.9)))
+		c.scatola(Vector3(0.5, 0.22, 0.26), "pietra", oro, Arredi.T(Vector3(x, ALTO + 6.0, -5.88)))
+	Citta.falda(c, Arredi.T(Vector3(0, ALTO + 8.5, -7.6)), 10.2, 2.9, 0.8, Citta.TETTI[1], 2)
+	c.cilindro(0.16, 0.16, 10.3, "scafo", Citta.TETTI[1].darkened(0.25), Arredi.T(Vector3(0, ALTO + 8.55, -7.6), Vector3(0, 0, PI / 2)), 8)
+	c.scatola(Vector3(3.4, 0.3, 1.2), "pietra", oro, Arredi.T(Vector3(0, ALTO + 3.1, -5.6)))
+	for i in 11:   # il balcone sopra il portone
+		c.cilindro(0.06, 0.09, 0.5, "pietra", bianca, Arredi.T(Vector3(-1.6 + i * 0.32, ALTO + 3.5, -5.08)), 6)
+	c.scatola(Vector3(3.5, 0.14, 0.22), "pietra", bianca, Arredi.T(Vector3(0, ALTO + 3.8, -5.08)))
+	for x: float in [-3.9, -2.4, 2.4, 3.9]:
+		for y: float in [1.6, 4.6]:
+			c.scatola(Vector3(1.06, 1.86, 0.1), "pietra", bianca, Arredi.T(Vector3(x, ALTO + y, -5.9)))
+			Citta.finestra(c, Arredi.T(Vector3(x, ALTO + y, -5.84)), 0.62, 1.36, true, y > 3.0, null, int(x + y))
+			c.scatola(Vector3(1.26, 0.16, 0.26), "pietra", oro, Arredi.T(Vector3(x, ALTO + y + 0.98, -5.84)))
 	for x: float in [-1.5, 1.5]:
 		c.cilindro(0.18, 0.22, 3.0, "pietra", Color("fff4dc"), Arredi.T(Vector3(x, ALTO + 1.5, -5.2)), 12)
 		c.blocca_tondo(Vector2(x, -5.2), 0.25)
 	c.scatola(Vector3(1.6, 2.4, 0.12), "assi", Color("7a2f34"), Arredi.T(Vector3(0, ALTO + 1.2, -5.88)))
-	c.cilindro(0.5, 0.5, 0.1, "lume", Color("ffe0a0"), Arredi.T(Vector3(0, ALTO + 4.4, -5.86), Vector3(PI / 2, 0, 0)), 16)
+	# il faro della Compagnia, in un rosone dorato
+	c.cilindro(1.0, 1.0, 0.14, "metallo", oro, Arredi.T(Vector3(0, ALTO + 5.0, -5.9), Vector3(PI / 2, 0, 0)), 24)
+	c.cilindro(0.84, 0.84, 0.18, "vetro", Color("4a78b0"), Arredi.T(Vector3(0, ALTO + 5.0, -5.9), Vector3(PI / 2, 0, 0)), 24)
+	for i in 8:
+		c.scatola(Vector3(0.09, 0.34, 0.06), "metallo", oro, Arredi.T(Vector3(sin(i * PI / 4) * 0.6, ALTO + 5.0 + cos(i * PI / 4) * 0.6, -5.79), Vector3(0, 0, -i * PI / 4)))
+	c.cilindro(0.3, 0.3, 0.24, "vetro", Color("ffd98e"), Arredi.T(Vector3(0, ALTO + 5.0, -5.9), Vector3(PI / 2, 0, 0)), 16)
 	for x: float in [-10.6, -5.6, 5.6, 10.6]:
 		Arredi.globo(c, x, -1.6, ALTO, absf(x) < 6)
 	c.scatola(Vector3(1.4, 1.0, 0.08), "assi", Color("e8dcc0"), Arredi.T(Vector3(-5.2, ALTO + 1.5, -5.6)))

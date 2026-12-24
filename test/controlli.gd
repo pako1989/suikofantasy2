@@ -51,6 +51,14 @@ func salvataggi() -> void:
 	e(Gioco.salvataggio(P).is_empty(), "contenuto senza senso rifiutato")
 	DirAccess.remove_absolute(P)
 	Gioco.avviso_salva = ""
+	# ogni storia a parte ha il suo file, il suo eroe e un posto da cui cominciare
+	var file := {Gioco.SALVA: true}
+	for id: String in Gioco.STORIE:
+		var x: Dictionary = Gioco.STORIE[id]
+		Gioco.storia = id
+		e(not file.has(Gioco.file_salva()) and Gioco.eroe() == x.eroe and x.primo in Gioco.LUOGHI and Gioco.RACCONTI.has(x.racconto), "storia a parte: " + id)
+		file[Gioco.file_salva()] = true
+	Gioco.storia = ""
 
 ## L'app va in secondo piano mentre si guarda il titolo: la partita salvata non si tocca.
 func secondo_piano() -> void:
@@ -105,7 +113,7 @@ func shader(dove: String) -> void:
 			e(not (load(dove.path_join(f)) as Shader).get_shader_uniform_list().is_empty(), "shader " + f)
 
 # personaggi ancora senza ritratto: qui si tolgono quando il file arriva
-const SENZA_RITRATTO := ["tessitrice", "nomade", "profugo", "profuga", "provino", "undici", "marinaio", "diciassette", "usciere_la", "lampista"]
+const SENZA_RITRATTO := ["tessitrice", "nomade", "profugo", "profuga", "provino", "undici", "marinaio", "diciassette", "usciere_la", "lampista", "vespera", "oste", "guardaporta", "zoe", "fabbra"]
 
 func arrivi_scontro(nome: String, arrivi: Dictionary) -> void:
 	var d: Dictionary = Scontro.carica_dati().scontri[nome]
@@ -174,7 +182,7 @@ func dialoghi() -> void:
 	for a: String in arrivi:
 		e(t.has(a), "destinazione inesistente: " + a)
 	for id: String in t:
-		e(arrivi.has(id) or codice.contains('"%s"' % id) or codice.contains("testi.%s" % id) or id.begins_with("festa_") or id.begins_with("gesto_"), "dialogo mai raggiunto: " + id)
+		e(arrivi.has(id) or codice.contains('"%s"' % id) or codice.contains("testi.%s" % id) or id in ["ir_bui_ottavio", "ir_bui_nerina", "ir_bui_tazio"] or id.begins_with("festa_") or id.begins_with("gesto_"), "dialogo mai raggiunto: " + id)
 	for s: String in chiesti:
 		e(messi.has(s) or codice.contains('segna("%s")' % s), "segno mai messo: %s (in %s)" % [s, chiesti[s]])
 

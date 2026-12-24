@@ -4,7 +4,8 @@ extends Node
 const SALVA := "user://salvataggio.json"
 const OPZ := "user://opzioni.json"
 const VERSIONE := 2
-const LUOGHI := ["santa_chiglia", "fondale", "secca", "lanterna", "sala", "nave", "strada", "via", "bracciamare", "relitto", "buonanotte", "casa", "ponteluce", "locanda", "laboratorio", "magazzino", "archivio", "mezzomare", "incrocio", "faro_rovescio", "nodo"]
+const LUOGHI := ["santa_chiglia", "fondale", "secca", "lanterna", "sala", "nave", "strada", "via", "bracciamare", "relitto", "buonanotte", "casa", "ponteluce", "locanda", "laboratorio", "magazzino", "archivio", "mezzomare", "incrocio", "faro_rovescio", "nodo",
+	"ir_borgo", "ir_ancore", "ir_canne", "ir_citta", "ir_costole", "ir_corsa", "ir_dorso", "ir_lumaca"]
 const PERLE := {
 	"corallo": {"nome": "Perla di corallo", "testo": "+15% vita", "pv": 0.15},
 	"ambra": {"nome": "Perla d'ambra", "testo": "+12% attacco", "att": 0.12},
@@ -21,6 +22,12 @@ const PERLE := {
 	"doppia": {"nome": "Perla doppia", "testo": "+12% attacco, +12% vita, +12% difesa", "att": 0.12, "pv": 0.12, "dif": 0.12},
 }
 
+## Le storie a parte, da giocare dal titolo quando si vuole: ognuna con il suo salvataggio. "" è la storia di Nora.
+const STORIE := {
+	"iride": {"nome": "La strada di Iride", "sotto": "Una storia a parte, da giocare quando vuoi", "salva": "user://iride.json", "eroe": "iride15", "gruppo": ["iride15", "tazio", "nerina"],
+		"prove": 3, "brodi": 0, "cibo": "Focaccia salata", "quaderno": "I nodi di Iride", "primo": "ir_borgo", "racconto": "iride", "fine": "ir_fine"},
+}
+
 ## I racconti a quadri, prima del gioco e fra un capitolo e l'altro. se: quando compaiono nel Diario.
 const RACCONTI := {
 	"inizio": {"nome": "La storia fin qui", "se": "", "musica": "leggenda", "quadri": ["marca", "torre", "muro", "carta", "chiglia"]},
@@ -31,9 +38,11 @@ const RACCONTI := {
 	"fine_capo": {"nome": "Il taglio", "se": "visto_capo", "musica": "silenzio", "quadri": ["capo_riva", "capo_tavola"]},
 	"fine_riva": {"nome": "Una riva sola", "se": "visto_riva", "musica": "silenzio", "quadri": ["riva_una", "riva_molo"]},
 	"fine_marea": {"nome": "Dopo, dopo", "se": "visto_marea", "musica": "silenzio", "quadri": ["marea_filo", "marea_scodella"]},
+	"iride": {"nome": "Dove dorme il mare", "se": "", "storia": "iride", "musica": "guscio", "quadri": ["iride_mare", "iride_mani", "iride_nodo"]},
 	"fine_nodo": {"nome": "Il nodo", "se": "visto_nodo", "musica": "nodo_finale", "quadri": ["minestra", "finestre", "in_ritardo"]},
 }
 
+var storia := ""                                   # quale storia a parte si sta giocando ("" = quella di Nora)
 var segni: Dictionary = {}
 var racconto := "inizio"
 var dopo_intro := "santa_chiglia"                    # dove si va finito il racconto, e in che punto
@@ -90,7 +99,7 @@ func _tasti() -> void:
 	var t := {
 		"sinistra": [KEY_A, KEY_LEFT, JOY_BUTTON_DPAD_LEFT, [JOY_AXIS_LEFT_X, -1.0]], "destra": [KEY_D, KEY_RIGHT, JOY_BUTTON_DPAD_RIGHT, [JOY_AXIS_LEFT_X, 1.0]],
 		"alto": [KEY_W, KEY_UP, JOY_BUTTON_DPAD_UP, [JOY_AXIS_LEFT_Y, -1.0]], "basso": [KEY_S, KEY_DOWN, JOY_BUTTON_DPAD_DOWN, [JOY_AXIS_LEFT_Y, 1.0]],
-		"conferma": [KEY_E, KEY_SPACE, JOY_BUTTON_A], "annulla": [KEY_X, KEY_BACKSPACE, JOY_BUTTON_B], "menu": [KEY_ESCAPE, KEY_M, JOY_BUTTON_START],
+		"conferma": [KEY_E, KEY_SPACE, JOY_BUTTON_A], "annulla": [KEY_X, KEY_BACKSPACE, JOY_BUTTON_B], "ascolta": [KEY_Q, KEY_F, JOY_BUTTON_X], "menu": [KEY_ESCAPE, KEY_M, JOY_BUTTON_START],
 	}
 	for a: String in t:
 		InputMap.add_action(a, 0.3)
@@ -159,6 +168,16 @@ func perle_libere() -> Array:
 			r.erase(p)
 	return r
 
+## Chi guida la storia in corso, e che cosa si mangia.
+func eroe() -> String:
+	return STORIE[storia].eroe if storia != "" else "nora"
+
+func cibo() -> String:
+	return STORIE[storia].cibo if storia != "" else "Brodo di Orso"
+
+func file_salva() -> String:
+	return STORIE[storia].salva if storia != "" else SALVA
+
 # --- file ----------------------------------------------------------------------
 
 func _leggi(p: String) -> Variant:
@@ -181,7 +200,7 @@ func _scrivi(p: String, d: Dictionary) -> bool:
 	return DirAccess.rename_absolute(p + ".tmp", p) == OK
 
 ## L'ultimo salvataggio buono: se il file è rovinato si usa la copia precedente. Vuoto = niente da caricare.
-func salvataggio(p := SALVA) -> Dictionary:
+func salvataggio(p := file_salva()) -> Dictionary:
 	avviso_salva = ""
 	for q: String in [p, p + ".bak"]:
 		var d: Variant = _leggi(q)
@@ -203,8 +222,8 @@ func _valido(d: Variant) -> bool:
 func salva() -> bool:
 	if luogo not in LUOGHI:
 		return false
-	return _scrivi(SALVA, {"versione": VERSIONE, "luogo": luogo, "punto": [punto.x, punto.y] if punto.is_finite() else [], "segni": segni, "debiti": debiti, "brodi": brodi, "secondi": int(secondi),
-		"gruppo": gruppo, "squadra": squadra, "prove": prove, "perle": perle, "corde": corde, "lettere": lettere, "letti": letti, "dopo": dopo})
+	return _scrivi(file_salva(), {"versione": VERSIONE, "luogo": luogo, "punto": [punto.x, punto.y] if punto.is_finite() else [], "segni": segni, "debiti": debiti, "brodi": brodi, "secondi": int(secondi),
+		"gruppo": gruppo, "squadra": squadra, "prove": prove, "perle": perle, "corde": corde, "lettere": lettere, "letti": letti, "dopo": dopo, "storia": storia})
 
 func _notification(cosa: int) -> void:
 	# il telefono può chiudere il gioco in qualsiasi momento dopo averlo messo in secondo piano
@@ -217,11 +236,18 @@ func _notification(cosa: int) -> void:
 func nuova() -> void:
 	segni = {}
 	debiti = []
-	brodi = 1
 	secondi = 0.0
 	_aggiunte({})
 	punto = Vector2.INF
-	introduzione("santa_chiglia")
+	Dialogo.storia.clear()
+	if storia == "":
+		brodi = 1
+		introduzione("santa_chiglia")
+		return
+	var s: Dictionary = STORIE[storia]
+	brodi = s.brodi
+	prove = s.prove
+	introduzione(s.primo, s.racconto)
 
 ## Un racconto a quadri, poi si va nel luogo indicato. Si può rivedere senza toccare la partita.
 func introduzione(poi: String, quale := "inizio", p := Vector2.INF) -> void:
@@ -297,8 +323,13 @@ func continua() -> void:
 	brodi = int(d.brodi)
 	secondi = d.secondi
 	_aggiunte(d)
+	if storia != "":
+		if segni.has(STORIE[storia].fine):
+			luogo = d.luogo
+			vai("fine")
+			return
 	# fra un capitolo e l'altro si riparte dal saluto di fine capitolo
-	if segni.has("cap5") or segni.has("cap4") and not segni.has("c5") or segni.has("cap3") and not segni.has("c4") or segni.has("cap2") and not segni.has("c3") or segni.has("cap1") and d.luogo == "strada":
+	elif segni.has("cap5") or segni.has("cap4") and not segni.has("c5") or segni.has("cap3") and not segni.has("c4") or segni.has("cap2") and not segni.has("c3") or segni.has("cap1") and d.luogo == "strada":
 		luogo = d.luogo
 		vai("fine")
 		return
@@ -307,8 +338,9 @@ func continua() -> void:
 
 ## I campi nati con la versione 2. Un salvataggio della prova li riceve con i valori di partenza.
 func _aggiunte(d: Dictionary) -> void:
-	gruppo = _elenco(d, "gruppo", ["nora", "lina", "ulisse"])
-	squadra = _elenco(d, "squadra", ["nora", "lina", "ulisse"])
+	var inizio: Array = STORIE[storia].gruppo if storia != "" else ["nora", "lina", "ulisse"]
+	gruppo = _elenco(d, "gruppo", inizio.duplicate())
+	squadra = _elenco(d, "squadra", inizio.duplicate())
 	perle = _elenco(d, "perle", []).filter(func(x: Variant) -> bool: return PERLE.has(x))
 	lettere = _elenco(d, "lettere", [])
 	corde = d.corde if d.get("corde") is Dictionary else {}
@@ -328,6 +360,7 @@ func salva_opzioni() -> void:
 const SCENE := {"titolo": "res://ui/titolo.tscn", "santa_chiglia": "res://mondo/santa_chiglia.tscn", "fondale": "res://mondo/fondale.tscn", "secca": "res://mondo/secca.tscn", "lanterna": "res://mondo/lanterna.tscn", "sala": "res://mondo/sala.tscn", "nave": "res://mondo/nave.tscn", "strada": "res://mondo/strada.tscn",
 	"via": "res://mondo/via.tscn", "bracciamare": "res://mondo/bracciamare.tscn", "relitto": "res://mondo/relitto.tscn", "buonanotte": "res://mondo/buonanotte.tscn", "casa": "res://mondo/casa.tscn", "ponteluce": "res://mondo/ponteluce.tscn", "locanda": "res://mondo/locanda.tscn", "laboratorio": "res://mondo/laboratorio.tscn",
 	"magazzino": "res://mondo/magazzino.tscn", "archivio": "res://mondo/archivio.tscn", "mezzomare": "res://mondo/mezzomare.tscn", "incrocio": "res://mondo/incrocio.tscn", "faro_rovescio": "res://mondo/faro_rovescio.tscn", "nodo": "res://mondo/nodo.tscn",
+	"ir_borgo": "res://mondo/ir_borgo.tscn", "ir_ancore": "res://mondo/ir_ancore.tscn", "ir_canne": "res://mondo/ir_canne.tscn", "ir_citta": "res://mondo/ir_citta.tscn", "ir_costole": "res://mondo/ir_costole.tscn", "ir_corsa": "res://mondo/ir_corsa.tscn", "ir_dorso": "res://mondo/ir_dorso.tscn", "ir_lumaca": "res://mondo/ir_lumaca.tscn",
 	"battaglia": "res://battaglia/battaglia.tscn", "fine": "res://ui/fine.tscn", "introduzione": "res://ui/introduzione.tscn"}
 
 func vai(dove: String, p := Vector2.INF) -> void:

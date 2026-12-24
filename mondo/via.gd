@@ -36,7 +36,7 @@ func costruisci() -> void:
 	a.set_shader_parameter("cielo", Color("b8e4e4"))
 	a.set_shader_parameter("basso", Color("3aa8a8"))
 	a.set_shader_parameter("fondo", Color("17587c"))
-	_pareti_di_mare()
+	Arredi.mare_in_piedi(self)
 	_strada()
 	var g := RandomNumberGenerator.new()
 	g.seed = 31
@@ -76,29 +76,6 @@ func costruisci() -> void:
 		Gioco.segna("via_vista")
 		cartello("La Via Sommersa", "Due giorni di fondale asciutto")
 		Gioco.dopo = "via_inizio"
-
-## Il mare lontano, in piedi come un muro.
-func _pareti_di_mare() -> void:
-	var g := GradientTexture2D.new()
-	g.gradient = Gradient.new()
-	g.gradient.offsets = PackedFloat32Array([0.0, 0.05, 0.12, 1.0])
-	g.gradient.colors = PackedColorArray([Color(1, 1, 1, 0), Color("e8fbf4"), Color("6cc4cc"), Color("1a5f8c")])
-	g.fill_to = Vector2(0, 1)
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.albedo_texture = g
-	m.disable_fog = true
-	for i in 9:
-		var q := MeshInstance3D.new()
-		var k := QuadMesh.new()
-		k.size = Vector2(26, 19.0 + (i * 5 % 4) * 0.7)
-		q.mesh = k
-		q.material_override = m
-		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		q.position = Vector3(-88 + i * 23.0, 5.0, -58.0 - (i % 2) * 2.0)
-		q.rotation.y = 0.12 * (1 if i % 2 else -1)
-		add_child(q)
 
 func _strada() -> void:
 	var g := RandomNumberGenerator.new()

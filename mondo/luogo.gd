@@ -332,14 +332,14 @@ func _righe(id: String) -> void:
 		if r.has("debito"):
 			if not Gioco.debiti.any(func(x: Dictionary) -> bool: return x.id == r.id):
 				Gioco.debiti.append({"id": r.id, "t": r.debito})
-				avviso("Scritto nel quaderno")
+				avviso("Un nodo nuovo sulla corda" if Gioco.storia != "" else "Scritto nel quaderno")
 		if r.has("fatto"):
 			for x: Dictionary in Gioco.debiti:
 				if x.id == r.fatto:
 					x.fatto = true
 		if r.has("brodi"):
 			Gioco.brodi += int(r.brodi)
-			avviso("Hai ricevuto: Brodo di Orso ×%d" % int(r.brodi))
+			avviso("Hai ricevuto: %s ×%d" % [Gioco.cibo(), int(r.brodi)])
 			Suoni.fx("premio")
 		if r.has("fai"):
 			var f: PackedStringArray = r.fai.split(" ", false)

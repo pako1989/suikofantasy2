@@ -1,7 +1,7 @@
 extends Node
 ## Partita intera fatta da sola, con tocchi veri sullo schermo:
-## godot --headless --path . --fixed-fps 30 res://test/giro.tscn [-- foto=/tmp/giro battaglia cap2 relitto cap3 cap4 cap5 scelta=0..2]
-## cap2 comincia dalla fine del capitolo 1; scelta dice che cosa rispondere alla ronda.
+## godot --headless --path . --fixed-fps 30 res://test/giro.tscn [-- foto=/tmp/giro battaglia cap2 relitto cap3 cap4 cap5 scelta=0..2 iride]
+## iride gioca la storia a parte dal titolo. cap2 comincia dalla fine del capitolo 1; scelta dice che cosa rispondere alla ronda.
 ## Esce con 1 se qualcosa si blocca.
 
 var foto := ""
@@ -12,6 +12,7 @@ var da_cap3 := false
 var da_cap4 := false
 var da_cap5 := false
 var scelta := 0
+var da_iride := false
 var _k := 0
 var errori := 0
 var albero: SceneTree
@@ -20,6 +21,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("foto="):
 			foto = a.substr(5)
+		if a == "iride":
+			da_iride = true
 		if a == "relitto":
 			da_relitto = true
 		if a == "cap5":
@@ -52,6 +55,8 @@ func _sposta() -> void:
 		await scena("Battaglia")
 		await battaglia()
 		await scena("SantaChiglia")
+	elif da_iride:
+		await iride()
 	elif da_cap5:
 		for x: String in ["arrivo", "reso", "campana", "dormito", "notte_fine", "nave_fine", "tecla", "cena", "cap1", "c2", "cap2", "bordo_visto", "lettera_compito", "c3", "c3_verita", "p_mattina", "lista_fatta", "c3_notte", "c3_ritorno", "cap3", "iride", "rocco", "sandro", "cala", "c4", "cap4", "casa_piatti"] + ([["sandro_dentro", "prova_resi", "prova_olio", "arc_olio", "arc_prima", "sedia3"], ["sandro_dentro", "prova_resi"], ["sandro_fuori"]][scelta] as Array):
 			Gioco.segna(x)
@@ -357,14 +362,14 @@ func tutto() -> void:
 	await capitolo1()
 
 ## Aspetta il luogo e ascolta la scena d'arrivo.
-func arriva(nome: String) -> void:
+func arriva(nome: String, scelte: Array = []) -> void:
 	await scena(nome)
 	await fermi(6)
 	await scatta(nome)
-	await dialoghi()
+	await dialoghi(scelte)
 
 ## Cammina finché non parte una scena da sola.
-func avanza(a: Vector2, che: String) -> void:
+func avanza(a: Vector2, che: String, scelte: Array = []) -> void:
 	var l: Luogo = albero.current_scene
 	for p in strada(l, a):
 		l.meta = p
@@ -376,13 +381,13 @@ func avanza(a: Vector2, che: String) -> void:
 			break
 	e(not is_instance_valid(l) or l.occupato or Gioco.in_cambio, "parte da sola: " + che)
 	if is_instance_valid(l):
-		await dialoghi()
+		await dialoghi(scelte)
 
-func scontro(nome: String, dove: String) -> void:
+func scontro(nome: String, dove: String, scelte: Array = []) -> void:
 	await scena("Battaglia")
 	e(Gioco.scontro == nome, "scontro " + nome)
 	await battaglia()
-	await arriva(dove)
+	await arriva(dove, scelte)
 
 func capitolo1() -> void:
 	await arriva("SantaChiglia")
@@ -920,17 +925,19 @@ func battaglia() -> void:
 			continue
 		await bottone(b.azioni.get_node(m.ab))
 		await fermi(2)
-		if b.mira != m.b:
-			await tocca(b.cam.unproject_position(b.centro(m.b) + Vector3(0, 0.05, 0)))
+		# un bersaglio grande è in mira da una sua casella qualsiasi, e ritoccare chi è già in mira conferma
+		var segnato: Dictionary = b.s.chi_in(m.b)
+		var preso := func() -> bool: return b.mira.x >= 0 and (segnato.is_empty() or b.mira in b.s.caselle(segnato))
+		if not preso.call():
+			await tocca(b.cam.unproject_position(b.centro(m.b) + Vector3(0, maxf(0.05, b.livello - b.centro(m.b).y), 0)))
 			await fermi(2)
-			if b.mira != m.b:
-				var t: Dictionary = b.s.chi_in(m.b)
-				if not t.is_empty():
-					await tocca(b.cam.unproject_position(b.fig[t.i].position + Vector3(0, 0.8, 0)))
-					await fermi(2)
-			var a: Dictionary = b.s.chi_in(m.b)
-			if b.mira.x < 0 or (not a.is_empty() and b.mira not in b.s.caselle(a)):
-				e(false, "bersaglio %s non preso col dito (%s)" % [m.b, b.mira])
+			if not preso.call() and not segnato.is_empty():
+				await tocca(b.cam.unproject_position(b.fig[segnato.i].position + Vector3(0, 0.8, 0)))
+				await fermi(2)
+			if b.sel == "" and not (b.in_attesa and b.chi == u):   # il secondo tocco ha già confermato
+				continue
+			if not preso.call():
+				e(false, "bersaglio %s non preso col dito (%s; %s di %s in %s, su %s, pronte %s)" % [m.b, b.mira, m.ab, u.tipo, u.c, segnato.get("tipo", "vuoto"), b.pronte])
 				b.punta(m.b)
 		await fermi(4)
 		if turni % 6 == 1 or turni == 3:
@@ -953,3 +960,170 @@ func battaglia() -> void:
 			return
 		if b.dialogo.aperto:
 			await tocca(Vector2(700, 640))
+
+# --- La strada di Iride --------------------------------------------------------
+
+func iride() -> void:
+	Gioco.storia = "iride"
+	Gioco.nuova()
+	await scena("Introduzione")
+	for i in 900:
+		if not albero.current_scene or albero.current_scene.name != "Introduzione":
+			break
+		await tocca(Vector2(700, 640))
+	await arriva("IrBorgo")
+	e(Gioco.vale("ir_inizio"), "si comincia")
+	for q: Array in [[0.2, 5.0, "pentola"], [-0.6, -1.5, "corda"], [-8.0, -0.8, "tessitrice"], [-13.8, 5.4, "nomade"], [1.6, 4.6, "pepe"], [3.6, -1.0, "ottavio"], [7.6, 3.6, "nerina"], [11.5, 1.4, "tazio"], [15.6, -0.9, "costanzo"]]:
+		await parla(Vector2(q[0], q[1]), [], q[2])
+	await parla(Vector2(-3.4, -0.6), ["Tutti. Anche la pentola."], "partenza")
+	await _ancore()
+	await _canne()
+	await _portoalto()
+	await _costolaia()
+	await _corsa()
+	await _dorso()
+	await _lumaca()
+
+func _ancore() -> void:
+	await arriva("IrAncore")
+	await avanza(Vector2(-12.6, 2.4), "la prova dell'ascolto")
+	var l: LuogoIride = albero.current_scene
+	e(Gioco.vale("ir_ascolta") and l.comandi.ascolto.visible, "il pulsante Ascolta")
+	await fermi(40)
+	await bottone(l.comandi.ascolto)
+	await fermi(4)
+	e(l.echi.any(func(d: Dictionary) -> bool: return d.nodo != null), "gli echi compaiono")
+	for i in range(0, l.CATENA.size() - 1):   # si cammina sopra la catena, un pezzo alla volta
+		if l.CATENA[i].x > l.pos.x:
+			for k in 5:
+				var q: Vector2 = l.CATENA[i].lerp(l.CATENA[i + 1], k / 5.0)
+				l.meta = q
+				for j in 90:
+					await albero.process_frame
+					if l.meta == null or l.occupato:
+						break
+				await dialoghi()
+	if not Gioco.vale("ir_anc_passata"):
+		await avanza(Vector2(2.0, l.CATENA[-1].y), "oltre le sabbie")
+	await parla(Vector2(5.0, -2.4), [], "tavola dei segni")
+	await avanza(Vector2(13.4, 2.4), "le granseole")
+	await perdi("IrAncore")
+	await avanza(Vector2(14.6, 2.4), "di nuovo le granseole", [_prima("ir_anc_ancora")])
+	await scontro("ir_ancore1", "IrAncore")
+	await parla(Vector2(28.4, 2.2), [_prima("ir_anc_uscita")], "verso le canne")
+
+## La prima voce di una scelta, com'è scritta nel testo.
+func _prima(id: String) -> String:
+	for r: Dictionary in Testi.tutti()[id]:
+		if r.has("scelta"):
+			return r.scelta[0].t
+	return ""
+
+func _canne() -> void:
+	await arriva("IrCanne")
+	var l: Luogo = albero.current_scene
+	for x: float in [-16.0, -13.6, -9.6]:
+		await _aspetta_lama(l, x)
+	await parla(Vector2(-6.6, -1.6), [], "canna tagliata")
+	await avanza(Vector2(-4.4, 2.4), "la seconda lama")
+	e(Gioco.vale("ir_can_tazio"), "dopo la lama")
+	await _aspetta_lama(l, 0.4)
+	await parla(Vector2(4.6, -2.2), [], "seconda tavola")
+	await _aspetta_lama(l, 7.4)
+	await _aspetta_lama(l, 11.4)
+	await avanza(Vector2(15.0, 2.4), "le murene delle canne")
+	await scontro("ir_canne1", "IrCanne")
+	await parla(Vector2(28.4, 2.2), [_prima("ir_can_uscita")], "verso la città")
+
+## Va fino a x lungo la strada, e se deve passare una corsia parte appena è libera.
+func _aspetta_lama(l: Luogo, x: float) -> void:
+	for d: Dictionary in l._lame:
+		if (d.x - l.pos.x) * (d.x - x) < 0.0:
+			for i in 400:
+				await albero.process_frame
+				if l.fase(d) == 0 and fposmod(d.t, l.GIRO) < 0.4 and fposmod(d.t, l.GIRO) > 0.05:
+					break
+	l.meta = Vector2(x, 2.4)
+	for i in 400:
+		await albero.process_frame
+		if l.meta == null or l.occupato:
+			break
+	await dialoghi()
+
+func _portoalto() -> void:
+	await arriva("IrCitta")
+	for q: Array in [[-15.6, 3.6, "guardia"], [-17.0, -4.9, "porto"], [-9.0, 4.2, "stoffe"], [-1.8, 1.0, "zoe"], [1.6, 4.9, "fontana"], [5.0, 4.6, "signora"]]:
+		await parla(Vector2(q[0], q[1]), [], q[2])
+	await parla(Vector2(23.4, 2.2), [], "uscita troppo presto")
+	e(albero.current_scene.name == "IrCitta", "prima la campana")
+	await parla(Vector2(1.5, -3.5), [], "torre muta")
+	e(Gioco.vale("ir_cit_torre"), "la campana non suona")
+	await parla(Vector2(-1.1, -3.4), [], "vespera")
+	await parla(Vector2(-10.6, -0.7), [], "incudine")
+	await parla(Vector2(10.6, 6.5), [], "peso")
+	await parla(Vector2(17.7, -1.8), [], "fermaporta")
+	await perdi("IrCitta")
+	await parla(Vector2(17.7, -1.8), [], "di nuovo le oche")
+	await scontro("ir_oche1", "IrCitta")
+	e(Gioco.vale("ir_cit_campana") and "lume" in Gioco.perle, "la campana suona")
+	for q: Array in [[-0.1, -4.0, "costanzo"], [14.4, -1.6, "oste"], [-1.1, -3.4, "vespera"], [-1.8, 1.0, "zoe"]]:
+		var l: Luogo = albero.current_scene
+		for p in l.punti:
+			if p.get("chi", "") == q[2]:
+				await parla(p.pos, [], "dopo, " + q[2])
+				break
+	var c: LuogoIride = albero.current_scene
+	e(await cammina(Vector2(-16.0, 5.0)), "verso il muretto")
+	c.ascolta()
+	await fermi(20)
+	e(Gioco.vale("ir_cit_sentita"), "qualcosa sotto l'erba")
+	await parla(Vector2(-18.8, 6.4), [], "perla nell'erba")
+	await parla(Vector2(23.4, 2.2), [_prima("ir_cit_uscita")], "verso la Costolaia")
+
+func _costolaia() -> void:
+	await arriva("IrCostole")
+	await parla(Vector2(-12.4, -3.4), [], "terza tavola")
+	for q: Array in [[9.5, 1.0, "tazio"], [-3.0, 4.4, "nerina"], [3.2, 4.6, "ottavio"], [-6.6, 0.6, "costanzo"], [1.2, 6.2, "pepe"]]:
+		await parla(Vector2(q[0], q[1]), [], "la sera, " + q[2])
+	await parla(Vector2(-1.8, 6.6), [_prima("ir_cos_dormi")], "dormire")
+	await arriva("IrCostole")
+	e(Gioco.vale("ir_cos_notte") or Gioco.vale("ir_bui_inizio"), "la notte")
+	for id: String in ["ottavio", "nerina", "tazio"]:
+		var l: Luogo = albero.current_scene
+		await parla(l.NEL_BUIO[id], [], "nel buio, " + id)
+	await fermi(10)
+	await dialoghi()
+	e(Gioco.vale("ir_bui_tutti"), "ritrovati tutti")
+	await perdi("IrCostole")
+	await parla(Vector2(13.4, 0.4), [_prima("ir_bui_ancora")], "di nuovo la luce falsa")
+	await scontro("ir_buio1", "IrCostole")
+
+func _corsa() -> void:
+	await arriva("IrCorsa")
+	for k in 6:
+		if albero.current_scene.name != "IrCorsa" or Gioco.in_cambio:
+			break
+		await avanza(Vector2(albero.current_scene.VIA_LIBERA + 1.0, 2.4), "la corsa")
+		await fermi(8)
+	await scontro("ir_corsa1", "IrCorsa")
+	await arriva("IrDorso")
+
+func _dorso() -> void:
+	for q: Array in [[4.6, -2.6, "quarta tavola"], [-3.4, 0.4, "costanzo"]]:
+		await parla(Vector2(q[0], q[1]), [], q[2])
+	await parla(Vector2(14.4, 1.2), [_prima("ir_dor_testa")], "la testa")
+	await perdi("IrDorso")
+	if albero.current_scene.name == "IrDorso":
+		await parla(Vector2(14.4, 1.2), ["Riproviamo. Tutti insieme."], "di nuovo la testa")
+	await scontro("ir_testuggine", "IrDorso", ["Più basso.", "Un poco più alto.", "Così. Tienila."])
+
+func _lumaca() -> void:
+	await arriva("IrLumaca")
+	e(Gioco.vale("ir_dor_vinto ir_lum_inizio"), "l'arrivo")
+	for id: String in ["nerina", "ivo", "ottavio", "costanzo", "pepe", "palmira", "tazio"]:
+		var l: Luogo = albero.current_scene
+		await parla(l.gente[id].pos, [], "la festa, " + id)
+	await parla(Vector2(14.6, 2.6), [_prima("ir_lum_molo"), _prima("ir_lum_marosa")], "il molo")
+	await scena("Fine")
+	e(Gioco.vale("ir_fine"), "fine della storia")
+	e(FileAccess.file_exists("user://iride.json"), "il salvataggio suo")

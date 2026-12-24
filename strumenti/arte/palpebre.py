@@ -1,13 +1,28 @@
 """Occhi chiusi per il battito delle ciglia: python3 strumenti/arte/palpebre.py
 Per ogni ritratto crea arte/ritratti/palpebre/<nome>.png, trasparente tranne le palpebre, da mostrare sopra per un istante."""
-import os, cv2, numpy as np
+import sys, os, cv2, numpy as np
 from umori import VISI, QUI, Tela, leviga, punti
 
+# Volti fatti da noi: occhi già nelle coordinate del ritratto (centro e mezze misure)
+PRONTI = {
+    'iride15': [(342, 340, 31, 24), (472, 345, 23, 22)], 'tazio': [(412, 337, 27, 20), (495, 349, 13, 20)], 'nerina': [(389, 337, 28, 20), (477, 352, 14, 19)],
+    'ottavio': [(386, 331, 29, 13), (475, 333, 18, 12)], 'palmira': [(386, 330, 28, 14), (476, 342, 16, 14)], 'ivo': [(419, 339, 25, 20), (495, 347, 10, 20)],
+    'costanzo': [(376, 324, 23, 12), (467, 329, 18, 11)],
+}
+
+def occhi(nome):
+    if nome in PRONTI: return [(np.array(o[:2], np.float32), o[2], o[3]) for o in PRONTI[nome]]
+    return punti(VISI[nome])['occhi']
+
+def guancia(im, m, c, rx, ry, naso=0):
+    """Riempie con il colore piatto della guancia, appena sotto l'occhio (o accanto al naso, se la guancia è rossa): qui le ciglia sono troppo grosse per sfumare dai bordi."""
+    x, y = (int(c[0] + naso * rx * 1.7), int(c[1] + ry * .3)) if naso else (int(c[0]), int(c[1] + ry * 1.75)); rx = rx * .5 if naso else rx; im[m > 0, :3] = np.median(im[y - 3:y + 5, x - int(rx * .5):x + int(rx * .5)].reshape(-1, im.shape[2])[:, :3], 0)
+
 def fai(nome):
-    im = cv2.imread(f'{QUI}/{nome}.png', cv2.IMREAD_UNCHANGED); h, w = im.shape[:2]; tutta = np.zeros((h, w), np.float32); vero = im.copy(); vecchio = VISI[nome].get('pelo')
-    for (c, rx, ry), lato in zip(punti(VISI[nome])['occhi'], (-1, 1)):
-        m = np.zeros((h, w), np.uint8); cv2.ellipse(m, tuple(int(v) for v in c), (int(rx * 1.24), int(ry * (1.3 if vecchio else 1.24))), 0, 0, 360, 255, -1)
-        scuri = vero[m > 0][:, :3]; ciglia = np.percentile(scuri, 6, axis=0); leviga(im, m > 0); tutta = np.maximum(tutta, m.astype(np.float32))
+    im = cv2.imread(f'{QUI}/{nome}.png', cv2.IMREAD_UNCHANGED); h, w = im.shape[:2]; tutta = np.zeros((h, w), np.float32); vero = im.copy(); vecchio = VISI.get(nome, {}).get('pelo')
+    for (c, rx, ry), lato in zip(occhi(nome), (-1, 1)):
+        m = np.zeros((h, w), np.uint8); cv2.ellipse(m, tuple(int(v) for v in c), (int(rx * (1.3 if nome in PRONTI else 1.24)), int(ry * (1.42 if nome in PRONTI else 1.3 if vecchio else 1.24))), 0, 0, 360, 255, -1)
+        scuri = vero[m > 0][:, :3]; ciglia = np.percentile(scuri, 6, axis=0); guancia(im, m, c, rx, ry, -lato if nome in ('nerina', 'ivo') else 0) if nome in PRONTI else leviga(im, m > 0); tutta = np.maximum(tutta, m.astype(np.float32))
         t = Tela(im); pelle = np.median(im[m > 0][:, :3], 0)
         q = lambda x, y: c + (rx * x, ry * y)
         t.linea(t.curva([q(-.95, -.3), q(0, -.62), q(.95, -.3)]), 2.0, pelle * .72, .6, .2, .6)          # la piega
@@ -17,4 +32,4 @@ def fai(nome):
     a = cv2.GaussianBlur(tutta, (0, 0), 1.6); fuori = im.copy(); fuori[..., 3] = np.minimum(a, vero[..., 3]).astype(np.uint8); fuori[fuori[..., 3] == 0] = 0
     os.makedirs(f'{QUI}/palpebre', exist_ok=True); cv2.imwrite(f'{QUI}/palpebre/{nome}.png', fuori)
 
-for n in VISI: fai(n)
+for n in sys.argv[1:] or [*VISI, *PRONTI]: fai(n)

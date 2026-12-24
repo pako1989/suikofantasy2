@@ -28,3 +28,8 @@ jobs:
           set -o pipefail
           godot --headless --path . --fixed-fps 30 res://test/giro.tscn 2>&1 | tee giro.log
           ! grep -E "SCRIPT ERROR" giro.log
+      - name: La strada di Iride
+        run: |
+          set -o pipefail
+          godot --headless --path . --fixed-fps 30 res://test/giro.tscn -- iride 2>&1 | tee iride.log
+          ! grep -E "SCRIPT ERROR" iride.log
