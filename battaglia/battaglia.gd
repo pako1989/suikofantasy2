@@ -989,6 +989,8 @@ func _unhandled_input(e: InputEvent) -> void:
 ## Casella sotto il dito. In mira vince il personaggio toccato, anche se la figura copre altre caselle.
 func casella_sotto(p: Vector2) -> Vector2i:
 	if sel != "":
+		var preso := Vector2i(-1, -1)   # se due corpi si coprono vince quello più vicino al dito
+		var scarto := 1e9
 		for c in pronte:
 			var v := s.chi_in(c)
 			if v.is_empty():
@@ -998,7 +1000,12 @@ func casella_sotto(p: Vector2) -> Vector2i:
 			var b := cam.unproject_position(q + Vector3(0, s.dati.unita[v.tipo].get("alto", 3.2 if v.dim > 1 else 1.7) * 0.95, 0))
 			var l := (a.y - b.y) * 0.45
 			if Rect2(a.x - l, b.y, l * 2.0, a.y - b.y).has_point(p):
-				return mira if mira in s.caselle(v) else c
+				var k := absf(p.x - a.x) / l + absf(p.y - (a.y + b.y) * 0.5) / (a.y - b.y) + (3.0 if v.dim > 1 else 0.0)   # il piccolo dietro al grande
+				if k < scarto:
+					scarto = k
+					preso = mira if mira in s.caselle(v) else c
+		if preso.x >= 0:
+			return preso
 	var o := cam.project_ray_origin(p)
 	var d := cam.project_ray_normal(p)
 	var meglio := Vector2i(-1, -1)
