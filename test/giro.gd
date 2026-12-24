@@ -926,7 +926,7 @@ func battaglia() -> void:
 		await bottone(b.azioni.get_node(m.ab))
 		await fermi(2)
 		if b.mira != m.b:
-			await tocca(b.cam.unproject_position(b.centro(m.b) + Vector3(0, 0.05, 0)))
+			await tocca(b.cam.unproject_position(b.centro(m.b) + Vector3(0, maxf(0.05, b.livello - b.centro(m.b).y), 0)))
 			await fermi(2)
 			if b.mira != m.b:
 				var t: Dictionary = b.s.chi_in(m.b)

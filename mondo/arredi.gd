@@ -323,27 +323,10 @@ static func sigillo(c: Costruttore, p: Vector3, ry := 0.0) -> void:
 
 ## Casa-torre di Lanterna Prima: pietra chiara, tetto a cono o a terrazza, finestre sempre accese.
 static func torre(c: Costruttore, p: Vector3, w: float, h: float, col: Color, ry := 0.0, seme := 0, davanti := true, accesa := true) -> void:
-	var o := T(p, Vector3(0, ry, 0))
-	c.scatola(Vector3(w, h, w * 0.8), "intonaco", col, o * T(Vector3(0, h * 0.5, 0)))
-	c.scatola(Vector3(w + 0.3, 0.25, w * 0.8 + 0.3), "pietra", PIETRA, o * T(Vector3(0, h, 0)))
-	c.scatola(Vector3(w + 0.12, 0.5, w * 0.8 + 0.12), "pietra", PIETRA, o * T(Vector3(0, 0.2, 0)))
-	var tetto: Color = [ROSSO, BLU, VERDE, OCRA][seme % 4]
-	if seme % 3:
-		c.cilindro(0.05, w * 0.72, w * 0.62, "scafo", tetto, o * T(Vector3(0, h + w * 0.42, 0), Vector3(0, PI / 4, 0)), 4)
-	else:
-		c.scafo(w * 1.15, w * 0.95, w * 0.42, 1.0, tetto, o * T(Vector3(0, h + 0.1, 0)))
-	var piani := maxi(1, int(h / 1.5))
-	var file := maxi(1, int(w / 1.15))
-	for i in piani:
-		for k in file:
-			if davanti and i == 0 and k == file / 2:
-				continue
-			var x := (k - (file - 1) * 0.5) * 1.05
-			c.scatola(Vector3(0.5, 0.74, 0.08), "legno", TRAVE, o * T(Vector3(x, 0.95 + i * 1.45, w * 0.4 + 0.02)))
-			c.scatola(Vector3(0.36, 0.6, 0.08), "vetro" if accesa else "metallo", Color("ffd98a") if accesa else Color("2a3454"), o * T(Vector3(x, 0.95 + i * 1.45, w * 0.4 + 0.05)))
-	if davanti:
-		c.scatola(Vector3(0.9, 1.6, 0.1), "legno", TRAVE, o * T(Vector3((file / 2 - (file - 1) * 0.5) * 1.05, 0.95, w * 0.4 + 0.03)))
-		c.scatola(Vector3(0.7, 1.42, 0.1), "assi", tetto.darkened(0.15), o * T(Vector3((file / 2 - (file - 1) * 0.5) * 1.05, 0.88, w * 0.4 + 0.07)))
+	var k := clampf(w / 4.2, 0.55, 1.2)
+	Citta.palazzo(c, p, w / k, w * 0.85 / k, clampi(roundi((h / k - 2.35) / 1.95) + 1, 2, 4), seme, {
+		"ry": ry, "scala": k, "sfondo": true, "muro": col, "tetto": [ROSSO, BLU, VERDE, OCRA][seme % 4], "porta": 0.0 if davanti else false,
+		"cieca": not davanti, "fronte": seme % 3 == 1, "accese": 1 if accesa else 0, "spento": Color("2a3454")})
 
 ## Lampione di città: colonna di ferro e globo.
 static func globo(c: Costruttore, x: float, z: float, y: float, luce := true) -> void:

@@ -37,9 +37,9 @@ static func falda(c: Costruttore, o: Transform3D, l: float, s: float, a: float, 
 			c.scatola(Vector3(mezza * 0.94, 0.07, s / file * 1.16), "intonaco", t, q * T(Vector3(x, 0.05, (i + 0.55) * s / file), Vector3(0.09, 0, 0)))
 
 ## Finestra con i vetri a croce, le persiane e, se serve, la cassetta dei fiori.
-static func finestra(c: Costruttore, o: Transform3D, w: float, h: float, accesa: bool, fiori: bool, persiana: Variant = null, seme := 0) -> void:
+static func finestra(c: Costruttore, o: Transform3D, w: float, h: float, accesa: bool, fiori: bool, persiana: Variant = null, seme := 0, spento := Color("7fa4bc")) -> void:
 	c.scatola(Vector3(w + 0.2, h + 0.2, 0.1), "legno", TRAVE, o)
-	c.scatola(Vector3(w, h, 0.1), "vetro" if accesa else "metallo", Color("ffd98e") if accesa else Color("7fa4bc"), o * T(Vector3(0, 0, 0.03)))
+	c.scatola(Vector3(w, h, 0.1), "vetro" if accesa else "metallo", Color("ffd98e") if accesa else spento, o * T(Vector3(0, 0, 0.03)))
 	c.scatola(Vector3(0.06, h, 0.1), "legno", TRAVE, o * T(Vector3(0, 0, 0.055)))
 	c.scatola(Vector3(w, 0.06, 0.1), "legno", TRAVE, o * T(Vector3(0, h * 0.1, 0.055)))
 	if persiana is Color:
@@ -65,12 +65,15 @@ static func porta(c: Costruttore, o: Transform3D, col: Color, gradino := true) -
 	if gradino:
 		c.scatola(Vector3(1.7, 0.16, 0.7), "pietra", Color("cfc8c4"), o * T(Vector3(0, 0.06, 0.35)))
 
-## Casa a graticcio. p è il centro della base; piani conta quello a terra. o: fronte (timpano verso di noi), porta (false o x), accesa, tetto, muro.
+## Casa a graticcio. p è il centro della base; piani conta quello a terra. o: fronte (timpano verso di noi), porta (false o x), accese, spento (vetro buio), terra (finestre al pianterreno), tetto, muro, ry, scala, sfondo (non ferma chi cammina).
 static func palazzo(c: Costruttore, p: Vector3, w: float, d: float, piani: int, seme: int, o := {}) -> void:
 	var tetto: Color = o.get("tetto", TETTI[seme % 5])
 	var muro: Color = o.get("muro", MURI[(seme * 3 + 1) % 5])
-	var accese: int = o.get("accese", 2)      # una finestra ogni quante è accesa
-	var b := T(p)
+	var accese: int = o.get("accese", 2)      # una finestra ogni quante è accesa; 0 nessuna
+	var buia := accese < 1
+	var luce := func(k: int) -> bool: return not buia and k % accese == 0
+	var spento: Color = o.get("spento", Color("7fa4bc"))
+	var b := T(p, Vector3(0, o.get("ry", 0.0), 0)).scaled_local(Vector3.ONE * float(o.get("scala", 1.0)))
 	var h0 := 2.35
 	c.scatola(Vector3(w, h0, d), "pietra", Color("c2b8b4").lerp(muro, 0.3), b * T(Vector3(0, h0 * 0.5, 0)))
 	c.scatola(Vector3(w + 0.16, 0.5, d + 0.16), "pietra", Color("8f8894"), b * T(Vector3(0, 0.22, 0)))
@@ -81,9 +84,9 @@ static func palazzo(c: Costruttore, p: Vector3, w: float, d: float, piani: int, 
 		var x := -w * 0.5 + (k + 0.5) * pw
 		if px is float and absf(x - px) < 1.25:
 			continue
-		if o.get("cieca", false):
+		if o.get("cieca", false) or not o.get("terra", true):
 			continue
-		finestra(c, b * T(Vector3(x, 1.38, d * 0.5 + 0.04)), 0.78, 0.86, (k + seme) % accese == 0, true, null, seme + k)
+		finestra(c, b * T(Vector3(x, 1.38, d * 0.5 + 0.04)), 0.78, 0.86, luce.call(k + seme), true, null, seme + k, spento)
 	if px is float:
 		porta(c, b * T(Vector3(px, 0, d * 0.5 + 0.02)), o.get("anta", tetto.lerp(Color("8a4a30"), 0.5)))
 	var y := h0
@@ -102,7 +105,7 @@ static func palazzo(c: Costruttore, p: Vector3, w: float, d: float, piani: int, 
 			if k < n:
 				var cx := x + pw * 0.5
 				if (k + i + seme) % 3 != 2:
-					finestra(c, b * T(Vector3(cx, y + hh * 0.54, f + 0.04)), 0.7, 0.92, (k + i * 2 + seme) % accese == 0, (k + seme) % 2 == 0, tetto.lerp(Color("5a8a80"), 0.4) if seme % 2 else null, seme + k + i)
+					finestra(c, b * T(Vector3(cx, y + hh * 0.54, f + 0.04)), 0.7, 0.92, luce.call(k + i * 2 + seme), (k + seme) % 2 == 0, tetto.lerp(Color("5a8a80"), 0.4) if seme % 2 else null, seme + k + i, spento)
 				else:
 					var l := Vector2(pw - 0.1, hh - 0.3).length()
 					for s: float in [-1.0, 1.0]:
@@ -117,7 +120,7 @@ static func palazzo(c: Costruttore, p: Vector3, w: float, d: float, piani: int, 
 		c.scatola(Vector3(W, 0.2, 0.14), "legno", TRAVE, b * T(Vector3(0, y + 0.06, D * 0.5 + 0.02)))
 		c.scatola(Vector3(0.18, alto * 0.94, 0.1), "legno", TRAVE, b * T(Vector3(0, y + alto * 0.47, D * 0.5 + 0.02)))
 		c.scatola(Vector3(W * 0.5, 0.15, 0.1), "legno", TRAVE, b * T(Vector3(0, y + alto * 0.5, D * 0.5 + 0.02)))
-		finestra(c, b * T(Vector3(0, y + alto * 0.29, D * 0.5 + 0.06)), 0.62, 0.7, true, false)
+		finestra(c, b * T(Vector3(0, y + alto * 0.29, D * 0.5 + 0.06)), 0.62, 0.7, not buia, false, null, 0, spento)
 		var s := Vector2(W * 0.5, alto).length() + 0.5
 		for q: float in [-1.0, 1.0]:
 			falda(c, b * T(Vector3(0, y + alto + 0.1, 0.1), Vector3(0, q * PI / 2, 0)), D + 0.7, s, atan2(alto, W * 0.5), tetto, seme + int(q), not o.get("cieca", false))
@@ -134,12 +137,13 @@ static func palazzo(c: Costruttore, p: Vector3, w: float, d: float, piani: int, 
 		if o.get("abbaino", seme % 2 == 0):   # l'abbaino in mezzo alla falda
 			var q := b * T(Vector3(W * (0.2 if seme % 4 else -0.2), y + alto * 0.42, D * 0.32))
 			c.scatola(Vector3(1.1, 1.0, 1.2), "intonaco", muro, q)
-			finestra(c, q * T(Vector3(0, 0, 0.6)), 0.56, 0.6, true, false)
+			finestra(c, q * T(Vector3(0, 0, 0.6)), 0.56, 0.6, not buia, false, null, 0, spento)
 			_prisma(c, Vector3(1.5, 0.7, 1.6), "intonaco", tetto.darkened(0.12), q * T(Vector3(0, 0.82, 0.1)))
 		var f := b * T(Vector3(-W * 0.28, y + alto * 0.98, -0.2))
 		c.scatola(Vector3(0.56, 1.3, 0.56), "pietra", Color("a08a88"), f)
 		c.scatola(Vector3(0.72, 0.14, 0.72), "pietra", Color("7a6a70"), f * T(Vector3(0, 0.66, 0)))
-	c.blocca(Vector2(p.x, p.z), Vector2(w * 0.5 + 0.1, d * 0.5 + 0.2))
+	if not o.get("sfondo", false):
+		c.blocca(Vector2(p.x, p.z), Vector2(w * 0.5 + 0.1, d * 0.5 + 0.2))
 
 ## Torre campanaria: pietra chiara, orologio, loggia aperta in cima e cuspide di tegole. Restituisce la quota della campana.
 static func campanile(c: Costruttore, p: Vector3, w: float, h: float, tetto: Color) -> float:

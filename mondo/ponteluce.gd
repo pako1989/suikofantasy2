@@ -69,39 +69,34 @@ func _piani() -> void:
 	c.zona = 3
 	c.scatola(Vector3(60, 1.6, 8.0), "pietra", Color("8a8078"), Arredi.T(Vector3(2, RIVA - 0.85, -7.6)))
 
-## Una casa del paese: finestre scure, la riga dell'acqua segnata sul muro.
-func _casa(x: float, z: float, w: float, h: float, col: Color, seme: int, porta := true) -> void:
-	Arredi.torre(c, Vector3(x, RIVA, z), w, h, col, 0.0, seme, porta, false)
-	c.scatola(Vector3(w + 0.04, 0.7, w * 0.8 + 0.04), "intonaco", col.darkened(0.3), Arredi.T(Vector3(x, RIVA + 0.7, z)))
+## Una casa del paese: finestre scure, la riga dell'acqua segnata sulla pietra.
+func _casa(x: float, z: float, w: float, piani: int, seme: int, o := {}) -> void:
+	var d: float = o.get("d", 3.6)
+	Citta.palazzo(c, Vector3(x, RIVA, z), w, d, piani, seme, {"accese": 0, "spento": Color("6f8fa6") if ora == MATTINA else Color("2c3a5e")}.merged(o))
+	for i in 3:   # dove è arrivata l'acqua, un anno sopra l'altro
+		c.scatola(Vector3(w + 0.05, 0.07, d + 0.05), "intonaco", Color("5f7a70").darkened(0.12 * i), Arredi.T(Vector3(x, RIVA + 0.62 + i * 0.17, z)))
 
 func _case() -> void:
-	var muri := [Color("e8b8a0"), Color("b8ccb0"), Color("e8d49c"), Color("c0b8d8"), Color("dca890")]
 	c.zona = 4
-	for q: Array in [[-15.4, 3.8, 5.4, 0], [-11.4, 3.6, 4.2, 1], [14.2, 3.8, 4.4, 2]]:
-		_casa(q[0], -5.4, q[1], q[2], muri[q[3]], q[3] + 1)
-	c.zona = 5
-	for i in 13:   # le file dietro, più in alto e più scure
-		_casa(-24.0 + i * 4.4, -12.4 - (i % 2) * 1.6, 3.8, 5.6 + (i * 5 % 4) * 0.9, muri[i % 5].darkened(0.12), i, false)
-	c.zona = 6
+	_casa(-15.4, -5.4, 3.8, 3, 1, {"porta": 0.3})
+	_casa(-11.4, -5.6, 3.6, 2, 2, {"porta": -0.4, "fronte": true})
+	_casa(14.2, -5.2, 4.2, 3, 3, {"porta": 0.5, "fronte": true})
+	for i in 13:   # le file dietro, più in alto
+		c.zona = 5 + i / 7
+		var z := -12.0 - (i % 2) * 1.6
+		_casa(-25.0 + i * 4.6, z, 4.1, 3 + i * 5 % 3 / 2, i + 1, {"porta": false, "cieca": true, "fronte": i % 3 == 1})
+	c.zona = 9
 	for i in 11:
-		Arredi.torre(c, Vector3(-28.0 + i * 6.0, RIVA + 1.6, -22.0), 4.6, 6.4 + (i * 7 % 5) * 1.1, muri[(i + 2) % 5].darkened(0.25), 0.0, i + 2, false, false)
+		Citta.palazzo(c, Vector3(-29.0 + i * 6.0, RIVA + 1.8, -21.0), 5.0, 4.0, 3 + i % 2, i + 2, {"porta": false, "cieca": true, "accese": 0, "fronte": i % 2 == 0, "spento": Color("2c3a5e")})
 	_locanda()
 	# la casa dalla porta azzurra
 	c.zona = 8
-	_casa(PORTA.x, -5.0, 4.4, 3.4, Color("f0e4cc"), 1, false)
+	_casa(PORTA.x, -4.95, 4.4, 2, 1, {"d": 3.4, "porta": 0.0, "anta": Color("4f9cc8"), "tetto": Citta.TETTI[1], "muro": Color("f4ead6"), "abbaino": true})
 	var o := Arredi.T(Vector3(PORTA.x, RIVA, -3.22))
-	c.scatola(Vector3(1.3, 2.1, 0.14), "legno", Arredi.TRAVE, o * Arredi.T(Vector3(0, 1.05, 0)))
-	c.scatola(Vector3(1.05, 1.9, 0.14), "assi", Color("4f9cc8"), o * Arredi.T(Vector3(0, 0.98, 0.04)))
-	c.scatola(Vector3(1.05, 0.5, 0.15), "assi", Color("8ab0bc"), o * Arredi.T(Vector3(0, 0.27, 0.045)))   # scrostata in basso
-	c.sfera(0.06, "metallo", Color("e6bd62"), o * Arredi.T(Vector3(0.36, 1.0, 0.16)), 6)
-	c.scatola(Vector3(1.8, 0.2, 0.7), "pietra", Color("cbbca8"), o * Arredi.T(Vector3(0, 0.08, 0.4)))
+	c.scatola(Vector3(1.0, 0.44, 0.15), "assi", Color("8ab0bc"), o * Arredi.T(Vector3(0, 0.26, 0.06)))   # scrostata in basso
 	# la grondaia di Elio, più nuova di tutto il resto
-	c.tratto(Vector3(PORTA.x - 2.4, 3.9, -3.0), Vector3(PORTA.x + 2.3, 3.7, -3.0), 0.09, 0.09, "metallo", Color("c8864a"))
-	c.tratto(Vector3(PORTA.x + 2.3, 3.7, -3.0), Vector3(PORTA.x + 2.3, 0.4, -3.0), 0.08, 0.08, "metallo", Color("c8864a"))
-	for x: float in [-1.6, 1.6]:
-		c.scatola(Vector3(0.8, 0.24, 0.3), "legno", Arredi.LEGNO, o * Arredi.T(Vector3(x, 0.8, 0.1)))
-		for k in 4:
-			c.sfera(0.09, "tela", [Color("e2604e"), Color("f2c452"), Color("f4ead6"), Color("7fa86c")][k], o * Arredi.T(Vector3(x - 0.27 + k * 0.18, 0.98, 0.14)), 6)
+	c.tratto(Vector3(PORTA.x - 2.7, 4.62, -2.52), Vector3(PORTA.x + 2.6, 4.46, -2.52), 0.09, 0.09, "metallo", Color("c8864a"))
+	c.tratto(Vector3(PORTA.x + 2.6, 4.46, -2.52), Vector3(PORTA.x + 2.6, 0.4, -2.9), 0.08, 0.08, "metallo", Color("c8864a"))
 	# muri e pali da non attraversare
 	for q: Array in [[-13.6, -4.6, 4.6, 1.4], [3.6, -4.6, 3.9, 1.5], [9.6, -4.6, 2.3, 1.3], [14.2, -4.6, 2.0, 1.3]]:
 		c.blocca(Vector2(q[0], q[1]), Vector2(q[2], q[3]))
@@ -109,23 +104,20 @@ func _case() -> void:
 func _locanda() -> void:
 	c.zona = 7
 	var o := Arredi.T(Vector3(3.6, RIVA, -5.4))
-	c.scatola(Vector3(7.4, 4.0, 4.0), "intonaco", Color("e8caa0"), o * Arredi.T(Vector3(0, 2.0, 0)))
-	c.scatola(Vector3(7.5, 0.7, 4.1), "intonaco", Color("a88a70"), o * Arredi.T(Vector3(0, 0.5, 0)))
-	c.scafo(9.4, 6.0, 2.6, 1.0, Color("a8503c"), o * Arredi.T(Vector3(0, 3.9, 0)))
-	for x: float in [-3.6, -0.2, 3.6]:
-		c.scatola(Vector3(0.22, 4.0, 0.2), "legno", Arredi.TRAVE, o * Arredi.T(Vector3(x, 2.0, 2.02)))
-	c.scatola(Vector3(7.4, 0.2, 0.2), "legno", Arredi.TRAVE, o * Arredi.T(Vector3(0, 3.8, 2.04)))
-	c.scatola(Vector3(1.4, 2.2, 0.12), "assi", Color("7a4a34"), o * Arredi.T(Vector3(1.8, 1.1, 2.04)))
-	c.scatola(Vector3(2.0, 0.6, 0.1), "assi", Color("f1e0b8"), o * Arredi.T(Vector3(1.8, 2.9, 2.14)))
+	_casa(3.6, -5.4, 7.4, 2, 0, {"d": 4.0, "porta": 1.8, "terra": false, "fronte": true, "tetto": Color("b8584a"), "muro": Color("f0d4a8"), "anta": Color("7a4a34")})
+	c.scatola(Vector3(2.0, 0.6, 0.1), "assi", Color("f1e0b8"), o * Arredi.T(Vector3(1.8, 2.7, 2.4)))
+	for x: float in [0.95, 2.65]:
+		c.scatola(Vector3(0.07, 0.5, 0.07), "metallo", Arredi.FERRO, o * Arredi.T(Vector3(x, 3.1, 2.38)))
 	# la finestra grande: l'unica che si vede da tutto il paese
 	var accesa := Gioco.vale("loc_finestra")
-	c.scatola(Vector3(2.7, 2.0, 0.1), "legno", Arredi.TRAVE, o * Arredi.T(Vector3(-1.9, 1.9, 2.03)))
-	c.scatola(Vector3(2.4, 1.7, 0.1), "vetro" if accesa else "metallo", Color("ffcf80") if accesa else Color("2a3454"), o * Arredi.T(Vector3(-1.9, 1.9, 2.06)))
+	c.scatola(Vector3(2.7, 1.8, 0.1), "legno", Citta.TRAVE, o * Arredi.T(Vector3(-1.9, 1.36, 2.03)))
+	c.scatola(Vector3(2.4, 1.5, 0.1), "vetro" if accesa else "metallo", Color("ffcf80") if accesa else Color("2a3454"), o * Arredi.T(Vector3(-1.9, 1.36, 2.06)))
 	for i in 2:
-		c.scatola(Vector3(0.08, 1.7, 0.12), "legno", Arredi.TRAVE, o * Arredi.T(Vector3(-2.3 + i * 0.8, 1.9, 2.08)))
+		c.scatola(Vector3(0.08, 1.5, 0.12), "legno", Citta.TRAVE, o * Arredi.T(Vector3(-2.3 + i * 0.8, 1.36, 2.08)))
+	c.scatola(Vector3(2.9, 0.12, 0.3), "legno", Citta.TRAVE, o * Arredi.T(Vector3(-1.9, 0.44, 2.12)))
 	if accesa:
-		c.alone(o * Vector3(-1.9, 1.9, 2.6), 5.4 if ora == NOTTE else 3.0, Color(1.0, 0.8, 0.45, 0.65))
-		c.luce(o * Vector3(-1.9, 1.9, 3.4), Color("ffce80"), 3.4 if ora == NOTTE else 1.2, 12.0)
+		c.alone(o * Vector3(-1.9, 1.5, 2.6), 5.4 if ora == NOTTE else 3.0, Color(1.0, 0.8, 0.45, 0.65))
+		c.luce(o * Vector3(-1.9, 1.6, 3.4), Color("ffce80"), 3.4 if ora == NOTTE else 1.2, 12.0)
 	# la panca con le tre tazze
 	c.scatola(Vector3(2.4, 0.1, 0.5), "assi", Arredi.LEGNO, Arredi.T(Vector3(1.8, RIVA + 0.5, -2.3)))
 	for x: float in [0.8, 2.8]:

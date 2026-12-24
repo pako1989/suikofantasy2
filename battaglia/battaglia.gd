@@ -1205,6 +1205,15 @@ func casella_sotto(p: Vector2) -> Vector2i:
 			if absf(q.x - m.x) <= LX * 0.5 and absf(q.z - m.z) <= LZ * 0.5 and t < vicino:
 				vicino = t
 				meglio = c
+	if sel != "" and meglio not in pronte:   # un dito appena fuori dalla casella vale lo stesso
+		var entro := 44.0
+		for c in pronte:
+			var m := centro(c)
+			m.y = maxf(m.y, livello)
+			var k := cam.unproject_position(m).distance_to(p)
+			if k < entro:
+				entro = k
+				meglio = c
 	return meglio
 
 # --- svolgimento ---------------------------------------------------------------
