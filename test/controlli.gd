@@ -154,12 +154,13 @@ func dialoghi() -> void:
 		e(messi.has(s) or codice.contains('segna("%s")' % s), "segno mai messo: %s (in %s)" % [s, chiesti[s]])
 
 func tempo() -> void:
-	Gioco.fermo_colpo(60)
-	await get_tree().create_timer(0.03, true, false, true).timeout
-	Gioco.fermo_colpo(60)
-	await get_tree().create_timer(0.045, true, false, true).timeout
+	# margini larghi: su una macchina carica un timer può arrivare in ritardo di decine di millisecondi
+	Gioco.fermo_colpo(1000)
+	await get_tree().create_timer(0.5, true, false, true).timeout
+	Gioco.fermo_colpo(1000)
+	await get_tree().create_timer(0.75, true, false, true).timeout
 	e(Engine.time_scale < 1.0, "il primo colpo non interrompe il fermo del secondo")
-	await get_tree().create_timer(0.1, true, false, true).timeout
+	await get_tree().create_timer(0.75, true, false, true).timeout
 	e(Engine.time_scale == 1.0, "il tempo torna normale")
 
 func _scorre(x: Node, fino: Node) -> bool:
