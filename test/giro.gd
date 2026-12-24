@@ -934,7 +934,8 @@ func battaglia() -> void:
 			if not preso.call() and not segnato.is_empty():
 				await tocca(b.cam.unproject_position(b.fig[segnato.i].position + Vector3(0, 0.8, 0)))
 				await fermi(2)
-			if not preso.call():
+			# su una casella vuota può vincere chi le sta davanti; un personaggio invece va preso davvero
+			if b.mira.x < 0 or not segnato.is_empty() and not preso.call():
 				e(false, "bersaglio %s non preso col dito (%s)" % [m.b, b.mira])
 				b.punta(m.b)
 		await fermi(4)
