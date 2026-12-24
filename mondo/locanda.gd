@@ -13,7 +13,7 @@ func costruisci() -> void:
 	cam_alza = 2.0
 	if pos == Vector2.ZERO:
 		pos = Vector2(7.4, 3.8)
-	ambiente({"alto": Color("0c1030"), "mezzo": Color("2a2850"), "basso": Color("4a4070"), "sole_col": Color("b8b0e8"), "sole": Vector3(-0.2, 0.2, -1), "stelle": 1.2, "ambiente": Color("a08a98"), "forza_ambiente": 0.7, "nebbia": Color("2a2440"), "luce": Color("c8a8b8"), "forza": 0.6, "angolo": Vector3(-54, -20, 0)})
+	ambiente({"alto": Color("0a0814"), "mezzo": Color("140e1c"), "basso": Color("20161e"), "sole_col": Color("20161e"), "sole": Vector3(-0.2, 0.2, -1), "stelle": 0.0, "ambiente": Color("a08a98"), "forza_ambiente": 0.7, "nebbia": Color("2a2440"), "luce": Color("c8a8b8"), "forza": 0.6, "angolo": Vector3(-54, -20, 0)})
 	_stanza()
 	_tavoli()
 	_gente()
@@ -29,6 +29,7 @@ func _stanza() -> void:
 	for i in 11:
 		for k in 5:
 			c.scatola(Vector3(1.96, 0.2, 1.92), "assi", Color("8a6044").darkened(fposmod(i * 0.37 + k * 0.29, 0.14)), Arredi.T(Vector3(-10.0 + i * 2.0, -0.1, -3.2 + k * 1.94)))
+	c.scatola(Vector3(22.0, 0.1, 9.8), "assi", Color("3a2418"), Arredi.T(Vector3(0, -0.2, 0.7)))
 	var muro := Color("c89a78")
 	for q: Array in [[-9.1, 1.8, 2.2, 4.4], [-6.6, 3.2, 0.6, 0.7], [-6.6, 3.2, 4.2, 1.0], [2.6, 15.2, 2.2, 4.4]]:   # x, larga, y, alta: resta il buco della finestra
 		c.scatola(Vector3(q[1], q[3], 0.3), "intonaco", muro, Arredi.T(Vector3(q[0], q[2] - (0.25 if q[3] < 1 else 0.0), -4.0)))
@@ -100,7 +101,7 @@ func _gente() -> void:
 	l.name = "LattaSpento"
 	c.scatola(Vector3(0.8, 0.5, 0.1), "tela", Color("a85a4a"), Arredi.T(Vector3(-8.3, 0.5, -2.44), Vector3(0.2, 0, 0)))
 	c.blocca_tondo(Vector2(-8.3, -2.8), 0.5)
-	punto(Vector2(-8.3, -2.6), 1.6, "Guarda", recita.bind("loc_latta"), "", 1.7)
+	punto(Vector2(-8.3, -2.6), 1.9, "Guarda", recita.bind("loc_latta"), "", 1.7)
 	punto(Vector2(FINESTRA.x + 0.8, -3.0), 1.5, "Finestra", recita.bind("loc_finestra"), "", 3.0)
 	persona("brando", Vector2(5.9, -0.9), recita.bind("loc_brando"), "giu")
 	persona("nives", Vector2(-3.4, -2.0), recita.bind("loc_nives"), "giu", "Parla", "", "dottoressa")
@@ -109,7 +110,7 @@ func _gente() -> void:
 	persona("dragan_la", Vector2(TAVOLA.x - 4.4, TAVOLA.y + 0.9), recita.bind("loc_dragan"), "dx")
 	persona("lina_la", Vector2(-6.9, 1.8), recita.bind("loc_lina"), "dx")
 	persona("lina", Vector2(-5.4, 1.9), recita.bind("loc_lina"), "sx")
-	persona("ulisse", Vector2(-5.0, -2.4), recita.bind("loc_finestra"), "sx")
+	persona("ulisse", Vector2(-4.6, -0.5), recita.bind("loc_finestra"), "sx")
 	persona("iride", Vector2(4.4, 3.9), func() -> void: pass, "su", "", "mai")
 	persona("aren", Vector2(TAVOLA.x + 4.6, TAVOLA.y), func() -> void: pass, "sx", "", "mai")
 	gente.aren.fig.visible = false
@@ -120,8 +121,8 @@ func _gente() -> void:
 	persona("riparatore", Vector2(-7.2, -2.0), func() -> void: pass, "sx", "", "mai")
 	gente.riparatore.fig.visible = false
 	gente.riparatore.ingombro.c = Vector2.INF
-	punto(Vector2(8.6, -1.2), 1.4, "Leggi", recita.bind("loc_lettera"), "!lettera_ricetta", 1.6)
-	punto(Vector2(7.2, -1.2), 1.0, "Guarda", recita.bind("loc_perla"), "!loc_perla", 2.4)
+	punto(Vector2(8.8, -1.2), 1.7, "Leggi", recita.bind("loc_lettera"), "!lettera_ricetta", 1.6)
+	punto(Vector2(7.3, -1.2), 1.7, "Guarda", recita.bind("loc_perla"), "!loc_perla", 2.4)
 
 func _lume() -> void:
 	if accesa:

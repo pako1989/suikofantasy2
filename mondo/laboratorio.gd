@@ -18,6 +18,7 @@ func costruisci() -> void:
 	for i in 13:
 		for k in 5:
 			c.scatola(Vector3(1.94, 0.2, 1.94), "metallo", Color("5e6874").darkened(fposmod(i * 0.41 + k * 0.23, 0.16)), Arredi.T(Vector3(-12.0 + i * 2.0, -0.1, -2.6 + k * 1.96)))
+	c.scatola(Vector3(26.0, 0.1, 9.8), "metallo", Color("2a323c"), Arredi.T(Vector3(0, -0.2, 1.3)))
 	var g := RandomNumberGenerator.new()
 	g.seed = 5
 	Arredi.parete_officina(c, -5.6, 13.0, g)

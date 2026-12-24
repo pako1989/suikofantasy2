@@ -101,6 +101,11 @@ func _regia(id: String, r: Array, codice: String, _t: Dictionary) -> void:
 
 func dialoghi() -> void:
 	var t := Testi.tutti()
+	var gia := {}   # due scene con lo stesso nome: la seconda cancellerebbe la prima
+	for f: String in Testi.FILE:
+		for id: String in Testi.leggi(FileAccess.get_file_as_string(f)):
+			e(not gia.has(id), "scena scritta due volte: " + id)
+			gia[id] = true
 	var regia := FileAccess.get_file_as_string("res://mondo/luogo.gd")
 	var codice := ""
 	for c in ["res://mondo", "res://battaglia"]:

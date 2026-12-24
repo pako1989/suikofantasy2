@@ -167,7 +167,7 @@ func _ritorno() -> void:
 		c.blocca_tondo(Vector2(q[1], q[2]), 0.35)
 	c.zona = 5
 	for i in 9:   # le nove navi nere, in scia
-		Arredi.nave_muta(c, Vector3(-34.0 + i * 5.2, -2.2, -24.0 - (i % 3) * 7.0), 8.0, 0.15)
+		Arredi.nave_muta(c, Vector3(-64.0 + i * 5.6, -2.2, -26.0 - (i % 3) * 7.0), 8.0, 0.15)
 	Suoni.musica("buonanotte")
 	if not Gioco.vale("rit_inizio"):
 		cartello("La Buonanotte", "Verso casa")
@@ -182,23 +182,24 @@ func dodici_navi() -> void:
 	var bianco := Color("f4f0e4")
 	for i in 12:
 		k.zona = i / 4
-		var p := Vector3(-9.0 + i * 3.7, -2.0, -30.0 - absf(i - 5.5) * 0.9)
-		k.scafo(3.3, 1.5, 1.7, -1.0, bianco, Arredi.T(p + Vector3(0, 0.9, 0)))
-		k.scatola(Vector3(3.0, 0.14, 1.52), "legno", Color("c8a050"), Arredi.T(p + Vector3(0, 1.5, 0)))
+		var p := Vector3(0.6 + i * 2.75, -2.0, -21.0 - absf(i - 5.5) * 0.5)
+		k.scafo(2.6, 1.5, 1.7, -1.0, bianco, Arredi.T(p + Vector3(0, 0.9, 0)))
+		k.scatola(Vector3(2.4, 0.14, 1.52), "legno", Color("c8a050"), Arredi.T(p + Vector3(0, 1.5, 0)))
 		k.cilindro(0.26, 0.42, 3.6, "intonaco", bianco, Arredi.T(p + Vector3(0, 3.0, 0)), 10)
 		k.cilindro(0.34, 0.34, 0.6, "lume", Color("fff4d0"), Arredi.T(p + Vector3(0, 5.0, 0)), 10)
 		k.cilindro(0.0, 0.46, 0.5, "metallo", Color("c25a44"), Arredi.T(p + Vector3(0, 5.55, 0)), 10)
-		k.alone(p + Vector3(0, 5.0, 0.8), 5.2, Color(1.0, 0.95, 0.8, 0.8))
+		k.alone(p + Vector3(0, 5.0, 0.8), 4.4, Color(1.0, 0.95, 0.8, 0.9))
+		k.alone(p + Vector3(0, 4.0, 2.0), 13.0, Color(1.0, 0.93, 0.75, 0.22))
 	k.luce(Vector3(6.0, 4.0, 4.0), Color("fff4d8"), 5.0, 22.0)
 	var navi := Node3D.new()
 	add_child(navi)
 	k.posa(navi)
-	limiti_cam = Rect2(-6.0, 0.2, 18.0, 1.8)
-	cam_fissa = Vector2(8.4, 0.8)
+	limiti_cam = Rect2(-6.0, 0.2, 22.0, 1.8)
+	cam_fissa = Vector2(14.6, 0.8)
 	cam_pitch = 9.0
-	if Gioco.opzioni.lampi:
-		await Gioco.velo(0.0, 0.05)
-	var e := (get_tree().get_first_node_in_group("ambiente") as WorldEnvironment).environment
+	var w := get_tree().get_first_node_in_group("ambiente") as WorldEnvironment
+	w.camera_attributes = null   # tutto a fuoco: si devono poter contare
+	var e := w.environment
 	create_tween().tween_property(e, "ambient_light_energy", 1.5, 1.6)
 	for id: String in gente:
 		gente[id].fig.verso = "su"

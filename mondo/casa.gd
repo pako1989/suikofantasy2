@@ -9,15 +9,15 @@ func costruisci() -> void:
 	eroe = "nora" if giorno else "cala"
 	limiti = Rect2(-5.6, -3.0, 11.2, 7.2)
 	limiti_cam = Rect2(-1.6, -0.2, 3.2, 2.0)
-	cam_dist = 12.6
+	cam_dist = 11.4
 	cam_pitch = 15.0
 	cam_alza = 1.7
 	if pos == Vector2.ZERO:
 		pos = Vector2(4.0, 3.2) if giorno else Vector2(-1.8, 2.6)
 	if giorno:
-		ambiente({"alto": Color("c8d4cc"), "mezzo": Color("e8e0cc"), "basso": Color("f4e8d0"), "sole_col": Color("fff4dc"), "sole": Vector3(0, 0.1, -1), "stelle": 0.0, "ambiente": Color("e0d0c4"), "forza_ambiente": 0.8, "nebbia": Color("e8dcc8"), "luce": Color("fff0d4"), "forza": 1.0, "angolo": Vector3(-52, 26, 0)})
+		ambiente({"alto": Color("2a2430"), "mezzo": Color("3a3038"), "basso": Color("4a3c40"), "sole_col": Color("4a3c40"), "sole": Vector3(0, 0.1, -1), "stelle": 0.0, "ambiente": Color("e0d0c4"), "forza_ambiente": 0.8, "nebbia": Color("e8dcc8"), "luce": Color("fff0d4"), "forza": 1.0, "angolo": Vector3(-52, 26, 0)})
 	else:
-		ambiente({"alto": Color("0c1030"), "mezzo": Color("28285a"), "basso": Color("5a5088"), "sole_col": Color("c8c0f0"), "sole": Vector3(-0.2, 0.2, -1), "stelle": 1.2, "ambiente": Color("8a88c8"), "forza_ambiente": 0.72, "nebbia": Color("2a2a58"), "luce": Color("a8b0ff"), "forza": 0.7, "angolo": Vector3(-50, -24, 0)})
+		ambiente({"alto": Color("080a1c"), "mezzo": Color("0e1028"), "basso": Color("161838"), "sole_col": Color("161838"), "sole": Vector3(-0.2, 0.2, -1), "stelle": 0.0, "ambiente": Color("8a88c8"), "forza_ambiente": 0.72, "nebbia": Color("2a2a58"), "luce": Color("a8b0ff"), "forza": 0.7, "angolo": Vector3(-50, -24, 0)})
 	_stanza()
 	_mobili()
 	_gente()
@@ -32,6 +32,7 @@ func _stanza() -> void:
 	for i in 12:
 		for k in 8:
 			c.scatola(Vector3(0.98, 0.2, 0.98), "assi", Color("9a7250").darkened(0.07 if (i + k) % 2 else 0.0), Arredi.T(Vector3(-5.5 + i, -0.1, -3.2 + k)))
+	c.scatola(Vector3(12.0, 0.1, 8.0), "assi", Color("3a2a20"), Arredi.T(Vector3(0, -0.2, 0.2)))
 	var muro := Color("a8c4c0")
 	c.scatola(Vector3(5.0, 4.4, 0.3), "intonaco", muro, Arredi.T(Vector3(-0.2, 2.2, -3.6)))
 	c.scatola(Vector3(3.2, 1.0, 0.3), "intonaco", muro, Arredi.T(Vector3(-4.2, 0.5, -3.6)))
@@ -100,7 +101,7 @@ func _gente() -> void:
 	if not giorno:
 		persona("delia", Vector2(2.6, -1.9), recita.bind("casa_delia"), "giu")
 		punto(Vector2(-0.6, 1.4), 1.6, "Apparecchia", recita.bind("casa_tavola"), "", 1.5)
-		punto(Vector2(-1.6, -2.4), 1.4, "Guarda", recita.bind("casa_bottoni"), "", 1.7)
+		punto(Vector2(-1.6, -2.4), 1.8, "Guarda", recita.bind("casa_bottoni"), "", 1.7)
 		punto(Vector2(-4.1, -2.6), 1.6, "Guarda", recita.bind("casa_finestra"), "", 2.4)
 		return
 	var dopo := Gioco.vale("c3_verita")
@@ -146,5 +147,8 @@ func elio_esce() -> void:
 	gente.elio.ingombro.c = Vector2.INF
 	Suoni.fx("tonfo", 0.9, 0.5)
 	cam_fissa = null
-	cam_dist = 12.6
+	cam_dist = 11.4
 	gente.delia.fig.verso = "giu"
+	await cammina("cala", Vector2(-2.6, -1.4))   # intorno alla tavola, fino al lavandino
+	await cammina("cala", Vector2(0.4, -2.1))
+	gente.cala.fig.verso = "su"

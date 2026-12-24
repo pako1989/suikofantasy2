@@ -24,7 +24,7 @@ func costruisci() -> void:
 	limiti_cam = Rect2(-11.0, 0.4, 25.0, 4.6)
 	mare = [-0.3, -0.1 if not Gioco.vale("lista_fatta") else 0.16, 0.42][ora]
 	if pos == Vector2.ZERO:
-		pos = [Vector2(-11.0, 2.8), Vector2(5.0, 0.6), Vector2(8.0, 2.4)][ora]
+		pos = [Vector2(-11.0, 2.8), Vector2(5.0, 0.6), Vector2(9.8, 0.7)][ora]
 	if ora == MATTINA:
 		ambiente({"alto": Color("7fa0b4"), "mezzo": Color("c8d4cc"), "basso": Color("f0e2c8"), "sole_col": Color("fff4dc"), "sole": Vector3(0.4, 0.16, -1), "stelle": 0.0, "ambiente": Color("c4d0dc"), "forza_ambiente": 0.9, "nebbia": Color("c4d0cc"), "luce": Color("fff0d4"), "forza": 1.5, "angolo": Vector3(-42, 40, 0), "da": 24.0, "a": 90.0})
 	elif ora == SERA:
@@ -64,6 +64,7 @@ func _piani() -> void:
 			for k in 7:
 				var col := Color("b8a890").darkened(fposmod(i * 0.37 + k * 0.23, 0.18))
 				c.scatola(Vector3(1.94, 1.6, 1.62), "ciottoli" if k in [2, 3, 4] else "pietra", col, Arredi.T(Vector3(lato[0] + 1.0 + i * 2.0, RIVA - 0.8, -2.8 + k * 1.66)))
+		c.scatola(Vector3(lato[1] * 2.0 - 0.1, 0.5, 11.4), "pietra", Color("6a5e54"), Arredi.T(Vector3(lato[0] + lato[1], RIVA - 0.31, 2.2)))
 		c.scatola(Vector3(lato[1] * 2.0, 1.8, 0.4), "pietra", Color("8a7e78"), Arredi.T(Vector3(lato[0] + lato[1], RIVA - 0.95, 8.0)))
 	c.zona = 3
 	c.scatola(Vector3(60, 1.6, 8.0), "pietra", Color("8a8078"), Arredi.T(Vector3(2, RIVA - 0.85, -7.6)))
@@ -144,7 +145,6 @@ func _molo() -> void:
 	# la barca nera con la cuccia, e le navi al largo
 	if ora != NOTTE:
 		c.scafo(7.6, 2.8, 1.9, -1.0, Color("26283e"), Arredi.T(Vector3(-10.2, 1.0, 10.4)))
-		c.cilindro(0.08, 0.12, 5.0, "legno", Color("26283e"), Arredi.T(Vector3(-10.6, 2.4, 10.4)), 6)
 		c.scatola(Vector3(0.8, 0.6, 0.7), "assi", Arredi.LEGNO, Arredi.T(Vector3(-8.0, 1.1, 10.2)))
 	for i in 5:
 		Arredi.nave_muta(c, Vector3(-46.0 + i * 8.5, -1.0, -30.0 - (i % 2) * 7.0), 10.0, 0.2)
@@ -304,6 +304,7 @@ func _notte() -> void:
 	for i in 9:
 		var f := _comparsa(["abitante", "abitante_f", "profuga", "abitante", "nico", "abitante_f", "profugo", "abitante", "abitante_f"][i], 2.6 + i * 1.15, 2.1 + 0.18 * sin(i * 1.7), "sx")
 		f.name = "Fila%d" % i
+		c.ostacoli[-1].r = 0.15   # tra uno e l'altro si passa
 	for i in 4:
 		_comparsa(["abitante_f", "abitante", "profugo", "abitante_f"][i], -9.6 - i * 1.3, 1.6 + 0.3 * (i % 2), "sx")
 	# il groviglio, in mezzo al ponte
