@@ -925,18 +925,19 @@ func battaglia() -> void:
 			continue
 		await bottone(b.azioni.get_node(m.ab))
 		await fermi(2)
-		# un bersaglio grande è in mira da una sua casella qualsiasi: ritoccarlo conferma
+		# un bersaglio grande è in mira da una sua casella qualsiasi, e ritoccare chi è già in mira conferma
 		var segnato: Dictionary = b.s.chi_in(m.b)
-		var preso := func() -> bool: return b.mira == m.b or not segnato.is_empty() and b.mira in b.s.caselle(segnato)
+		var preso := func() -> bool: return b.mira.x >= 0 and (segnato.is_empty() or b.mira in b.s.caselle(segnato))
 		if not preso.call():
 			await tocca(b.cam.unproject_position(b.centro(m.b) + Vector3(0, maxf(0.05, b.livello - b.centro(m.b).y), 0)))
 			await fermi(2)
 			if not preso.call() and not segnato.is_empty():
 				await tocca(b.cam.unproject_position(b.fig[segnato.i].position + Vector3(0, 0.8, 0)))
 				await fermi(2)
-			# su una casella vuota può vincere chi le sta davanti; un personaggio invece va preso davvero
-			if b.mira.x < 0 or not segnato.is_empty() and not preso.call():
-				e(false, "bersaglio %s non preso col dito (%s)" % [m.b, b.mira])
+			if b.sel == "" and not (b.in_attesa and b.chi == u):   # il secondo tocco ha già confermato
+				continue
+			if not preso.call():
+				e(false, "bersaglio %s non preso col dito (%s; %s di %s in %s, su %s, pronte %s)" % [m.b, b.mira, m.ab, u.tipo, u.c, segnato.get("tipo", "vuoto"), b.pronte])
 				b.punta(m.b)
 		await fermi(4)
 		if turni % 6 == 1 or turni == 3:
