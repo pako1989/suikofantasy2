@@ -1,0 +1,1007 @@
+// Capitolo 3. Formato spiegato in auto/testi.gd
+// ATTENZIONE: da qui in poi ci sono le rivelazioni grosse della storia.
+
+// ---------------------------------------------------------------- Intermezzo: una casa, di sera
+
+# casa_inizio
+@pausa 1.6
+: Una cucina, di sera. Nessuna lampada. Chi ci abita sa dove stanno gli spigoli.
+delia: Hai la spalla fasciata.
+cala: È passata.
+delia: Non ti ho chiesto se fa male. Ti ho detto che la vedo.
+: La donna taglia il pane senza guardare il coltello. Taglia tre fette.
+delia: Apparecchi tu?
+@segna casa_inizio
+
+# casa_tavola
+?!casa_tavola? : Il primo piatto è per sua madre. Il secondo è il suo, quello sbeccato.
+?!casa_tavola? : Il terzo va a capotavola, vicino alla porta. Il bicchiere girato, perché non ci cada la polvere. Undici anni, tutte le sere.
+?!casa_tavola? : Stasera Cala lo tiene in mano un po' di più.
+?!casa_tavola? cala: E se tornasse?
+?!casa_tavola? delia: Troverebbe pronto.
+?!casa_tavola? cala: E se non sapesse di essere aspettata?
+?!casa_tavola? : La donna smette di tagliare il pane.
+?!casa_tavola? delia(triste): Che domanda strana, per una che torna sempre tardi.
+@segna casa_tavola
+: Tre piatti. Uno è sempre pulito.
+
+# casa_bottoni
+: Un barattolo di bottoni, spaiati, di tutti i colori. Glieli ha portati un uomo, una volta, per farla stare ferma. «Sono settantatré. Vediamo se li conti.»
+?!casa_bottoni? cala: ... Settantadue, settantatré, settantaquattro.
+?!casa_bottoni? : Sono sempre stati settantaquattro. Lei non gliel'ha mai detto.
+@segna casa_bottoni
+
+# casa_finestra
+: Fuori c'è l'acqua. Il quarto gradino, contando dal basso, l'anno scorso si vedeva ancora.
+?!casa_finestra? : Dal buio, piano, arriva un fischio. Due note, come si fa quando c'è nebbia.
+?!casa_finestra? : Di solito lei risponde. È un gioco vecchio, e non costa niente.
+?!casa_finestra? cala: ...
+?!casa_finestra? : Stasera no.
+@segna casa_finestra
+
+# casa_delia
+?casa_tavola casa_bottoni casa_finestra? @vai casa_delia_2
+delia: Prima la tavola, poi le chiacchiere. Se vuoi guardare la finestra, guardala. Tanto non parla.
+
+# casa_delia_2
+delia: Hai lasciato fischiare quel poveretto.
+cala: Che fischi.
+delia: Che cosa ha fatto?
+: Cala guarda il terzo piatto. Pensa alla dottoressa: «Può aspettare che tu ne sia sicura».
+cala: Mamma. Quando mi hai trovata, come hai fatto a capire che non ero lei?
+: Non è la prima volta che glielo chiede. È la prima volta che le serve la risposta.
+delia: Ti sei seduta. Lei si sedeva sempre vicino alla porta. Tu hai cercato il muro, con la schiena.
+delia: Ti ho guardata un minuto. Avevi la sua faccia, il suo mento, e tremavi come lei. E ho pensato: questa è di qualcun'altra, e quella qualcuna stanotte non dorme.
+cala(triste): Potevi far finta.
+delia: Nora era già il nome di una bambina. Tu ne meritavi uno tutto tuo.
+@pausa 1.0
+: Cala apre la bocca. Fuori, lontano, suona una campana di legno: tre colpi, poi tre.
+delia: È il ponte. Hanno visto una nave.
+cala: Una delle nostre?
+delia: Ha una lanterna accesa.
+: Cala prende l'elmo. Poi lo rimette sulla sedia, e va senza.
+@segna casa_fine
+@segna c3_varco
+@luogo buonanotte
+
+// ---------------------------------------------------------------- Il varco
+
+# varco_inizio
+@pausa 1.4
+: La Buonanotte ha smesso di tossire. Fa sempre così quando ha paura, dice Oreste. Anche lui.
+oreste: L'elica gira! Ma l'acqua non c'è! Cioè, c'è, ma non spinge!
+lina: Le stelle sono al contrario. Il Cane dovrebbe guardare a ponente. Guarda noi.
+nora: Quanto manca alla riva?
+lina: Dieci minuti. Sono dieci minuti da mezz'ora.
+@segna varco_inizio
+@debito casa | Trovare la casa che sogno, e chiedere permesso prima di entrare.
+
+# varco_ulisse
+ulisse: La mia lanterna è scesa. Guarda: una fiamma grande come un'unghia. L'olio c'è, lo stoppino pure.
+gemma: Non la spenga. Di là non la riaccende più nessuno.
+ulisse: Signora, io non ho mai spento... 
+: Non finisce la frase. Ci mette davanti la mano, come si fa con i pulcini.
+@segna varco_ulisse
+
+# varco_iride
+iride: Siamo sopra la corda. Proprio sopra. Se tiro su i piedi, mi manca il pavimento.
+nora: È brutto?
+iride: È come stare in mezzo a due persone che litigano e parlano tutte e due con te.
+@segna varco_iride
+
+# varco_sandro
+sandro: Mio zio non ha risposto. Baccalà è tornato con la mia lettera ancora chiusa.
+nora(triste): Forse non l'ha trovato.
+sandro(triste): Mio zio è l'uomo più facile da trovare del mondo. È sotto una luce che si vede da sessanta miglia.
+@segna varco_sandro
+
+# varco_rocco
+rocco: Quel porto non ha un faro. Non ha niente. Una volta avrei detto: nemico che si nasconde.
+nora: E adesso?
+rocco: Adesso direi: gente che dorme.
+
+# varco_dragan
+dragan: Dovevo scendere alla prossima. Questa è la prossima? Non mi convince, questa.
+: Però non smette di guardare la riva.
+
+# varco_gemma
+gemma: Dalla parte vostra si arriva di sera e si vede tutto. Da noi si arriva di sera e si viene visti. Dica ai suoi di tenere le mani fuori dalle tasche.
+
+# varco_nico
+nico: Quella è casa mia! No, quella dopo. No... è più in basso di prima.
+
+# varco_oreste
+oreste: Non spinge! È come remare in una minestra!
+
+# varco_ada
+ada: Senta, lì non ci sono lampade da accendere?
+nora: Nemmeno una.
+ada(sorriso): Che posto riposante.
+
+# varco_lina
+?!varco_iride? lina: Chiedi a Iride che cosa sente. Le mie carte qui servono solo a fare vento.
+?varco_iride? lina: Allora? Andiamo avanti a remi, a spinte o a preghiere?
+?varco_iride? > Avanti. Tutti ai remi. | varco_strappo
+?varco_iride? > Un momento ancora. | attesa3
+
+# attesa3
+nora: Un momento.
+
+# varco_strappo
+nora: Oreste, spegni! Remi!
+@pausa 0.8
+@suono rotta 0.6
+@scossa 0.8
+: La nave scende. Non affonda: scende, come un secchio nel pozzo. L'aria, tutto attorno, si sfilaccia.
+iride: Fili! Si staccano! Non toccateli con le mani nude!
+: Hanno la forma di quello che è rimasto impigliato: una manica, una vela, il braccio di qualcuno che salutava.
+rocco: Vengono verso la lanterna.
+ulisse(arrabbiato): E io ve la faccio vedere bene, la lanterna!
+@segna varco_provato
+@scontro varco
+
+# varco_ancora
+nora: Non sono cattivi. Sono attaccati. Tagliamo e andiamo avanti.
+@scontro varco
+
+# varco_perso
+iride: Vanno sempre dove c'è più luce. Usatelo. Io sto ferma, sentite dove tiro.
+
+# varco_vinto
+@fai sfuma_fili
+: L'ultimo filo si appoggia sulla mano di Nora, e non brucia. È tiepido. Poi si scioglie.
+nora: Ha detto qualcosa.
+lina: Che cosa?
+nora(triste): «Sposta la sedia.» Con la mia voce, ma piccola.
+@pausa 0.8
+oreste: SPINGE! DI NUOVO ACQUA! ACQUA VERA!
+: Una campana di legno. Tre colpi, poi tre. Sulla riva c'è della gente in piedi, al buio, e nessuno grida.
+@segna varco
+@luogo ponteluce
+
+// ---------------------------------------------------------------- Ponteluce, di sera
+
+# p_inizio
+@pausa 1.6
+: Un paese intero in piedi sul molo. Hanno secchi, coperte, un pentolone con il coperchio legato. Aspettavano dei naufraghi.
+: Poi vedono la lanterna di Ulisse. Uno alla volta, si tolgono il cappello.
+nives: Quanti feriti?
+nora: Nessuno. Siamo venuti... in visita.
+nives: In visita.
+: La dottoressa la guarda in faccia, e quello che stava per dire se lo rimette in tasca.
+nives: Allora toglietevi le scarpe bagnate. Le visite prendono il raffreddore come tutti gli altri.
+@pausa 0.6
+cala: È lei.
+nora: Ciao.
+: Senza elmo sembra più giovane. Sembra Nora il giorno dopo una brutta notte.
+cala: Ti avevo detto di restare dalla tua parte.
+nora: No. Avevi detto «ancora», e poi che ero annegata.
+cala: ... Lo intendevo.
+gemma: Capitana. Trentaquattro della Colomba. Vivi, tutti e trentaquattro.
+@pausa 1.0
+: Dal molo parte un suono che non è un applauso. È gente che chiama dei nomi, e una volta su due qualcuno risponde.
+: L'altra volta, no.
+cala: Gemma. ... Grazie. Andate alla locanda. Stanotte nessuno fa domande: è la regola.
+nora: Io ne ho una sola.
+cala: Domani. Con la luce. Ti prego.
+: Quel «ti prego» lo dice esattamente come lo direbbe lei. Per questo Nora non insiste.
+@fai cala_via
+@segna p_arrivo
+@avviso Si va alla locanda, oltre il ponte
+
+# p_aren
+: Un uomo con una sciarpa rossa è appoggiato al parapetto. Il braccio destro è un po' storto. Sotto il gomito tiene una lanterna di carta, spenta.
+?!p_aren? nora: Buonasera. È lei che ha suonato la campana?
+?!p_aren? : Annuisce. Poi le guarda i piedi, con attenzione, e fa un mezzo passo indietro per lasciarle il punto asciutto.
+?!p_aren? lina(triste): ... Io quella sciarpa la conosco.
+?!p_aren? : Lui la guarda a lungo. Si china, raccoglie un sasso piatto e ci disegna sopra un quadratino, col gesso. Glielo mette in mano.
+?!p_aren? lina(pianto): Non so perché piango. Nora, segnalo. Ora, luogo, motivo sconosciuto.
+@segna p_aren
+milo: Non parla molto, la sera. La mattina nemmeno. Però il ponte l'ha rifatto lui, tre volte.
+
+# p_milo
+: Un acrobata cammina sul parapetto senza guardare giù. Arrivato in fondo si inchina e tiene il braccio alzato, come se accanto a lui ce ne fosse un altro.
+?!p_milo? nora: Aspetta qualcuno?
+?!p_milo? milo: No, no. L'inchino è a due. Se lo faccio da uno, il pubblico pensa che ho sbagliato.
+?!p_milo? nora: E il pubblico c'è?
+?!p_milo? milo(sorriso): Stasera sì.
+@segna p_milo
+milo: La locanda è quella con la panca fuori. Se sentite cantare, non è una festa: è Brando che cuoce le cipolle.
+
+# p_pia
+?!p_pia? pia: Signore. È una vera? La posso guardare da vicino?
+?!p_pia? ulisse: Questa? È una lanterna da niente. Ha un vetro crepato e fuma.
+?!p_pia? pia: Io le finestre accese non le ho mai viste. Mio fratello sì, in un libro. Lui dice che fa male agli occhi.
+?!p_pia? ulisse(triste): Un pochino. All'inizio. Poi passa.
+?!p_pia? : Ulisse guarda le case. Tre piani, due, uno. Tutte con le finestre nere.
+?!p_pia? ulisse: Senti, piccola. Dove sta la finestra che si vede meglio da tutto il paese?
+?!p_pia? pia: Quella della locanda.
+?!p_pia? ulisse(sorriso): Bene. Allora vado a fare il mio mestiere.
+@segna p_pia
+pia: Resto sveglia. Non è vietato. È vietato solo lamentarsi domani.
+
+# p_gradini
+: La scalinata del molo scende nell'acqua. Sul muro, accanto a ogni gradino, qualcuno ha inciso un anno.
+?!p_gradini? sandro: Diciotto anni. Diciotto gradini. E ne restano...
+?!p_gradini? rocco: Quattro.
+?!p_gradini? sandro(triste): Quattro inverni. Poi l'acqua entra in piazza.
+?!p_gradini? nora: Per questo le navi. Per questo tutta la fretta.
+@segna p_gradini
+@lettera gradini
+
+# p_molo
+: Una barca nera, senza lanterne. A poppa c'è la cuccia di un cane, vuota e pulita.
+@segna p_molo
+
+# p_casa_sera
+: Una porta azzurra. La vernice è scrostata in basso, dove arriva la mano di un bambino.
+: Nora conosce quella porta. Sa che si apre tirandola un po' verso l'alto.
+lina: Ha detto domani.
+nora(triste): Lo so. Volevo solo vedere se era della mia misura.
+
+# p_locanda
+?!p_aren? : Prima di entrare Nora guarda ancora il ponte. L'uomo con la sciarpa è rimasto là, da solo.
+> Entriamo alla locanda. | p_entra
+> Un altro giro del paese. | attesa3
+
+# p_entra
+@luogo locanda
+
+// ---------------------------------------------------------------- La locanda
+
+# loc_inizio
+@pausa 1.4
+: Dodici tavoli, un camino, nessuna lampada. Si parla piano, e si ride sottovoce, come in una casa dove qualcuno dorme.
+brando: Avanti, avanti! Quanti siete? No, non ditemelo. Porto da mangiare per il doppio, e se avanzate qualcosa mi offendo.
+brando(triste): ... Oh. Quanti anni che non vedevo un'ombra.
+: Guarda per terra. La lanterna di Ulisse gliene ha fatta una enorme, sul pavimento, con le spalle da gigante.
+@segna loc_inizio
+
+# loc_finestra
+?!loc_finestra? : La finestra grande dà su tutto il paese. Accanto, su una sedia, c'è un automa di latta, spento. Qualcuno gli ha messo una coperta sulle ginocchia.
+?!loc_finestra? ulisse: Permesso, giovanotto. Ti metto una luce vicino. Se ti dà noia, dimmelo.
+?!loc_finestra? : Appende la lanterna al gancio. La fiamma è grande come un'unghia. Basta.
+?!loc_finestra? @fai lanterna_appesa
+@segna loc_finestra
+: Fuori, sulla riva, si sono fermati tutti. Qualcuno ha preso in braccio i bambini. Nessuno dice niente. Guardano una finestra accesa.
+?!loc_finestra2? ulisse(pianto): È solo un lumino.
+?!loc_finestra2? nora(sorriso): No, non lo è.
+@segna loc_finestra2
+
+# loc_latta
+?!loc_latta? : Un automa di latta, seduto dove di giorno batte il sole. Lo hanno lucidato da poco. Sul petto ha un vetro azzurro, spento.
+?!loc_latta? lina: Nora. Questo era al cantiere. Passava le carote.
+?!loc_latta? nora: Non questo. Uno uguale.
+?!loc_latta? brando: Si chiama Latta. Il suo amico ogni sera veniva a raccontargli che cosa aveva mangiato. Poi una sera ha detto: «Domani te lo racconto a voce accesa». E non è più venuto.
+?!loc_latta? nora: Dov'è adesso?
+?!loc_latta? brando(triste): In un'officina, sotto la diga. Lavora. Gli porto da mangiare e lui mi ringrazia. Non so se se lo mangia.
+@segna loc_latta
+: Sulla coperta c'è un bigliettino: «Torno subito».
+
+# loc_dragan
+?!loc_dragan? : Al centro della sala c'è una tavola lunghissima. In fondo, una sedia vuota. Dragan ci ha girato intorno tre volte.
+?!loc_dragan? dragan(triste): È questa. È il mio posto. C'è anche il nodo nel legno.
+?!loc_dragan? dragan_la: È occupato.
+?!loc_dragan? : Stesso cappello, stessa benda. Sull'altro occhio.
+?!loc_dragan? dragan: Io quell'occhio l'ho perso contro un drago!
+?!loc_dragan? dragan_la: Io aprendo una bottiglia.
+?!loc_dragan? dragan: ... E la torre? La cena? Le risate?
+?!loc_dragan? dragan_la: Era una torre fredda. La minestra era salata. Ho detto una cosa stupida e hanno riso tutti. Poi non è più successo.
+?!loc_dragan? dragan(triste): È bellissima, raccontata così.
+?!loc_dragan? dragan_la: È solo quello che è successo. Io non sono bravo a raccontare. Avevo un buon posto a tavola, ecco.
+?!loc_dragan? : Il secondo Dragan si sposta di una sedia. Resta un posto in mezzo, vuoto. Dopo un po' lo occupano tutti e due.
+@segna loc_dragan
+dragan: Sa che dice solo la verità? Tutto il tempo! Come fa a vendere le navi?
+
+# loc_lina
+?!loc_lina? lina_la: Tu sei quella che ci ha rubato la ronda.
+?!loc_lina? : Ha le mani di chi remerebbe anche dormendo, i capelli tagliati con un coltello e gli occhi di Lina.
+?!loc_lina? lina(sorpreso): ... Hai le lentiggini nello stesso ordine.
+?!loc_lina? lina_la: E tu hai la mia faccia, ma asciutta. Che fai nella vita?
+?!loc_lina? lina: Mappe.
+?!loc_lina? lina_la: Io porto via la gente quando le mappe non servono più. Dopo il quinto paese ho smesso di disegnarli.
+?!loc_lina? : Lina apre il quaderno e lo gira verso di lei. Santa Chiglia, trentuno case, ogni porta con un nome.
+?!loc_lina? lina_la: ... Questo da noi è sotto da dodici anni. Qui c'era la fontana.
+?!loc_lina? lina: Me la fai vedere? Dove, di preciso?
+?!loc_lina? : Quella dura prende la matita come si prende un remo. Poi disegna un quadratino, giallo.
+@segna loc_lina
+lina_la: Non ti ho detto che mi sei simpatica. Ti ho detto che la fontana era più a sinistra.
+
+# loc_nives
+?!loc_nives? : La dottoressa ha una branda, un secchio e una fila che non finisce. Guarisce e sgrida, nello stesso ordine per tutti.
+?!loc_nives? nives: Apra la bocca. Questa è tosse da marinaio, questa è tosse da bugia. Lei quale ha?
+?!loc_nives? sandro: Io... una da ufficio, credo.
+?!loc_nives? nives: Si sieda e non faccia niente per un'ora. Lo so che è difficile. Mi conosco.
+@segna loc_nives
+nives: Se avete ancora forza nelle braccia, Brando ha un problema in cantina. Ha i denti.
+
+# loc_brando
+?!loc_brando? brando: La cena c'è. Manca la pentola buona. Quella grande.
+?!loc_brando? nora: Dov'è?
+?!loc_brando? brando: In cantina. L'acqua è salita, ed è entrato un luccio. Un luccio... importante. La pentola gli è rimasta in testa, e lui se n'è fatto un'opinione.
+?!loc_brando? nora: Perché non l'ha cacciato?
+?!loc_brando? brando: Perché ho sessantasei anni e la cantina è profonda. E poi mi guarda con il mio coperchio.
+?!loc_brando? @segna loc_brando
+?luccio? brando: Tre colpi sul bordo: è buona! Adesso sì che si mangia. Sedetevi, chiamo gli altri.
+?luccio? > A tavola. | cena
+?!luccio? > Scendiamo in cantina. | cantina
+> Finisco un giro. | attesa3
+
+# cantina
+: Undici scalini, poi l'acqua. In fondo, tra le botti, galleggia un coperchio. Sotto il coperchio ci sono due occhi.
+rocco: È lungo come una barca.
+iride: Ha un cuore lentissimo. Un colpo, e poi ci pensa. Quando ne fa due di fila, spostatevi.
+nora: Signor luccio. Ci serve la pentola. È per cento persone.
+@pausa 0.8
+: Il luccio ci pensa. Due colpi di fila.
+@scontro cantina
+
+# cantina_persa
+brando: Tutto a posto? Vi ho sentiti cadere. Anche lui, vi ha sentiti. Riprendete fiato vicino al camino.
+
+# cantina_vinta
+: Il luccio si sfila la pentola da solo, offeso, e la spinge verso di loro con il muso. Poi se ne va dalla grata, con la dignità di un notaio.
+sandro: Agli atti: restituzione spontanea.
+@segna luccio
+@fai luccio_via
+
+# loc_lettera
+: Dietro il bancone c'è un quaderno di ricette. Una pagina è più unta delle altre.
+@lettera ricetta
+
+# loc_perla
+: In un vasetto, tra il sale e l'alloro, c'è una perla. L'etichetta dice: «Trovata in un'ostrica. Non mangiare. Di nuovo».
+@perla pioggia
+@segna loc_perla
+
+# cena
+@fai a_tavola
+@pausa 1.0
+: Quella sera la tavola lunga si riempie tutta. Minestra di pesce, pane nero, e una lanterna sola, che nessuno riesce a smettere di guardare.
+nora: Posso fare una domanda? So che la regola è domani.
+brando: Le domande no. Le storie sì. Nives, tu la racconti meglio.
+nives: Io la racconto corta. Diciotto anni fa c'era una torre, e una cosa in cima che rifaceva il mondo da capo ogni volta che andava storto.
+brando: Con una campana.
+nives: Ogni volta che suonava, si ricominciava. Stessa mattina, stessa minestra. Per milleduecento anni.
+lina(sorpreso): E poi?
+: Dal fondo della tavola, l'uomo con la sciarpa fa un gesto. Due dita, come forbici.
+nives: E poi qualcuno le ha voluto bene abbastanza da dirle basta. Ha tagliato il filo. Il tempo è andato avanti, come deve fare.
+nives: Costava una cosa sola: tutte le luci. Lo sapevamo. L'abbiamo pagato volentieri.
+@pausa 0.8
+lina: Da noi le luci non si sono mai spente. Perché da noi... non l'ha tagliato nessuno?
+iride: Un filo tagliato ha due capi.
+: Lina traduce. Lo dice piano, ma lo sentono tutti.
+lina: Noi siamo l'altro capo.
+nora(sorpreso): Tutto il mio mondo.
+lina(triste): Tutto quanto. La torre, le lampade, noi. La parte che non ha smesso.
+rocco: E adesso qualcuno tira.
+iride: Due. Uno da una parte e uno dall'altra.
+nora: Da noi sono i fari. L'olio di pietra. E di qua?
+: Nessuno guarda verso l'automa spento. Lo fanno tutti nello stesso modo, tutti insieme.
+brando(triste): Di qua, chi vuole che ancora tiri qualcosa? Mangia, che si fredda.
+@pausa 1.0
+@segna cena_fatta
+: Più tardi dormono tutti dove capita. La lanterna resta alla finestra.
+@fai notte_locanda
+
+# loc_notte
+@pausa 1.2
+: Nora si sveglia nell'ora in cui non suona niente. Qualcuno è seduto accanto all'automa.
+riparatore: Scusa. Ti ho svegliata. Sono entrato piano, ma ho un ginocchio rumoroso.
+nora: Lei è il suo amico.
+riparatore: Riparo cose. Ho visto la luce, dalla diga. Pensavo... sai che cosa pensavo? Per un minuto.
+: Indica il vetro azzurro. È spento. La lanterna ci si riflette dentro, e da lontano sembra di no.
+riparatore: Hai già cenato?
+nora(sorriso): Sì. Minestra. E lei?
+riparatore: Che bella domanda. Sai che ho dovuto pensarci?
+nora: Di là, da me, c'è uno che le somiglia. Fa la stessa domanda. Cioè, la fa il suo amico di latta.
+@pausa 1.4
+: L'uomo resta fermo. Molto fermo, con il cacciavite a mezz'aria.
+riparatore: Il suo amico di latta.
+nora: Sì, gli passa le carote invece delle chiavi. È gentilissimo, è...
+: Capisce di avere detto qualcosa. Non capisce che cosa.
+nora(triste): È uguale a lui.
+riparatore: Ed è acceso.
+@pausa 1.2
+riparatore: Buonanotte. Grazie. Non sai quanto mi hai aiutato.
+: Esce senza far rumore. Il ginocchio, stavolta, non si sente.
+@segna loc_notte
+@segna p_mattina
+@luogo ponteluce
+
+// ---------------------------------------------------------------- Ponteluce, la mattina
+
+# m_inizio
+@pausa 1.4
+: Di giorno Ponteluce ha tutti i colori che la sera nasconde. L'acqua arriva alle soglie, e la gente ci cammina su assi e cassette, come se fosse sempre stato così.
+lina: Nora. La porta azzurra.
+nora: La vedo.
+lina: Vengo?
+nora(triste): Fino alla porta. Poi conta fino a mille.
+@segna m_inizio
+
+# m_porta
+?!m_porta? : La mano sa già dove mettersi. Tira la maniglia un po' verso l'alto.
+?!m_porta? nora: ... Non ho bussato.
+?!m_porta? : Torna indietro. Bussa.
+@segna m_porta
+@luogo casa
+
+# m_aren
+: L'uomo con la sciarpa inchioda un'asse del ponte. La tiene ferma con il braccio storto, e la mette storta anche lei, apposta.
+
+# m_milo
+milo: Dormito bene? Io ho sognato che eravamo in due e facevamo ridere. Poi mi sono svegliato, ed eravamo in uno e facevamo ridere. Metà lavoro in più.
+
+# m_pia
+?!m_pia lettera_compito? : Nora tira fuori dal quaderno un foglio piegato. «Tema: la mia casa.»
+?!m_pia lettera_compito? pia: Questa è la scrittura di Tommi! Dove l'hai presa? È partito con la Colomba.
+?!m_pia lettera_compito? : Rocco si è fatto avanti di un passo. Potrebbe non farlo.
+?!m_pia lettera_compito? rocco(triste): Tommaso Riva. Nove anni. Il terzo nome.
+?!m_pia lettera_compito? : Si toglie il guanto e si mette in ginocchio, perché certe cose si dicono alla stessa altezza.
+?!m_pia lettera_compito? rocco(triste): Tuo fratello non torna. È colpa mia. Non di altri. Mi chiamo Rocco Tempesta, e abito sulla nave storta. Se un giorno mi vorrai dire qualcosa, io sto lì.
+?!m_pia lettera_compito? : La bambina non piange. Guarda il foglio per molto tempo.
+?!m_pia lettera_compito? pia: Qui ha scritto «fa male agli occhi».
+?!m_pia lettera_compito? pia: Non è vero. L'ho guardata tutta la notte.
+?!m_pia !lettera_compito? pia: Sono stata sveglia tutta la notte. Ho male agli occhi e sono contenta.
+@segna m_pia
+pia: Il foglio lo tengo io. Era il più bravo in classe.
+
+# m_sandro
+?!m_sandro? : Sandro è seduto sull'ultimo gradino asciutto. Parla sottovoce con Baccalà, che ascolta con un occhio solo.
+?!m_sandro? sandro: Quattro gradini. Ho rifatto il conto con la pendenza della piazza. Sono tre.
+?!m_sandro? nora: Che cosa gli stai dando?
+?!m_sandro? sandro(triste): Una lettera. Con il punto esclamativo. Cinque acciughe, in anticipo.
+?!m_sandro? : Il pellicano parte basso sull'acqua. Sandro lo guarda finché non è un punto.
+?!m_sandro? nora: Tuo zio?
+?!m_sandro? sandro: Ha dodici navi vuote, Nora. Dodici. Qui ne basterebbero sette.
+@segna m_sandro
+sandro(triste): Mi dica che ho fatto bene. No, non me lo dica.
+
+# m_rocco
+rocco: Stamattina ho imparato il quarto nome. Oggi però ne uso uno alla volta.
+
+# m_iride
+iride: Qui sotto tirano da vicino. Tanto vicino che mi balla il dente. Viene dalla diga.
+
+# m_lina_attesa
+?!c3_verita? lina: Trecentododici, trecentotredici... Ti aspetto qui. Anzi: ti aspetto e basta.
+?c3_verita !m_ulisse? lina: Ho sentito tutto. Le pareti sono sottili. Non dico niente. Però Ulisse è in fondo al molo da stamattina, e non ha con sé la lanterna.
+?m_ulisse !lista_fatta? lina: La dottoressa ti cerca. Ha un quaderno in mano, e lo tiene come si tiene una cosa che scotta.
+?lista_fatta? lina: Iride dice che viene dalla diga. Andiamo a vedere chi tira, prima che si rompa qualcosa.
+
+// ---------------------------------------------------------------- La casa dalla porta azzurra
+
+# casa_nora
+@pausa 1.2
+: La donna sta asciugando un piatto pulito. Si volta, e il piatto non cade. Lo appoggia sul tavolo, piano, con tutte e due le mani.
+delia: Cala, hai dimenticato di...
+@pausa 1.4
+: Non è Cala. Ci mette meno di un secondo.
+nora: Buongiorno. Mi scusi. Io mi chiamo Nora Marangon, vengo dall'altra parte, e non so bene come si dice questa cosa.
+delia: Siediti.
+: Ci sono quattro sedie. Nora non ci pensa. Prende quella vicina alla porta, dove c'è meno luce.
+@fai nora_siede
+@pausa 1.2
+delia(pianto): ...
+: Alla fine il piatto cade. Lo guardano tutte e due, in pezzi, come se fosse arrivato qualcun altro.
+nora(pianto): Io non mi ricordo. Non mi ricordo niente. So solo come si apre la porta.
+delia(pianto): Va bene. È un buon inizio.
+: Non la abbraccia. Si siede di fronte e le mette davanti un piatto. Quello a capotavola, con il bicchiere girato.
+delia: È pronto da undici anni. Ti avviso che la minestra l'ho fatta ieri.
+@pausa 1.0
+nora(sorriso): Che cosa le devo?
+delia: Mangia.
+@fai entra_cala
+cala: Gliel'hai detto tu. Io volevo dirglielo stasera.
+delia(triste): Tu lo sapevi?
+cala: Da due settimane. Le ho visto il mento. E le briciole.
+delia: E chi altro lo sapeva?
+: Cala non risponde. Si mette davanti alla finestra e, per la prima volta da due settimane, fischia. Due note.
+@pausa 1.2
+: Fuori qualcuno risponde. Poi dei passi, un secchio appoggiato per terra, la porta tirata un po' verso l'alto.
+@fai entra_elio
+elio: Ho sentito il fischio! Allora è passata, la grondaia...
+@pausa 1.8
+: Ha la barba grigia. Nel cassetto dei ricordi di Nora non ce l'aveva. Il resto c'è tutto.
+nora: ...
+elio: ...
+nora(pianto): Hai detto che tornavi per cena.
+@musica silenzio
+@pausa 1.0
+elio(pianto): Nora.
+nora(arrabbiato): Nove anni. Io ti ho cercato nell'acqua. Ho guardato sotto le barche. Ogni volta che tiravo su la rete avevo paura che fosse pesante!
+elio(pianto): Lo so.
+nora(arrabbiato): No che non lo sai! Eri qui! Aggiustavi le grondaie!
+: Nessuno si muove. L'acqua, fuori, batte sul quinto gradino.
+delia: Elio. La prima sera che sei arrivato ti ho fatto una domanda. Te la ricordi?
+elio(triste): Sì.
+delia: Ti ho chiesto se quella notte, di là, il mare aveva reso una bambina. E tu mi hai detto: «No».
+@pausa 1.4
+elio(triste): Ti ho detto di no.
+cala(arrabbiato): Nove anni. Mia madre ha apparecchiato per nove anni davanti a te. E tu mangiavi!
+elio(pianto): La notte della tempesta c'erano due bambine nell'acqua. Io ne ho vista una. L'ho tirata su con le braccia. Era la mia, aveva la faccia, aveva la cicatrice. Ha dormito tre giorni. E quando ha aperto gli occhi...
+nora(triste): «Perché è tutto acceso?»
+elio: La mia non aveva paura della luce. La mia dormiva con la finestra aperta sul faro.
+: Guarda Cala. Lei guarda il muro, con la schiena appoggiata.
+elio(triste): Ho aspettato due anni. Poi sono venuto a cercarla. Volevo trovarla, dire la verità e trovare un modo. E l'ho trovata. Ha risposto al fischio.
+elio(pianto): Poi mi sono seduto a questa tavola, e c'era un posto in più. Ho pensato: glielo dico dopo cena. La strada si è chiusa quella notte. E dopo... come si dice a una madre «è viva, e non puoi andarci»?
+delia: Così. Si dice così. Quattro parole in fila.
+elio(triste): Ogni sera c'era un posto, ed era per qualcun altro. Mi dicevo: finché non parlo, è ancora lì che aspetta. È vero. Ed è una scusa.
+@pausa 1.0
+: Tira fuori dalla giacca una busta. È consumata agli angoli, come una cosa che si è portata addosso tutti i giorni.
+@lettera non_spedita
+@pausa 1.0
+cala: Quindi quella sbagliata sono io.
+nora: No. Sono io. L'ha ripescata sbagliata.
+delia(arrabbiato): Basta.
+: Non ha alzato la voce. Hanno smesso di respirare lo stesso, tutti e tre.
+delia: In questa casa di sbagliato c'è solo un piatto rotto. Tu, a tavola. Tu, a tavola. E tu, Elio, vai a finire la grondaia. Perché se resti qui adesso ti dico una cosa che poi mi dispiace.
+@fai elio_esce
+@pausa 1.0
+@segna c3_verita
+@fatto elio
+@debito cena | Papà ha detto che tornava per cena. Decidere se tenergli il piatto coperto.
+delia(triste): Mangiate. Non deve essere buona. Deve essere calda.
+
+# casa_delia_m
+?!casa_delia_m? delia: Lui era un brav'uomo. Il mio, voglio dire. È uscito con la barca a cercarti, e la barca è tornata.
+?!casa_delia_m? nora(triste): Mi dispiace.
+?!casa_delia_m? delia: Quando è arrivato questo, con la stessa faccia, gli ho chiuso la porta sul naso. Poi pioveva dentro, e lui sapeva fare le grondaie. Le cose cominciano così, mica con i violini.
+?!casa_delia_m? nora: Lo perdona?
+?!casa_delia_m? delia: Domani. Oggi sono occupata a guardarti.
+@segna casa_delia_m
+delia: Non sei obbligata a chiamarmi in nessun modo. Però torna. Anche tardi.
+
+# casa_piatti
+?!casa_piatti? : Cala lava. Nora asciuga. Non si sono messe d'accordo.
+?!casa_piatti? nora: Il mento. Io sono caduta dal pontile. Avevo cinque anni.
+?!casa_piatti? cala: No. Quella ero io. Tu sei caduta da questa sedia.
+?!casa_piatti? nora: ... Giusto. Che confusione.
+?!casa_piatti? cala: Ti ha dato i bottoni?
+?!casa_piatti? nora: Settantatré.
+?!casa_piatti? cala: Settantaquattro.
+?!casa_piatti? : Si guardano. È come guardarsi in uno specchio che ti fa la linguaccia per primo.
+?!casa_piatti? nora(sorriso): Lo sapevi!
+?!casa_piatti? cala(sorriso): Ce ne aggiungeva uno di notte. Così dovevamo ricominciare a contare, e non piangevamo.
+?!casa_piatti? nora(triste): Non sono ancora capace di non essere arrabbiata.
+?!casa_piatti? cala: Nemmeno io. Facciamo a turni?
+?!casa_piatti? : Le passa un piatto. È quello sbeccato, il suo. Nora lo asciuga con molta attenzione.
+@segna casa_piatti
+@segna legame_cala
+cala: Ti ho ferita, sulla strada?
+nora: Ti ho ammaccato l'elmo.
+cala: Pari, allora.
+
+# casa_esci
+?!casa_piatti? : Nel lavandino ci sono ancora i piatti. Andarsene adesso sembra maleducato.
+?casa_piatti? delia: Vai, vai. Hai la faccia di una che ha ancora una cosa da fare. Ce l'avevi anche a otto anni.
+?casa_piatti? > Esci. | casa_fuori
+?casa_piatti? > Resto ancora un minuto. | attesa3
+
+# casa_fuori
+@luogo ponteluce 9.6 1.6
+
+// ---------------------------------------------------------------- Dopo la verità
+
+# m_elio
+?!m_elio? : È in cima a una scala, con un martello. Da qui la grondaia sembra a posto. Lui continua a martellare.
+?!m_elio? elio(triste): Non ti chiedo niente.
+?!m_elio? nora: Bene.
+?!m_elio? elio: Hai imparato il nodo doppio?
+?!m_elio? nora(arrabbiato): Non puoi chiedermi del nodo doppio.
+?!m_elio? elio(triste): No. È vero.
+?!m_elio? : Martella ancora. Non c'è nessun chiodo.
+?!m_elio? nora(triste): ... L'ho insegnato a Tino. Lo fa al contrario, ma tiene.
+@segna m_elio
+nora: Il piatto non te lo tengo coperto. Non ancora. Però non l'ho buttato.
+
+# m_ulisse
+?!m_ulisse? : Ulisse è seduto in fondo al molo, con le mani vuote. Senza lanterna sembra un altro signore.
+?!m_ulisse? ulisse: Mi hai detto: anche dopo.
+?!m_ulisse? nora: Sì.
+?!m_ulisse? ulisse(triste): Non lo sapevi, che cosa stavi promettendo.
+?!m_ulisse? nora: Dimmelo tu.
+?!m_ulisse? @pausa 1.0
+?!m_ulisse? ulisse(pianto): Undici anni fa, la notte della tempesta. Ero di guardia da tre giorni. Il faro mi entrava nella testa anche con gli occhi chiusi. E ho pensato: un'ora. Lo spengo un'ora sola. Chi vuoi che ci sia, in mare, con questo tempo?
+?!m_ulisse? ulisse(pianto): Si gira piano, in senso contrario, e si conta fino a sette. Ho dormito così bene, Nora. Questo è quello che non mi perdono. Ho dormito così bene.
+?!m_ulisse? : Le onde arrivano fino al loro gradino, ci pensano e tornano indietro.
+?!m_ulisse? ulisse(pianto): Quando mi sono svegliato tuo padre era fuori con la barca. A cercare una bambina.
+?!m_ulisse? lina(sorpreso): Il faro spento. Aspetta. Se il faro strappa la stoffa, e quella notte era spento...
+?!m_ulisse? nora: Allora per un'ora ha smesso di tirare. E la stoffa si è allentata.
+?!m_ulisse? lina(triste): Le due bambine non sono cadute. Sono passate. Con il faro acceso, in quell'acqua, nessuna delle due...
+?!m_ulisse? @pausa 1.2
+?!m_ulisse? nora(pianto): Hai fatto perdere una figlia a mia madre. E mi hai salvato la vita. Con la stessa mano, nella stessa ora.
+?!m_ulisse? nora(pianto): Non so se perdonarti o ringraziarti.
+?!m_ulisse? ulisse: Nemmeno io saprei che cosa scegliere. Posso solo stare qui.
+?!m_ulisse? : Nora si siede sul gradino. Appoggia la testa sulla sua spalla, che sa di olio e di pesce.
+?!m_ulisse? nora: Anche dopo. L'avevo detto.
+?!m_ulisse? ulisse(pianto): ...
+@segna m_ulisse
+@segna legame_ulisse
+ulisse: La lanterna l'ho lasciata a quella finestra. Sai che non ho avuto paura, stanotte? C'erano tutti gli altri.
+
+# m_nives
+?!m_ulisse? nives: Prima si sistemi le cose sue. Ha la faccia di una che sta per chiedere scusa a un muro. Poi venga da me.
+?m_ulisse !lista_fatta? @vai lista
+?letta? nives: Hanno litigato per un'ora. Poi si sono messi d'accordo in dieci minuti. Diciotto anni che faccio questo mestiere, e non mi era venuto in mente di chiedere.
+?bruciata? nives: Sto cercando di arrabbiarmi con lei. Ci sto riuscendo a metà.
+?firmata? nives: Il mio nome su una lista di gente che parte. Fa un'impressione... Mi passi quel secchio, che ho qualcosa in un occhio.
+
+# lista
+: La dottoressa apre il registro su una cassetta. A sinistra, trecento nomi. A destra, quarantuno. Quarantuno posti.
+nives: La marea grande è stanotte. L'acqua sale di un gradino in una volta sola, e porta via le case basse. Le navi vanno e vengono, ma il primo viaggio è quello che conta.
+nora: E chi sceglie?
+nives: Io. I bambini, chi li allatta, chi sa remare. Poi mi fermo, e gli altri li guardo in faccia tutto l'anno.
+rocco: Con la Buonanotte ci sono altri sessanta posti. Settanta, se nessuno respira.
+nives: Restano duecento persone che aspettano il secondo viaggio. Con l'acqua alla vita.
+: Le mette in mano la matita. Ha le dita macchiate di inchiostro fino al polso.
+nives: Sono diciotto anni che scelgo, e sono troppo stanca per avere ragione. Lei è nata di qua ed è cresciuta di là. Che cosa ne facciamo, di questa lista?
+> Leggiamola in piazza. Tutta, ad alta voce. | lista_letta
+> Bruciamola. Si parte tutti, o ci si prova. | lista_bruciata
+> Manca un nome. Lo scrivo io. | lista_firmata
+
+# lista_letta
+@segna letta
+nives: È crudele.
+nora: È già crudele. Così almeno lo è alla luce.
+@fai in_piazza
+: Li legge tutti. Trecentoquarantuno nomi, e a ogni nome qualcuno alza la mano. Alla fine c'è un silenzio lungo.
+milo: Io so nuotare. Mettete il mio posto a qualcun altro.
+brando: Anch'io galleggio. È risaputo.
+: Dopo di loro altri. Un pescatore, due sorelle, un maestro. In dieci minuti la colonna di destra è diversa, e l'hanno riscritta loro.
+brando: Però io salgo con la pentola, sull'ultima nave. Se affondo, affondo cucinando.
+@segna recluta_brando
+@avviso Brando cucinerà sulla Buonanotte
+@vai lista_fine
+
+# lista_bruciata
+@segna bruciata
+nives(arrabbiato): Trecento persone su dieci navi. Affondano tutte.
+lina_la: No. Se togliamo le botti, i cannoni e le cuccette, no. L'ho sempre detto. Nessuno me l'ha mai chiesto.
+: La lista brucia in fretta. La carta fa più luce di quanta ne vedano qui in un anno, e per un momento si voltano tutti.
+lina_la(sorriso): Quella tipa mi piace. Lina! Quella asciutta! Sai calcolare un carico?
+lina(sorriso): Con la penna o a occhio?
+lina_la: Con la paura.
+@segna recluta_lina_la
+@avviso L'altra Lina verrà con voi sulla Buonanotte
+@vai lista_fine
+
+# lista_firmata
+@segna firmata
+: Nora scrive. Ci mette poco. Gira il registro verso la dottoressa.
+nives: «Nives Kosel, medico.» ... No. Io resto fino all'ultimo viaggio. È sempre stato così.
+nora: E chi ha deciso?
+nives: Io.
+nora: Appunto. Ha detto che è troppo stanca per avere ragione.
+: La dottoressa prende la matita per cancellare. La punta resta sulla carta, e non si muove.
+nives(pianto): Diciotto anni. Nessuno ci aveva mai pensato. Che stupida. Nemmeno io.
+@segna recluta_nives
+@avviso Nives verrà con voi sulla Buonanotte
+@vai lista_fine
+
+# lista_fine
+@segna lista_fatta
+@fatto casa
+@pausa 0.6
+@scossa 0.6
+@suono tira 0.5
+iride: L'avete sentito? È partito dalla diga. Uno strattone.
+nives: L'acqua. Guardate l'acqua.
+: Tra un gradino e l'altro passano di solito dodici mesi. Questo ci ha messo il tempo di una frase.
+rocco: La marea grande era stanotte.
+nives(triste): Era.
+nora(sorpreso): Il riparatore. Ieri notte gli ho detto di Latta. Del nostro. Gli ho detto che è acceso.
+@debito officina | L'officina sotto la diga. Fermare chi tira, prima che si strappi tutto.
+@avviso L'officina è a destra, oltre le case basse
+
+# m_diga
+?!lista_fatta? : La strada della diga. In fondo, tra i pali, una porta di ferro. Da sotto esce un ronzio.
+?!lista_fatta? nora: Una cosa per volta.
+?lista_fatta? cala: Vengo anch'io.
+?lista_fatta? nora: La spalla?
+?lista_fatta? cala: Me l'hai bucata tu. So come si muove.
+?lista_fatta? > Andiamo all'officina. | m_vai
+?lista_fatta? > Un momento, per prepararci. | attesa3
+
+# m_vai
+@unisce cala
+@segna officina
+@avviso Cala combatte con voi
+@luogo laboratorio
+
+# m_panca
+: Su una panca davanti alla locanda ci sono tre tazze. Una è piena, ed è ancora calda. Nessuno la beve, nessuno la porta via.
+
+# m_perla
+: Tra le reti c'è una perla rossa, tiepida. Una donna la guarda, poi guarda Nora.
+: «Prendila» dice. «Scaldava le mani a mio marito. Le tue sono fredde uguale.»
+@perla brace
+@segna m_perla
+
+# m_lanterna
+: Una lanterna di carta, incagliata sotto il ponte. Dentro c'è un foglio.
+@lettera lanterna_ponte
+
+// ---------------------------------------------------------------- L'officina
+
+# off_inizio
+@pausa 1.4
+: Un'officina enorme e ordinatissima. Ogni attrezzo ha la sua sagoma disegnata sul muro. Alcune sagome sono piccole, da bambino.
+: Dal soffitto scende un filo d'oro. È sottile, e trema. Passa in un argano, e l'argano gira.
+iride: Eccolo. Uno dei due.
+@segna off_inizio
+
+# off_banco
+: Sul banco ci sono dieci teste di latta, in fila, dalla più storta alla più bella. Tutte hanno un cartellino. «Uno: ride quando non c'è da ridere.» «Quattro: ha paura del buio.» «Nove: quasi.»
+?!off_banco? lina(triste): Le ha tenute tutte.
+@segna off_banco
+
+# off_piatto
+: Undici piatti di minestra, freddi, impilati con cura vicino alla porta. Accanto a ognuno un biglietto: «Buona, grazie».
+@segna off_piatto
+
+# off_argano
+?!off_provini? : L'argano è alto come una casa. A ogni giro il filo si accorcia di un niente, e da qualche parte l'acqua sale di un niente.
+?!off_provini? cala: Tagliamolo.
+?!off_provini? iride: No! Se lo tagli adesso, frusta. Prima bisogna allentare.
+?!off_provini? : Qualcosa si muove, tra gli scaffali. Tante cose. Si accendono dei vetri azzurri, uno alla volta, e quasi tutti tremolano.
+?!off_provini? provino: HAI GIÀ. HAI GIÀ. HAI GIÀ.
+?!off_provini? provino: BUONANOTTE BUONANOTTE BUONANOTTE.
+?!off_provini? nora(triste): Sono tutti lui.
+?!off_provini? rocco: Sono tutti quasi lui. E difendono l'argano.
+?!off_provini? @segna off_provati
+?!off_provini? @scontro provini
+
+# off_provini_persi
+cala: Si riparano a vicenda. Prendine uno e portalo in fondo, prima di passare all'altro.
+
+# off_provini_ancora
+provino: HAI GIÀ CE. HAI GIÀ CE.
+nora: Scusate. Davvero, scusate.
+@scontro provini
+
+# off_vinti
+: L'ultimo provino si siede da solo, come fanno i bambini quando sono stanchi, e il vetro si spegne.
+@segna off_provini
+@fai entra_teo
+riparatore: Non fa niente. Li rimetto in piedi io, dopo. Loro non sentono male. Credo. Ho cercato di farli in modo che non sentissero.
+nora: Lei è Teo.
+riparatore: Ero bravo, sai? Lo sono ancora. In diciotto anni non ho sbagliato un saldo.
+nora: Il filo. Ogni volta che tira, l'acqua sale. Lo sa?
+riparatore(triste): Di quanto?
+nora: Un gradino. Stamattina.
+@pausa 1.0
+riparatore(triste): Ho fatto i conti. Se tiro tutto il filo dalla mia parte, tornano le luci. Tutte. I forni, le navi, le case. Lui.
+riparatore: Nessuno dovrebbe più andare via. Capisci? Non vi sto facendo del male. Vi sto riparando.
+lina: E dall'altra parte del filo?
+riparatore: Dall'altra parte...
+: Il cacciavite gli trema tra le dita. È una mano gentile. È questo che fa paura.
+riparatore(triste): Da diciotto anni gli chiedo se ha già cenato, e mi rispondo io. Tu mi hai detto che di là c'è lui, e che è acceso. Che cosa faresti?
+nora(triste): Quello che ha fatto mio padre, forse. Mi sarei seduta a tavola, e non avrei detto niente a nessuno.
+nora: Non funziona. Sono venuta a dirglielo.
+riparatore: Undici. Vieni, per favore. Scusali. Sono stanchi.
+: Dal fondo si alza una cosa grande. È bellissima, lucida, senza un graffio. Il vetro sul petto è acceso, di un azzurro perfetto.
+undici: HAI GIÀ CENATO?
+@pausa 1.0
+riparatore(pianto): Sì. Ho cenato.
+undici: HAI GIÀ CENATO?
+riparatore(pianto): ... Sì.
+undici: HAI GIÀ CENATO?
+cala: Non ascolta la risposta.
+nora(triste): No.
+@segna off_teo
+@scontro undici
+
+# off_ancora
+riparatore: Per favore. Andate via. Non voglio che vi faccia male.
+nora: Nemmeno noi. Però l'acqua sale.
+@scontro undici
+
+# off_perso
+iride: Prima di colpire l'argano geme. Lo sento sotto i piedi. Quando ve lo dico, tutti ai lati.
+
+# off_undici
+: Undici si ferma. Non si rompe: finisce, come finisce una carica. Il vetro azzurro resta acceso ancora un momento.
+undici: HAI GIÀ
+@pausa 1.2
+: Teo gli tiene la mano finché non è fredda. Poi si asciuga gli occhi con lo straccio dell'olio, e se li sporca tutti.
+riparatore(pianto): Lui non me l'avrebbe chiesto tre volte. Lui, quando mentivo, lo capiva alla prima.
+nora: E adesso? Ha cenato?
+riparatore(pianto): No.
+: Nora tira fuori dalla borsa la focaccia di Orso. È dura come una tegola. La spezzano in due.
+riparatore: L'argano non lo fermo io. Vorrei. Ma da stanotte tira da solo, tira anche dall'altra parte. Di là qualcuno ha acceso tutto. Tutti e dodici insieme.
+lina(sorpreso): I fari. Al massimo. Tutti e dodici?
+nora: Come lo sanno, che siamo qui?
+: Nessuno risponde. Sandro si toglie gli occhiali, li pulisce, se li rimette. Sono puliti.
+iride(sorpreso): IL FILO!
+@suono rotta 0.7
+@scossa 1.0
+@fai filo_salta
+@pausa 0.8
+riparatore: È uscito dall'argano! Va verso il ponte! Trascina tutto quello che trova!
+cala: La gente è sul ponte.
+@segna off_undici
+@segna p_notte
+@fatto officina
+@debito ponte | Far passare tutti dal ponte alle navi. Tutti.
+@luogo ponteluce
+
+// ---------------------------------------------------------------- La notte sul ponte
+
+# n_inizio
+@pausa 1.2
+: È buio come non è mai stato. L'acqua è in piazza. Trecento persone in fila, senza una lampada, e nessuno spinge.
+nives: Uno alla volta. Mano sulla spalla di chi avete davanti. Chi ha paura canti, così sappiamo dov'è.
+: Alla finestra della locanda la lanterna di Ulisse è ancora accesa. È l'unica cosa che si vede. Camminano tutti verso quella.
+ulisse: Funziona. Nora, guarda. Funziona come un faro.
+nora(pianto): È un faro, Ulisse. È quello giusto.
+@segna n_inizio
+
+# n_aren
+: L'uomo con la sciarpa regge il ponte con la schiena, dove manca un palo. Conta sottovoce chi passa. Uno, due, tre.
+@segna n_aren
+
+# n_brando
+?letta? brando: La pentola prima di me! È più vecchia!
+?!letta? brando: Latta viene con noi. L'ho legato sulla schiena. Non lo lascio alla finestra di un paese vuoto.
+
+# n_delia
+?!n_delia? delia: Ho preso i piatti. Quattro.
+?!n_delia? nora(sorriso): Quattro?
+?!n_delia? delia: Quello che non parla porta le sedie.
+@segna n_delia
+delia: Non voltarti a guardare la casa. La casa sa stare sott'acqua, l'ha già imparato metà del paese. Guarda dove metti i piedi.
+
+# n_elio
+elio: Qui tiene! Il nodo tiene! Passate!
+?!n_elio? : Ha legato il ponte alla riva con tutte le corde del paese. Nodo doppio, venti volte.
+?!n_elio? nora: Papà. ... L'ultimo è al contrario.
+?!n_elio? elio(pianto): L'ho copiato da Tino.
+@segna n_elio
+
+# n_pia
+pia: Io cammino da sola. Tengo la mano a quel signore perché ha paura lui.
+rocco: ...
+: È vero. Ed è vero anche il resto.
+
+# n_teo
+riparatore: Ho portato solo il cacciavite. E lui.
+: Regge la testa di Undici, spenta, avvolta in uno straccio pulito.
+
+# n_ponte
+?!n_delia? : Vicino alla porta azzurra c'è una donna con una pila di piatti in braccio. Aspetta qualcuno.
+?n_delia? : In mezzo al ponte l'aria si piega. Il filo d'oro è arrivato fin qui, e si porta dietro mezzo mondo.
+?n_delia? > Teniamo il ponte. | n_groviglio
+?n_delia? > Un momento, per prepararci. | attesa3
+
+# n_groviglio
+: Barche, reti, imposte, una giostra, una fila di sedie. Tutto legato insieme da un filo che non sa più a chi appartiene.
+cala: Quanti ne mancano?
+nives: Centoventi. Mi servono dieci minuti.
+rocco: Li avrà.
+iride: Al centro c'è un nodo. Quando si apre, batte come un cuore. Colpite lì.
+nora: Cala. Tu a sinistra.
+cala: Io guardo sempre il piede.
+nora: Lo so. Allora io guardo le mani.
+@segna n_scontro
+@fai scontro_ponte
+
+# n_ancora
+nora: Non è passato. Ne mancano ancora ottanta. Di nuovo!
+@fai scontro_ponte
+
+# n_perso
+nives: In piedi. Non è un consiglio medico. È un favore personale.
+
+# n_vinto
+@pausa 0.8
+: Il nodo si apre. Non con uno strappo: come si apre una mano. Le sedie cadono nell'acqua una dopo l'altra, e il filo torna sottile, e risale.
+iride: Tiene. Per stanotte tiene.
+nives: Trecentoquaranta. Trecentoquarantuno. E io.
+nora: Ci sono tutti?
+cala: Tutti.
+: L'acqua sale l'ultimo gradino. Entra nella locanda, nella casa azzurra, sotto la panca. Lo fa piano, quasi con riguardo.
+: La lanterna alla finestra resta accesa finché l'acqua non la tocca. Poi Ulisse chiude gli occhi, e per una volta è lui a contare fino a sette.
+@fatto ponte
+@segna ponte_vinto
+@pausa 1.0
+@segna c3_ritorno
+@luogo buonanotte
+
+// ---------------------------------------------------------------- Il ritorno
+
+# rit_inizio
+@pausa 1.4
+: Nove navi nere e una rossa, storta. Nessuno dorme. A bordo della Buonanotte sono in novantuno, più una famiglia di triglie.
+nora: Quanto manca al varco?
+lina: Un'ora. Forse meno. Le stelle si stanno già girando.
+cala: Dall'altra parte dove ci mettete?
+nora: Santa Chiglia ha trentuno case. Bracciamare ha posto per chiunque sappia fare un nodo. Zita ha due sedie fuori.
+cala: Non basta.
+nora: No. Però è un inizio. L'ha detto... l'ha detto tua madre.
+cala(sorriso): Nostra.
+@segna rit_inizio
+
+# rit_delia
+delia: Questa è la mia prima volta su un traghetto. Pende. È normale?
+nora: Per questo, sì.
+
+# rit_elio
+elio: Sta' attenta alla prua, laggiù. Io ci ho perso una strada intera.
+?!rit_elio? : Ha in mano una scodella coperta con un piatto. Gliel'ha data Delia, senza dire per chi era. Lui non ha osato chiedere.
+@segna rit_elio
+
+# rit_teo
+riparatore: Il vostro Teo. È felice?
+nora: Perde sempre la chiave inglese. E canta stonato.
+riparatore(sorriso): Allora sì.
+
+# rit_nives
+?recluta_nives? nives: Una cabina con la mia targhetta. L'ha dipinta un bambino. C'è scritto «dotoressa». Guai a chi la corregge.
+?!recluta_nives? nives: Dormo quando arriviamo. Poi mi toccherà imparare anche i malati vostri. Che cosa avete, di là?
+?!recluta_nives? nora: Raffreddori. E troppa luce.
+
+# rit_brando
+?recluta_brando? brando: Novantuno porzioni! Con un'elica che è una mia pentola! Bella, questa nave. Ci invecchio.
+?!recluta_brando? brando: Ho una pentola e nessuna cucina. È già successo. Passa.
+
+# rit_lina_la
+?recluta_lina_la? lina_la: Lei fa le mappe, io le consumo. Abbiamo deciso di litigare di mattina e lavorare di pomeriggio.
+?!recluta_lina_la? lina_la: Guido la terza nave. Sono qui solo per restituire una matita.
+
+# rit_rocco
+rocco: La bambina mi ha parlato. Mi ha chiesto se so fare gli aeroplani di carta.
+nora: E tu?
+rocco(triste): Li so fare. Me li ha fatti rifare finché non volavano bene.
+
+# rit_iride
+iride: La nota è ferma. Ma è ferma come una mano che sta per tirare.
+
+# rit_ulisse
+ulisse: Non ho più la lanterna. Strano. Continuo a metterla giù.
+ada: Le presto il mio elenco. È lungo. Se di notte non dorme, può cancellare qualcosa.
+
+# rit_lina
+lina: Ho disegnato Ponteluce. Com'era ieri, con la gente. Ho messo anche la tazza sulla panca.
+
+# rit_sandro
+?!rit_sandro? : Sandro è da solo, a prua. Non ha la borsa, non ha i timbri.
+?!rit_sandro? nora: Sei bianco come un modulo.
+?!rit_sandro? sandro(triste): Nora. Quante persone c'erano nella colonna di sinistra?
+?!rit_sandro? nora: Trecento.
+?!rit_sandro? sandro(triste): Io pensavo solo a quel numero. Volevo che lei lo sapesse. Prima.
+?!rit_sandro? nora: Prima di che cosa?
+@segna rit_sandro
+> Prima di che cosa, Sandro? | rit_luci
+> Aspetta un momento qui. | attesa3
+
+# rit_luci
+@pausa 1.0
+iride(sorpreso): Luce. LUCE! Tanta! Davanti!
+@fai dodici_navi
+@pausa 1.4
+: Non è l'alba. Sono dodici. Dodici navi bianche, in fila perfetta davanti al varco, e su ognuna c'è un faro.
+: Lungo tutto il ponte, i bambini di Ponteluce si coprono la faccia.
+cala(arrabbiato): Le navi si spengono! Il timone non risponde!
+lina(sorpreso): Dodici. Erano vuote. Erano qui ad aspettarci. Come facevano a sapere la rotta?
+@pausa 1.2
+: Una voce, da un megafono di ottone. Calda, cordiale, da zio.
+anselmo: Buonasera! Buonasera a tutti! Che commozione! Non abbiate paura, siete arrivati!
+anselmo: Coperte per tutti, brodo per tutti, e un registro per tutti! Nessuno resterà senza un numero!
+anselmo: E un ringraziamento, permettetemelo. Al merito. Una rotta scritta così bene, con una grafia così pulita...
+: Sandro ha chiuso gli occhi.
+anselmo: Sono fiero di te, nipote mio.
+@pausa 2.0
+: Si voltano tutti. Uno alla volta.
+sandro(pianto): Gli ho chiesto le navi. Solo le navi. Dodici navi vuote, per duecento persone con l'acqua alla vita...
+sandro(pianto): Mi ha risposto di sì. Era la prima volta che mi rispondeva di sì.
+@pausa 1.6
+: La luce passa sulla Buonanotte da un capo all'altro. Quando arriva su Nora, lei non chiude gli occhi.
+nora: ... Lina. Scrivi.
+@pausa 1.0
+nora(triste): Scrivi l'ora.
+@pausa 1.0
+@musica
+@segna cap3
+@fai fine_capitolo

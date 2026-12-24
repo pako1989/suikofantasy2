@@ -80,7 +80,7 @@ func shader(dove: String) -> void:
 			e(not (load(dove.path_join(f)) as Shader).get_shader_uniform_list().is_empty(), "shader " + f)
 
 # personaggi ancora senza ritratto: qui si tolgono quando il file arriva
-const SENZA_RITRATTO := ["tessitrice", "nomade", "profugo", "profuga", "capolampista"]
+const SENZA_RITRATTO := ["tessitrice", "nomade", "profugo", "profuga", "capolampista", "delia", "elio", "brando", "milo", "pia", "riparatore", "dragan_la", "lina_la", "provino", "undici"]
 
 func arrivi_scontro(nome: String, arrivi: Dictionary) -> void:
 	var d: Dictionary = Scontro.carica_dati().scontri[nome]
@@ -101,6 +101,11 @@ func _regia(id: String, r: Array, codice: String, _t: Dictionary) -> void:
 
 func dialoghi() -> void:
 	var t := Testi.tutti()
+	var gia := {}   # due scene con lo stesso nome: la seconda cancellerebbe la prima
+	for f: String in Testi.FILE:
+		for id: String in Testi.leggi(FileAccess.get_file_as_string(f)):
+			e(not gia.has(id), "scena scritta due volte: " + id)
+			gia[id] = true
 	var regia := FileAccess.get_file_as_string("res://mondo/luogo.gd")
 	var codice := ""
 	for c in ["res://mondo", "res://battaglia"]:
@@ -122,7 +127,7 @@ func dialoghi() -> void:
 				arrivi[r.vai] = true
 			if r.has("c"):
 				e(Dialogo.NOMI.has(r.c), "chi parla in %s: %s" % [id, r.c])
-				e(r.c in ["", "usciere", "mercante", "pescivendola", "cittadino", "cittadina", "esattore", "soldato"] or r.c in SENZA_RITRATTO or ResourceLoader.exists("res://arte/ritratti/%s.png" % r.c), "ritratto di " + r.c)
+				e(r.c in ["", "usciere", "mercante", "pescivendola", "cittadino", "cittadina", "esattore", "soldato"] or r.c in SENZA_RITRATTO or ResourceLoader.exists(Dialogo.volto(r.c)), "ritratto di " + r.c)
 				e(r.get("u", "") in [""] + Dialogo.UMORI, "umore in %s: %s" % [id, r.get("u", "")])
 				e(not r.t.contains("?") or not r.t.begins_with("?"), "condizione scritta male in " + id)
 			if r.has("regia"):

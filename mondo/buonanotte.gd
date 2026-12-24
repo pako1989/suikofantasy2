@@ -1,5 +1,10 @@
 extends Luogo
 ## Il ponte della Buonanotte, in mare di notte. Affollato, storto, con poche luci e molte voci.
+## Tre notti diverse: la prima traversata, il varco fra le due rive e il ritorno.
+
+enum {BORDO, VARCO, RITORNO}
+var notte := BORDO
+var _fili: Node3D
 
 var _nodo: Node3D
 
@@ -7,6 +12,7 @@ func quota(_x: float, _z: float) -> float:
 	return 0.0
 
 func costruisci() -> void:
+	notte = RITORNO if Gioco.vale("c3_ritorno") else VARCO if Gioco.vale("c3_varco") else BORDO
 	limiti = Rect2(-10.6, -2.2, 22.0, 5.6)
 	limiti_cam = Rect2(-6.0, 0.2, 12.4, 1.8)
 	cam_dist = 14.2
@@ -58,7 +64,12 @@ func costruisci() -> void:
 	c.luce(p + Vector3(0, 1.2, 1.0), Color("ff9a50"), 2.4, 8.0)
 	c.blocca_tondo(Vector2(p.x, p.z), 0.55)
 	c.zona = 4
-	_riva_lontana()
+	if notte != RITORNO:
+		_riva_lontana()
+	if notte == VARCO:
+		return _varco()
+	if notte == RITORNO:
+		return _ritorno()
 	_gente()
 	Suoni.musica("buonanotte")
 	if not Gioco.vale("bordo_visto"):
@@ -97,6 +108,103 @@ func _gente() -> void:
 	b.suona("cappello" if Gioco.vale("reso") else "fermo")
 	c.blocca_tondo(Vector2(8.6, 2.7), 0.35)
 	punto(Vector2(8.6, 2.7), 1.7, "Saluta", func() -> void: await recita("bordo_baccala" if mancano() else "bordo_baccala_2"), "", 1.3)
+
+## Fra una riva e l'altra: l'aria si sfilaccia e la lanterna si abbassa.
+func _varco() -> void:
+	persona("oreste", Vector2(-9.6, -0.9), recita.bind("varco_oreste"), "su")
+	persona("gemma", Vector2(4.6, -1.5), recita.bind("varco_gemma"), "sx")
+	persona("ada", Vector2(-7.2, 1.6), recita.bind("varco_ada"), "dx")
+	persona("nico", Vector2(8.4, 1.6), recita.bind("varco_nico"), "dx")
+	persona("dragan", Vector2(-4.2, 2.8), recita.bind("varco_dragan"), "dx")
+	persona("sandro", Vector2(-3.0, -1.6), recita.bind("varco_sandro"), "giu")
+	persona("lina", Vector2(2.2, 1.9), func() -> void: await recita("varco_ancora" if Gioco.vale("varco_provato") else "varco_lina"), "sx")
+	persona("ulisse", Vector2(6.4, -1.4), recita.bind("varco_ulisse"), "giu")
+	persona("iride", Vector2(5.4, 2.4), recita.bind("varco_iride"), "sx")
+	persona("rocco", Vector2(9.8, -0.6), recita.bind("varco_rocco"), "dx")
+	for q: Array in [["profugo", -1.9, 2.4, "dx"], ["profuga", -9.4, 2.8, "dx"]]:
+		metti(q[0], Vector2(q[1], q[2]), q[3])
+		c.blocca_tondo(Vector2(q[1], q[2]), 0.35)
+	_fili = Node3D.new()
+	add_child(_fili)
+	if not Gioco.vale("varco"):
+		var k := Costruttore.new()
+		var g := RandomNumberGenerator.new()
+		g.seed = 9
+		for i in 26:   # capi di filo che scendono dal cielo e non toccano niente
+			var a := Vector3(g.randf_range(-16, 18), g.randf_range(9, 15), g.randf_range(-16, -5))
+			for j in 5:
+				var b := a + Vector3(g.randf_range(-0.7, 0.7), -g.randf_range(1.0, 1.9), g.randf_range(-0.3, 0.3))
+				k.tratto(a, b, 0.03, 0.03, "lume", Color("d8dcff") if i % 4 else Color("ffd97a"), 4)
+				a = b
+		k.posa(_fili)
+	Suoni.musica("silenzio")
+	if not Gioco.vale("varco_inizio"):
+		cartello("Il varco", "Fra una riva e l'altra")
+		Gioco.dopo = "varco_inizio"
+
+func sfuma_fili() -> void:
+	for n in _fili.get_children():
+		n.queue_free()
+	Suoni.fx("luce", 0.8)
+
+## Il ritorno, con il paese a bordo.
+func _ritorno() -> void:
+	persona("delia", Vector2(-5.6, -1.6), recita.bind("rit_delia"), "giu")
+	persona("elio", Vector2(9.8, 2.6), recita.bind("rit_elio"), "dx")
+	persona("riparatore", Vector2(-9.4, 1.8), recita.bind("rit_teo"), "dx")
+	persona("nives", Vector2(-7.6, -1.5), recita.bind("rit_nives"), "giu", "Parla", "", "dottoressa")
+	persona("brando", Vector2(-1.0, -0.2), recita.bind("rit_brando"), "giu")
+	persona("lina_la", Vector2(3.4, 2.6), recita.bind("rit_lina_la"), "dx")
+	persona("lina", Vector2(5.0, 2.6), recita.bind("rit_lina"), "sx")
+	persona("rocco", Vector2(-3.4, 2.6), recita.bind("rit_rocco"), "dx")
+	persona("iride", Vector2(6.8, 1.0), recita.bind("rit_iride"), "dx")
+	persona("ulisse", Vector2(3.0, -1.6), recita.bind("rit_ulisse"), "giu")
+	persona("sandro", Vector2(10.4, -0.7), recita.bind("rit_sandro"), "dx")
+	persona("cala", Vector2(7.6, -0.9), func() -> void: pass, "sx", "", "mai")
+	for q: Array in [["pia", -2.6, 2.7, "sx"], ["nico", -4.6, 1.2, "dx"], ["abitante", -10.4, 0.2, "dx"], ["abitante_f", -6.4, 2.8, "dx"], ["abitante", 0.4, 2.9, "sx"], ["abitante_f", 1.4, 3.0, "sx"], ["profuga", -8.6, 0.4, "sx"]]:
+		var f := metti(q[0], Vector2(q[1], q[2]), q[3])
+		f.name = "%s%d" % [q[0], int(q[1] * 10)]
+		c.blocca_tondo(Vector2(q[1], q[2]), 0.35)
+	c.zona = 5
+	for i in 9:   # le nove navi nere, in scia
+		Arredi.nave_muta(c, Vector3(-64.0 + i * 5.6, -2.2, -26.0 - (i % 3) * 7.0), 8.0, 0.15)
+	Suoni.musica("buonanotte")
+	if not Gioco.vale("rit_inizio"):
+		cartello("La Buonanotte", "Verso casa")
+		Gioco.dopo = "rit_inizio"
+
+## Dodici navi bianche davanti al varco, un faro acceso su ognuna.
+func dodici_navi() -> void:
+	dialogo.nascondi()
+	Suoni.musica("silenzio")
+	Suoni.fx("luce", 0.6)
+	var k := Costruttore.new()
+	var bianco := Color("f4f0e4")
+	for i in 12:
+		k.zona = i / 4
+		var p := Vector3(0.6 + i * 2.75, -2.0, -21.0 - absf(i - 5.5) * 0.5)
+		k.scafo(2.6, 1.5, 1.7, -1.0, bianco, Arredi.T(p + Vector3(0, 0.9, 0)))
+		k.scatola(Vector3(2.4, 0.14, 1.52), "legno", Color("c8a050"), Arredi.T(p + Vector3(0, 1.5, 0)))
+		k.cilindro(0.26, 0.42, 3.6, "intonaco", bianco, Arredi.T(p + Vector3(0, 3.0, 0)), 10)
+		k.cilindro(0.34, 0.34, 0.6, "lume", Color("fff4d0"), Arredi.T(p + Vector3(0, 5.0, 0)), 10)
+		k.cilindro(0.0, 0.46, 0.5, "metallo", Color("c25a44"), Arredi.T(p + Vector3(0, 5.55, 0)), 10)
+		k.alone(p + Vector3(0, 5.0, 0.8), 4.4, Color(1.0, 0.95, 0.8, 0.9))
+		k.alone(p + Vector3(0, 4.0, 2.0), 13.0, Color(1.0, 0.93, 0.75, 0.22))
+	k.luce(Vector3(6.0, 4.0, 4.0), Color("fff4d8"), 5.0, 22.0)
+	var navi := Node3D.new()
+	add_child(navi)
+	k.posa(navi)
+	limiti_cam = Rect2(-6.0, 0.2, 22.0, 1.8)
+	cam_fissa = Vector2(14.6, 0.8)
+	cam_pitch = 9.0
+	var w := get_tree().get_first_node_in_group("ambiente") as WorldEnvironment
+	w.camera_attributes = null   # tutto a fuoco: si devono poter contare
+	var e := w.environment
+	create_tween().tween_property(e, "ambient_light_energy", 1.5, 1.6)
+	for id: String in gente:
+		gente[id].fig.verso = "su"
+	nora.verso = "su"
+	await get_tree().create_timer(1.8).timeout
 
 func _process(dt: float) -> void:
 	super(dt)

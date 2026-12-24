@@ -5,7 +5,7 @@ var ok := 0
 var no := 0
 
 func _initialize() -> void:
-	for t: String in ["t_dati", "t_acqua", "t_arpione", "t_urto", "t_fulmine", "t_fuoco", "t_guardia", "t_zona_si_sposta", "t_luce", "t_gesso", "t_ordine", "t_annulla", "t_anteprima", "t_nuove", "t_capitolo2", "t_partite"]:
+	for t: String in ["t_dati", "t_acqua", "t_arpione", "t_urto", "t_fulmine", "t_fuoco", "t_guardia", "t_zona_si_sposta", "t_luce", "t_gesso", "t_ordine", "t_annulla", "t_anteprima", "t_nuove", "t_capitolo2", "t_capitolo3", "t_partite"]:
 		if call(t) != true:
 			no += 1
 			printerr("ROTTA ", t)
@@ -222,6 +222,27 @@ func t_capitolo2() -> bool:
 	e(s.unita[3].tipo, "iride", "chi non può mancare c'è")
 	return true
 
+func t_capitolo3() -> bool:
+	var s := piatto([["cala", 1, 2], ["nora", 3, 1], ["sfilaccio", 4, 2]])
+	var v: Dictionary = s.unita[2]
+	s.usa(s.unita[0], "piede", Vector2i(4, 2))
+	e([v.inchiodato, s.raggiungibili(v).size()], [true, 1], "inchiodato, non si sposta")
+	s.unita[0].c = Vector2i(2, 2)
+	s.unita[0].fiato = 5
+	v.pv = 130
+	var ev := s.usa(s.unita[0], "due_mani", Vector2i(4, 2))
+	e(ev.any(func(x: Dictionary) -> bool: return x.e == "insieme"), true, "Nora vicina colpisce insieme")
+	s.unita[1].c = Vector2i(0, 0)
+	s.unita[0].fiato = 5
+	v.pv = 130
+	ev = s.usa(s.unita[0], "due_mani", Vector2i(4, 2))
+	e(ev.any(func(x: Dictionary) -> bool: return x.e == "insieme"), false, "da lontano no")
+	s = piatto([["cala", 1, 2], ["groviglio", 5, 1]])
+	var chiuso: int = s.danno(s.unita[0], s.unita[1], 1.0, "punta")
+	s.unita[1].aperto = true
+	e(s.danno(s.unita[0], s.unita[1], 1.0, "punta") >= chiuso * 2 - 2, true, "a cuore aperto il colpo raddoppia")
+	return true
+
 func t_partite() -> bool:
 	var tre := ["nora", "lina", "ulisse"]
 	var casi := [["campana", tre, 0, 3, false], ["campana", tre, 0, 0, false], ["campana", tre, 0, 3, true], ["secca1", tre, 1, 0, false], ["secca2", tre + ["rocco"], 2, 0, false]]
@@ -229,6 +250,8 @@ func t_partite() -> bool:
 		casi.append_array([["esattori", sq, 3, 1, false], ["tecla", sq, 4, 1, false], ["tecla", sq, 4, 1, true]])
 	for sq: Array in [["nora", "lina", "ulisse", "rocco"], ["nora", "sandro", "rocco", "iride"], ["nora", "lina", "ulisse", "iride"]]:
 		casi.append_array([["via1", sq.filter(func(x: String) -> bool: return x != "iride"), 5, 2, false], ["via2", sq, 6, 2, false], ["ronda", sq, 7, 2, false], ["ronda_l", sq, 7, 2, false], ["faro", sq, 8, 2, false]])
+	for sq: Array in [["nora", "lina", "ulisse", "rocco"], ["nora", "sandro", "rocco", "iride"], ["nora", "lina", "ulisse", "iride"]]:
+		casi.append_array([["varco", sq, 9, 2, false], ["cantina", sq, 10, 2, false], ["provini", sq, 11, 2, false], ["undici", sq, 12, 2, false], ["ponte_letta", sq, 13, 2, false], ["ponte_bruciata", sq, 13, 2, false], ["ponte_firmata", sq, 13, 2, false]])
 	for k: Array in casi:
 		var lv: int = k[2]
 		var s := Scontro.crea(k[0], k[3], k[4], k[1], func(_id: String) -> Dictionary: return {"pv": 1.0 + 0.08 * lv, "att": 1.0 + 0.06 * lv, "dif": 1.0 + 0.05 * lv, "vel": 0.0, "mov": 0, "fiato": 0, "tipo": ""})

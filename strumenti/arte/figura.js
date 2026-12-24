@@ -6,7 +6,7 @@ export class Pn{constructor(g){this.g=g}
  m(d,col,o={}){const g=this.g,p=P2(d),sh=o.sh||mx(col,'#1c1846',.52),li=o.li||mx(col,'#fff0c8',.38),b=o.b||[0,0,640,1040];
   if(o.ink!==0){g.lineJoin='round';g.lineCap='round';g.strokeStyle=cs(mx(col,'#160f26',.82));g.lineWidth=o.ink||5;g.stroke(p)}
   const q=g.createLinearGradient(b[0],b[1],b[0]+(b[2]-b[0])*.35,b[3]);q.addColorStop(0,cs(mx(col,'#ffe9c0',.12)));q.addColorStop(.5,cs(col));q.addColorStop(1,cs(mx(col,sh,.55)));g.fillStyle=q;g.fill(p);
-  g.save();g.clip(p);const off=(dx,dy,c,a)=>{const s=new Path2D();s.rect(-900,-900,3000,3400);s.addPath(p,new DOMMatrix().translate(dx,dy));g.fillStyle=cs(c,a);g.fill(s,'evenodd')};
+  g.save();g.clip(p);const off=(dx,dy,c,a)=>{const s=new Path2D();s.rect(-2600,-3200,6000,6600);s.addPath(p,new DOMMatrix().translate(dx,dy));g.fillStyle=cs(c,a);g.fill(s,'evenodd')};
   const k=o.k??1;off(15*k,-9*k,sh,.55);off(8*k,-5*k,sh,.5);off(-4.5*k,2.5*k,'#ffc27a',o.rim??.8);if(o.f)o.f(g,this,sh,li);g.restore();return p}
  s(d,c,w=2,a=1){const g=this.g;g.strokeStyle=cs(c,a);g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke(P2(d))}
  f(d,c,a=1){this.g.fillStyle=cs(c,a);this.g.fill(P2(d))}

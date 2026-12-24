@@ -51,6 +51,9 @@ static func crea(nome: String, brodi_portati := 1, facile := false, squadra: Arr
 		var u := s.aggiungi(squadra[i], Vector2i(int(d.eroi[i][0]), int(d.eroi[i][1])))
 		if doni.is_valid():
 			s._dona(u, doni.call(squadra[i]))
+	s.brodi += int(d.get("brodi", 0))
+	for u in s.unita:
+		u.fiato = mini(FIATO_MAX, u.fiato + int(d.get("fiato", 0)))
 	for u: Array in d.nemici:
 		s.aggiungi(u[0], Vector2i(int(u[1]), int(u[2])), facile)
 	s.con_capo = s.unita.any(func(u: Dictionary) -> bool: return u.capo)
@@ -78,6 +81,7 @@ func aggiungi(tipo: String, c: Vector2i, facile := false) -> Dictionary:
 		"abilita": b.get("abilita", []), "fiato": 2, "rotta": false, "riparo": false, "luce": false, "acquatico": b.get("acquatico", false),
 		"pesante": b.get("pesante", false), "capo": b.get("capo", false), "mosso": false, "intento": {}, "conta": 0, "furia": false,
 		"riparo_da": -1, "fiacco": false, "rinviato": false, "primo": "", "mosse": b.get("mosse", []), "alla_meta": b.get("alla_meta", {}), "vicino": int(b.get("vicino", 1)), "spine": b.get("spine", false),
+		"cuore": b.get("cuore", false), "aperto": false, "inchiodato": false,
 		"t": 1000.0 / float(b.vel),
 	}
 	if facile and u.lato == "nemici":
@@ -138,7 +142,7 @@ func ci_sta(u: Dictionary, c: Vector2i) -> bool:
 
 ## Caselle raggiungibili e loro costo. L'acqua costa doppio, un gradino alto più di 1 non si sale.
 func raggiungibili(u: Dictionary, passi := -1) -> Dictionary:
-	var m: int = u.mov if passi < 0 else passi
+	var m: int = (0 if u.inchiodato else u.mov) if passi < 0 else passi
 	var costo := {u.c: 0}
 	var coda: Array[Vector2i] = [u.c]
 	while not coda.is_empty():
@@ -258,6 +262,8 @@ func danno(u: Dictionary, v: Dictionary, pot: float, tipo: String) -> int:
 		d *= 1.5
 	if tipo == "fuoco" and bagnata(v):
 		d *= 0.5
+	if v.cuore:   # chiuso si difende, aperto batte
+		d *= 1.5 if v.aperto else 0.75
 	if u.fiacco:
 		d *= 0.6
 	if v.riparo:
@@ -383,6 +389,14 @@ func usa(u: Dictionary, id: String, c: Vector2i) -> Array[Dictionary]:
 			ev[0]["catena"] = presi.map(func(x: Dictionary) -> int: return x.i)
 		for w in presi:
 			_colpisci(u, w, float(a.pot) * (1.0 if w.i == v.i else 0.6), a.tipo, ev)
+		if a.has("coppia"):
+			for w in eroi():
+				if w.tipo == a.coppia and w.i != u.i and v.pv > 0 and distanza(w.c, v) <= 2:
+					ev.append({"e": "insieme", "u": w.i, "v": v.i})
+					_colpisci(w, v, float(a.pot) * 0.8, a.tipo, ev)
+		if a.has("inchioda") and v.pv > 0:
+			v.inchiodato = true
+			ev.append({"e": "inchioda", "u": v.i})
 		if a.has("spinta") and v.pv > 0:
 			var via := _direzione(u.c, c)
 			_spingi(v, via if int(a.spinta) > 0 else -via, absi(int(a.spinta)), ev)
@@ -510,12 +524,14 @@ func passo_automatico() -> Array[Dictionary]:
 				u.guardia = u.guardiamax
 				ev.append({"e": "riprende", "u": u.i})
 			else:
+				u.aperto = false
 				_agisci(u, ev)
 			u.fiacco = false
 			u.rinviato = false
 			if u.pv > 0:
 				if u.capo or not u.mosse.is_empty():
 					_avvicina(u, ev)
+				u.inchiodato = false
 				_pianifica(u)
 				ev.append({"e": "intento", "u": u.i})
 		fine_turno(u)
@@ -603,7 +619,7 @@ func _pianifica_mosse(u: Dictionary, h: Dictionary) -> void:
 		u.conta += 1
 	var d := _verso(u, h)
 	u.intento = {"tipo": "zona", "nome": m.nome, "pot": float(m.pot), "colpo": m.get("colpo", "zona"), "celle": []}
-	for k: String in ["fiato", "guardia", "arriva", "carica"]:
+	for k: String in ["fiato", "guardia", "arriva", "carica", "scudo", "apre"]:
 		if m.has(k):
 			u.intento[k] = m[k]
 	if m.has("spinta"):
@@ -621,6 +637,10 @@ func _pianifica_mosse(u: Dictionary, h: Dictionary) -> void:
 				if c != u.c:
 					u.intento.celle.append(c - u.c)
 		"linea": u.intento.celle = _striscia(d, u.dim)
+		"corsia":    # tre file intere: chi è di lato si salva
+			for k in range(1, L):
+				for s in [-1, 0, 1]:
+					u.intento.celle.append(d * k + Vector2i(d.y, d.x) * s)
 		"davanti": u.intento.celle = _davanti(d, u.dim)
 		"spazzata":  # tre caselle affiancate davanti, più larga che lunga
 			for s in [-1, 0, 1]:
@@ -715,6 +735,13 @@ func _agisci(u: Dictionary, ev: Array[Dictionary]) -> void:
 	ev.append({"e": "azione", "u": u.i, "ab": n.nome, "c": u.c, "celle": z, "colpo": n.get("colpo", "zona")})
 	if n.get("guardia", false):
 		_ripara(u, u, ev)
+	if n.get("scudo", false):   # chi gli sta accanto si ripara con lui
+		for v in nemici():
+			if v.i != u.i and distanza(u.c, v) <= 1:
+				_ripara(v, u, ev)
+	if n.get("apre", false):
+		u.aperto = true
+		ev.append({"e": "apre", "u": u.i})
 	for q: Array in n.get("arriva", []):
 		for c: Vector2i in [Vector2i(7, 0), Vector2i(7, 4), Vector2i(6, 0), Vector2i(6, 4), Vector2i(7, 2)]:
 			if chi_in(c).is_empty():

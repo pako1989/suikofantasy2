@@ -57,9 +57,9 @@ func _draw() -> void:
 				var via: bool = pieno and i >= v.guardia - perde
 				var k := PackedVector2Array([c + Vector2(0, -8), c + Vector2(7, 0), c + Vector2(0, 8), c + Vector2(-7, 0)])
 				draw_colored_polygon(k, Color("3a3560") if not pieno else (Color.WHITE if via else Color("8fd0ff")))
-			if u.riparo or u.fiacco or u.rinviato:
+			if u.riparo or u.fiacco or u.rinviato or u.inchiodato or u.aperto:
 				var t: Array[String] = []
-				for q: Array in [[u.riparo, "in guardia"], [u.fiacco, "−40% danni"], [u.rinviato, "rinviato"]]:
+				for q: Array in [[u.riparo, "in guardia"], [u.fiacco, "−40% danni"], [u.rinviato, "rinviato"], [u.inchiodato, "inchiodato"], [u.aperto, "cuore aperto"]]:
 					if q[0]:
 						t.append(q[1])
 				_scritta(p + Vector2(0, 46), ", ".join(t), 22, Color("ffe6a0"))

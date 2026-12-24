@@ -17,6 +17,12 @@ const TESTI := {
 		"Ma in cima al faro l'olio fu cambiato tre volte. Di solito, per una notte, ne basta una."],
 	"asciutto": ["Il mare doveva tornare prima dell'alba. Mirta lo aspettò sul molo con il remo sulle ginocchia, perché ai ritardatari bisogna dire qualcosa.",
 		"Non tornò. La strada sul fondo rimase asciutta, e andava avanti."],
+	"sedie": ["Quella notte, a Santa Chiglia, Zita mise fuori due sedie. Lo faceva da trentun anni. Stavolta però ne andò a prendere altre sei.",
+		"Tino restò sul molo a rifare il nodo doppio, finché non gli venne. Gli venne al contrario, ma teneva."],
+	"foglio": ["Ogni carta finisce dove finisce il foglio. Quella di Lina finiva a due dita da una riva che nessuno aveva mai disegnato.",
+		"Lei ci incollò un foglio bianco, aspettò che asciugasse, e in alto scrisse: «Seguito»."],
+	"riva": ["La Buonanotte andava avanti piano, con una lanterna sola. Davanti c'era un paese con tutte le finestre spente.",
+		"Dietro una di quelle finestre, a quell'ora, qualcuno stava apparecchiando."],
 }
 ## Quadri girati in un luogo del gioco: quale, con quali segni, chi si vede. Gli altri li costruisce una funzione con il loro nome.
 const NEI_LUOGHI := {
@@ -24,6 +30,8 @@ const NEI_LUOGHI := {
 	"pentole": {"luogo": "santa_chiglia", "segni": ["arrivo", "cappellino", "reso", "tecla", "cena"], "figure": [["mirta", 6.0, 0.7, "sx"]], "senza": ["mirta"], "carri": true},
 	"fari": {"luogo": "lanterna", "segni": ["lanterna_vista"], "figure": [], "senza": []},
 	"asciutto": {"luogo": "strada", "segni": [], "figure": [], "senza": ["ufficiale"]},
+	"sedie": {"luogo": "santa_chiglia", "segni": ["arrivo", "cappellino", "reso", "campana"], "figure": [["zita", -7.4, 2.2, "sx"], ["tino", -2.0, 6.6, "giu"]], "senza": ["zita", "tino"], "sedie": true},
+	"riva": {"luogo": "ponteluce", "segni": ["p_arrivo"], "figure": [], "senza": []},
 }
 ## Per ogni quadro: da dove a dove va la camera e che cosa guarda.
 const CAMERA := {
@@ -33,6 +41,9 @@ const CAMERA := {
 	"pentole": [Vector3(7.5, 4.6, 17.0), Vector3(2.0, 4.0, 14.6), Vector3(0.6, 1.4, 0)],
 	"fari": [Vector3(-6.0, 3.0, 17.0), Vector3(-1.0, 4.0, 14.0), Vector3(0, 21.0, -34)],
 	"asciutto": [Vector3(-9.0, 2.2, 8.0), Vector3(-5.0, 1.6, 6.4), Vector3(6.0, 1.4, -8)],
+	"sedie": [Vector3(-3.0, 4.4, 15.0), Vector3(-6.0, 3.4, 12.6), Vector3(-7.0, 1.0, 0)],
+	"foglio": [Vector3(-1.5, 3.6, 3.0), Vector3(1.1, 3.0, 2.5), Vector3(0.5, 0, -0.1)],
+	"riva": [Vector3(-12.0, 6.0, 26.0), Vector3(0.0, 4.6, 20.0), Vector3(5.0, 2.6, -6)],
 	"chiglia": [Vector3(-3.0, 6.6, 20.5), Vector3(4.0, 5.2, 18.0), Vector3(3.0, 0.2, 0)],
 }
 const T := 16.0
@@ -164,6 +175,12 @@ func _nel_luogo(q: Dictionary) -> void:
 		for p: Array in [[4.0, 3.6, 0.3], [4.9, 3.9, 1.4], [-2.6, 4.4, -0.6]]:
 			Arredi.sedia(c, Arredi.T(Vector3(p[0], 0.15, p[1]), Vector3(0, p[2], 0)))
 		Arredi.cassa(c, 5.9, 4.0, 0.15, 0.7, 0.4)
+		c.posa(l)
+
+	if q.has("sedie"):
+		c = Costruttore.new()
+		for i in 8:
+			Arredi.sedia(c, Arredi.T(Vector3(-10.4 + i * 0.95, 0.15, 3.4 + 0.12 * (i % 3)), Vector3(0, 0.12 * (i % 3 - 1), 0)))
 		c.posa(l)
 
 func _carrello(k: Array) -> void:
@@ -350,3 +367,36 @@ func _muro() -> void:
 	_figura("lina_bimba", Vector3(0.95, 0, 0.75), "su")
 	_figura("aren_allora", Vector3(2.35, 0, 1.0), "sx")
 	Arredi.polvere(quadro, Vector3(5, 2, 2), Vector3(0, 1.6, 2), Color(1, 0.92, 0.7, 0.7), 30)
+
+## Il tavolo di Lina visto dall'alto: la carta finisce, e lei ci ha attaccato un foglio nuovo.
+func _foglio() -> void:
+	Costruttore.ambiente(quadro, {"alto": Color("0a0c24"), "mezzo": Color("141834"), "basso": Color("20244a"), "sole_col": Color("8a8ac0"), "sole": Vector3(0, 0.4, -1), "stelle": 0.0, "ambiente": Color("8a86b8"), "forza_ambiente": 0.6, "nebbia": Color("141834"), "luce": Color("b0a8e0"), "forza": 0.5, "angolo": Vector3(-60, 24, 0)})
+	for i in 9:
+		c.scatola(Vector3(9.0, 0.2, 0.68), "assi", Arredi.LEGNO.darkened(0.18 + 0.05 * (i % 3)), Costruttore.xf(Vector3(0, -0.14, -2.8 + i * 0.7)))
+	c.zona = 2
+	c.scatola(Vector3(2.7, 0.02, 1.9), "tela", Color("ead6a8"), Costruttore.xf(Vector3(-0.8, 0.0, 0), Vector3(0, 0.05, 0)))
+	c.scatola(Vector3(1.7, 0.02, 1.86), "intonaco", Color("fffaf0"), Costruttore.xf(Vector3(1.24, 0.012, -0.12), Vector3(0, 0.03, 0)))
+	var blu := Color("3f6a94")
+	var g := RandomNumberGenerator.new()
+	g.seed = 6
+	for i in 5:   # le rive già disegnate
+		var a := Vector3(-2.0 + i * 0.1, 0.02, -0.8 + i * 0.36)
+		for j in 7:
+			var b := a + Vector3(0.14, 0, g.randf_range(-0.08, 0.08))
+			c.tratto(a, b, 0.012, 0.012, "tela", blu, 4)
+			a = b
+	for i in 11:   # la rotta a trattini, fino al bordo e un poco oltre
+		var p := Vector3(-1.8 + i * 0.24, 0.024, 0.5 - i * 0.05 + 0.06 * sin(i * 1.1))
+		c.scatola(Vector3(0.13, 0.008, 0.028), "tela", Color("b0483c"), Costruttore.xf(p, Vector3(0, 0.2, 0)))
+	for i in 5:   # i quadratini gialli sul margine
+		c.scatola(Vector3(0.1, 0.01, 0.1), "tela", Color("f2c840"), Costruttore.xf(Vector3(-1.9 + i * 0.17, 0.02, 0.84), Vector3(0, 0.05 * (i % 3), 0)))
+	c.zona = 3
+	c.tratto(Vector3(1.0, 0.06, 0.5), Vector3(1.75, 0.09, 0.1), 0.03, 0.03, "legno", Color("d8a030"), 6)
+	c.cilindro(0.2, 0.2, 0.06, "metallo", Color("c8a050"), Costruttore.xf(Vector3(-2.7, 0.0, 0.9)), 18)
+	c.cilindro(0.17, 0.17, 0.07, "intonaco", Color("f4ecd8"), Costruttore.xf(Vector3(-2.7, 0.0, 0.9)), 18)
+	c.scatola(Vector3(0.28, 0.02, 0.03), "metallo", Color("b0483c"), Costruttore.xf(Vector3(-2.7, 0.045, 0.9), Vector3(0, 0.7, 0)))
+	c.cilindro(0.16, 0.2, 0.3, "vetro", Color("e8f0e0"), Costruttore.xf(Vector3(2.5, 0.1, 0.5)), 12)   # la colla
+	c.tratto(Vector3(2.5, 0.2, 0.5), Vector3(2.75, 0.8, 0.3), 0.03, 0.03, "legno", Arredi.LEGNO, 6)
+	Arredi.lanterna(c, Vector3(0.1, 0.6, -1.5))
+	c.alone(Vector3(0.1, 0.5, -1.4), 2.6, Color(1.0, 0.8, 0.45, 0.6))
+	c.luce(Vector3(0.1, 1.4, -0.7), Color("ffd08a"), 2.6, 6.0)
