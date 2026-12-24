@@ -925,7 +925,8 @@ func battaglia() -> void:
 			continue
 		await bottone(b.azioni.get_node(m.ab))
 		await fermi(2)
-		if b.mira != m.b:
+		var segnato: Dictionary = b.s.chi_in(m.b)   # un bersaglio grande è già in mira da una sua casella qualsiasi: ritoccarlo conferma
+		if b.mira != m.b and (segnato.is_empty() or b.mira not in b.s.caselle(segnato)):
 			await tocca(b.cam.unproject_position(b.centro(m.b) + Vector3(0, maxf(0.05, b.livello - b.centro(m.b).y), 0)))
 			await fermi(2)
 			if b.mira != m.b:
