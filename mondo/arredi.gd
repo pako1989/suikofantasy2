@@ -475,3 +475,69 @@ static func argano(c: Costruttore, p: Vector3, filo := true) -> void:
 			c.anello(0.8, 0.9, "lume", Color("ffd97a"), T(p + Vector3(-0.8 + i * 0.26, 3.0, 0), Vector3(0, 0, PI / 2)))
 		c.tratto(p + Vector3(0, 3.2, 0.8), p + Vector3(0.8, 14.0, 0.4), 0.05, 0.05, "lume", Color("ffd97a"), 5)
 		c.alone(p + Vector3(0, 3.2, 1.2), 5.0, Color(1, 0.85, 0.5, 0.45))
+
+
+## Uno scaffale di cassetti e registri, alto fino al soffitto. p è il centro della base.
+static func scaffale(c: Costruttore, p: Vector3, l: float, h: float, g: RandomNumberGenerator, ry := 0.0) -> void:
+	var o := T(p, Vector3(0, ry, 0))
+	c.scatola(Vector3(l, h, 0.3), "legno", Color("4a3230"), o * T(Vector3(0, h * 0.5, -0.4)))
+	var righe := int(h / 0.78)
+	var colonne := int(l / 1.5)
+	for y in righe + 1:
+		c.scatola(Vector3(l, 0.08, 0.8), "legno", Color("7a5238"), o * T(Vector3(0, y * 0.78, 0)))
+	for x in colonne + 1:
+		c.scatola(Vector3(0.1, h, 0.82), "legno", Color("6a4430"), o * T(Vector3(-l * 0.5 + x * l / colonne, h * 0.5, 0)))
+	for y in righe:
+		for x in colonne:
+			var q := Vector3(-l * 0.5 + (x + 0.5) * l / colonne, y * 0.78 + 0.4, 0.1)
+			if g.randf() < 0.5:   # due cassetti, con l'etichetta
+				for s: float in [-0.34, 0.34]:
+					c.scatola(Vector3(0.62, 0.6, 0.5), "assi", Color("a8744a").darkened(g.randf() * 0.2), o * T(q + Vector3(s, 0, 0.02 + 0.2 * float(g.randf() < 0.12))))
+					c.scatola(Vector3(0.3, 0.13, 0.03), "tela", Color("f4ead2"), o * T(q + Vector3(s, 0.08, 0.3)))
+					c.sfera(0.045, "metallo", Color("e0b44c"), o * T(q + Vector3(s, -0.12, 0.3)), 5)
+			else:                # registri in fila
+				var w := -0.62
+				while w < 0.55:
+					var d := g.randf_range(0.1, 0.2)
+					c.scatola(Vector3(d, g.randf_range(0.46, 0.64), 0.5), "tela", [Color("8a3a3e"), Color("3f5a70"), Color("6a6a4a"), Color("b8924a"), Color("e8dcc0")][g.randi() % 5], o * T(q + Vector3(w + d * 0.5, -0.06, 0)))
+					w += d + 0.01
+
+## La cucitura d'oro in mezzo al cielo: punti lunghi, uno sopra l'altro, dal mare in su.
+static func cucitura(c: Costruttore, p: Vector3, h: float) -> void:
+	var z := c.zona
+	c.zona += 1
+	var n := int(h / 2.6)
+	for i in n:
+		var y := i * 2.6
+		var x := sin(i * 0.7) * 1.1
+		c.tratto(p + Vector3(x - 1.1, y, 0), p + Vector3(x + 1.1, y + 1.5, 0), 0.13, 0.13, "lume", Color("ffd97a"), 5)
+		c.tratto(p + Vector3(x, y - 0.5, -0.1), p + Vector3(sin((i + 1) * 0.7) * 1.1, y + 2.1, -0.1), 0.05, 0.05, "lume", Color("fff0b8"), 4)
+		if i % 2 == 0:
+			c.alone(p + Vector3(x, y + 0.8, 0.5), 9.0, Color(1.0, 0.84, 0.45, 0.3))
+	c.zona = z
+
+## A sinistra le navi bianche con il faro, a destra le grigie di Ostro, dietro le nere.
+static func tre_flotte(c: Costruttore, y := -1.6, k := 1.0) -> void:
+	var z := c.zona
+	var bianco := Color("f4f0e4")
+	for i in 5:
+		c.zona = z + 1
+		var p := Vector3(-13.0 - i * 5.2 * k, y, (-15.0 - i * 3.0) * k)
+		c.scafo(5.2, 2.2, 2.0, -1.0, bianco, T(p + Vector3(0, 0.9, 0), Vector3(0, 0.3, 0)))
+		c.cilindro(0.36, 0.56, 4.4, "intonaco", bianco, T(p + Vector3(0, 3.4, 0)), 10)
+		c.cilindro(0.46, 0.46, 0.7, "lume", Color("fff4d0"), T(p + Vector3(0, 5.8, 0)), 10)
+		c.cilindro(0.0, 0.6, 0.7, "metallo", ROSSO, T(p + Vector3(0, 6.5, 0)), 10)
+		c.alone(p + Vector3(0, 5.8, 1.0), 7.0, Color(1.0, 0.95, 0.8, 0.7))
+		c.zona = z + 2
+		p = Vector3(13.0 + i * 5.4 * k, y, (-15.0 - i * 3.0) * k)
+		c.scafo(6.4, 2.4, 2.2, -1.0, Color("7a8698"), T(p + Vector3(0, 0.9, 0), Vector3(0, -0.3, 0)))
+		c.scatola(Vector3(5.6, 0.2, 0.2), "legno", Color("c8d0dc"), T(p + Vector3(0, 1.9, 1.0), Vector3(0, -0.3, 0)))
+		for j in 3:
+			c.cilindro(0.16, 0.2, 1.0, "metallo", Color("2a2e3a"), T(p + Vector3(-1.6 + j * 1.6, 1.3, 1.4 + (j - 1) * 0.4), Vector3(PI / 2 - 0.1, 0, 0)), 8)
+		c.cilindro(0.1, 0.16, 7.0, "legno", TRAVE, T(p + Vector3(0, 5.0, 0)), 7)
+		c.scatola(Vector3(3.6, 2.8, 0.06), "tela", Color("aeb8c8"), T(p + Vector3(0, 5.4, 0.1), Vector3(0, -0.3, 0)))
+		c.scatola(Vector3(1.0, 1.0, 0.07), "tela", Color("3a5a70"), T(p + Vector3(0, 5.6, 0.16), Vector3(0, -0.3, 0)))
+	c.zona = z + 3
+	for i in 9:
+		nave_muta(c, Vector3(-22.0 + i * 5.5, y - 0.2, -42.0 - (i * 5 % 3) * 4.0), 8.0, 0.3 - i * 0.07)
+	c.zona = z + 4

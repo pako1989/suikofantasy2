@@ -16,6 +16,9 @@ const CONSIGLI := {
 	"ricci": "I ricci non inseguono nessuno, ma chi ci finisce contro si punge. Vale per voi e vale per le murene.",
 	"ritmo": "Iride batte il tempo: l'amico che scegli agisce subito dopo di lei. La sua onda, invece, spinge da lontano.",
 	"cuore": "Il cuore è aperto: fino al suo prossimo turno i colpi fanno il doppio di quando è chiuso.",
+	"conto": "Il Contabile timbra una casella sì e una no: basta un passo di lato per salvarsi.",
+	"filo": "Due di voi sono cuciti insieme: quello che sente uno, a metà lo sente l'altro. Allontanali di quattro caselle e il filo si spezza.",
+	"eco": "Ogni eco assomiglia a uno di voi, ma teme cose diverse. Tocca un'eco per vedere quali.",
 	"scudo": "I provini si riparano a vicenda. Portane uno lontano dagli altri con una spinta, poi colpisci.",
 	"due_mani": "Cala e Nora possono colpire insieme: basta che siano tutte e due vicine allo stesso bersaglio.",
 	"fascio": "Il fascio brucia tutta una riga. Chi ha i piedi nell'acqua si scotta la metà.",
@@ -57,6 +60,7 @@ var in_attesa := false
 var cursore := Vector2i(3, 2)
 var _n := FastNoiseLite.new()
 var _visti: Dictionary = {}
+var _filo: MeshInstance3D
 var _guarda_ora := Vector3.ZERO
 signal scelta_fatta
 
@@ -116,6 +120,12 @@ const CAMPI := {
 		"cielo": {"alto": Color("0c0a16"), "mezzo": Color("161222"), "basso": Color("241c2c"), "sole_col": Color("241c2c"), "sole": Vector3(0, -0.5, -1), "stelle": 0.0, "ambiente": Color("a090a8"), "forza_ambiente": 0.75, "nebbia": Color("1a1624"), "luce": Color("ffc890"), "forza": 1.2, "angolo": Vector3(-54, 20, 0), "da": 22.0, "a": 60.0}},
 	"officina": {"scuro": "2a3040", "chiaro": "4e5868", "caselle": ["76808c", "98a0a4", "5e6874"], "acqua": ["5a8aa8", "1c4a68", "0c1c34"], "liscio": true, "mat": ["metallo", "metallo", "metallo"],
 		"cielo": {"alto": Color("0a0e18"), "mezzo": Color("141c2a"), "basso": Color("202c3c"), "sole_col": Color("202c3c"), "sole": Vector3(0, -0.5, -1), "stelle": 0.0, "ambiente": Color("a0b0c4"), "forza_ambiente": 0.85, "nebbia": Color("18202e"), "luce": Color("ffe0a8"), "forza": 1.5, "angolo": Vector3(-56, -26, 0), "da": 22.0, "a": 60.0}},
+	"archivio": {"scuro": "3a2c30", "chiaro": "6a5048", "caselle": ["a8805a", "c09a68", "8a6a54"], "acqua": ["8a7a60", "4e3a38", "241a24"], "liscio": true, "mat": ["assi", "assi", "legno"],
+		"cielo": {"alto": Color("1a1016"), "mezzo": Color("2a1a1e"), "basso": Color("3a2626"), "sole_col": Color("3a2626"), "sole": Vector3(0, -0.5, -1), "stelle": 0.0, "ambiente": Color("d8b89c"), "forza_ambiente": 0.72, "nebbia": Color("2e1e20"), "luce": Color("ffe4bc"), "forza": 1.0, "angolo": Vector3(-40, 30, 0), "da": 22.0, "a": 90.0}},
+	"citta": {"scuro": "2a3054", "chiaro": "5c6488", "caselle": ["7880a4", "8e94b4", "6a7096"], "acqua": ["5a70b8", "1c4270", "0a1434"], "liscio": true, "mat": ["pietra", "pietra", "pietra"],
+		"cielo": {"alto": Color("050820"), "mezzo": Color("121a46"), "basso": Color("2a3870"), "sole_col": Color("c8d4f4"), "sole": Vector3(-0.4, 0.3, -1), "stelle": 2.2, "ambiente": Color("8a98dc"), "forza_ambiente": 0.72, "nebbia": Color("182250"), "luce": Color("b0c0f0"), "forza": 1.2, "angolo": Vector3(-38, 50, 0), "da": 22.0, "a": 90.0}},
+	"mezzo": {"scuro": "20264e", "chiaro": "5a5078", "caselle": ["b08c64", "c8a070", "8e6e54"], "acqua": ["c8a45a", "2c4488", "0c1444"], "liscio": true, "mat": ["assi", "assi", "legno"],
+		"cielo": {"alto": Color("0c0a30"), "mezzo": Color("38306e"), "basso": Color("8a7ab0"), "sole_col": Color("ffe9b0"), "sole": Vector3(0.0, 0.26, -1), "stelle": 2.2, "ambiente": Color("a49cdc"), "forza_ambiente": 0.8, "nebbia": Color("40386e"), "luce": Color("ffe8c0"), "forza": 1.3, "angolo": Vector3(-36, 40, 0), "da": 22.0, "a": 90.0}},
 	"ponte": {"scuro": "1e2648", "chiaro": "4c5478", "caselle": ["8a7a6c", "a08c74", "6c6470"], "acqua": ["5a70b8", "183c64", "081230"], "liscio": true, "mat": ["assi", "ciottoli", "pietra"],
 		"cielo": {"alto": Color("050720"), "mezzo": Color("141c48"), "basso": Color("34406e"), "sole_col": Color("c0cce8"), "sole": Vector3(-0.4, 0.3, -1), "stelle": 1.5, "ambiente": Color("8492d0"), "forza_ambiente": 0.75, "nebbia": Color("1a2450"), "luce": Color("ffdc98"), "forza": 1.4, "angolo": Vector3(-46, 34, 0), "da": 24.0, "a": 80.0}},
 }
@@ -332,6 +342,45 @@ func _scena_ponte(c: Costruttore, g: RandomNumberGenerator) -> void:
 	c.luce(Vector3(-4.6, 2.4, -4.0), Color("ffce80"), 3.2, 13.0)
 	_fili(c, g, 14)
 
+## Sotto il palazzo: cassetti fino al soffitto, e carte che volano.
+func _scena_archivio(c: Costruttore, g: RandomNumberGenerator) -> void:
+	Arredi.scaffale(c, Vector3(0, -0.6, -6.6), 27.0, 8.0, g)
+	c.scatola(Vector3(30.0, 0.5, 20.0), "assi", Color("6a4a3a"), Arredi.T(Vector3(0, -0.5, 2.0)))
+	c.zona = 4
+	for s: float in [-1.0, 1.0]:
+		Arredi.scaffale(c, Vector3(s * 9.6, -0.6, -1.0), 9.0, 7.0, g, -s * PI / 2)
+		c.cilindro(0.5, 0.2, 0.3, "metallo", Color("c8963c"), Arredi.T(Vector3(s * 5.2, 5.0, -3.6)), 12)
+		c.sfera(0.2, "lume", Color("ffe8b0"), Arredi.T(Vector3(s * 5.2, 4.7, -3.6)), 8)
+		c.alone(Vector3(s * 5.2, 4.7, -3.4), 3.4, Color(1, 0.86, 0.6, 0.5))
+		c.luce(Vector3(s * 5.2, 4.2, -3.0), Color("ffd8a0"), 3.2, 12.0)
+	for i in 30:
+		c.scatola(Vector3(0.4, 0.01, 0.3), "tela", Color("f4ead2"), Arredi.T(Vector3(g.randf_range(-9, 9), g.randf_range(-0.5, 5.0), g.randf_range(-6.0, -4.4)), Vector3(g.randf_range(-1, 1), g.randf() * TAU, g.randf_range(-1, 1))))
+
+## Il vicolo dietro il magazzino, con la città spenta.
+func _scena_citta(c: Costruttore, g: RandomNumberGenerator) -> void:
+	c.scatola(Vector3(44.0, 1.2, 16.0), "pietra", Color("4a5278"), Arredi.T(Vector3(0, -0.84, -2.0)))
+	for i in 9:
+		c.zona = 3 + i / 3
+		Arredi.torre(c, Vector3(-20.0 + i * 5.0, -0.4, -8.4 - (i * 5 % 3) * 1.6), 4.2 + (i % 3) * 0.5, 4.6 + (i * 7 % 5) * 1.0, Color("7c86b4").darkened(0.1 * (i % 3)), 0.0, i, false, false)
+	c.zona = 7
+	for x: float in [-6.4, 6.4]:
+		Arredi.globo(c, x, -4.6, -0.3, false)
+	for i in 5:
+		Arredi.cassa(c, g.randf_range(6.5, 8.5) * (1 if i % 2 else -1), g.randf_range(-3.6, 3.0), -0.35, g.randf_range(0.7, 1.0), g.randf())
+	c.luce(Vector3(4.6, 2.6, -2.6), Color("ffb850"), 3.4, 11.0)
+	c.alone(Vector3(4.6, 2.2, -4.2), 5.0, Color(1.0, 0.7, 0.32, 0.4))
+
+## Le zattere legate insieme sopra lo strappo: a sinistra le stelle giuste, a destra le stelle al contrario.
+func _scena_mezzo(c: Costruttore, g: RandomNumberGenerator) -> void:
+	for i in 13:
+		c.scatola(Vector3(1.5, 0.4, 10.0), "assi", Color("8a6a4c").darkened(g.randf() * 0.2), Arredi.T(Vector3(-9.4 + i * 1.56, -0.62, 0)))
+	Arredi.tre_flotte(c, -1.2, 0.55)
+	Arredi.cucitura(c, Vector3(0, -1.0, -20.0), 24.0)
+	for i in 14:   # la cucitura sull'acqua
+		var z := -5.6 - i * 1.1
+		c.tratto(Vector3(-0.8, -0.16, z), Vector3(0.8, -0.16, z - 0.6), 0.07, 0.07, "lume", Color("ffd97a"), 5)
+	_fili(c, g, 12)
+
 func _livello(y: float) -> void:
 	livello = y
 	acqua_n.position.y = y
@@ -343,7 +392,10 @@ func quota_marea(n: int) -> float:
 	return -0.3 if n == 0 else n * GRADINO - 0.14
 
 func _nuova_figura(u: Dictionary) -> void:
-	var f := Figura.crea(u.tipo, 1.05 if fogli_da_eroe(u.tipo) else (0.95 if u.dim > 1 else 1.0))
+	var chi_e: String = s.dati.unita[u.tipo].get("figura", u.tipo)
+	var f := Figura.crea(chi_e, 1.05 if fogli_da_eroe(chi_e) else (0.95 if u.dim > 1 else 1.0))
+	if u.tipo.begins_with("eco_"):   # la stessa persona, vista attraverso l'acqua
+		f.mat.set_shader_parameter("tinta", Color(0.62, 0.7, 1.0, 0.25))
 	add_child(f)
 	f.verso = "dx" if u.lato == "eroi" else "sx"
 	f.position = centro(u.c, u.dim)
@@ -369,6 +421,32 @@ func _process(dt: float) -> void:
 	var t := Time.get_ticks_msec() * 0.06
 	_zoom_ora = lerpf(_zoom_ora, _zoom if int(Gioco.opzioni.scossa) > 0 else 1.0, 1.0 - exp(-dt * (7.0 if _zoom < 1.0 else 12.0)))
 	cam.position = cam_pos * _zoom_ora + _guarda_ora + Vector3(sin(t * 1.3), cos(t * 1.7), 0) * scossa * scossa * 0.35 * [0.0, 0.4, 1.0][int(Gioco.opzioni.scossa)]
+
+	_disegna_filo()
+
+## Il filo d'oro fra i due eroi cuciti.
+func _disegna_filo() -> void:
+	if _filo == null:
+		if s.legati.is_empty():
+			return
+		_filo = MeshInstance3D.new()
+		var q := CylinderMesh.new()
+		q.top_radius = 0.035
+		q.bottom_radius = 0.035
+		q.height = 1.0
+		q.radial_segments = 5
+		q.material = Costruttore.materiale("lume")
+		_filo.mesh = q
+		add_child(_filo)
+	_filo.visible = not s.legati.is_empty()
+	if _filo.visible:
+		var a: Vector3 = fig[s.legati[0]].position + Vector3(0, 1.1, 0.2)
+		var b: Vector3 = fig[s.legati[1]].position + Vector3(0, 1.1, 0.2)
+		var d := b - a
+		if d.length() > 0.05:
+			var y := d.normalized()
+			var x := y.cross(Vector3.FORWARD if absf(y.z) < 0.9 else Vector3.UP).normalized()
+			_filo.transform = Transform3D(Basis(x, d, x.cross(y)), (a + b) * 0.5)
 
 func inquadra(p: Vector3) -> void:
 	cam_guarda = Vector3(0, 0.6, 0.85).lerp(p, 0.15)
@@ -675,6 +753,12 @@ func _turno_eroe(u: Dictionary) -> void:
 		consiglia("ricci")
 	elif s.nemici().any(func(v: Dictionary) -> bool: return v.tipo == "faro") and not Gioco.vale("consiglio_fascio"):
 		consiglia("fascio")
+	elif not s.legati.is_empty() and not Gioco.vale("consiglio_filo"):
+		consiglia("filo")
+	elif s.nemici().any(func(v: Dictionary) -> bool: return v.tipo == "contabile") and not Gioco.vale("consiglio_conto"):
+		consiglia("conto")
+	elif s.nemici().any(func(v: Dictionary) -> bool: return v.tipo.begins_with("eco_")) and not Gioco.vale("consiglio_eco"):
+		consiglia("eco")
 	elif u.tipo == "cala":
 		consiglia("due_mani")
 	elif s.nemici().any(func(v: Dictionary) -> bool: return v.tipo == "provino") and not Gioco.vale("consiglio_scudo"):
@@ -1051,6 +1135,15 @@ func _mostra_eventi(ev: Array[Dictionary]) -> void:
 				await _slancio(fig[e.u], fig[e.v].position)
 				Suoni.fx("colpo", 1.15)
 				_fendente(fig[e.v].position + Vector3(0, 1.1, 0.4), -1.0, Color("ffe6a0"))
+			"cuce":
+				consiglia("filo")
+				numero(fig[e.u].position + Vector3(0, 1.9, 0), "cuciti", Color("ffd97a"), 42)
+				numero(fig[e.v].position + Vector3(0, 1.9, 0), "cuciti", Color("ffd97a"), 42)
+				Suoni.fx("arpione", 1.4)
+				await aspetta(0.5)
+			"scuce":
+				numero((fig[e.u].position + fig[e.v].position) * 0.5 + Vector3(0, 1.6, 0), "il filo si spezza", Color("ffd97a"), 38)
+				Suoni.fx("colpo", 1.8, 0.6)
 			"apre":
 				fig[e.u].suona("aperto")
 				_scintille(self, fig[e.u].position + Vector3(0, 2.0, 0.6), Color("ffd97a"), 40)

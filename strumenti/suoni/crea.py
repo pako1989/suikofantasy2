@@ -261,6 +261,47 @@ def ponte_notte():  # trecento persone al buio, una mano sulla spalla
     A = 'E4:2 G4:1 B4:1 C5:3 B4:1 G4:2 B4:2 A4:3 F#4:1 G4:2 E4:1 G4:1 C5:2 E5:2 C5:2 A4:2 B4:4 '
     B_ = 'E5:2 D5:1 B4:1 C5:3 E5:1 D5:2 B4:1 G4:1 A4:3 F#4:1 E4:1 A4:1 C5:2 E5:2 C5:1 G4:1 F#4:2 A4:2 E4:4 '
     b.melodia(archi, A, 0, .12, .1); b.melodia(flauto, B_, 32, .13, .1); b.melodia(archi, B_, 32, .09, -.2, -1); b.fine('ponte_notte', .42, 3.0)
+def magazzino():  # quattrocento brande e nessuna finestra: una nota di luce che non smette mai
+    b = Brano(66, 16, 4); giro = 'Bm Bm G G Em Em F#m F#m Bm G D A Em G A Bm'.split()
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 4; b.metti(archi(hz('F#5' if i not in (6, 7) else 'C#5'), 4 * b.q), q, .028, .5)
+        for x in n[:3]: b.metti(archi(hz(x), 4 * b.q), q, .04, rng.uniform(-.4, .4))
+        for j, k in enumerate([1, 3, 2, 3]): b.metti(corda(hz(n[k]), 1.6, .8), q + j, .085, -.3)
+        b.metti(basso(hz(n[0]) / (1 if n[0][-1] == '2' else 2), 3 * b.q), q, .1)
+    b.melodia(flauto, '-:8 F#4:2 D4:2 B3:3 D4:1 E4:2 G4:2 B4:3 A4:1 F#4:4 A4:2 C#5:2 B4:3 A4:1 G4:2 B4:2 A4:2 F#4:2 E4:3 C#4:1 E4:2 G4:2 B4:2 D5:2 C#5:2 A4:2 B4:4', 0, .12, .1); b.fine('magazzino', .4, 2.6)
+def archivio():  # carte, timbri e un orologio troppo puntuale
+    b = Brano(104, 32, 4); giro = 'Dm Dm Gm Gm A7 A7 Dm A7 Dm F Bb Gm Em A7 Dm Dm'.split() * 2
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 4
+        for j in range(4): b.metti(basso(hz(n[0 if j % 2 == 0 else 1]) / (1 if n[0][-1] == '2' else 2), .6 * b.q), q + j, .16)
+        for j in range(8): b.metti(maraca(.03), q + j * .5, .045 if j % 2 == 0 else .02, .4 if j % 2 else -.4)
+        b.metti(rullante(.06), q + 3, .07, .2)
+        if i % 4 == 3: b.metti(tamburo(110, .12), q + 3.5, .16, -.2)
+        for x in n[1:]: b.metti(corda(hz(x), .5, .7), q + 1, .06, -.35); b.metti(corda(hz(x), .5, .7), q + 3, .05, -.35)
+        if i >= 16:
+            for x in n[1:3]: b.metti(archi(hz(x), 4 * b.q), q, .03, .3)
+    A = 'D5:.5 E5:.5 F5:1 D5:1 A4:1 F4:.5 G4:.5 A4:1 F4:2 G4:.5 A4:.5 Bb4:1 G4:1 D5:1 Bb4:2 G4:2 E5:.5 F5:.5 G5:1 E5:1 C#5:1 A4:1 C#5:1 E5:2 F5:1 E5:.5 D5:.5 F5:1 A5:1 G5:1 E5:1 C#5:2 D5:.5 E5:.5 F5:1 A5:2 C6:1 A5:1 F5:2 D5:1 F5:1 Bb5:2 A5:1 G5:1 D5:2 G5:1 E5:1 B4:1 E5:1 C#5:1 E5:1 A5:2 D5:4 -:4 '
+    b.melodia(celesta, A, 0, .1, .1); b.melodia(mantice, A, 64, .075, -.05); b.fine('archivio', .22, 1.6)
+def citta_buia():  # il valzer di Lanterna, rallentato finche' si addormenta
+    b = Brano(58, 32, 3); giro = 'D D G G A7 A7 D A7 D Bm G Em A7 A7 D D'.split() * 2
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 3; b.metti(basso(hz(n[0]) / (1 if n[0][-1] == '2' else 2), 2.6 * b.q), q, .1)
+        for j in (1, 2): b.metti(corda(hz(n[j + 1]), 2.2, .7), q + j, .07, -.3)
+        for x in n[1:]: b.metti(archi(hz(x), 3 * b.q), q, .032, rng.uniform(-.5, .5))
+        if i % 2 == 0: b.metti(filtra(rng.normal(0, 1, int(3 * b.q * SR)), 200, 900) * np.sin(np.pi * np.linspace(0, 1, int(3 * b.q * SR))) ** 2, q, .06, rng.uniform(-.6, .6))
+    b.melodia(celesta, 'F#5:2 A5:1 F#5:3 G5:2 B5:1 G5:3 E5:2 G5:1 C#5:3 D5:2 F#5:1 E5:3 F#5:2 A5:1 D6:3 B5:2 G5:1 E5:3 C#5:2 E5:1 A4:3 D5:3 -:3', 0, .1, .1); b.melodia(flauto, 'F#4:3 D4:3 G4:3 B4:3 A4:3 C#5:2 A4:1 A4:3 E4:3 F#4:3 B4:3 G4:2 B4:1 E4:3 E4:3 G4:3 F#4:3 -:3', 48, .1, .05); b.fine('citta_buia', .5, 3.2)
+def mezzomare():  # tre flotte ferme: la stessa frase, prima diritta e poi allo specchio
+    b = Brano(76, 24, 4); giro = 'Em Em C C Am Am B7 B7 Em G D Am C D Em Em Em C G D Am C B7 Em'.split()
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 4
+        for x in n: b.metti(archi(hz(x), 4 * b.q), q, .055, rng.uniform(-.6, .6))
+        for j in (0, .5, 2): b.metti(tamburo(50, .6), q + j, [.3, .12, .2][[0, .5, 2].index(j)])
+        if i % 2: b.metti(rullante(.12), q + 3.5, .06, .3); b.metti(rullante(.12), q + 3.75, .08, .3)
+        if i >= 8:
+            for j in range(8): b.metti(corda(hz(n[[1, 2, 3, 2, 1, 3, 2, 3][j]]), .8, .9), q + j * .5, .055, -.35 if j % 2 else .35)
+    F = 'E4:2 G4:1 B4:1 E5:3 D5:1 C5:2 G4:2 E4:4 A4:2 C5:1 E5:1 A5:3 G5:1 F#5:2 D#5:2 B4:4 '
+    S = 'E5:2 D5:1 B4:1 G4:3 B4:1 A4:2 F#4:2 E4:3 A4:1 G4:2 C5:2 A4:2 D5:2 B4:4 E4:4 '
+    b.melodia(flauto, F, 0, .13, -.2); b.melodia(mantice, S, 32, .11, .2); b.melodia(archi, F, 64, .1, 0, 0); b.fine('mezzomare', .4, 2.6)
 def norm(x, v=.8): return x / np.abs(x).max() * v
 def soffio(d, a, b, e): t = t_(d); return filtra(rng.normal(0, 1, len(t)), a, b) * e(t)
 def somma(*L):
@@ -285,5 +326,6 @@ FX = {
 }
 if __name__ == '__main__':
     M = dict(villaggio=villaggio, notte=notte, fondale=fondale, battaglia=battaglia, silenzio=silenzio, lanterna=lanterna, capo=capo, bracciamare=bracciamare, bracciamare_sera=bracciamare_sera, schiena=schiena, buonanotte=buonanotte, leggenda=leggenda,
-             ponteluce=ponteluce, ponteluce_giorno=ponteluce_giorno, casa=casa, locanda=locanda, officina=officina, ponte_notte=ponte_notte)
+             ponteluce=ponteluce, ponteluce_giorno=ponteluce_giorno, casa=casa, locanda=locanda, officina=officina, ponte_notte=ponte_notte,
+             magazzino=magazzino, archivio=archivio, citta_buia=citta_buia, mezzomare=mezzomare)
     for n in sys.argv[1:] or [*M, *FX]: M[n]() if n in M else salva(n, FX[n]())

@@ -5,6 +5,7 @@ uniform sampler2D foglio : source_color, filter_nearest, repeat_disable;
 uniform vec4 riquadro = vec4(0.0, 0.0, 1.0, 1.0);
 uniform float specchio = 0.0;
 uniform vec4 lampo : source_color = vec4(1.0, 1.0, 1.0, 0.0);
+uniform vec4 tinta : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform vec4 bordo : source_color = vec4(1.0, 0.85, 0.4, 0.0);
 uniform vec2 passo = vec2(0.001);
 uniform float acqua = -100.0;
@@ -32,6 +33,7 @@ void fragment() {
 	if (c.a < 0.5) { ALBEDO = vec3(0.0); EMISSION = bordo.rgb * bordo.a * 1.6; }
 	else {
 		vec3 k = c.rgb;
+		if (tinta.a < 1.0) k = mix(vec3(dot(k, vec3(0.3, 0.6, 0.1))) * tinta.rgb * 1.7, k, tinta.a);   // un'eco: quasi un solo colore
 		if (quota < acqua) k = mix(k, vec3(0.05, 0.22, 0.28), 0.62);
 		ALBEDO = mix(k, lampo.rgb, lampo.a);
 		EMISSION = lampo.rgb * lampo.a * 0.8 + k * 0.05;

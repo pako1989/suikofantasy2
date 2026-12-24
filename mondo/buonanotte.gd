@@ -2,7 +2,7 @@ extends Luogo
 ## Il ponte della Buonanotte, in mare di notte. Affollato, storto, con poche luci e molte voci.
 ## Tre notti diverse: la prima traversata, il varco fra le due rive e il ritorno.
 
-enum {BORDO, VARCO, RITORNO}
+enum {BORDO, VARCO, RITORNO, VOTO}
 var notte := BORDO
 var _fili: Node3D
 
@@ -12,7 +12,7 @@ func quota(_x: float, _z: float) -> float:
 	return 0.0
 
 func costruisci() -> void:
-	notte = RITORNO if Gioco.vale("c3_ritorno") else VARCO if Gioco.vale("c3_varco") else BORDO
+	notte = VOTO if Gioco.vale("c4_voto") else RITORNO if Gioco.vale("c3_ritorno") else VARCO if Gioco.vale("c3_varco") else BORDO
 	limiti = Rect2(-10.6, -2.2, 22.0, 5.6)
 	limiti_cam = Rect2(-6.0, 0.2, 12.4, 1.8)
 	cam_dist = 14.2
@@ -64,12 +64,14 @@ func costruisci() -> void:
 	c.luce(p + Vector3(0, 1.2, 1.0), Color("ff9a50"), 2.4, 8.0)
 	c.blocca_tondo(Vector2(p.x, p.z), 0.55)
 	c.zona = 4
-	if notte != RITORNO:
+	if notte < RITORNO:
 		_riva_lontana()
 	if notte == VARCO:
 		return _varco()
 	if notte == RITORNO:
 		return _ritorno()
+	if notte == VOTO:
+		return _voto()
 	_gente()
 	Suoni.musica("buonanotte")
 	if not Gioco.vale("bordo_visto"):
@@ -172,6 +174,45 @@ func _ritorno() -> void:
 	if not Gioco.vale("rit_inizio"):
 		cartello("La Buonanotte", "Verso casa")
 		Gioco.dopo = "rit_inizio"
+
+## Il consiglio di bordo: quarantuno persone intorno a un barile.
+func _voto() -> void:
+	Arredi.barile(c, 2.6, 0.6, 0.0)
+	Arredi.lanterna(c, Vector3(2.6, 1.3, 0.6))
+	c.luce(Vector3(2.6, 2.2, 1.2), Color("ffc878"), 2.6, 9.0)
+	var fila := [["lina", 1.4, -0.4, "dx"], ["cala", 1.0, 1.4, "dx"], ["mirta", 4.4, -1.2, "sx"], ["marosa", 5.6, -0.4, "sx"], ["iride", 6.4, 0.4, "sx"], ["nives", 4.6, 2.0, "sx"], ["rocco", 6.6, 2.2, "sx"], ["zita", 0.0, 2.4, "dx"], ["ulisse", -0.2, -1.4, "dx"], ["gemma", -2.4, -1.2, "dx"], ["tino", 3.4, -1.5, "giu"]]
+	if Gioco.vale("sandro_dentro"):
+		fila.append(["sandro", 3.2, 2.7, "su"])
+	for q: Array in fila:
+		persona(q[0], Vector2(q[1], q[2]), func() -> void: pass, q[3], "", "mai", "dottoressa" if q[0] == "nives" else "")
+	for q: Array in [["dragan", -3.0, 0.2, "dx"], ["dragan_la", -3.6, 1.2, "dx"], ["oreste", -8.8, -0.9, "dx"], ["elio", -4.6, 2.6, "dx"], ["delia", -3.6, 2.8, "dx"], ["orso", 7.8, -1.2, "sx"], ["brando", 8.4, 0.6, "sx"], ["berto", 8.2, 2.6, "sx"], ["teo", -5.6, 0.2, "dx"], ["salaia", 9.6, 1.6, "sx"], ["abitante", -6.4, 2.0, "dx"], ["abitante_f", -7.2, 0.8, "dx"]]:
+		var f := metti(q[0], Vector2(q[1], q[2]), q[3])
+		f.name = "Voto_" + q[0]
+	var b := metti("baccala", Vector2(2.6, 0.55), "dx", 0.7)
+	b.position.y = 0.9
+	b.suona("cappello")
+	pos = Vector2(1.9, 1.5)
+	cam_fissa = Vector2(2.6, 0.8)
+	c.zona = 5
+	for i in 6:   # le luci al largo
+		c.sfera(0.3, "lume", Color("fff4d0"), Arredi.T(Vector3(-34.0 + i * 5.0, 1.0, -50.0)), 6)
+		c.alone(Vector3(-34.0 + i * 5.0, 1.0, -49.0), 6.0, Color(1.0, 0.95, 0.8, 0.8))
+		c.sfera(0.22, "lume", Color("ffb070"), Arredi.T(Vector3(6.0 + i * 5.0, 0.6, -50.0)), 6)
+		c.alone(Vector3(6.0 + i * 5.0, 0.6, -49.0), 4.0, Color(1.0, 0.7, 0.4, 0.8))
+	Suoni.musica("buonanotte")
+	if not Gioco.vale("cv_fatto"):
+		cartello("La Buonanotte", "Consiglio di bordo")
+		Gioco.dopo = "cv_inizio"
+
+func conta_voti() -> void:
+	dialogo.nascondi()
+	Gioco.segni.erase("voto_pieno")
+	var n := ["mirta", "marosa", "nives", "rocco"].filter(func(x: String) -> bool: return Gioco.vale("voto_" + x)).size()
+	if n >= 3:
+		Gioco.segna("voto_pieno")
+	for i in 5:
+		Suoni.fx("gesso", 0.9 + i * 0.1)
+		await get_tree().create_timer(0.22).timeout
 
 ## Dodici navi bianche davanti al varco, un faro acceso su ognuna.
 func dodici_navi() -> void:

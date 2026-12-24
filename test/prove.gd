@@ -5,7 +5,7 @@ var ok := 0
 var no := 0
 
 func _initialize() -> void:
-	for t: String in ["t_dati", "t_acqua", "t_arpione", "t_urto", "t_fulmine", "t_fuoco", "t_guardia", "t_zona_si_sposta", "t_luce", "t_gesso", "t_ordine", "t_annulla", "t_anteprima", "t_nuove", "t_capitolo2", "t_capitolo3", "t_partite"]:
+	for t: String in ["t_dati", "t_acqua", "t_arpione", "t_urto", "t_fulmine", "t_fuoco", "t_guardia", "t_zona_si_sposta", "t_luce", "t_gesso", "t_ordine", "t_annulla", "t_anteprima", "t_nuove", "t_capitolo2", "t_capitolo3", "t_capitolo4", "t_partite"]:
 		if call(t) != true:
 			no += 1
 			printerr("ROTTA ", t)
@@ -243,6 +243,24 @@ func t_capitolo3() -> bool:
 	e(s.danno(s.unita[0], s.unita[1], 1.0, "punta") >= chiuso * 2 - 2, true, "a cuore aperto il colpo raddoppia")
 	return true
 
+func t_capitolo4() -> bool:
+	var s := piatto([["nora", 1, 2], ["cala", 2, 2], ["ago", 5, 1]])
+	var ev: Array[Dictionary] = []
+	s._cuci(ev)
+	e(s.legati, [0, 1], "l'Ago lega i due più vicini")
+	var prima: int = s.unita[1].pv
+	s._ferisci(s.unita[0], 20, ev)
+	e(prima - s.unita[1].pv, 10, "chi è cucito sente metà del colpo")
+	s.unita[1].c = Vector2i(5, 4)
+	s._ferisci(s.unita[0], 20, ev)
+	e([s.legati.is_empty(), prima - s.unita[1].pv], [true, 10], "lontani il filo si spezza")
+	s = Scontro.crea("echi", 1, false, ["nora", "lina", "ulisse", "rocco"])
+	e(s.nemici().map(func(u: Dictionary) -> String: return u.tipo), ["eco_nora", "eco_lina", "eco_ulisse", "eco_cala"], "le eco copiano la squadra")
+	s = Scontro.crea("contabile")
+	var z: Array = s.zona(s.nemici()[0])
+	e(z.has(Vector2i(2, 2)) != z.has(Vector2i(3, 2)), true, "a scacchi: un passo di lato salva")
+	return true
+
 func t_partite() -> bool:
 	var tre := ["nora", "lina", "ulisse"]
 	var casi := [["campana", tre, 0, 3, false], ["campana", tre, 0, 0, false], ["campana", tre, 0, 3, true], ["secca1", tre, 1, 0, false], ["secca2", tre + ["rocco"], 2, 0, false]]
@@ -252,6 +270,8 @@ func t_partite() -> bool:
 		casi.append_array([["via1", sq.filter(func(x: String) -> bool: return x != "iride"), 5, 2, false], ["via2", sq, 6, 2, false], ["ronda", sq, 7, 2, false], ["ronda_l", sq, 7, 2, false], ["faro", sq, 8, 2, false]])
 	for sq: Array in [["nora", "lina", "ulisse", "rocco"], ["nora", "sandro", "rocco", "iride"], ["nora", "lina", "ulisse", "iride"]]:
 		casi.append_array([["varco", sq, 9, 2, false], ["cantina", sq, 10, 2, false], ["provini", sq, 11, 2, false], ["undici", sq, 12, 2, false], ["ponte_letta", sq, 13, 2, false], ["ponte_bruciata", sq, 13, 2, false], ["ponte_firmata", sq, 13, 2, false]])
+	for sq: Array in [["nora", "lina", "ulisse", "rocco"], ["nora", "sandro", "rocco", "iride"], ["nora", "lina", "ulisse", "iride"]]:
+		casi.append_array([["contabile", sq, 15, 2, false], ["insonni", sq, 16, 2, false], ["echi", sq, 17, 2, false], ["ago", sq, 18, 2, false], ["ago_pieno", sq, 18, 2, false]])
 	for k: Array in casi:
 		var lv: int = k[2]
 		var s := Scontro.crea(k[0], k[3], k[4], k[1], func(_id: String) -> Dictionary: return {"pv": 1.0 + 0.08 * lv, "att": 1.0 + 0.06 * lv, "dif": 1.0 + 0.05 * lv, "vel": 0.0, "mov": 0, "fiato": 0, "tipo": ""})

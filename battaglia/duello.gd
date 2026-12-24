@@ -24,7 +24,10 @@ var _g := RandomNumberGenerator.new()
 signal scelta(m: String)
 signal finito(vinta: bool)
 
-func _init(luogo: Luogo, a: Figura, b: Figura) -> void:
+var nomi: Array
+
+func _init(luogo: Luogo, a: Figura, b: Figura, come := ["Nora", "Ufficiale"]) -> void:
+	nomi = come
 	l = luogo
 	noi = a
 	lei = b
@@ -162,8 +165,8 @@ func _disegna_barre() -> void:
 		_barre.draw_rect(Rect2(x - 4, 56, w + 8, 30), Color(Tema.INCHIOSTRO, 0.92))
 		var k: float = w * vita[i] / 100.0
 		_barre.draw_rect(Rect2(x if i == 0 else x + w - k, 60, k, 22), Color("7fc96a") if i == 0 else Color("8fa8f0"))
-		_barre.draw_string_outline(f, Vector2(x, 46), ["Nora", "Ufficiale"][i], HORIZONTAL_ALIGNMENT_LEFT if i == 0 else HORIZONTAL_ALIGNMENT_RIGHT, w, 32, 9, Tema.INCHIOSTRO)
-		_barre.draw_string(f, Vector2(x, 46), ["Nora", "Ufficiale"][i], HORIZONTAL_ALIGNMENT_LEFT if i == 0 else HORIZONTAL_ALIGNMENT_RIGHT, w, 32, Tema.CARTA)
+		_barre.draw_string_outline(f, Vector2(x, 46), nomi[i], HORIZONTAL_ALIGNMENT_LEFT if i == 0 else HORIZONTAL_ALIGNMENT_RIGHT, w, 32, 9, Tema.INCHIOSTRO)
+		_barre.draw_string(f, Vector2(x, 46), nomi[i], HORIZONTAL_ALIGNMENT_LEFT if i == 0 else HORIZONTAL_ALIGNMENT_RIGHT, w, 32, Tema.CARTA)
 
 func _exit_tree() -> void:
 	Gioco.libera_tempo()

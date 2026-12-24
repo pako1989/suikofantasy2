@@ -20,12 +20,13 @@ func aggiorna() -> void:
 ## Il viso di un'unità: il ritratto se c'è, altrimenti un pezzo dello sprite.
 static func faccia(u: Dictionary, dati: Dictionary) -> Array:
 	if not _facce.has(u.tipo):
-		var p := "res://arte/ritratti/%s.png" % u.tipo
+		var chi: String = dati.unita[u.tipo].get("figura", u.tipo)
+		var p := "res://arte/ritratti/%s.png" % chi
 		if ResourceLoader.exists(p):
 			_facce[u.tipo] = [load(p), VOLTO]
 		else:
 			var q: Array = dati.unita[u.tipo].get("faccia", [56, 30, 42, 42])
-			_facce[u.tipo] = [load("res://arte/sprite/%s.png" % u.tipo), Rect2(q[0], q[1], q[2], q[3])]
+			_facce[u.tipo] = [load("res://arte/sprite/%s.png" % chi), Rect2(q[0], q[1], q[2], q[3])]
 	return _facce[u.tipo]
 
 func _draw() -> void:
