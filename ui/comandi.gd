@@ -8,7 +8,9 @@ var _dito := -1
 var _centro := Vector2.ZERO
 var _pomo := Vector2.ZERO
 const R := 92.0
+var ascolto: Button             # c'è solo nella storia di Iride
 signal agisci
+signal ascolta
 signal apri_menu
 
 func _init() -> void:
@@ -31,6 +33,17 @@ func _ready() -> void:
 	azione.add_theme_font_size_override("font_size", 32)
 	azione.add_theme_stylebox_override("normal", Tema.riquadro(Color("b8701c"), Tema.CARTA, 55, 14, 3))
 	c.add_child(azione)
+	ascolto = Tema.bottone("Ascolta", func() -> void: ascolta.emit(), 210, 92)
+	ascolto.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	ascolto.offset_left = -230
+	ascolto.offset_top = -258
+	ascolto.offset_right = -20
+	ascolto.offset_bottom = -166
+	ascolto.focus_mode = Control.FOCUS_NONE
+	ascolto.visible = false
+	ascolto.add_theme_font_size_override("font_size", 30)
+	ascolto.add_theme_stylebox_override("normal", Tema.riquadro(Color("1f7f80"), Tema.CARTA, 46, 12, 3))
+	c.add_child(ascolto)
 	var b := Tema.bottone("Menu", func() -> void: apri_menu.emit(), 130, 72)
 	b.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	b.offset_left = -130

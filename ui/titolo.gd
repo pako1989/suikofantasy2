@@ -6,6 +6,7 @@ func costruisci() -> void:
 
 func _ready() -> void:
 	salvabile = false   # dal titolo non c'è una partita da salvare
+	Gioco.storia = ""
 	Gioco.segni = {}
 	var v: Node3D = load("res://ui/sfondo_titolo.gd").new()
 	add_child(v)
@@ -42,12 +43,13 @@ func _ready() -> void:
 		av.add_theme_constant_override("outline_size", 8)
 		b.add_child(av)
 	if c_e:
-		primo = Tema.bottone("Continua", Gioco.continua, 340, 84)
+		primo = Tema.bottone("Continua", Gioco.continua, 340, 76)
 		b.add_child(primo)
-	var n := Tema.bottone("Nuova partita", _nuova, 340, 84)
+	var n := Tema.bottone("Nuova partita", _nuova, 340, 76)
 	b.add_child(n)
-	b.add_child(Tema.bottone("La storia fin qui", Gioco.introduzione.bind("titolo"), 340, 84))
-	b.add_child(Tema.bottone("Opzioni", func() -> void: ui.add_child(MenuGioco.new(false)), 340, 84))
+	b.add_child(Tema.bottone("Storie a parte", _storie, 340, 76))
+	b.add_child(Tema.bottone("La storia fin qui", Gioco.introduzione.bind("titolo"), 340, 76))
+	b.add_child(Tema.bottone("Opzioni", func() -> void: ui.add_child(MenuGioco.new(false)), 340, 76))
 	(primo if primo else n).grab_focus.call_deferred()
 	Suoni.musica("villaggio")
 	Gioco.applica_opzioni()
@@ -57,9 +59,13 @@ func _nuova() -> void:
 		return Gioco.nuova()
 	ui.add_child(Conferma.new("Ricominciare da capo?", "Il salvataggio attuale verrà sostituito.", "Ricomincia", Gioco.nuova))
 
+## Le storie a parte: non servono i capitoli già giocati, e ognuna ha il suo salvataggio.
+func _storie() -> void:
+	ui.add_child(StorieAParte.new())
+
 func _notification(cosa: int) -> void:
 	# "indietro" sul titolo chiude il gioco, se non c'è una finestra aperta
-	if cosa == NOTIFICATION_WM_GO_BACK_REQUEST and ui and not ui.get_children().any(func(n: Node) -> bool: return n is MenuGioco):
+	if cosa == NOTIFICATION_WM_GO_BACK_REQUEST and ui and not ui.get_children().any(func(n: Node) -> bool: return n is MenuGioco or n is StorieAParte):
 		get_tree().quit()
 
 func _process(_dt: float) -> void:

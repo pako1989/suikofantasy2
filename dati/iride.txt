@@ -1,0 +1,1206 @@
+// La strada di Iride, storia a parte. Formato spiegato in auto/testi.gd
+// Iride segna con le mani: le sue battute sono italiano pieno. I puntini sono le parole degli altri che lei non riesce a vedere.
+
+// ---------------------------------------------------------------- Bracciamare, la mattina
+
+# ir_inizio
+@camera -9 2.6
+@pausa 1.0
+: Il paese è appoggiato sul fondo, storto, come un gatto che dorme. L'acqua se n'è andata prima dell'alba.
+: Iride lo sa da prima ancora. Aveva i piedi nudi sulle assi.
+@camera -3.4 1.0
+@muovi iride15 -5.4 0.6
+@guarda iride15 dx
+: Marosa batte due volte il tallone sulla zattera. È così che la si chiama: attraverso il legno.
+marosa: Ti ho vista salire sull'albero. Quante volte?
+iride15: Tre. Oggi il mare va lontano. Più del solito.
+marosa: E torna quando?
+iride15: Domani a mezzogiorno. Un po' prima. Hai deciso?
+marosa: Ho deciso.
+: Quando Marosa ha deciso qualcosa che non ti piace, si aggiusta la treccia. Se la sta aggiustando.
+marosa: La sposa la porta Tazio.
+iride15(arrabbiato): Tazio ha una strada sola, e la sbaglia.
+marosa: Tazio non ha mai svegliato quattrocento persone in piena notte.
+iride15(triste): ... Una volta. È successo una volta.
+marosa: Una volta basta. Tutto il paese sulle scale, i vecchi in braccio. E poi il mare è rimasto dov'era.
+iride15: Qualcosa si era mosso. Sotto. Grande.
+marosa: Io ti credo.
+iride15: Allora fammi guidare.
+marosa: Crederti è affare mio. Seguirti è affare loro. Quelli, li devi convincere tu.
+marosa: Vai con la carovana. Porti la pentola.
+iride15: ... La pentola.
+marosa: È una pentola importante. Saluta tutti, e quando sono pronti torna da me.
+@segna ir_inizio
+@debito sposa | Portare la sposa a Scoglio Lumaca prima che torni il mare. (Tazio. Io porto la pentola.)
+@debito allarme | Nodo nero: quella notte qualcosa si è mosso. Scoprire che cosa.
+@fai segnala
+
+# ir_marosa
+?!ir_pronti? marosa: Tazio, la sposa, l'ambasciatore e il mercante. Quattro. Non sono difficili da trovare: tre parlano, e uno si lamenta.
+?ir_pronti? marosa: Ci siete tutti?
+?ir_pronti? > Tutti. Anche la pentola. | ir_parte
+?ir_pronti? > Un momento ancora. | ir_attendi
+
+# ir_attendi
+marosa: Il mare no, non aspetta. Ma dieci minuti te li presto io.
+
+# ir_parte
+marosa: Il tamburo ce l'hai.
+iride15: Sempre.
+marosa: Bene. Allora ti dico quello che la mia maestra disse a me. «Non serve che ti diano la strada. Basta che non te la levino da sotto i piedi.»
+iride15: Che cosa vuol dire?
+marosa: Non l'ho mai capito. Però fa un bell'effetto.
+: Le mette in mano un sacchetto di tela. Dentro ci sono due focacce, e una perla legata a un filo.
+@brodi 2
+@perla ambra
+marosa: Le perle si legano alla corda di un'arma. Danno coraggio a chi le porta. O così dice chi le vende.
+: Poi, senza cambiare faccia, le sistema la sciarpa. È troppo grande. Era la sua.
+@buio 1 0.8
+@luogo ir_ancore
+
+# ir_tazio
+?!ir_tazio? @segna ir_tazio
+?!ir_visto_tazio? tazio(sorriso): Eccola, la mia portatrice di pentole! Tazio, prima guida. Ma lo sai già. Lo sanno tutti.
+?!ir_visto_tazio? iride15: Mi chiamo Iride. Ci conosciamo da quando ho quattro anni.
+?!ir_visto_tazio? tazio: Prego! Non c'è di che!
+?!ir_visto_tazio? : Non le ha guardato le mani. Le ha guardato la bocca. Che cosa sperava di trovarci?
+?!ir_visto_tazio? tazio: Regola uno: quando suono il corno, si va. Regola due: quando suono due volte, si corre. Regola tre: non esiste, ma due erano poche.
+?!ir_visto_tazio? @suono campana 1.6
+?!ir_visto_tazio? : Soffia nel corno. Un pescatore si tura le orecchie, un gabbiano cade da un palo. Tazio aspetta un momento, poi sorride, soddisfatto.
+?!ir_visto_tazio? iride15: Perché ha guardato il gabbiano?
+?!ir_visto_tazio? @segna ir_visto_tazio
+tazio: Quando la nonna dà il via, andiamo. Sempre dritto, e poi dritto.
+@fai segnala
+
+# ir_nerina
+?!ir_nerina? nerina(sorriso): Tu sei Iride! Io sono Nerina, mi sposo domani. Se parlo troppo in fretta fammi così con la mano, che io quando sono nervosa divento un fiume.
+?!ir_nerina? : Lo dice guardandola in faccia, senza coprirsi la bocca e senza gridare. Non lo fa quasi nessuno.
+?!ir_nerina? iride15: Mi piaci. Che cos'è quella?
+?!ir_nerina? nerina: Quella? L'àncora. La sposa porta un'àncora, da noi. Vuol dire che si ferma.
+?!ir_nerina? iride15: Pesa più di te.
+?!ir_nerina? nerina: Non capisco i segni, però quella faccia sì. Sessanta chili. La porto io, grazie. Se la porta qualcun altro porta male, e poi ormai mi ci sono affezionata.
+?!ir_nerina? : La solleva con una mano sola, per salutare.
+?!ir_nerina? @segna ir_nerina
+nerina: Lui si chiama Ivo. Fa le corde. Ci siamo visti due volte, e tutte e due le volte pioveva. Ma scrive certe lettere!
+@fai segnala
+
+# ir_ottavio
+?!ir_ottavio? ottavio: Ah, signorina Iride. La mia salvatrice. Non dimenticherò lo scoglio.
+?!ir_ottavio? : L'ha trovato lei, tre settimane fa, seduto su una roccia con un baule e l'ombrello aperto. Lo ha portato a casa. In paese dicono che è stato il suo ritrovamento più strano, dopo il granchio blu.
+?!ir_ottavio? ottavio: Ottavio Belgrado degli Scogli, ambasciatore di Isola Piccola. Quarantun abitanti. Trentotto capre. Le capre non votano, e se ne dispiacciono.
+?!ir_ottavio? iride15: Viene anche lei al matrimonio?
+?!ir_ottavio? ottavio(triste): Non ho capito, ma presumo che mi si chieda se sono stato invitato. Ebbene: è una questione aperta.
+?!ir_ottavio? ottavio: Un matrimonio senza un ambasciatore è solo un pranzo. Porto un discorso di quaranta minuti. Ho anche la versione lunga.
+?!ir_ottavio? @segna ir_ottavio
+ottavio: Il mio ombrello e io siamo pronti. Lui più di me.
+@fai segnala
+
+# ir_costanzo
+?!ir_costanzo? costanzo: Ah. Tu. Senti, piccola, sono lusingato, ma ho quarantotto anni e un'attività.
+?!ir_costanzo? iride15(sorpreso): Eh?
+?!ir_costanzo? costanzo: Il tuo fratellino mi ha tradotto tutto. «Mia sorella ti vuole sposare e le piacciono i tuoi baffi.» Io non so come dirtelo.
+?!ir_costanzo? iride15(arrabbiato): Quello che gli ho detto era: «Digli che ci ha venduto delle lanterne bucate».
+?!ir_costanzo? costanzo: Ecco, vedi, ti agiti. È l'età. Ti passerà, ti troverai un bravo ragazzo con dei baffi suoi.
+?!ir_costanzo? : Pepe, in fondo alla zattera, sta studiando le nuvole con grande interesse.
+?!ir_costanzo? @segna ir_costanzo
+?ir_costanzo? costanzo: Io vengo per affari. A un matrimonio la gente si commuove, e quando si commuove compra.
+@fai segnala
+
+# ir_pepe
+?!ir_pepe? pepe: Non è vero niente, qualunque cosa ti abbia detto.
+?!ir_pepe? iride15(arrabbiato): I baffi?
+?!ir_pepe? pepe(sorriso): I baffi li ho aggiunti io. Suonava meglio.
+?!ir_pepe? iride15: Un interprete ripete.
+?!ir_pepe? pepe: Un interprete bravo migliora. Portami con te! So dire «zuppa» in sette dialetti.
+?!ir_pepe? iride15: No.
+?!ir_pepe? pepe: In nessuno dei sette c'è bisogno di dire «no».
+?!ir_pepe? @segna ir_pepe
+pepe: Vai pure. Tanto io ho da fare. Cose mie. Quanto è grande, di preciso, quella pentola?
+
+# ir_tessitrice
+tessitrice: ··· la nipote di Marosa. Quella che ··· tutti fuori, di notte, e poi ···
+: Parla con la bocca dietro il telaio. Certe cose si capiscono anche a pezzi.
+iride15: Buongiorno anche a lei.
+
+# ir_nomade
+nomade: Tre volte ti ho vista salire sull'albero, stamattina. Il mare va via, eh? E torna quando torna. Mio padre diceva sempre: prima si mangia.
+iride15: Suo padre arrivava in ritardo a tutto.
+nomade: Come? Ah, sì, sì. Una brava persona.
+
+# ir_corda
+: La corda del paese gira intorno all'albero. Un nodo bianco per ogni cosa buona, un nodo nero per ogni cosa che non deve più succedere.
+: L'ultimo nodo nero è di due mesi fa. L'ha fatto Iride. Nessuno gliel'ha chiesto, e nessuno le ha detto di toglierlo.
+iride15: Era lì sotto. Camminava. Lo so io, e lo sa lui.
+
+# ir_pentola
+: La pentola di Marosa. Ci stanno dodici litri di zuppa, o un bambino di otto anni seduto con le ginocchia al petto.
+iride15: ... Perché l'ho pensato?
+
+// ---------------------------------------------------------------- Il Campo delle Àncore
+
+# ir_anc_inizio
+@pausa 0.8
+: Trecento anni di tempeste hanno perso qui le loro àncore. Il mare non le ha mai volute indietro.
+nerina(sorpreso): Guarda quella! È grande come una casa!
+costanzo: Al chilo, il ferro vecchio, sai quanto farebbe...
+ottavio: Un cimitero. Bisognerebbe dire due parole.
+tazio: Dritto, e poi dritto! Seguite il corno!
+@suono campana 1.6
+: Tazio soffia, e parte. Dieci passi dopo, Nerina lo chiama. Poi lo chiama di nuovo. Lui non si gira.
+nerina: È proprio concentrato, eh?
+iride15: ...
+@segna ir_anc_inizio
+
+# ir_anc_ascolta
+: Iride si ferma. Sotto la suola c'è qualcosa che non va: il fondo non risponde.
+: Per gli altri è sabbia. Per lei è una stanza vuota con un tappeto sopra.
+iride15: Fermi. Qui sotto è molle.
+tazio(sorriso): Che cosa dice?
+ottavio: Mi pare che indichi le proprie scarpe. Belle scarpe.
+: Tazio fa un altro passo. La sabbia se lo prende fino al ginocchio, con un certo garbo.
+tazio(sorpreso): ... L'ho fatto apposta. Per farvi vedere.
+nerina: Qualcuno sa come si passa?
+: Iride si inginocchia e appoggia il palmo a terra. Da qualche parte, lì sotto, corre una catena. Il ferro porta il passo.
+@avviso Tocca «Ascolta»: Iride sente quello che c'è sotto
+@segna ir_ascolta
+@fai mostra_ascolta
+
+# ir_anc_affonda
+: La sabbia si apre, e poi si pente. Si torna sul duro.
+?!ir_affondato? ottavio: Ho perso una calza. Era di rappresentanza.
+@segna ir_affondato
+
+# ir_anc_passata
+: Uno alla volta, sulla catena, con i piedi dove li ha messi lei.
+nerina(sorriso): Hai una mappa nei piedi!
+tazio: Ottimo. Era proprio la strada che avevo in mente.
+iride15: Aveva in mente di annegare in due palmi di sabbia.
+: Tazio ride. Non perché ha capito: perché gli altri hanno riso.
+@segna ir_anc_passata
+
+# ir_anc_ferro
+: Un'àncora più alta di una casa, con una marra spezzata. Sul fusto, a colpi di scalpello, qualcuno ha scritto: «HA TENUTO».
+: Sotto, con un'altra mano: «QUASI».
+
+# ir_anc_tavola
+: Una tavola piantata nella sabbia, vecchia, verde. Non ci sono parole. Ci sono delle mani, incise.
+: Una mano aperta, il palmo verso terra. Poi una freccia. Poi una lumaca, fatta male.
+iride15(sorpreso): Sono segni. Sono i miei segni.
+iride15: Chi passava di qui?
+@segna ir_tavola1
+@debito tavole | Le tavole con le mani incise: chi le ha lasciate?
+
+# ir_anc_perla
+: Fra due anelli della catena c'è una pallina rossa, tiepida. Il mare ha pagato il pedaggio.
+@perla corallo
+@segna ir_anc_perla
+
+# ir_anc_battaglia
+: Il tamburo, sulla schiena di Iride, si mette a vibrare da solo. Zampe. Tante. Sotto l'àncora grande.
+iride15(arrabbiato): Via dalla strada!
+tazio: La portatrice ha fame, credo. Dopo, dopo.
+: Lei non ripete. Prende Tazio per la cintura e tira.
+@scossa 0.7
+@suono tonfo 0.8
+: Dove c'era Tazio adesso c'è una chela. Attaccata alla chela c'è il resto.
+nerina(arrabbiato): La dote NO!
+@segna ir_anc_visto
+@scontro ir_ancore1
+
+# ir_anc_ancora
+: Sotto l'àncora grande, il fondo formicola ancora.
+> Avanti, tutti insieme. | ir_anc_riprova
+> Non ancora. | ir_anc_aspetta
+
+# ir_anc_aspetta
+@muovi iride15 11.6 2.4
+
+# ir_anc_riprova
+@scontro ir_ancore1
+
+# ir_anc_perso
+: Le granseole tornano sotto il ferro, offese. Ci si rimette in piedi, si contano le calze.
+nerina: Ancora! Cioè, àncora. Cioè, avete capito.
+
+# ir_anc_dopo
+: L'ultima granseola se ne va di lato, che è il suo modo di avere ragione.
+nerina(sorriso): Avete visto? È equilibrata benissimo, sessanta chili!
+ottavio: Signorina, la prego, la prossima volta mi avverta. Un ambasciatore non può restare seduto su un baule mentre la sposa fa a pugni. È contro il protocollo.
+ottavio: Da questo momento l'ombrello è a disposizione.
+@unisce ottavio
+@avviso Ottavio si unisce al gruppo
+tazio(sorriso): Tutti interi? Visto che riflessi? Quando ho sentito arrivare quella chela...
+iride15: Non l'hai sentita.
+tazio: Prego!
+: Nerina gli ha gridato «attento» tre volte, prima della chela. Lo ha visto anche Iride, e Iride le parole le vede soltanto.
+: Lui non si è girato nessuna delle tre.
+@segna ir_anc_vinto
+@debito tazio | Tazio guarda la bocca di chi parla. Perché?
+
+# ir_anc_uscita
+?!ir_anc_vinto? : Più avanti il fondo sale verso qualcosa di alto e sottile, come un bosco.
+?!ir_anc_vinto? : Ma gli altri sono ancora indietro.
+?ir_anc_vinto? tazio: Di là ci sono le Canne! Bel posto. Un po' rumoroso, dicono.
+?ir_anc_vinto? > Andiamo. | ir_anc_via
+?ir_anc_vinto? > Ancora un'occhiata qui. | ir_niente
+
+# ir_anc_via
+@buio 1 0.6
+@luogo ir_canne
+
+# ir_niente
+: C'è tempo. Non molto, ma c'è.
+
+// ---------------------------------------------------------------- Le Canne
+
+# ir_can_inizio
+@pausa 0.8
+: Il corallo qui è cresciuto a tubi, alti come campanili. Quando passa il vento, suonano tutti insieme.
+nerina: Che meraviglia... sembra una chiesa che si sta svegliando!
+ottavio: Un organo! Isola Piccola ne aveva uno. Lo mangiarono le capre.
+: Iride chiude gli occhi. La musica le sale dalle caviglie alle ginocchia, e si siede nella pancia. È bellissima.
+: Manca un pezzo.
+iride15: C'è un buco. Una nota che non c'è. Come un dente.
+tazio: Sì, sì. Bella. Molto... alta.
+: È bassa. È la cosa più bassa che Iride abbia mai sentito.
+@segna ir_can_inizio
+
+# ir_can_lame
+: Una riga di schiuma attraversa la strada, sottile, educata. Un attimo dopo arriva il resto: una lama d'acqua, da parte a parte, alta come un uomo.
+@fai mostra_lama
+costanzo(sorpreso): Ma il mare non doveva essere via?
+iride15: Il mare è via. Questo è un pezzo che non ha ascoltato.
+: Passa, si ferma, riparte. Ha un tempo suo. Basta contarlo.
+@avviso Ascolta, conta, e passa quando la lama si è ritirata
+@segna ir_can_lame
+
+# ir_can_presa
+: L'acqua lo dice una volta sola, ma lo dice bene. Si torna indietro, fradici.
+?!ir_bagnati? nerina(sorriso): Il vestito si asciuga! Si asciuga! ... Si asciuga?
+@segna ir_bagnati
+
+# ir_can_taglio
+: Fra tutte le canne ce n'è una che finisce subito. È stata segata. Il taglio è bianco, pulito: di pochi giorni.
+iride15(arrabbiato): Ecco il dente.
+: Attorno, sulla sabbia, un po' di polvere bianca. E delle impronte con un chiodo storto nel tacco.
+@segna ir_can_taglio
+@debito canna | Qualcuno ha segato la canna più grande. Ha un chiodo storto nel tacco.
+
+# ir_can_tavola
+: Un'altra tavola. Le mani incise questa volta sono due: una si alza e si abbassa, l'altra aspetta.
+: Sotto, piccole, tre lettere: «M., 15».
+iride15: M. Quindici che cosa? Quindici passi?
+@segna ir_tavola2
+
+# ir_can_perla
+: In fondo a una canna caduta c'è una bolla che non scoppia. È dura, è una perla, e a tenerla in mano si respira meglio.
+@perla respiro
+@segna ir_can_perla
+
+# ir_can_tazio
+: Davanti alla seconda lama Tazio alza una mano. Fermi tutti, vado io.
+tazio(sorriso): Trucco da guida: si aspetta il fischio. Prima dell'onda le canne fischiano. Quando smettono, si passa.
+nerina: È vero, lo sento anch'io! Adesso fischiano forte.
+tazio: Ecco, hanno smesso.
+nerina(sorpreso): No, Tazio, stanno ancora...
+: Tazio cammina dritto dentro la schiuma.
+@scossa 0.5
+: Iride non pensa. Corre.
+@fai salva_tazio
+: Rotolano sulla sabbia tutti e due. Dietro di loro, dove stava lui, passa abbastanza acqua da portarsi via una casa.
+: Silenzio. Anche per gli altri, per una volta.
+iride15: Non le sentivi.
+tazio(sorpreso): ...
+nerina: Tazio, ma fischiavano ancora! Te l'ho gridato!
+: Lui guarda Nerina. Guarda il corno. Poi si rialza, e si toglie la sabbia di dosso piano, un granello alla volta.
+tazio: Mi ha spinto lei.
+iride15(sorpreso): Che cosa?
+tazio: Stavo per fermarmi. Mi è saltata addosso. È stata lei. Un altro dei suoi allarmi.
+: Le parole Iride le vede benissimo. Per una volta lui le ha dette piano, chiare, con la faccia rivolta verso di lei.
+iride15(triste): ... Va bene. La pentola la porto io.
+@segna ir_can_tazio
+
+# ir_can_battaglia
+: La pentola comincia ad agitarsi.
+: Iride la posa per terra. La pentola starnutisce.
+@fai esce_pepe
+pepe(sorpreso): C'è qualcosa che mi guarda da dentro le canne!
+iride15(arrabbiato): PEPE!
+pepe: Dopo! Sgridami dopo! Hanno i denti!
+@segna ir_can_visto
+@scontro ir_canne1
+
+# ir_can_ancora
+: Dentro le canne, qualcosa si arrotola e si srotola. Sono ancora lì.
+> Avanti, tutti insieme. | ir_can_riprova
+> Non ancora. | ir_can_aspetta
+
+# ir_can_aspetta
+@muovi iride15 13.4 2.4
+
+# ir_can_riprova
+@scontro ir_canne1
+
+# ir_can_perso
+: Le murene rientrano nei tubi, una per una, come in un organo che si chiude.
+pepe: Le ho stancate io, da dentro la pentola. Adesso tocca a voi.
+
+# ir_can_dopo
+pepe: Avete visto? Un interprete serve sempre. Quella grossa ha detto una parolaccia.
+iride15: Tu dovevi restare a casa.
+pepe: Sono restato in casa. La pentola è di casa.
+ottavio: Ineccepibile. Il ragazzo ha un futuro in diplomazia.
+: Iride lo sgrida per un minuto intero, senza fermarsi. Pepe traduce per gli altri.
+pepe: Dice che è contenta di vedermi.
+iride15(arrabbiato): ...
+iride15: Tienimi la mano. E tieni il coperchio.
+: Dietro a tutti, Tazio si tocca un orecchio. Poi l'altro. Poi si accorge che Iride guarda, e saluta come se niente fosse.
+@segna ir_can_vinto
+
+# ir_can_uscita
+?!ir_can_vinto? : La strada continua fra le ultime canne. Meglio non lasciare indietro nessuno.
+?ir_can_vinto? : Il corallo finisce contro una scogliera. Nella scogliera c'è una scala, e in cima alla scala ci sono dei tetti. Tanti, viola e blu.
+?ir_can_vinto? > Saliamo in città. | ir_can_via
+?ir_can_vinto? > Ancora un momento. | ir_niente
+
+# ir_can_via
+@buio 1 0.6
+@luogo ir_citta
+
+// ---------------------------------------------------------------- Portoalto, il pomeriggio
+
+# ir_cit_inizio
+@pausa 1.0
+: Dal fondo del mare si sale per centododici gradini. In cima c'è una porta, e dietro la porta c'è una città intera, con i tetti di tegole e i gerani alle finestre.
+ottavio(sorpreso): Una fontana! Signori, una fontana che non è salata!
+pepe: Dice che ha visto una fontana.
+nerina(sorriso): Abbiamo sentito anche noi, Pepe.
+: Iride si ferma sulla soglia. Trenta persone parlano tutte insieme, e nessuna da questa parte. Bocche di profilo, bocche dietro le mani, bocche piene.
+iride15: Qui parlano con la schiena.
+pepe: Dice che è un bel posto.
+tazio: Si attraversa e si esce dall'altra parte. Un'ora. Chi deve comprare compri, chi deve guardare guardi.
+costanzo(sorpreso): Io aspetto qui. Dietro a questo banco. Sotto, anzi. Fa più fresco.
+@segna ir_cit_inizio
+@avviso Guardati intorno. Sotto la torre c'è qualcuno
+
+# ir_cit_guardia
+guardaporta: Portoalto. Merci da dichiarare? Animali? Lanterne?
+?!ir_cit_guardia? iride15: Perché le lanterne?
+?!ir_cit_guardia? pepe: Vuole sapere che cos'hanno fatto le lanterne.
+?!ir_cit_guardia? guardaporta: Tre settimane fa è passato uno con dei baffi e quaranta lanterne. Bucate. Quaranta famiglie hanno cenato al buio. Se lo vedete, fatemi un fischio.
+?!ir_cit_guardia? : Dietro al banco della frutta, qualcosa si fa più piccolo.
+?!ir_cit_guardia? @segna ir_cit_guardia
+guardaporta: La porta si chiude quando la campana suona sette. Quindi, a pensarci bene, è un po' che resto qui fino a tardi.
+
+# ir_cit_porto
+: Il porto è rimasto giù, senza il mare. Le barche dormono su un fianco, e il molo cammina su gambe lunghe verso niente.
+: In mezzo alle barche c'è una riga di impronte piccole, e un castello di sabbia con le torri.
+iride15: Ci giocano i bambini.
+?ir_cit_torre? : Là sotto, se il mare tornasse, da quassù bisognerebbe dirglielo. E l'unica voce abbastanza grande è appesa alla torre, e tace.
+
+# ir_cit_torre
+: La torre è la cosa più alta di Portoalto. In cima c'è una campana grande come un armadio.
+: L'orologio segna le quattro in punto. La vecchia della porta afferra la corda e tira: una, due, tre, quattro volte. Intorno nessuno alza la testa.
+: Iride ha il palmo sulla pietra. Le campane le conosce bene. Arrivano dal muro, salgono per il braccio e si fermano nei denti.
+@anim iride15 magia
+@pausa 1.4
+: Niente.
+iride15: Non suona.
+pepe: Dice che non suona. ... La campana? Ma ha appena... Io non ci ho fatto caso.
+vespera: Come sarebbe, non suona? Io tiro! Tiro ogni ora da quarant'anni!
+nerina(sorpreso): Aspettate. Ha ragione lei. Io ho visto la corda, e ho pensato di averla sentita.
+: In piazza qualcuno si gira. Poi un altro. Il pescivendolo guarda la moglie. Da quanto tempo?
+vespera: Tre settimane fa la corda è diventata leggera. Ho pensato: Vespera, stai ritornando giovane.
+ottavio: Manca il batacchio. È una campana senza lingua. Capita anche agli ambasciatori.
+vespera: Il batacchio! Ma quella campana serve per il mare! Quando in fondo si vede la riga bianca, io suono, e chi è giù al porto risale. Se domani il mare torna e io tiro la corda...
+: Non finisce la frase. Guarda la scala del porto, e le impronte piccole.
+iride15: Lo troviamo.
+pepe: Dice che lo troviamo. Questa l'ha detta proprio così.
+@segna ir_cit_torre
+@avviso Cerca il batacchio: è di bronzo, e il bronzo trema a lungo. Ascolta la piazza
+
+# ir_cit_vespera
+?!ir_cit_torre? vespera: Le quattro meno due minuti. Se vuoi sentire la campana da vicino, bella, appoggiati pure. È gratis.
+?ir_cit_torre !ir_cit_batacchio? vespera: È lungo come un braccio, con una palla in fondo. Dev'essere caduto nell'erba, e qualcuno l'avrà raccolto. Il ferro, quando lo tocchi, smette subito. Il bronzo no.
+?ir_cit_batacchio? vespera(sorriso): Quarant'anni che la suono, e non l'avevo mai sentita da sotto le scarpe. Adesso ogni ora mi levo gli zoccoli.
+?ir_cit_batacchio !nome_vespera? iride15: Il suo nome è così. Una mano che dorme, e l'altra che le bussa.
+?ir_cit_batacchio !nome_vespera? pepe: Vuol dire: «Quella che sveglia».
+?ir_cit_batacchio !nome_vespera? @debito nome_vespera | Nome in segni di Vespera: Quella che sveglia.
+?ir_cit_batacchio !nome_vespera? @segna nome_vespera
+
+# ir_cit_zoe
+?!ir_cit_campana? zoe: La nonna tira la corda e io conto. Però ultimamente conto la corda, perché il resto non viene.
+?!ir_cit_campana? zoe: Tu parli con le mani? Come si dice «castello»?
+?!ir_cit_campana? : Iride glielo fa vedere. Zoe lo rifà al contrario, e viene fuori «zuppa».
+?ir_cit_campana? zoe: Ho sentito la campana dalla pancia! La nonna dice che domani al porto non si scende, finché non lo dice lei.
+?ir_cit_campana? : Poi, con le mani, serissima: «zuppa».
+
+# ir_cit_incudine
+: Iride batte un dito sull'incudine e ci appoggia il polso. Un colpo corto, asciutto. Finito.
+iride15: Questo è uno che risponde e poi chiude la porta.
+pepe: Dice che è ferro.
+?!ir_cit_incudine? fabbra(sorriso): Certo che è ferro. Il bronzo canta per un quarto d'ora, non ci si può lavorare. Però ne ho pesato uno, un paio di settimane fa. L'oste voleva sapere se lo aveva pagato troppo.
+?!ir_cit_incudine? pepe: E l'aveva pagato troppo?
+?!ir_cit_incudine? fabbra: Per un fermaporta, sì.
+?!ir_cit_incudine? @segna ir_cit_incudine
+
+# ir_cit_fabbra
+fabbra: Qui non si sente niente, con il martello. Tu mi capisci lo stesso? Ah. Beata te.
+?!ir_cit_fabbra? : Lo dice ridendo, e senza smettere di guardarla in faccia. Con lei si parla bene. In una fucina sono tutti un po' sordi.
+?!ir_cit_fabbra? iride15: Come fa a sapere quando è pronto?
+?!ir_cit_fabbra? pepe: Vuole sapere come fa a capire quando il ferro è pronto.
+?!ir_cit_fabbra? fabbra: Dal manico. Quando è pronto, il manico smette di lamentarsi.
+?!ir_cit_fabbra? iride15(sorriso): ... Lo sapevo.
+?!ir_cit_fabbra? @segna ir_cit_fabbra
+
+# ir_cit_peso
+: Iride tocca il peso della bilancia con un'unghia. Un ronzio piccolo e stretto, che finisce prima di cominciare.
+iride15: Questo dice le bugie.
+pepe: Dice che è un bel peso.
+iride15(arrabbiato): Pepe.
+pepe: Dice che è vuoto dentro.
+?!ir_cit_peso? pescivendola(sorpreso): Vuoto! Shhh! ... Chiedo scusa. Allora: il pesce ve lo regalo, e voi non avete toccato niente.
+?!ir_cit_peso? @brodi 1
+?!ir_cit_peso? @avviso Un cartoccio di pesce fritto, per il silenzio
+?!ir_cit_peso? @segna ir_cit_peso
+
+# ir_cit_pesci
+pescivendola: Pesce fresco! Di ieri, che oggi il mare non c'è!
+?ir_cit_peso? : Il peso nuovo, sulla bilancia, pesa di più. Una signora ringrazia. La pescivendola guarda Iride, e sospira.
+
+# ir_cit_donna
+?!ir_cit_campana? cittadina: ··· e io gli ho detto ··· con quelle lanterne ··· che se lo prendo per i baffi ···
+?!ir_cit_campana? : Si è girata a metà. Il resto l'ha detto alla fontana.
+?ir_cit_campana? cittadina: Da tre settimane arrivavo tardi dappertutto. Davo la colpa a mio marito.
+
+# ir_cit_uomo
+?!ir_cit_campana? cittadino: Oggi le stoffe costano poco. Senza campana il mercato non chiude mai, e i prezzi si stancano prima di noi.
+?ir_cit_campana? cittadino: Le cinque! Finalmente sono le cinque! È dal mese scorso che aspetto le cinque!
+
+# ir_cit_fontana
+: L'acqua sale, ci ripensa e scende. Iride mette due dita nel getto: fa il solletico, come quando la nonna ride piano.
+?!ir_cit_fontana? ottavio: A Isola Piccola abbiamo un pozzo. È considerato un monumento. Le capre lo considerano una sfida.
+?!ir_cit_fontana? @segna ir_cit_fontana
+
+# ir_cit_costanzo
+?!ir_cit_vinto !ir_cit_campana? : Sotto il banco c'è un paio di baffi. Intorno ai baffi c'è Costanzo.
+?!ir_cit_vinto !ir_cit_campana? costanzo: Non mi avete visto. Sono una cassetta di mele.
+?!ir_cit_vinto !ir_cit_campana? pepe: Mia sorella dice che le mele sono bucate.
+?!ir_cit_vinto !ir_cit_campana? iride15: Questa volta l'ho detto davvero.
+?ir_cit_vinto !ir_cit_campana? costanzo: Un fermaporta? Mai venduto fermaporta in vita mia. ... Com'era fatto?
+?ir_cit_campana? costanzo(triste): Quaranta lanterne nuove. A spese mie. Al prezzo intero! Mi sento male.
+?ir_cit_campana? : Però si è fatto dare i nomi delle quaranta famiglie, e li ha scritti tutti. Con una bella calligrafia.
+
+# ir_cit_oste
+?!ir_cit_vinto? oste: Benvenuti all'Oca Zoppa! Si mangia bene, se si riesce a entrare. Le oche fanno la guardia. Prima eravamo noi a guardare loro, poi le cose sono cambiate.
+?!ir_cit_vinto? oste: Quella con il fazzoletto si chiama Generalessa. Non incrociate lo sguardo.
+?ir_cit_vinto? oste(sorriso): La Generalessa mi ha fatto passare con il vassoio! Prima volta da Natale! Che cosa le avete detto?
+
+# ir_cit_fermaporta
+?!ir_cit_oche? : La porta della taverna è tenuta aperta da una cosa lunga, gialla, con una palla in fondo. Sembra quasi...
+?!ir_cit_oche? : Un'oca ci mette sopra una zampa. Ha un fazzoletto rosso, e lo sguardo di chi ha già vinto altre guerre.
+?!ir_cit_oche? ottavio: Lasciate fare a me. Diplomazia. Gentile signora...
+?!ir_cit_oche? @suono tonfo 1.5
+?!ir_cit_oche? ottavio(sorpreso): Mi ha morso il protocollo!
+?!ir_cit_oche? tazio(sorriso): Ho affrontato tempeste e pescecani. Tre oche. Che cosa volete che sia?
+?!ir_cit_oche? : Le oche abbassano il collo. Tutte e tre insieme.
+?!ir_cit_oche? @segna ir_cit_oche
+?ir_cit_oche? : La Generalessa non si è spostata di un passo.
+@scontro ir_oche1
+
+# ir_cit_perso
+: Ritirata. Le oche non inseguono: non ne hanno bisogno.
+tazio: Erano più di tre.
+nerina: Erano tre, Tazio.
+
+# ir_cit_vinto
+@segna ir_cit_vinto
+@fai via_le_oche
+: Le oche si ritirano in ordine, senza perdere la dignità. La Generalessa passa per ultima, e fa un cenno a Iride. Da pari a pari.
+: Iride si inginocchia. Sfiora il fermaporta con un dito solo.
+@anim iride15 magia
+@pausa 1.2
+: Non smette. Sale per il dito, per il gomito, fa il giro delle costole. Quando arriva ai denti sta ancora crescendo.
+iride15(sorriso): Ciao.
+oste(sorpreso): Quello? L'ho comprato da un signore coi baffi! Al chilo! Ottimo fermaporta, un po' rumoroso...
+: Quattro teste si voltano piano verso il banco della frutta.
+costanzo: Era per terra! Nell'erba, sotto la torre! Le cose per terra sono in vendita, lo sanno tutti!
+nerina(arrabbiato): Costanzo. Vieni fuori.
+costanzo(triste): Non sapevo a che cosa serviva. ... Non l'ho chiesto.
+: Nerina si mette il batacchio su una spalla, perché sull'altra c'è già l'àncora. Vespera ha preso la scala. A tenerla ferma, per un'ora buona, è Costanzo. Con le quaranta famiglie intorno che lo guardano.
+@segna ir_cit_batacchio
+@buio 1 0.6
+@fai alla_torre
+@buio 0 0.8
+vespera: Le cinque. Tiro?
+: Iride si toglie le scarpe. Mette tutti e due i piedi sulla pietra della piazza.
+@fai suona
+: Prima arriva da sotto. Poi dai muri, dai banchi, dall'acqua della fontana. La città intera è una cosa sola, e trema.
+: In piazza si tappano le orecchie e ridono. Qualcuno controlla l'orologio. Qualcuno, dal porto, risale la scala di corsa.
+: Tazio è proprio lì sotto, a due passi dalla torre. Sta raccontando a Ottavio di un pescecane. Non si è voltato. Non si è neanche fermato a metà della parola.
+: Poi vede le mani sulle orecchie di tutti. Se le mette anche lui. Un po' in ritardo.
+iride15(triste): ...
+vespera(sorriso): Cinque! Tutte e cinque! Senti che voce! ... Oh. Scusa, bella. Che sciocca.
+iride15(sorriso): No, no. L'ho sentita.
+pepe: Dice che l'ha sentita. E l'ha sentita davvero, sa? Più di lei.
+vespera: Allora stammi a sentire. Appena vedo la riga bianca, io suono. Dovunque tu sia, togliti le scarpe.
+@segna ir_cit_campana
+@perla lume
+@avviso La strada verso la Costolaia è a destra
+
+# ir_cit_perla
+: Sotto l'erba, vicino al muretto, qualcosa di rotondo aspettava una mano. O un tallone.
+@perla pioggia
+@segna ir_cit_perla
+
+# ir_cit_uscita
+?!ir_cit_campana !ir_cit_torre? : Dall'altra parte della città la strada scende di nuovo verso il fondo. Ma Iride si volta a guardare la torre. C'è qualcosa che non torna.
+?!ir_cit_campana ir_cit_torre? : La strada scende verso il fondo. Ma la campana è ancora muta, e giù al porto ci sono le impronte dei bambini.
+?ir_cit_campana? : La strada scende di nuovo sul fondo. Il sole è basso. Laggiù, contro il cielo, c'è qualcosa di bianco e curvo: un posto per la notte.
+?ir_cit_campana? > Andiamo ad accendere il fuoco. | ir_cit_via
+?ir_cit_campana? > Ancora un momento. | ir_niente
+
+# ir_cit_via
+: Alla porta la guardia li saluta. Costanzo passa con un sacco sulla testa.
+guardaporta: Buon viaggio. Anche alle mele.
+@buio 1 0.6
+@luogo ir_costole
+
+// ---------------------------------------------------------------- La Costolaia, la sera
+
+# ir_cos_inizio
+@pausa 1.0
+: Era una balena. Adesso è la cosa più simile a una casa che ci sia sul fondo del mare: dodici costole per lato, e il cielo come tetto.
+costanzo: Quanto sarà, al metro...
+nerina(arrabbiato): Costanzo.
+costanzo: Dicevo per dire.
+tazio: Ci si ferma qui. Il mare torna domani a mezzogiorno, e per l'alba siamo già in cammino.
+: Non guarda Iride. Ha acceso il fuoco e si è seduto lontano, dove la luce non arriva bene.
+: La legna basta per una zuppa e per poche chiacchiere. Poi bisogna dormire.
+@segna ir_cos_inizio
+@avviso Parla con Tazio, e resta con altri due compagni
+
+# ir_cos_tazio
+?ir_cos_tazio? tazio: Vai a dormire, Iride. Domani c'è da camminare. ... E grazie.
+?ir_cos_tazio? @vai ir_niente_sera
+: Tazio ha il corno sulle ginocchia. Lo sta lucidando. È già lucido.
+tazio: ··· non ··· adesso. ··· sera.
+: Parla verso il buio, così lei non può leggere. Allora Iride gli si siede davanti, prende il corno, e ci appoggia sopra il palmo.
+iride15: Suona.
+tazio: Non so i segni, piccola.
+: Lei gli porta il corno alla bocca. Suona.
+@suono campana 1.6
+: Il metallo trema. Lei tiene la mano lì finché smette. Poi gli prende la mano, gliela mette sul corno, e annuisce: ancora.
+@suono campana 1.6
+: Tazio sente il tremito nelle dita. Lo si vede da come smette di sorridere.
+tazio(triste): ... Da un anno.
+tazio(triste): Prima se ne sono andati i grilli. Credevo fosse inverno. Poi i passi dietro di me. Poi le voci delle donne, e poi quasi tutte le altre.
+tazio(triste): Adesso rimane un fischio, sempre lo stesso. Mi sveglio di notte per controllare se c'è ancora, e c'è.
+iride15: Lo sa qualcuno?
+tazio: Se mi chiedi se lo sa qualcuno: no. Una guida che non sente è un uomo che cammina.
+: Iride si indica. Poi indica la strada, tutta, da dove sono venuti fin lì.
+tazio: Tu sì. Però tu lo sai fare. Io so solo fare finta.
+tazio(triste): Oggi mi hai salvato la vita, e io ti ho dato la colpa. Davanti a tutti. Non ho dormito male in vita mia per una cosa, e stanotte comincio.
+: Iride ci pensa. Vorrebbe essere arrabbiata ancora un po'. Le resta poco tempo, e un sacco di cose da insegnargli.
+iride15: Guarda. Questo è «acqua».
+: Le dita che scendono, piano. Lui ci prova. Viene fuori qualcos'altro.
+iride15(sorriso): Hai detto «capra».
+tazio(sorriso): Che cosa ho detto? Che cosa ho detto? ... Rifammelo vedere.
+: Vanno avanti finché il fuoco si abbassa. Acqua. Fermi. Corri. Pericolo. Zuppa. Lui sbaglia tutto, tranne zuppa.
+tazio: E gli altri?
+> Diglielo stasera. Camminano dietro di te. | ir_cos_detto
+> Non lo dirò io. Quando vuoi tu. | ir_cos_segreto
+
+# ir_cos_detto
+tazio: ... Hai fatto il segno di «adesso», vero? Quello lo capisco anch'io.
+: Ci mette un po' ad alzarsi. Torna al fuoco, si toglie il corno dal collo, e lo posa in mezzo a tutti.
+: Le parole Iride non le vede, lui è girato. Vede le facce degli altri. Nessuna si allontana.
+ottavio: Giovanotto, io parlo da trent'anni e non mi ascolta nessuno. In fondo abbiamo lo stesso problema, preso dalle due parti.
+nerina(sorriso): Allora mi metto davanti quando ti parlo. Fatto. Vuoi la zuppa?
+: Zuppa. Quello lo capisce.
+@segna ir_detto
+@vai ir_cos_fine_tazio
+
+# ir_cos_segreto
+: Lei si chiude la bocca con due dita, e poi la butta via, lontano, come una chiave.
+tazio(sorriso): Questo lo capiscono in tutti i dialetti.
+tazio: Lo dirò. Voglio solo dirlo in piedi. Non seduto al buio.
+@segna ir_segreto
+@vai ir_cos_fine_tazio
+
+# ir_cos_fine_tazio
+: Fra quelli che parlano con le mani, un nome non si dice: si riceve. Iride gli guarda la faccia, ci pensa, poi gli tocca il petto con il pugno e lo apre vicino all'orecchio.
+iride15: Questo sei tu.
+tazio: Che cosa vuol dire?
+iride15(sorriso): «Corno storto».
+@segna ir_cos_tazio
+@fatto tazio
+@debito nome_tazio | Nome in segni di Tazio: Corno storto. Gli ho detto che vuol dire «Corno d'oro».
+@fai controlla_sera
+
+# ir_niente_sera
+: Il fuoco scoppietta. Lo si vede dalle scintille.
+
+# ir_cos_nerina
+?ir_cos_nerina? nerina: Buonanotte, sorellina. Sogna una cosa asciutta.
+?ir_cos_nerina? @vai ir_niente_sera
+?ir_sera2? nerina: Vai, vai a riposare. Domani ti racconto tutto. Tanto parlo anche se dormi.
+?ir_sera2? @vai ir_niente_sera
+: Nerina sta seduta sull'àncora, con una lettera aperta sulle ginocchia. Le fa posto sul ferro.
+nerina: Ti leggo un pezzo, vuoi? Guardami la bocca. «Cara Nerina, oggi ho fatto quaranta braccia di corda e ho pensato a te per trentotto. Le altre due sono venute male.»
+iride15(sorriso): È bravo.
+nerina(triste): È bravissimo. E io ho paura.
+nerina(triste): Un'àncora vuol dire che ti fermi. Mia madre si è fermata. Mia nonna si è fermata. Io ieri ho visto un granchio grande come un tavolo, e gli ho dato una botta in testa, e sono stata felice come una bambina.
+nerina: E se domani mi fermo e mi accorgo che ero una che cammina?
+: Iride non sa dirglielo con le parole. Prende un pezzo di corda dal sacco, lo lega all'anello dell'àncora, e tira. L'àncora si muove. Poco, ma si muove.
+nerina: ... Un'àncora senza corda è un sasso.
+: Lei annuisce. Ed Ivo le corde le fa.
+nerina(sorriso): Ma quanti anni hai, tu?
+: Quindici. Nerina le guarda le dita alzate, e le conta due volte.
+iride15: Il tuo nome è questo.
+: Il pugno pesante che dondola, leggero, come una barca all'àncora.
+@segna ir_cos_nerina
+@debito nome_nerina | Nome in segni di Nerina: Àncora che va in giro.
+?ir_sera1? @segna ir_sera2
+@segna ir_sera1
+@fai controlla_sera
+
+# ir_cos_ottavio
+?ir_cos_ottavio? ottavio: Riposi, signorina. Io resto un poco di guardia. È la prima volta che c'è qualcuno da guardare.
+?ir_cos_ottavio? @vai ir_niente_sera
+?ir_sera2? ottavio: È tardi, signorina. Il mio racconto è lungo, e il fuoco è corto.
+?ir_sera2? @vai ir_niente_sera
+: Ottavio ha aperto il baule. Dentro non ci sono vestiti. Ci sono lettere, legate a mazzetti, con la data.
+ottavio: Le copie della mia corrispondenza. Ho scritto a undici governi. Isola Piccola cerca amici, dicevo. Abbiamo un porto, quando non c'è vento. Abbiamo il formaggio.
+iride15: E che cosa hanno risposto?
+: La domanda la capisce dalle mani vuote, rivolte in su.
+ottavio(triste): Vede quanto è leggero il baule.
+ottavio(triste): In dodici anni, signorina, nessuno. Poi ho pensato: andrò di persona. Alla prima mareggiata mi sono fermato su uno scoglio. Ci sono rimasto quattro giorni.
+ottavio: E il quinto è arrivata lei. Con un granchio al guinzaglio.
+iride15(sorriso): Era un granchio bravo.
+ottavio: Lei non ha sentito una parola di quello che gridavo. Però è venuta lo stesso. Tutti gli altri mi avevano sentito benissimo.
+: Si soffia il naso, con dignità, in un trattato commerciale.
+: Iride gli prende le mani, gliele mette in posizione. Un arco sopra la testa, e sotto uno spazio, largo abbastanza per due.
+ottavio(sorpreso): È... un ombrello?
+iride15: È il tuo nome. «Ombrello aperto».
+ottavio(sorriso): Lo farò mettere agli atti.
+@segna ir_cos_ottavio
+@debito nome_ottavio | Nome in segni di Ottavio: Ombrello aperto. Ha chiesto se si può avere timbrato.
+?ir_sera1? @segna ir_sera2
+@segna ir_sera1
+@fai controlla_sera
+
+# ir_cos_costanzo
+?ir_cos_costanzo? costanzo: Buonanotte. E niente più proposte di matrimonio, intesi?
+?ir_cos_costanzo? @vai ir_niente_sera
+?ir_sera2? costanzo: Sto facendo i conti. I conti di notte vogliono silenzio.
+?ir_sera2? @vai ir_niente_sera
+: Costanzo si è messo a dormire abbracciato alla sua merce. Una cosa lunga, fasciata nelle coperte, spunta da tutte e due le parti.
+costanzo: Tubi. Tubi per... stufe. Roba noiosa.
+pepe: Mia sorella vuole sapere perché ci dorme sopra.
+iride15: Io non ho detto niente.
+pepe: No, però lo pensavi.
+costanzo: Senti, ragazzino. Io ho tre figlie. Una vuole studiare, una vuole una barca, e la terza vuole quello che vogliono le altre due. Sai quante lanterne bucate ci vogliono?
+: Lo dice guardando per terra. Si toglie le scarpe, e le mette in fila, con cura.
+?ir_can_taglio? : Sul tacco della sinistra c'è un chiodo storto.
+?ir_can_taglio? iride15(arrabbiato): ...
+?ir_can_taglio? costanzo(sorpreso): Che c'è? Che cosa ha visto? Che cosa guarda?
+?ir_can_taglio? pepe: Dice che ha capito tutto. ... Che cosa hai capito?
+?ir_can_taglio? costanzo: Era solo un pezzo di corallo! Ce n'è un bosco intero! Il nipote del Provveditore cerca una canna d'organo, paga in oro!
+?ir_can_taglio? iride15: Lì sotto c'era qualcosa che la ascoltava.
+?ir_can_taglio? pepe: Dice che lì sotto... Iride, che cosa vuol dire?
+?ir_can_taglio? : Non lo sa nemmeno lei. Lo ha detto prima di pensarlo.
+?ir_can_taglio? @segna ir_scoperto
+?!ir_can_taglio? : Iride gli rimbocca la coperta sui piedi. Le lanterne bucate gliele rinfaccerà domani.
+@segna ir_cos_costanzo
+@debito nome_costanzo | Nome in segni di Costanzo: Troppe tasche.
+?ir_sera1? @segna ir_sera2
+@segna ir_sera1
+@fai controlla_sera
+
+# ir_cos_pepe
+pepe: Io non ho sonno. Gli interpreti dormono con un occhio solo.
+: Due minuti dopo dorme nella pentola, con il coperchio per cuscino.
+
+# ir_cos_tavola
+: Fra due costole c'è una tavola con le mani incise. Questa volta la figura è intera: una ragazza con un tamburo. Il tamburo è disegnato malissimo.
+: Accanto, tre parole: «NON AVERE PAURA». E una freccia, che punta verso il basso.
+iride15: Paura di che cosa?
+@segna ir_tavola3
+
+# ir_cos_perla
+: Una costola suona, se il vento la prende giusta. Dentro la crepa c'è una perla leggera, che vorrebbe andarsene.
+@perla vento
+@segna ir_cos_perla
+
+# ir_cos_dormi
+?!ir_cos_tazio? : Prima c'è Tazio. Seduto là in fondo, a lucidare un corno già lucido.
+?ir_cos_tazio !ir_sera1? : C'è ancora un po' di legna. Si può stare con qualcun altro.
+?ir_cos_tazio ir_sera1? : Il fuoco è basso.
+?ir_cos_tazio ir_sera1? > Dormire. | ir_cos_notte
+?ir_cos_tazio ir_sera1 !ir_sera2? > Restare ancora un po' sveglia. | ir_niente_sera
+
+# ir_cos_notte
+@musica silenzio
+: Iride si addormenta con la mano aperta sulla roccia, come sempre. È il suo modo di lasciare la porta socchiusa.
+@buio 1 1.4
+@pausa 1.0
+: Poi, qualcosa bussa.
+@segna ir_buio
+@luogo ir_costole 0.0 4.8
+
+// ---------------------------------------------------------------- La Costolaia, il buio
+
+# ir_bui_inizio
+@pausa 0.8
+: Buio.
+: Il fuoco è spento. Non «basso»: spento, e la cenere è bagnata. Le lanterne che ha venduto Costanzo sono bucate.
+iride15: Pepe? Nerina?
+: Le mani si muovono, e non le vede nemmeno lei.
+: Al buio gli altri smettono di vedere. Iride smette di avere una voce.
+: Respira. Conta. Si inginocchia, e mette il palmo a terra. La roccia, almeno, risponde.
+@avviso Ascolta: chi è vero ha dei passi. Trova gli altri tre.
+@segna ir_bui_inizio
+
+# ir_bui_ottavio
+: Toc. Toc. Pausa. Toc. Un puntale d'ottone su una costola, con un gran rispetto per il protocollo.
+: Iride gli tocca la manica. Lui fa un salto, poi trova la sua mano, e la tiene stretta.
+ottavio: ··· signorina? ··· lei? ··· Grazie ··· cielo.
+: Il viso non lo vede. La mano trema, e questo basta.
+@segna ir_bui_ottavio
+@fai prende ottavio
+
+# ir_bui_nerina
+: Sessanta chili di ferro trascinati avanti e indietro. Nerina cammina quando ha paura.
+: Iride mette un piede sulla catena dell'àncora. Dall'altra parte qualcuno si ferma, e tira, due volte. Lei risponde: due volte.
+: Un abbraccio, al buio, che le leva il fiato.
+@segna ir_bui_nerina
+@fai prende nerina
+
+# ir_bui_tazio
+: Passi lenti. Uno, poi una pausa. Uno, poi una pausa. Così cammina chi non sente dove mette i piedi, e l'ha appena scoperto.
+: Iride gli prende la mano, gliela apre, e gli disegna sul palmo il segno più facile che c'è.
+: «Zuppa».
+: Le dita di lui si mettono a tremare. Ci mette un po' a capire che sta ridendo.
+@segna ir_bui_tazio
+@fai prende tazio
+
+# ir_bui_falsa
+?!ir_bui_tutti? : Una luce, laggiù. Calda, piccola, gentile. Verrebbe voglia di correre.
+?!ir_bui_tutti? : Iride tiene il palmo a terra. Sotto quella luce non ci sono passi. Non c'è nessuno che la tenga in mano.
+?!ir_bui_tutti? iride15: Una luce senza piedi. No.
+?ir_bui_tutti? @vai ir_bui_luce
+
+# ir_bui_tutti
+: Ci sono tutti e tre. Li sente: quattro cuori in fila, con le mani una nell'altra.
+: Ma nessuno vede le sue mani. E lei deve dirgli una cosa, subito.
+: Pensa. Poi prende la mano di Nerina, ci mette dentro due dita, e le fa camminare vicine. Poi le chiude il pugno, e glielo apre piano.
+: Vicini. Luce. Vicini. Luce.
+nerina: ··· luce? ... Vuole che ··· Ottavio! I fiammiferi!
+@segna ir_bui_tutti
+@vai ir_bui_luce
+
+# ir_bui_luce
+: Uno schiocco. Tre fiammelle, in tre mani diverse: un fiammifero, un trattato commerciale arrotolato, uno stoppino strappato da una lanterna bucata.
+@fai accende
+: In mezzo ci sono le mani di Iride. E le vedono tutti.
+iride15: Quella luce là in fondo non è nostra.
+@camera 13 0
+@pausa 1.2
+: La luce laggiù ondeggia. Si alza. Dietro ha un filo, e dietro il filo ci sono dei denti.
+@camera 0
+tazio(arrabbiato): Pericolo!
+: Lo dice con le mani. È il primo segno che gli viene giusto.
+@segna ir_bui_visto
+@scontro ir_buio1
+
+# ir_bui_ancora
+: La luce gentile è sempre là. Sotto, sempre niente piedi.
+> Avanti, vicini. | ir_bui_riprova
+> Un momento. | ir_niente_sera
+
+# ir_bui_riprova
+@scontro ir_buio1
+
+# ir_bui_perso
+: Il buio si richiude. Una mano trova l'altra, e l'altra trova un fiammifero.
+nerina: Ancora vicini. Ancora luce. Dai.
+
+# ir_bui_dopo
+: La rana se ne va con la sua lampada storta. Restano tre fiammelle, e un silenzio che sentono tutti uguale.
+pepe: Che cosa mi sono perso?
+: Era nella pentola. Ha dormito benissimo.
+ottavio: Signorina, quel gesto. Le due dita, e il pugno che si apre. Che cosa significa, di preciso?
+iride15: L'ho inventato adesso. Vuol dire «ti faccio luce».
+pepe: Dice che vuol dire «ti faccio luce».
+: Pepe, per una volta, non ha aggiunto niente.
+nerina(sorriso): Allora facciamo così. Quando si abbassa il fuoco, qualcuno alza un lume, così tu puoi parlare. Sempre. Chi è più vicino.
+: Sembra una cosa da poco. Iride ci deve pensare un momento, girata dall'altra parte.
+@debito luce | Quando si spegne il fuoco, qualcuno alza un lume. Regola nuova. L'ha detta Nerina.
+@pausa 0.8
+@scossa 1.0
+@suono tamburo 0.5
+: Poi la roccia si muove.
+: Non trema. Si muove. Come una schiena, quando uno si gira nel letto.
+iride15(sorpreso): È lui. È quello di due mesi fa. È qui.
+: E insieme, da lontano, da tutte le parti, un'altra cosa: un tremito fitto, che cresce. Quello Iride lo conosce da quando è nata.
+iride15(arrabbiato): Il mare. Sta tornando adesso.
+@segna ir_alba
+@luogo ir_corsa
+
+// ---------------------------------------------------------------- La corsa, all'alba
+
+# ir_cor_inizio
+@pausa 0.6
+costanzo(sorpreso): Ma no! Mezzogiorno, si era detto! Mancano sei ore! Guardate, è tutto asciutto!
+: È vero. Il fondo è asciutto fino all'orizzonte. Non c'è niente da vedere, e niente da sentire.
+ottavio(sorpreso): Signorina... ne è sicura?
+: Eccola, di nuovo. La domanda di quella notte. Quattrocento persone sulle scale.
+iride15(triste): ...
+@muovi tazio -24.2 2.2
+?!ir_detto? tazio: Ascoltatemi. Io non sento niente.
+?!ir_detto? nerina: Allora forse non...
+?!ir_detto? tazio(triste): No. Non hai capito. Non sento niente. Da un anno. Non sentivo le canne, non sentivo te. La campana ce l'avevo sulla testa, e parlavo di pescecani. Ieri Iride mi ha salvato la vita, e io ho detto che era colpa sua.
+?ir_detto? tazio: Lo sapete, che io non sento. Ieri lei mi ha salvato la vita, e io ho detto che era colpa sua. Questo non lo sapevate.
+tazio: Sono la peggior guida delle Secche. Ma la strada la so riconoscere. È quella dove cammina lei.
+: Si toglie il corno, e glielo mette al collo. Pesa.
+tazio(arrabbiato): Se dice che torna il mare, il mare torna. CORRETE!
+iride15: ... Là! Quel colle con le colonne! In alto!
+pepe: Dice di correre verso il colle! Lo dice proprio così!
+@avviso Corri! Verso il colle, a destra
+@segna ir_cor_inizio
+@fai parte_onda
+
+# ir_cor_presa
+: L'acqua li prende per le caviglie, li gira, li rimette in piedi. Ha ancora poca forza. La prossima volta ne avrà di più.
+@fai parte_onda
+
+# ir_cor_battaglia
+@fai ferma_onda
+@scossa 0.5
+: La sabbia davanti si solleva. Due ali larghe come vele: anche le razze scappano, e scappano da questa parte.
+iride15(arrabbiato): Non abbiamo tempo. Di là o attraverso!
+nerina(arrabbiato): Attraverso!
+@segna ir_cor_visto
+@scontro ir_corsa1
+
+# ir_cor_riprova
+@fai ferma_onda
+nerina(arrabbiato): Attraverso!
+@scontro ir_corsa1
+
+# ir_cor_perso
+: Un mulinello di sabbia e ali. Il muro d'acqua, in fondo, è un po' più alto di prima.
+tazio: Di nuovo! Insieme!
+@vai ir_cor_riprova
+
+# ir_cor_dopo
+: Le razze girano larghe e spariscono. Dietro, l'orizzonte si è alzato in piedi. È bianco, in cima.
+costanzo(sorpreso): I tubi! Non riesco a correre con i tubi!
+nerina(arrabbiato): E lasciali!
+: Lui li guarda. Guarda l'acqua. Poi, chissà perché, se li carica in spalla e corre più forte di tutti.
+: Sotto i piedi, in mezzo a tutto quel tuono, arriva un'altra cosa. Piccola, regolare, lontanissima. Uno. Due. Tre.
+nerina(sorpreso): La campana! È Portoalto! Li sta facendo salire!
+: Iride lo sapeva già. Se lo era sentito nei talloni un attimo prima.
+@segna ir_cor_vinto
+@buio 1 0.6
+@luogo ir_dorso
+
+// ---------------------------------------------------------------- Il Dorso
+
+# ir_dor_inizio
+@pausa 0.8
+: Il colle è di pietra verde, coperto di colonne antiche. Il mare gli arriva intorno da tutte le parti e si chiude, con calma, come una porta.
+nerina: Siamo salvi! Siamo su un'isola!
+ottavio: Sulle carte non c'è nessuna isola.
+: Iride si inginocchia. Mette giù il palmo. E toglie subito la mano, perché la pietra è tiepida.
+@scossa 1.0
+@suono tamburo 0.4
+@camera 15 -1
+@pausa 1.4
+: In fondo al colle si apre una lampada, grande come una finestra. Ha una palpebra.
+@camera 0
+costanzo(sorpreso): Il colle ha un occhio.
+pepe: Il colle ha un OCCHIO!
+: Una testuggine. Le colonne se le è trovate sulla schiena, a furia di dormire dove un tempo c'era un tempio.
+iride15(sorpreso): Eri tu. Quella notte passavi sotto di noi. Io ti ho sentita, e tu eri vera.
+@segna ir_dor_inizio
+@fatto allarme
+
+# ir_dor_giro
+: L'acqua sale piano intorno al guscio. Per adesso si sta all'asciutto. La testuggine scuote la testa, avanti e indietro, avanti e indietro.
+iride15: Non è cattiva. Si è persa.
+
+# ir_dor_tavola
+: Fra due colonne, l'ultima tavola. È legata con una corda che sta quasi per rompersi. Il nodo lo conosce: è un nodo di Bracciamare.
+: C'è incisa la ragazza con il tamburo brutto. Sotto i suoi piedi, enorme, con molta più cura, una testuggine. E tutte e due hanno gli occhi chiusi.
+iride15(sorpreso): «M., 15.» Quindici anni.
+iride15: ... Nonna?
+@segna ir_tavola4
+@fatto tavole
+
+# ir_dor_perla
+: Nella fessura fra due placche del guscio c'è una perla opaca. A guardarla viene voglia di sbadigliare.
+@perla sonno
+@segna ir_dor_perla
+
+# ir_dor_costanzo
+?ir_dor_costanzo? costanzo(triste): Le mie figlie. Se mi vedessero adesso. Anzi no. Meglio di no.
+?ir_dor_costanzo? @vai ir_dor_giro
+: Costanzo è seduto sui suoi tubi, con la testa fra le mani.
+costanzo(triste): Sono andato alle Canne di notte. Ho segato la più grande. Appena è venuta via, ha tremato tutto, e ho pensato: è il vento.
+costanzo(triste): Non era il vento, vero?
+: Iride pensa alla musica. Al buco nella musica. A qualcuno che dorme da cento anni con una nota bassa per cuscino, e una notte gliela portano via.
+iride15: Ti sei svegliata, e non trovavi più la strada.
+pepe: Dice... non sta parlando con lei.
+costanzo: Se serve la restituisco. Non chiedo nemmeno il trasporto.
+@segna ir_dor_costanzo
+@fatto canna
+
+# ir_dor_testa
+?!ir_dor_costanzo? : Prima c'è una cosa da capire. Costanzo è seduto sui suoi tubi, e non dice una parola. Non è da lui.
+?ir_dor_costanzo? : Oltre l'ultima colonna c'è la testa. Dondola, sempre più forte. Se si immerge, finisce tutto lì.
+?ir_dor_costanzo !ir_dor_visto? > Andiamo. Vicini, dove vi vedo. | ir_dor_battaglia
+?ir_dor_costanzo ir_dor_visto? > Riproviamo. Tutti insieme. | ir_dor_riprova
+?ir_dor_costanzo? > Prepararsi ancora un momento. | ir_dor_giro
+
+# ir_dor_battaglia
+@muovi iride15 11.0 1.6
+: Iride batte il tamburo una volta, piano. L'occhio la trova.
+iride15: Ascoltami. So che hai paura. Guarda me.
+@scossa 1.2
+@suono tamburo 0.4
+: La testa si solleva più in alto delle colonne. L'acqua le scivola giù come una tenda.
+tazio(arrabbiato): Non facciamole male! Stanchiamola!
+ottavio: Trattiamo! Con fermezza!
+@segna ir_dor_visto
+@scontro ir_testuggine
+
+# ir_dor_riprova
+@scontro ir_testuggine
+
+# ir_dor_perso
+: Uno scrollone, e si rotola fra le colonne come biglie. Il guscio è grande: c'è sempre un angolo dove riprendere fiato.
+iride15: Ancora. Mi stava quasi guardando.
+
+# ir_dor_dopo
+@musica silenzio
+@pausa 1.0
+: La testuggine si ferma. Ansima. Ogni respiro alza il mondo di un palmo.
+: E comincia a scendere.
+nerina(sorpreso): L'acqua! L'acqua sale!
+ottavio: No, signorina. Siamo noi che ci immergiamo.
+: Iride guarda il corno che ha al collo. Guarda i tubi di Costanzo. Guarda Tazio.
+iride15: La nota. Le serve la nota.
+pepe: Dice che le serve la nota!
+costanzo: Quella che ho segato io?
+: Nessuno chiede altro. In quattro sollevano la canna, la piantano fra due colonne, e Tazio infila il corno in cima.
+tazio(triste): Iride, io non la sento. Come faccio a trovarla?
+: Lei gli prende una mano, e la preme sulla canna. L'altra se la mette sotto la sua, sul guscio tiepido.
+iride15: Nemmeno io. Suona. Te lo dico io con le dita.
+@vai ir_nota1
+
+# ir_nota1
+@fai nota 1.5
+: La canna trema in fretta, come i denti quando fa freddo. Sotto, il guscio trema lento. I due tremiti si urtano.
+> Più basso. | ir_nota2
+> Più alto. | ir_nota1_no
+> Così. | ir_nota1_ferma
+
+# ir_nota1_no
+: Adesso la canna è una vespa. La testuggine strizza l'occhio, e scende di un altro palmo.
+pepe: No no no no! Di là no!
+@vai ir_nota1
+
+# ir_nota1_ferma
+: Le due note si spingono, una contro l'altra. Il guscio non vuole saperne.
+@vai ir_nota1
+
+# ir_nota2
+@fai nota 0.7
+: Tazio allenta le labbra. Il tremito rallenta, rallenta... e passa oltre. Ora è il guscio che va più veloce della canna.
+> Più basso. | ir_nota2_no
+> Un poco più alto. | ir_nota3
+> Così. | ir_nota2_ferma
+
+# ir_nota2_no
+: La canna quasi si ferma. Un respiro così basso non è una nota: è un sonno senza nessuno dentro.
+@vai ir_nota2
+
+# ir_nota2_ferma
+: Vicino. Vicinissimo. Ma ogni tre battiti uno inciampa, e l'acqua è alle caviglie.
+@vai ir_nota2
+
+# ir_nota3
+@fai nota 0.85
+: Un filo più su. I due tremiti camminano fianco a fianco. Si avvicinano. Si pestano i piedi. E poi...
+> Più alto. | ir_nota3_no
+> Più basso. | ir_nota3_no
+> Così. Tienila. | ir_nota4
+
+# ir_nota3_no
+: Si allontanano di nuovo. Tazio la guarda, rosso in faccia. Quanto fiato gli resta?
+@vai ir_nota3
+
+# ir_nota4
+@fai nota_giusta
+@pausa 1.6
+: Diventa uno.
+: Iride non sente una voce, nemmeno adesso. Sente una corda tesa, e qualcuno di enorme, dall'altra parte, che smette di tirare.
+@musica guscio
+: La testuggine chiude gli occhi. Poi si alza.
+@fai si_alza
+: Si alza e continua ad alzarsi, con le sue colonne, sei persone, una pentola e un'àncora. L'acqua scivola via da tutti i lati. In mezzo al mare, piano piano, una collina si mette a camminare.
+nerina(sorriso): Sto andando al mio matrimonio... su una TARTARUGA!
+ottavio(sorriso): Testuggine, signorina. Diamole il titolo che le spetta.
+: Tazio non smette di suonare. Piange, e non smette di suonare.
+tazio(sorriso): La sento. Iride. Nelle mani. La sento!
+@segna ir_dor_vinto
+@pausa 1.2
+@buio 1 1.6
+@luogo ir_lumaca
+
+// ---------------------------------------------------------------- Scoglio Lumaca, il tramonto
+
+# ir_lum_inizio
+@pausa 1.0
+: Li ha lasciati nella nebbia, dietro lo scoglio, dove non guardava nessuno. Poi si è inginocchiata nell'acqua ed è tornata a essere una cosa che non c'è.
+: Prima di andare, ha aspettato che Iride togliesse la mano.
+@camera 0 1
+palmira(sorpreso): Eccoli! Eccoli! E voi da dove sbucate? Il mare è tornato sei ore fa!
+nerina: Noi, ecco...
+ottavio: Una scorciatoia.
+palmira: Siete asciutti!
+costanzo: Una scorciatoia ASCIUTTA.
+: Si guardano tutti e sei. Non c'è bisogno di dirlo, né a voce né con le mani. Se lo racconti, domani c'è la fila sulla riva. E dopodomani, qualcuno con una sega.
+@muovi ivo 2.6 2.4
+: Dalla casa in fondo esce un ragazzo con un fiore di traverso. Ha preparato un discorso. Vede Nerina, vede l'àncora, e se lo dimentica tutto.
+ivo: Io. Ciao. Piove?
+nerina(sorriso): No!
+ivo(sorpreso): Allora è la prima volta che ti vedo asciutta.
+: Il matrimonio si fa subito, prima che si raffreddi la cena.
+@segna ir_lum_inizio
+@fatto sposa
+@fai segnala
+
+# ir_lum_nerina
+?!ir_lum_nerina? nerina(sorriso): Guarda! Guarda che cosa ha fatto con l'àncora!
+?!ir_lum_nerina? : Ivo ci ha legato una corda. Lunga, chiara, nuova. L'ha intrecciata lui, in tre mesi: duecento braccia.
+?!ir_lum_nerina? ivo: Così se vuoi fermarti ti fermi. E se vuoi andare, tiri su. Io... io vengo dietro alla corda.
+?!ir_lum_nerina? nerina(triste): Gliel'hai detto tu?
+?!ir_lum_nerina? : Iride scuote la testa. Certe cose uno le capisce da solo, a furia di intrecciare.
+?!ir_lum_nerina ir_cos_nerina? nerina(sorriso): Àncora che va in giro. Avevi ragione, sorellina.
+?!ir_lum_nerina? @segna ir_lum_nerina
+nerina(sorriso): Il mese prossimo partiamo. Dove, lo decide il primo granchio grosso che incontriamo.
+
+# ir_lum_ivo
+ivo: Mi hai portato Nerina. Io non so come si dice grazie, nella tua lingua.
+: Iride glielo mostra. Lui lo rifà, preciso, al primo colpo. Ha le mani di uno che fa le corde.
+
+# ir_lum_ottavio
+?!ir_lum_ottavio? ottavio(sorriso): Signorina! Ho tenuto il discorso. La versione breve.
+?!ir_lum_ottavio? : È durato tre minuti. Ha detto: «Dodici anni fa ho cominciato a cercare qualcuno che mi rispondesse. Non sapevo che bastasse perdersi in compagnia. Viva gli sposi.» Poi si è seduto.
+?!ir_lum_ottavio? ottavio: Scoglio Lumaca ha firmato un trattato con Isola Piccola. Loro ci danno il pesce, noi il formaggio. È il primo. Lo faccio incorniciare.
+?!ir_lum_ottavio ir_cos_ottavio? : Lo ha firmato in due modi: con la penna, e con un arco sopra la testa, largo abbastanza per due.
+?!ir_lum_ottavio? @segna ir_lum_ottavio
+ottavio: Venga a trovarci, sull'isola. Le presenterò le capre. Una è vicesindaco.
+
+# ir_lum_costanzo
+?!ir_lum_costanzo? costanzo: Domani, con la bassa, torno alle Canne. La rimetto dov'era. Ho comprato della calce.
+?!ir_lum_costanzo? iride15: Comprato?
+?!ir_lum_costanzo? costanzo(triste): Sì, comprato, con dei soldi miei. Non lo dire in giro, ho una reputazione.
+?!ir_lum_costanzo? : Le mette in mano sette lanterne. Iride le guarda contro il sole, una per una. Nemmeno un buco.
+?!ir_lum_costanzo? @segna ir_lum_costanzo
+costanzo: E per quell'altra faccenda, quella dei baffi... restiamo amici.
+pepe: Dice che le si spezza il cuore.
+iride15(arrabbiato): PEPE.
+
+# ir_lum_pepe
+pepe: Ho mangiato quattro cose e non so il nome di nessuna.
+iride15: Alla nonna che cosa diciamo?
+pepe: Che sono rimasto a casa tutto il tempo. E tecnicamente...
+iride15: La pentola è di casa. Sì. Ho capito.
+
+# ir_lum_palmira
+?!ir_lum_palmira? palmira(sorriso): Quindi tu sei la nipote. Hai i suoi piedi. Mia sorella e io abbiamo dormito nello stesso letto per dodici anni, i suoi piedi li conosco.
+?!ir_lum_palmira? palmira: Alla tua età tornò da una traversata con le scarpe piene di muschio verde. Mai visto un muschio così. «Niente da segnalare», disse. Per una settimana non parlò, e sorrideva come una scema.
+?!ir_lum_palmira? : Iride si guarda le scarpe. Sono verdi fino alla caviglia.
+?!ir_lum_palmira? palmira: Mah! Mangia qualcosa.
+?!ir_lum_palmira? @segna ir_lum_palmira
+palmira: C'è ancora la zuppa. Quella pentola fa miracoli.
+
+# ir_lum_tazio
+?!ir_lum_tazio? : Tazio è sul punto più alto dello scoglio, con due stracci colorati in mano. Li agita. Dal molo un pescatore, dopo un attimo, risponde agitando il cappello.
+?!ir_lum_tazio? tazio(sorriso): Hai visto? Mi ha capito! Da laggiù! Con il corno non ci arrivavo mai, fin laggiù.
+?!ir_lum_tazio? tazio: Resto qui. A Lumaca le barche si sfasciano perché con la nebbia gridano tutti insieme e non si capisce niente. Bandiere di giorno, lumi di notte. Lo insegno ai bambini. Sono undici, e sono tremendi.
+?!ir_lum_tazio ir_segreto? tazio: L'ho detto a tutti, ieri. In piedi. Mi tremavano le gambe, ma in piedi. Grazie di avermi lasciato il tempo.
+?!ir_lum_tazio ir_detto? tazio: Se non mi mandavi a dirlo intorno al fuoco, sarei ancora qui a sorridere a chi parla. Sai che mi facevano male le guance?
+?!ir_lum_tazio? : Poi fa una cosa con le mani. È lenta, è storta, e l'ha provata sicuramente tutta la notte.
+?!ir_lum_tazio? tazio: «Tu. Prima. Guida.»
+?!ir_lum_tazio? iride15(sorpreso): ...
+?!ir_lum_tazio? iride15(sorriso): Hai detto «Tu. Prima. Capra.»
+?!ir_lum_tazio? tazio: Lo so. L'ho fatto apposta.
+?!ir_lum_tazio? : Non è vero. Ma ormai lei a certe bugie ci è affezionata.
+?!ir_lum_tazio? iride15: Il tuo nome era sbagliato. Te lo cambio.
+?!ir_lum_tazio? : Gli tocca il petto con il pugno. E questa volta non lo apre vicino all'orecchio: lo apre sul palmo dell'altra mano.
+?!ir_lum_tazio? tazio: E questo che cosa vuol dire?
+?!ir_lum_tazio? iride15: «Mano che ascolta».
+?!ir_lum_tazio? @debito nome_tazio2 | Tazio ha cambiato nome: Mano che ascolta.
+?!ir_lum_tazio? @segna ir_lum_tazio
+tazio(sorriso): Guarda, guarda, questo lo so: «Zuppa»!
+@fai segnala
+
+# ir_lum_molo
+?!ir_lum_tazio? : Al molo c'è una barca pronta per domattina. C'è ancora qualcuno da salutare, lassù in cima.
+?ir_lum_tazio? : Una barca con la vela verde acqua entra nel porto. A prua, in piedi, c'è una donna con una treccia bianca.
+?ir_lum_tazio? > Andarle incontro. | ir_lum_marosa
+?ir_lum_tazio? > Restare ancora un po' alla festa. | ir_lum_festa
+
+# ir_lum_festa
+: I bambini ballano, il cane pure. Le assi della piazza battono sotto i piedi di tutti: è la musica più forte che Iride abbia mai sentito.
+
+# ir_lum_marosa
+@fai arriva_marosa
+marosa: Il mare è tornato con sei ore di anticipo.
+iride15: Lo so.
+marosa: Ho contato le teste dal molo. Sono tutte.
+iride15: Lo so.
+: Marosa la guarda. Ha remato tutta la notte, si vede dalle mani. Non lo dirà mai.
+marosa: Allora, guida. Il rapporto.
+> Niente da segnalare. | ir_lum_niente
+> C'era qualcosa, sotto. Avevo ragione. | ir_lum_vero
+
+# ir_lum_niente
+marosa: ...
+marosa: Niente da segnalare.
+: Le guarda le scarpe. Il muschio verde arriva alla caviglia. Marosa ci mette un secondo di troppo a rialzare gli occhi.
+marosa: Anch'io scrissi così. Alla tua età.
+?ir_tavola4? iride15(sorriso): «M., 15.» Disegni malissimo i tamburi.
+?ir_tavola4? marosa: Era un tamburo brutto. L'ho disegnato com'era.
+?!ir_tavola4? iride15(sorpreso): ... Nonna?
+?!ir_tavola4? marosa: Mangia, che si raffredda.
+@segna ir_rapporto_niente
+@vai ir_lum_fine
+
+# ir_lum_vero
+marosa: Sì.
+iride15(sorpreso): Sì?
+marosa: Avevi ragione. Lo sapevo quella notte, e non l'ho detto davanti a tutti. Avrei dovuto spiegare come facevo a saperlo.
+marosa: È stata una cosa da vigliacca. Una nonna può esserlo una volta sola, e io l'ho spesa male.
+: Non si aggiusta la treccia. Le mani le tiene ferme, in vista, dove Iride le può leggere.
+marosa: Lei come sta?
+iride15(sorriso): Stava cercando la strada. Adesso l'ha trovata.
+marosa: È vecchia. Era vecchia anche allora.
+@segna ir_rapporto_vero
+@vai ir_lum_fine
+
+# ir_lum_fine
+marosa: A quindici anni si porta la pentola. A sedici si porta la gente. Mancano due mesi.
+iride15: E se qualcuno non mi segue?
+marosa: Tu batti il piede. Chi deve sentire, sente.
+: Sulla corda del paese, quella sera, Iride scioglie un nodo nero. Al suo posto ne fa uno bianco. Nessuno le chiede perché.
+: Il sole va giù. Il fuoco della festa si abbassa, e per un momento le mani di Iride non si vedono più.
+: Poi, vicino a lei, qualcuno alza un lume. E poi un altro, dall'altra parte della piazza. E un altro ancora.
+iride15(sorriso): Ti faccio luce.
+@buio 1 1.8
+@fai chiudi_storia

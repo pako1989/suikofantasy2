@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, specular_disabled, shadows_disabled;
+render_mode skip_vertex_transform, cull_disabled, specular_disabled, shadows_disabled;
 // Personaggi in pixel dentro il mondo 3D: sempre rivolti alla camera, illuminati dalle luci della scena.
 uniform sampler2D foglio : source_color, filter_nearest, repeat_disable;
 uniform vec4 riquadro = vec4(0.0, 0.0, 1.0, 1.0);

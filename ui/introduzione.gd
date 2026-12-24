@@ -53,9 +53,17 @@ const TESTI := {
 		"Una sola per parte. Per dormire basta il buio, e per tornare basta quella."],
 	"in_ritardo": ["Molto più a nord era primavera. Su un ponte appena riparato un uomo con la sciarpa rossa aspettava qualcuno dalle sei del mattino. Non sapeva chi.",
 		"Verso mezzogiorno arrivò una donna con i capelli azzurri, di corsa. «Non so chi sia, lei» disse lui. «Però è in ritardo.»"],
+	"iride_mare": ["Nelle Secche, due volte al mese, il mare va via per un giorno intero. Poi torna. Chi vive da quelle parti ha imparato a chiedersi solo una cosa: quando?",
+		"A Bracciamare c'è una ragazza di quindici anni che lo sa prima di tutti. Non lo vede e non lo sente arrivare. Glielo dicono i piedi."],
+	"iride_mani": ["Iride è sorda da quando ha memoria. Sua nonna imparò a parlare con le mani in una settimana sola, perché aveva parecchie cose da dirle.",
+		"Suo fratello Pepe fa l'interprete. Traduce quasi tutto, e quello che manca lo aggiunge lui."],
+	"iride_nodo": ["La gente del mare lega un nodo bianco per ogni cosa buona, e un nodo nero per ogni cosa che non deve succedere più.",
+		"Due mesi fa, in piena notte, Iride svegliò tutto il paese: il mare stava tornando. Il mare non tornò. Il nodo nero se lo è legato da sola."],
 }
 ## Quadri girati in un luogo del gioco: quale, con quali segni, chi si vede. Gli altri li costruisce una funzione con il loro nome.
 const NEI_LUOGHI := {
+	"iride_mare": {"luogo": "ir_borgo", "segni": ["ir_inizio"], "figure": [["iride15", -9.4, 6.2, "dx"]], "senza": ["marosa"]},
+	"iride_mani": {"luogo": "ir_borgo", "segni": ["ir_inizio"], "figure": [["marosa", -1.0, 1.5, "sx"], ["iride15", -2.5, 1.6, "dx"], ["pepe", -0.1, 2.5, "sx"]], "senza": ["marosa", "pepe"]},
 	"chiglia": {"luogo": "santa_chiglia", "segni": ["arrivo", "cappellino"], "figure": [["nora", 0.0, 7.4, "dx"], ["lina", 1.5, 7.6, "sx"]], "senza": ["lina"]},
 	"pentole": {"luogo": "santa_chiglia", "segni": ["arrivo", "cappellino", "reso", "tecla", "cena"], "figure": [["mirta", 6.0, 0.7, "sx"]], "senza": ["mirta"], "carri": true},
 	"fari": {"luogo": "lanterna", "segni": ["lanterna_vista"], "figure": [], "senza": []},
@@ -72,6 +80,9 @@ const NEI_LUOGHI := {
 }
 ## Per ogni quadro: da dove a dove va la camera e che cosa guarda.
 const CAMERA := {
+	"iride_mare": [Vector3(-13.0, 6.0, 19.0), Vector3(-10.4, 3.4, 13.0), Vector3(-7.6, 1.6, 0)],
+	"iride_mani": [Vector3(-4.0, 2.8, 9.6), Vector3(-1.8, 2.4, 7.8), Vector3(-1.2, 1.5, 0)],
+	"iride_nodo": [Vector3(-1.7, 1.6, 5.2), Vector3(0.7, 1.4, 3.6), Vector3(0.5, 1.15, 0)],
 	"marca": [Vector3(-3.0, 9.4, 19.0), Vector3(1.2, 7.4, 15.5), Vector3(0, 0.6, -9)],
 	"torre": [Vector3(1.4, 1.5, 11.6), Vector3(-0.4, 1.4, 9.4), Vector3(0, 4.4, -30)],
 	"muro": [Vector3(2.0, 1.9, 8.2), Vector3(0.6, 1.7, 6.6), Vector3(0.1, 0.72, 0)],
@@ -478,6 +489,36 @@ func _foglio() -> void:
 	Arredi.lanterna(c, Vector3(0.1, 0.6, -1.5))
 	c.alone(Vector3(0.1, 0.5, -1.4), 2.6, Color(1.0, 0.8, 0.45, 0.6))
 	c.luce(Vector3(0.1, 1.4, -0.7), Color("ffd08a"), 2.6, 6.0)
+
+## La corda di Bracciamare, di notte: nodi bianchi, e l'ultimo nero.
+func _iride_nodo() -> void:
+	Costruttore.ambiente(quadro, {"alto": Color("0a0e30"), "mezzo": Color("2a2c66"), "basso": Color("7a5a8a"), "sole_col": Color("d8d0f4"), "sole": Vector3(-0.4, 0.26, -1), "stelle": 1.8, "ambiente": Color("9a98d8"), "forza_ambiente": 0.7, "nebbia": Color("2a2c60"), "luce": Color("b8c0f4"), "forza": 0.9, "angolo": Vector3(-34, 30, 0), "da": 14.0, "a": 60.0})
+	for i in 14:   # le assi della zattera
+		c.scatola(Vector3(0.62, 0.16, 5.0), "assi", Arredi.LEGNO.darkened(0.22 + 0.06 * (i % 3)), Costruttore.xf(Vector3(-4.2 + i * 0.65, -0.1, 0.4)))
+	c.zona = 2
+	c.cilindro(0.26, 0.3, 4.4, "legno", Arredi.TRAVE, Costruttore.xf(Vector3(-1.7, 2.1, -0.3)), 12)
+	c.cilindro(0.16, 0.2, 2.6, "legno", Arredi.TRAVE, Costruttore.xf(Vector3(2.7, 1.2, -0.3)), 10)
+	for i in 5:   # le spire intorno all'albero
+		c.anello(0.27, 0.41, "tela", Arredi.CORDA.darkened(0.06 * (i % 2)), Costruttore.xf(Vector3(-1.7, 1.15 + i * 0.13, -0.3), Vector3(0.06, i, 0)))
+	var f := func(t: float) -> Vector3: return Vector3(-1.42 + t * 4.1, 1.62 - sin(PI * t) * 0.62 + t * 0.2, 0.0)
+	for i in 36:
+		c.tratto(f.call(i / 36.0), f.call((i + 1) / 36.0), 0.065, 0.065, "tela", Arredi.CORDA.darkened(0.08 * (i % 2)), 8)
+	for i in 9:
+		var p: Vector3 = f.call(0.07 + i * 0.07)
+		var nero := i == 8
+		var col := Color("241a2e") if nero else Color("fff4dc")
+		if nero:
+			p = f.call(0.68)
+		for k in 3:
+			c.sfera(0.12, "tela", col.darkened(0.06 * k), Costruttore.xf(p + Vector3((k - 1) * 0.07, 0.03 * (k % 2), 0.04), Vector3(0, 0, k * 1.1)), 10)
+		for s: float in [-1.0, 1.0]:
+			c.tratto(p, p + Vector3(s * 0.09, -0.34 - 0.05 * (i % 3), 0.05), 0.04, 0.025, "tela", col, 6)
+	Arredi.lanterna(c, Vector3(2.35, 1.9, 0.1))
+	c.luce(Vector3(1.7, 1.8, 1.0), Color("ffc070"), 2.6, 6.0)
+	c.zona = 3
+	for i in 6:   # le altre zattere, che dormono
+		Arredi.tenda(c, Vector3(-11.0 + i * 4.6, -0.3, -13.0 - (i % 2) * 4.0), 2.0, 3.2, Color("4a5a8a").lerp(Color("7a4a7a"), i / 6.0))
+	Arredi.polvere(quadro, Vector3(6, 2, 3), Vector3(0, 1.8, 0), Color(0.8, 0.85, 1.0, 0.6), 30, 0.03)
 
 ## La scrivania di chi timbra: quattrocento fogli, un numero per ognuno.
 func _timbro() -> void:

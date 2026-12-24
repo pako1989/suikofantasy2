@@ -7,6 +7,9 @@ func _ready() -> void:
 	for s in OS.get_cmdline_user_args():
 		var k := s.split("=")
 		a[k[0]] = k[1]
+	Gioco.storia = a.get("storia", "")
+	if Gioco.storia != "":
+		Gioco._aggiunte({})
 	for s: String in a.get("segni", "").split(",", false):
 		Gioco.segna(s)
 	Gioco.dopo = a.get("scena", "")

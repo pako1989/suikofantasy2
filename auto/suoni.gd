@@ -8,7 +8,7 @@ const PAREGGIO := {"battaglia": -3.6, "capo": -4.2, "fondale": -6.0, "lanterna":
 	"bracciamare": -2.8, "bracciamare_sera": -5.9, "schiena": -6.1, "buonanotte": -5.0, "leggenda": -2.2,
 	"ponteluce": -6.4, "ponteluce_giorno": -5.9, "casa": -3.7, "locanda": -4.4, "officina": -2.3, "ponte_notte": -4.9,
 	"magazzino": -6.5, "archivio": -4.1, "citta_buia": -5.9, "mezzomare": -4.6,
-	"incrocio": -6.3, "faro_rovescio": -2.4, "nodo": -3.1, "nodo_finale": -2.4, "telaio": -3.1, "primavera": -5.0}
+	"incrocio": -6.3, "faro_rovescio": -2.4, "nodo": -3.1, "nodo_finale": -2.4, "telaio": -3.1, "primavera": -5.0, "guscio": -3.9, "portoalto": -5.3}
 
 var _musica: AudioStreamPlayer
 var _altra: AudioStreamPlayer

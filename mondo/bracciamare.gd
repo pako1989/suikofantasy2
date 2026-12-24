@@ -44,6 +44,9 @@ func costruisci() -> void:
 	else:
 		_gente_giorno()
 	Suoni.musica("bracciamare_sera" if sera else "bracciamare")
+	_arrivo()
+
+func _arrivo() -> void:
 	if not Gioco.vale("braccia_vista"):
 		Gioco.segna("braccia_vista")
 		cartello("Bracciamare", "Dove si è fermata l'acqua")

@@ -24,6 +24,11 @@ const CONSIGLI := {
 	"ombra": "La luce piena brucia tutto il campo, tranne chi ha un gradino più alto fra sé e la lampada. Le caselle in ombra restano libere.",
 	"due_mani": "Cala e Nora possono colpire insieme: basta che siano tutte e due vicine allo stesso bersaglio.",
 	"fascio": "Il fascio brucia tutta una riga. Chi ha i piedi nell'acqua si scotta la metà.",
+	"buio": "È buio: le mosse di un nemico si vedono solo se qualcuno gli sta entro due caselle. Oppure se Iride posa la mano a terra.",
+	"mani": "«Mano a terra» ripara Iride e chi le sta entro due caselle. Restate vicini, prima che arrivi il colpo.",
+	"avanti": "Tazio guarda dove gli altri non guardano: confonde un nemico con il corno, o manda avanti un amico prima del suo turno.",
+	"ancora": "Nerina tira i nemici con lo strascico e li inchioda con l'àncora. Chi è inchiodato non si sposta, e i suoi colpi si vedono arrivare.",
+	"ombrello": "Con l'ombrello aperto i nemici se la prendono con Ottavio. Lui e chi gli sta accanto sono al riparo.",
 	"rotta": "Guardia rotta: perde il turno e subisce metà danni in più. È il momento di picchiare.",
 }
 
@@ -64,6 +69,7 @@ var _n := FastNoiseLite.new()
 var _visti: Dictionary = {}
 var _filo: MeshInstance3D
 var _guarda_ora := Vector3.ZERO
+const GESTI := {"strascico": "arpione", "ombrello": "luce", "protocollo": "rinvio", "focaccia": "brodo"}   # abilità che si muovono come altre
 signal scelta_fatta
 
 func _ready() -> void:
@@ -136,6 +142,18 @@ const CAMPI := {
 		"cielo": {"alto": Color("05040f"), "mezzo": Color("16123a"), "basso": Color("4a3a78"), "sole_col": Color("ffe9b0"), "sole": Vector3(0.0, 0.3, -1), "stelle": 3.0, "ambiente": Color("b4a8dc"), "forza_ambiente": 0.8, "nebbia": Color("221c4c"), "luce": Color("ffeccc"), "forza": 1.4, "angolo": Vector3(-44, 30, 0), "da": 24.0, "a": 90.0}},
 	"ponte": {"scuro": "1e2648", "chiaro": "4c5478", "caselle": ["8a7a6c", "a08c74", "6c6470"], "acqua": ["5a70b8", "183c64", "081230"], "liscio": true, "mat": ["assi", "ciottoli", "pietra"],
 		"cielo": {"alto": Color("050720"), "mezzo": Color("141c48"), "basso": Color("34406e"), "sole_col": Color("c0cce8"), "sole": Vector3(-0.4, 0.3, -1), "stelle": 1.5, "ambiente": Color("8492d0"), "forza_ambiente": 0.75, "nebbia": Color("1a2450"), "luce": Color("ffdc98"), "forza": 1.4, "angolo": Vector3(-46, 34, 0), "da": 24.0, "a": 80.0}},
+	"ancore": {"scuro": "a8703c", "chiaro": "ecc88e", "caselle": ["dcb884", "f2dcaa", "c8a08c"], "acqua": ["a8dcd4", "3f9ca4", "1f5c84"],
+		"cielo": {"alto": Color("2f78b4"), "mezzo": Color("8cc8d0"), "basso": Color("ffe6b0"), "sole_col": Color("fff4cc"), "sole": Vector3(0.35, 0.34, -1), "stelle": 0.0, "ambiente": Color("c4c8d4"), "forza_ambiente": 0.9, "nebbia": Color("d8d0b0"), "luce": Color("ffe2ac"), "forza": 1.6, "angolo": Vector3(-46, 40, 0), "da": 24.0, "a": 90.0}},
+	"piazza": {"scuro": "8a7f92", "chiaro": "cfc6c6", "caselle": ["b4aab8", "d2c8c4", "9a8ca8"], "acqua": ["bfe4ee", "4fa8c4", "2a6a94"], "liscio": true, "mat": ["ciottoli", "pietra", "pietra"],
+		"cielo": {"alto": Color("3f86c8"), "mezzo": Color("94cce0"), "basso": Color("fde8c0"), "sole_col": Color("fff4d0"), "sole": Vector3(-0.5, 0.3, -1), "stelle": 0.0, "ambiente": Color("c4cce4"), "forza_ambiente": 0.88, "nebbia": Color("c4dce0"), "luce": Color("ffe2b0"), "forza": 1.8, "angolo": Vector3(-44, -38, 0), "da": 30.0, "a": 140.0, "densita": 0.6}},
+	"canne": {"scuro": "8a6a96", "chiaro": "ecccc8", "caselle": ["d8b8bc", "f0d8cc", "b89cc0"], "acqua": ["c8b8e0", "5a80b8", "2c3c80"],
+		"cielo": {"alto": Color("3a4a9a"), "mezzo": Color("a08ac8"), "basso": Color("ffd0b8"), "sole_col": Color("ffeed0"), "sole": Vector3(-0.4, 0.26, -1), "stelle": 0.0, "ambiente": Color("c8b8dc"), "forza_ambiente": 0.9, "nebbia": Color("c8a8c8"), "luce": Color("ffdcb8"), "forza": 1.55, "angolo": Vector3(-44, -38, 0), "da": 22.0, "a": 82.0}},
+	"costole": {"scuro": "6a6478", "chiaro": "c8b8a4", "caselle": ["b8a898", "d4c4ac", "9a94a4"], "acqua": ["5a6ab0", "24407c", "0c1440"],
+		"cielo": {"alto": Color("04061a"), "mezzo": Color("0a1030"), "basso": Color("141c3c"), "sole_col": Color("8a9cd8"), "sole": Vector3(-0.5, 0.4, -1), "stelle": 1.0, "ambiente": Color("6a7ccc"), "forza_ambiente": 0.34, "nebbia": Color("080c22"), "luce": Color("7088d8"), "forza": 0.3, "angolo": Vector3(-52, -30, 0), "da": 20.0, "a": 44.0}},
+	"corsa": {"scuro": "6a6a90", "chiaro": "e0b8a8", "caselle": ["c8a8a8", "e8c8b4", "9a94b4"], "acqua": ["e0a8b8", "4a7ca4", "24406c"],
+		"cielo": {"alto": Color("1c2a66"), "mezzo": Color("7a6ab0"), "basso": Color("ffb898"), "sole_col": Color("ffe4b8"), "sole": Vector3(0.6, 0.08, -1), "stelle": 0.7, "ambiente": Color("a8a8dc"), "forza_ambiente": 0.85, "nebbia": Color("b08ab0"), "luce": Color("ffc0a0"), "forza": 1.5, "angolo": Vector3(-38, 46, 0), "da": 24.0, "a": 90.0}},
+	"dorso": {"scuro": "3f7058", "chiaro": "a8bc80", "caselle": ["7fa882", "a4bc88", "6a9080"], "acqua": ["ffd8b8", "4aa8b0", "1f5480"], "liscio": true, "mat": ["roccia", "roccia", "roccia"],
+		"cielo": {"alto": Color("3a62b0"), "mezzo": Color("e8a8a0"), "basso": Color("ffe0a8"), "sole_col": Color("fff0c0"), "sole": Vector3(0.35, 0.14, -1), "stelle": 0.0, "ambiente": Color("b8bcd8"), "forza_ambiente": 0.85, "nebbia": Color("e0b8a8"), "luce": Color("ffdca0"), "forza": 1.6, "angolo": Vector3(-40, 38, 0), "da": 28.0, "a": 110.0}},
 }
 
 func _colore(x: float, z: float, y: float) -> Color:
@@ -422,6 +440,102 @@ func _scena_nodo(c: Costruttore, g: RandomNumberGenerator) -> void:
 		var s := -1.0 if i % 2 else 1.0
 		c.roccia(Vector3(s * g.randf_range(8.0, 15.0), -0.4, g.randf_range(-8.0, 3.0)), g.randf_range(0.3, 1.0), Color("f4eee4") if s < 0 else Color("2c2844"), i, 0.8)
 
+## La strada di Iride: fra le àncore grandi, con il mare in piedi all'orizzonte.
+func _scena_ancore(c: Costruttore, g: RandomNumberGenerator) -> void:
+	Arredi.mare_in_piedi(self, Color("7ccac4"), Color("22688e"))
+	for q: Array in [[-9.0, -7.4, 5.2, 0.5, -0.25], [-2.6, -9.4, 7.0, -0.4, 0.32], [5.4, -7.6, 6.0, 0.6, -0.2], [11.2, -9.6, 8.0, -0.3, 0.28]]:
+		Arredi.ancora(c, Arredi.T(Vector3(q[0], _quota(q[0], q[1]) + q[2] * 0.34, q[1]), Vector3(0, q[3], q[4])), q[2], [Color("9a5a3c"), Color("6a5a5c"), Color("a0603c")][int(q[2]) % 3])
+	c.zona = 3
+	for i in 9:
+		Arredi.catena(c, Vector3(-7.8 + i * 1.8, _quota(-7.8 + i * 1.8, -4.9) + 0.05, -4.9 - sin(i) * 0.3), Vector3(-6.0 + i * 1.8, _quota(-6.0 + i * 1.8, -4.9) + 0.05, -4.9 - sin(i + 1.0) * 0.3), 0.2)
+	for i in 10:
+		var x := g.randf_range(-11, 11)
+		Arredi.alga(c, x, -5.7, _quota(x, -5.7), g.randf_range(0.5, 1.2), Color("7a9a5a") if i % 2 else Color("b86a4a"), i)
+
+## La piazza davanti alla taverna: case a graticcio, la fontana di lato, prato ai bordi.
+func _scena_piazza(c: Costruttore, g: RandomNumberGenerator) -> void:
+	c.scatola(Vector3(26.0, 1.2, 14.0), "ciottoli", Color("a49cac"), Arredi.T(Vector3(0, -0.8, -0.4)))
+	c.scatola(Vector3(90.0, 1.2, 40.0), "sabbia", Color("5c9a48"), Arredi.T(Vector3(0, -0.84, -14.0)))
+	c.scatola(Vector3(60.0, 1.2, 9.0), "sabbia", Color("5c9a48"), Arredi.T(Vector3(0, -0.84, 10.4)))
+	for q: Array in [[-9.6, 5.4, 3, 0, false], [-3.0, 6.0, 2, 4, false], [4.2, 5.4, 3, 2, true], [10.6, 5.2, 2, 1, false]]:
+		c.zona += 1
+		Citta.palazzo(c, Vector3(q[0], -0.25, -8.0), q[1], 4.2, q[2], q[3], {"tetto": Citta.TETTI[q[3]], "fronte": q[4], "accese": 2})
+	c.zona = 12
+	Citta.fontana(c, Vector3(9.4, -0.25, -2.4), 1.5)
+	Citta.banco(c, Vector3(-9.0, -0.25, -3.2), Color("d5553f"), "frutta")
+	Citta.albero(c, Vector3(0.9, -0.3, -6.4), 4.2, Citta.FOGLIA, 1, Color("f8d0dc"))
+	for i in 7:
+		Citta.cipresso(c, Vector3(-18.0 + i * 6.0, -0.4, -14.0 - (i % 2) * 3.0), 7.0, i)
+	for x: float in [-6.6, 6.9]:
+		Arredi.globo(c, x, -5.2, -0.3, false)
+	for i in 26:
+		var x := g.randf_range(-12.0, 12.0)
+		Citta.ciuffo(c, Vector3(x, -0.3, g.randf_range(6.2, 7.6)), i)
+
+## Le canne d'organo di corallo, fitte come un bosco.
+func _scena_canne(c: Costruttore, g: RandomNumberGenerator) -> void:
+	Arredi.mare_in_piedi(self, Color("8aa8d0"), Color("3a4a90"), Color("fff0f0"))
+	var tinte := [Color("c0607a"), Color("a05aa0"), Color("d88a70"), Color("7a5ab0")]
+	for i in 17:
+		c.zona = 3 + i / 6
+		var x := -12.0 + i * 1.5
+		var z := -6.2 - (i % 3) * 1.5
+		var y := _quota(x, z)
+		for k in 4:
+			var h := g.randf_range(2.2, 6.4)
+			var r := g.randf_range(0.16, 0.32)
+			var o := Arredi.T(Vector3(x + cos(k * 2.4) * 0.5, y + h * 0.5 - 0.2, z + sin(k * 2.4) * 0.4), Vector3(sin(k) * 0.05, 0, cos(k) * 0.05))
+			var t: Color = tinte[i % 4].lerp(Color("f4c0c8"), g.randf() * 0.35)
+			c.cilindro(r, r * 0.86, h, "scafo", t, o, 9)
+			c.anello(r * 0.72, r * 1.22, "tela", t.lightened(0.3), o * Arredi.T(Vector3(0, h * 0.5, 0)))
+			c.cilindro(r * 0.8, r * 0.8, 0.03, "tela", Color("2a1a3a"), o * Arredi.T(Vector3(0, h * 0.5 + 0.01, 0)), 9)
+	_coralli(c, g, 8)
+
+## Dentro la balena, di notte: costole che si chiudono in alto, e la luce la portano gli eroi.
+func _scena_costole(c: Costruttore, g: RandomNumberGenerator) -> void:
+	for i in 9:
+		c.zona = 3 + i / 3
+		var x := -12.0 + i * 3.0
+		var prima := Vector3(x, 0.0, -6.0)
+		for q in 8:
+			var a := (q + 1) / 8.0 * 1.9
+			var p := Vector3(x + 0.3 * sin(a * 1.4), sin(a * 0.86) * 7.4, -6.0 + (1.0 - cos(a)) * 3.6 - 0.5 * sin(a))
+			c.tratto(prima, p, 0.42 - q * 0.036, 0.39 - q * 0.036, "intonaco", Color("f0e4cc").darkened(0.05 * (i % 3)), 9)
+			prima = p
+	for i in 8:
+		var x := g.randf_range(-11, 11)
+		Arredi.alga(c, x, -5.4, _quota(x, -5.4), g.randf_range(0.4, 1.0), Color("5a8a6a") if i % 2 else Color("9a5a78"), i)
+
+## La corsa: a sinistra il mare si sta alzando, a destra il colle con le colonne.
+func _scena_corsa(c: Costruttore, g: RandomNumberGenerator) -> void:
+	c.zona = 3
+	for i in 9:   # la parete d'acqua, con la cresta che cade
+		var z := -4.0 - i * 2.4
+		c.scafo(5.0, 9.0 - i * 0.3, 3.4, 1.0, Color("2f7aa0").lerp(Color("245a86"), i / 9.0), Arredi.T(Vector3(-13.6 - i * 0.7, 1.0, z), Vector3(0, 0.25, 0.1)))
+		for k in 5:
+			c.sfera(g.randf_range(0.5, 0.95), "tela", Color("ffffff") if k % 2 else Color("d8f2f4"), Arredi.T(Vector3(-11.4 - i * 0.7 + k * 0.3, 4.4 + sin(i + k) * 0.5 - k * 0.35, z + k * 0.6)), 8)
+	c.zona = 4
+	c.sfera(8.0, "roccia", Color("6a8a78"), Arredi.T(Vector3(13.0, -4.2, -21.0)).scaled_local(Vector3(1.5, 0.9, 0.8)), 20)
+	for i in 5:
+		Arredi.colonna(c, Vector3(5.6 + i * 3.6, 1.0 + sin((i + 0.5) / 5.0 * PI) * 2.0, -19.0 - i % 2 * 2.0), 3.6 + (i * 5 % 3) * 0.8, i, i % 3 == 1)
+	_coralli(c, g, 7)
+
+## Sul guscio: placche verdi, colonne, e il mare tutto intorno.
+func _scena_dorso(c: Costruttore, g: RandomNumberGenerator) -> void:
+	c.sfera(1.0, "roccia", Color("5f8f72"), Arredi.T(Vector3(-1.2, -3.0, -1.0)).scaled_local(Vector3(14.5, 2.75, 9.6)), 40)
+	for i in 26:
+		var x := g.randf_range(-11.0, 9.0)
+		var z := g.randf_range(-7.4, -4.4) if i % 3 else g.randf_range(4.3, 5.4)
+		var y := -3.0 + 2.75 * sqrt(maxf(0.0, 1.0 - pow((x + 1.2) / 14.5, 2) - pow((z + 1.0) / 9.6, 2)))
+		c.zona = 3
+		if i % 4 == 0:
+			c.sfera(1.0, "tela", Color("6ab85e"), Arredi.T(Vector3(x, y, z)).scaled_local(Vector3(0.6, 0.12, 0.4)), 9)
+		else:
+			Arredi.alga(c, x, z, y, g.randf_range(0.4, 0.9), Color("5fb070") if i % 2 else Color("8ac06a"), i)
+	c.zona = 4
+	for q: Array in [[-10.6, -4.8, 3.4], [-7.0, -6.6, 5.2], [-2.2, -7.2, 4.2], [2.6, -6.8, 5.6]]:
+		Arredi.colonna(c, Vector3(q[0], -0.9, q[1]), q[2], int(q[2]), q[2] < 4.0)
+
 func _livello(y: float) -> void:
 	livello = y
 	acqua_n.position.y = y
@@ -442,6 +556,14 @@ func _nuova_figura(u: Dictionary) -> void:
 	f.position = centro(u.c, u.dim)
 	f.mat.set_shader_parameter("acqua", livello)
 	fig[u.i] = f
+	if s.piano.get("buio", false) and (u.lato == "eroi" or u.capo):
+		var l := OmniLight3D.new()
+		l.light_color = Color("ffb060") if u.lato == "eroi" else Color("ffe08a")
+		l.light_energy = 1.5
+		l.omni_range = 4.2
+		l.light_specular = 0.0
+		l.position = Vector3(0.2, 1.7, 0.9)
+		f.add_child(l)
 	f.suona(_riposo(u))
 	vis[u.i] = {"pv": u.pv, "guardia": u.guardia, "rotta": false, "riparo": false}
 	intenti[u.i] = u.intento.duplicate(true)
@@ -524,6 +646,8 @@ func _aggiorna_tutto() -> void:
 			if s.allagata(c) != s.allagata(c, poi):
 				_tingi(sotto, c, Color("7fe6ff") if poi > s.marea else Color("f2dca0"), 0.0, true)
 	for v in s.nemici():
+		if not s.si_vede(v):
+			continue
 		for c in s.zona(v):
 			_tingi(sotto, c, Color("ff4a3c"), 0.3, false, true)
 	_mostra_terreni()
@@ -784,9 +908,11 @@ func _turno_eroe(u: Dictionary) -> void:
 	inquadra(fig[u.i].position)
 	fig[u.i].bordo(Color(1.0, 0.82, 0.4, 1.0))
 	_deseleziona()
-	if s.turno < 2:
+	if s.piano.get("buio", false) and not Gioco.vale("consiglio_buio"):
+		consiglia("buio")
+	elif s.turno < 2:
 		consiglia("mossa")
-	elif not s.nemici().filter(func(v: Dictionary) -> bool: return u.c in s.zona(v)).is_empty():
+	elif not s.nemici().filter(func(v: Dictionary) -> bool: return s.si_vede(v) and u.c in s.zona(v)).is_empty():
 		consiglia("rosso")
 	elif s.ordine(3).has(-1):
 		consiglia("marea")
@@ -810,6 +936,14 @@ func _turno_eroe(u: Dictionary) -> void:
 		consiglia("scudo")
 	elif u.tipo == "iride":
 		consiglia("ritmo")
+	elif u.tipo == "iride15":
+		consiglia("mani")
+	elif u.tipo == "tazio":
+		consiglia("avanti")
+	elif u.tipo == "nerina":
+		consiglia("ancora")
+	elif u.tipo == "ottavio":
+		consiglia("ombrello")
 	elif u.tipo == "rocco":
 		consiglia("scambio")
 	elif u.tipo == "sandro":
@@ -852,7 +986,7 @@ func premi(id: String) -> void:
 	var a := s.ab(id, chi)
 	pronte = s.bersagli(chi, id)
 	_pulisci(sopra)
-	var amico: bool = a.has("cura") or a.has("scambio") or a.has("anticipo") or a.has("terreno") and not a.has("pot") or a.has("luce")
+	var amico: bool = a.has("cura") or a.has("scambio") or a.has("anticipo") or a.has("terreno") and not a.has("pot") or a.has("luce") or a.has("ascolto")
 	if not amico:
 		for y in Scontro.A:
 			for x in Scontro.L:
@@ -947,6 +1081,8 @@ func tocca(c: Vector2i) -> void:
 		_pulisci(sopra)
 		Suoni.fx("tocco", 1.2)
 		await mostra(s.muovi(chi, c))
+		if s.piano.get("buio", false):   # da qui si vede altro
+			_aggiorna_tutto()
 		in_attesa = true
 		_deseleziona()
 		return
@@ -961,7 +1097,9 @@ func _informa(u: Dictionary) -> void:
 		t += "Teme: %s." % " e ".join(u.deboli)
 		if u.riparo:
 			t += " È in guardia."
-		if u.intento.get("tipo", "") == "zona":
+		if not s.si_vede(u):
+			t += "\nÈ troppo buio per capire che cosa prepara: serve qualcuno entro due caselle, o la mano a terra."
+		elif u.intento.get("tipo", "") == "zona":
 			t += "\nProssima mossa: %s, nelle caselle rosse." % u.intento.nome
 		elif u.intento.get("tipo", "") == "insegue":
 			t += "\nVuole raggiungere %s." % s.unita[u.intento.u].nome
@@ -988,6 +1126,8 @@ func conferma() -> void:
 func annulla() -> void:
 	if in_attesa and s.annulla_mossa(chi):
 		fig[chi.i].position = centro(chi.c)
+		if s.piano.get("buio", false):
+			_aggiorna_tutto()
 		_deseleziona()
 
 func passa() -> void:
@@ -1102,9 +1242,12 @@ func _ciclo() -> void:
 func _vinta() -> void:
 	Suoni.musica("")
 	Suoni.fx("vittoria")
-	annuncia("Vittoria!", Tema.OTTONE, 1.8)
+	annuncia(s.piano.get("vinta", "Vittoria!"), Tema.OTTONE, 1.8)
 	for u in s.eroi():
 		fig[u.i].suona("gioia")
+	for u in s.nemici():   # chi si è fermato prima dell'ultimo colpo
+		if fig[u.i].ha("rotto"):
+			fig[u.i].suona("rotto")
 	hud.visible = false
 	_pulisci(sotto)
 	inquadra(Vector3.ZERO)
@@ -1249,6 +1392,11 @@ func _mostra_eventi(ev: Array[Dictionary]) -> void:
 			"riparo":
 				vis[e.u].riparo = true
 				fig[e.u].lampo(Color("ffe6a0"), 0.5)
+			"ascolta":   # il fondo risponde: un cerchio sotto ogni passo
+				for v in s.nemici():
+					_onda_a_terra(fig[v.i].position, 1.6 * v.dim)
+				_aggiorna_tutto()
+				await aspetta(0.4)
 			"terreno": _mostra_terreni()
 			"marea": await _marea(e)
 			"intento": intenti[e.u] = s.unita[e.u].intento.duplicate(true)
@@ -1258,7 +1406,7 @@ func _mostra_eventi(ev: Array[Dictionary]) -> void:
 				var p := f.position
 				f.position = p + Vector3(3 * signf(p.x), 0, 0)
 				f.suona("cammina")
-				annuncia("Arriva un altro granchio!" if s.unita[e.u].tipo == "granchio" else "Arrivano i rinforzi!")
+				annuncia("Arriva un altro granchio!" if s.unita[e.u].tipo == "granchio" else "Scendono granseole dal guscio!" if s.unita[e.u].tipo == "granseola" else "Arrivano i rinforzi!")
 				var w := create_tween()
 				w.tween_property(f, "position", p, 0.7)
 				await w.finished
@@ -1321,9 +1469,31 @@ func _azione(e: Dictionary) -> void:
 	annuncia(a.nome, Tema.CARTA, 0.7)
 	cam_guarda = Vector3(0, 0.6, 0.85).lerp((f.position + p) * 0.5, 0.45)
 	_zoom = 0.86
-	var magia: bool = e.ab in ["gesso", "bottiglia", "fiamma", "luce", "brodo", "cambio", "clausola", "rinvio", "onda", "ritmo"]
+	var magia: bool = e.ab in ["gesso", "bottiglia", "fiamma", "luce", "brodo", "cambio", "clausola", "rinvio", "onda", "ritmo", "ascolto", "squillo", "avanti", "ombrello", "protocollo", "focaccia"]
 	f.suona("magia" if magia else "colpo", true, "guardia")
-	match e.ab:
+	match GESTI.get(e.ab, e.ab):
+		"ascolto":   # tre battiti che si allargano dalla mano
+			await aspetta(0.2)
+			for i in 3:
+				Suoni.fx("tamburo", 0.8 + i * 0.08, 0.8)
+				_onda_a_terra(f.position, 2.0 + i * 1.7)
+				await aspetta(0.16)
+		"squillo", "avanti":
+			await aspetta(0.2)
+			Suoni.fx("corno", 0.85 if e.ab == "squillo" else 1.25)
+			for i in 3:
+				_urto(f.position + Vector3(0.5, 1.3, 0.3), Color("ffd98a"), 0.7 + i * 0.4)
+				await aspetta(0.1)
+			_scintille(self, p + Vector3(0, 1.0, 0.3), Color("ffd98a"), 18)
+			await aspetta(0.15)
+		"getta":
+			await aspetta(0.15)
+			Suoni.fx("arpione", 0.7)
+			await _lancio(f.position + Vector3(0.3, 1.6, 0.1), p + Vector3(0, 0.3, 0.1), Color("a8a0b0"))
+			Suoni.fx("tonfo")
+			scossa = 0.9
+			_onda_a_terra(p, 1.6)
+			_polvere(p)
 		"arpione":
 			Suoni.fx("arpione")
 			await aspetta(0.16)
@@ -1578,8 +1748,9 @@ func _danno(e: Dictionary) -> void:
 	await aspetta(0.3)
 
 func _marea(e: Dictionary) -> void:
+	var acque: Array = s.piano.get("acque", ["La marea sale", "La marea si ritira"])
 	inquadra(Vector3.ZERO)
-	annuncia("La marea sale" if e.a > e.da else ("La marea si ritira" if e.a < e.da else "L'acqua resta alta"), Color("a8ecff"), 1.2)
+	annuncia(acque[0] if e.a > e.da else (acque[1] if e.a < e.da else "L'acqua resta alta"), Color("a8ecff"), 1.2)
 	Suoni.fx("onda")
 	_pulisci(sotto)
 	var w := create_tween()

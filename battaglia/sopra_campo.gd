@@ -77,7 +77,9 @@ func _intento(u: Dictionary, p: Vector2) -> void:
 	if n.is_empty():
 		return
 	var t: String
-	if n.tipo == "insegue":
+	if not b.s.si_vede(b.s.unita[u.i]):
+		t = "?"
+	elif n.tipo == "insegue":
 		var h: Dictionary = b.s.unita[n.u]
 		t = "→ %s  %d" % [h.nome, b.s.danno(u, h, n.pot, "punta")]
 	else:

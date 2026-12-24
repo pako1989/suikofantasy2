@@ -1,9 +1,13 @@
 class_name Diario
 extends VBoxContainer
 ## Il Diario di Nora: persone, luoghi, mappe, lettere, battute da rileggere.
+## Nelle storie a parte le voci sono quelle con il nome della storia ("personaggi_iride"); mappe e lettere non ci sono.
 ## Le righe compaiono da sole quando i loro segni sono veri; si salva soltanto quante ne sono già state lette.
 
 const SEZIONI := [["personaggi", "Personaggi"], ["mondo", "Il mondo"], ["mappe", "Mappe"], ["lettere", "Lettere"], ["rileggi", "Rileggi"]]
+static func sezioni() -> Array:
+	return SEZIONI if Gioco.storia == "" else SEZIONI.filter(func(q: Array) -> bool: return q[0] not in ["mappe", "lettere"])
+
 static var _dati: Dictionary = {}
 var sezione := "personaggi"
 var _dentro: VBoxContainer
@@ -23,7 +27,7 @@ static func lettera(id: String) -> Dictionary:
 static func voci(sez: String) -> Array:
 	if sez == "lettere":
 		return dati().lettere.filter(func(v: Dictionary) -> bool: return v.id in Gioco.lettere)
-	return dati().get(sez, []).filter(func(v: Dictionary) -> bool: return Gioco.vale(v.get("se", "")))
+	return dati().get(sez if Gioco.storia == "" else sez + "_" + Gioco.storia, []).filter(func(v: Dictionary) -> bool: return Gioco.vale(v.get("se", "")))
 
 static func righe(v: Dictionary) -> Array:
 	if v.has("testo"):
@@ -41,7 +45,7 @@ static func nuova(sez: String, v: Dictionary) -> bool:
 	return righe(v).size() > int(Gioco.letti.get(sez + "/" + v.id, 0))
 
 static func novita(sez := "") -> bool:
-	for q: Array in SEZIONI:
+	for q: Array in sezioni():
 		if (sez == "" or q[0] == sez) and voci(q[0]).any(func(v: Dictionary) -> bool: return nuova(q[0], v)):
 			return true
 	return false
@@ -58,7 +62,7 @@ func _pulisci() -> void:
 func _barra() -> void:
 	var h := HBoxContainer.new()
 	add_child(h)
-	for q: Array in SEZIONI:
+	for q: Array in sezioni():
 		var b := Tema.bottone(q[1] + ("  •" if novita(q[0]) else ""), _apri.bind(q[0]), 0, 66)
 		b.size_flags_horizontal = SIZE_EXPAND_FILL
 		b.add_theme_font_size_override("font_size", 25)
@@ -123,7 +127,7 @@ func _rileggi() -> void:
 	var h := HBoxContainer.new()
 	_dentro.add_child(h)
 	for id: String in Gioco.RACCONTI:
-		if Gioco.vale(Gioco.RACCONTI[id].se):
+		if Gioco.vale(Gioco.RACCONTI[id].se) and Gioco.RACCONTI[id].get("storia", "") == Gioco.storia:
 			var b := Tema.bottone(Gioco.RACCONTI[id].nome, _racconto.bind(id), 0, 66)
 			b.mouse_filter = MOUSE_FILTER_PASS
 			b.add_theme_font_size_override("font_size", 25)
