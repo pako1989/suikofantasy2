@@ -64,7 +64,7 @@ def salva(nome, z, est='wav'):
     with wave.open(f, 'wb') as w: w.setnchannels(z.shape[1]); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(z, -1, 1) * 32000).astype('<i2').tobytes())
     if est == 'ogg': subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-c:a', 'libvorbis', '-q:a', '4', os.path.join(QUI, nome + '.ogg')], check=True); os.remove(f)
     print(nome)
-AC = {'D': 'D3 A3 D4 F#4', 'G': 'G2 D3 G3 B3', 'A': 'A2 E3 A3 C#4', 'Bm': 'B2 F#3 B3 D4', 'Em': 'E2 B2 G3 E4', 'F#m': 'F#2 C#3 F#3 A3', 'A7': 'A2 E3 G3 C#4', 'Dm': 'D3 A3 D4 F4', 'Bb': 'Bb2 F3 Bb3 D4', 'F': 'F2 C3 A3 F4', 'C': 'C3 G3 C4 E4', 'Gm': 'G2 D3 Bb3 D4', 'Am': 'A2 E3 A3 C4', 'E': 'E2 B2 G#3 E4', 'Asus': 'A2 E3 A3 D4'}
+AC = {'D': 'D3 A3 D4 F#4', 'G': 'G2 D3 G3 B3', 'A': 'A2 E3 A3 C#4', 'Bm': 'B2 F#3 B3 D4', 'Em': 'E2 B2 G3 E4', 'F#m': 'F#2 C#3 F#3 A3', 'A7': 'A2 E3 G3 C#4', 'Dm': 'D3 A3 D4 F4', 'Bb': 'Bb2 F3 Bb3 D4', 'F': 'F2 C3 A3 F4', 'C': 'C3 G3 C4 E4', 'Gm': 'G2 D3 Bb3 D4', 'Am': 'A2 E3 A3 C4', 'E': 'E2 B2 G#3 E4', 'Asus': 'A2 E3 A3 D4', 'B7': 'B2 F#3 A3 D#4'}
 def villaggio():
     b = Brano(104, 32, 3); giro = 'D G D A Bm G Em A D G D F#m G D A7 D'.split() + 'G A F#m Bm G D Em A G A F#m Bm Em A7 D D'.split()
     for i, a in enumerate(giro):
@@ -201,6 +201,66 @@ def leggenda():  # introduzione: il tema del primo Suikofantasy, ricordato da lo
     A = 'E5:2 D5:.5 C5:1.5 A4:3 C5:1 G5:2 E5:2 D5:3 B4:1 E5:2 F5:.5 E5:1.5 D5:1.5 C5:.5 B4:1 A4:1 B4:4 G#4:4 '
     B_ = 'A5:2 G5:1 F5:1 A5:2 F5:2 D5:2 G5:2 E5:1.5 G5:.5 B5:2 C6:1.5 B5:.5 A5:1 G5:1 B5:1.5 A5:.5 G5:1 D5:1 E5:4 C#5:2 E5:2 '
     b.melodia(celesta, A, 0, .15, .1); b.melodia(flauto, A, 0, .06, -.1); b.melodia(archi, B_, 32, .13, .1); b.melodia(celesta, B_, 32, .08, .3); b.fine('leggenda', .4, 3.0)
+def _ponteluce(b, giro, A, chitarra):  # il paese sull'acqua: la stessa melodia, di sera piano e di giorno con il passo
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 4
+        for x in n[1:]: b.metti(archi(hz(x), 4 * b.q), q, .035, .25)
+        for j, k in enumerate([0, 2, 3, 1, 2, 3, 1, 2]): b.metti(corda(hz(n[k]), 2.0, chitarra), q + j * .5, .17 if j == 0 else .09, -.35 + .08 * j)
+    b.melodia(flauto, A, 0, .12, .1)
+PL = 'G4:1.5 A4:.5 B4:1 D5:1 C#5:2 A4:2 B4:1.5 A4:.5 F#4:2 G4:3 -:1 E4:1 G4:1 B4:1.5 A4:.5 F#4:2 D4:2 G4:1.5 F#4:.5 E4:1 G4:1 A4:3 -:1 B4:1.5 D5:.5 E5:2 D5:1.5 C#5:.5 A4:2 B4:1 G4:1 D5:1.5 B4:.5 A4:3 F#4:1 G4:1.5 A4:.5 B4:2 E4:2 F#4:2 D4:4 -:4'
+PG = 'G D Bm G Em D Em A G D G D Em A D D'.split()
+def ponteluce():
+    b = Brano(63, 16, 4); _ponteluce(b, PG, PL, .8); b.fine('ponteluce', .45, 3.0)
+def ponteluce_giorno():
+    b = Brano(92, 16, 4); _ponteluce(b, PG, PL, 1.1)
+    for i, a in enumerate(PG):
+        r = hz(AC[a].split()[0]) / (1 if AC[a].split()[0][-1] == '2' else 2)
+        for j in (0, 1.5, 2): b.metti(basso(r, .9 * b.q), i * 4 + j, .2)
+        for j in (1, 3): b.metti(tamburo(110, .12), i * 4 + j, .1, .2)
+        for j in range(8): b.metti(maraca(), i * 4 + j * .5, .035 if j % 2 else .02, .45)
+    b.melodia(mantice, PL, 0, .06, -.2); b.fine('ponteluce_giorno', .3, 2.0)
+def casa():  # una scatola musicale che ha dormito undici anni
+    b = Brano(72, 16, 3); giro = 'D A Bm G D Em A A D A Bm G D A D D'.split()
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 3
+        for j, k in enumerate((1, 2, 3)): b.metti(celesta(hz(n[k]) * 2, 1), q + j, .05, -.3 + j * .3)
+        for x in n[1:]: b.metti(archi(hz(x), 3 * b.q), q, .03, .2)
+        b.metti(basso(hz(n[0]) / (1 if n[0][-1] == '2' else 2), 2.6 * b.q), q, .1)
+    b.melodia(celesta, 'F#5:1.5 E5:.5 D5:1 C#5:2 A4:1 B4:1.5 C#5:.5 D5:1 B4:3 A4:1 D5:1 F#5:1 G5:2 E5:1 C#5:3 -:3 F#5:1.5 E5:.5 D5:1 C#5:1 E5:1 A5:1 F#5:1.5 E5:.5 D5:1 B4:3 A4:1 F#5:1 D5:1 E5:1.5 D5:.5 C#5:1 D5:3 -:3', 0, .16, .1); b.fine('casa', .45, 2.8)
+def locanda():  # si ride sottovoce
+    b = Brano(100, 32, 3); giro = 'G G C G Em Am D D G G C G Am D G G'.split() + 'Em Bm C G Am Em D D Em Bm C G Am D G G'.split()
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 3; b.metti(basso(hz(n[0]) / (1 if n[0][-1] == '2' else 2), 2 * b.q), q, .22)
+        for k in (1, 2):
+            for j, x in enumerate(n[1:]): b.metti(corda(hz(x), .9, .9), q + k + j * .02, .1 if k == 1 else .07, -.35)
+        b.metti(tamburo(90, .15), q, .09)
+        if i % 2: b.metti(maraca(), q + 2.5, .04, .4)
+        if i >= 16:
+            for x in n[1:3]: b.metti(mantice(hz(x), 2.7 * b.q), q, .03, .3)
+    A = 'B4:1 D5:1 B4:1 G4:1.5 A4:.5 B4:1 C5:1 B4:1 A4:1 G4:3 E4:1 G4:1 B4:1 A4:1.5 B4:.5 C5:1 A4:1 F#4:1 A4:1 D4:3 B4:1 D5:1 B4:1 G5:1.5 F#5:.5 E5:1 E5:1 C5:1 E5:1 D5:3 C5:1 B4:1 A4:1 F#4:1 A4:1 C5:1 B4:1 A4:1 F#4:1 G4:3 '
+    B_ = 'E5:2 D5:1 B4:2 F#4:1 G4:1 C5:1 E5:1 D5:3 C5:2 A4:1 B4:1.5 A4:.5 G4:1 F#4:1 A4:1 D5:1 A4:3 G5:2 E5:1 D5:1 B4:1 F#4:1 G4:1 C5:1 E5:1 D5:2 B4:1 C5:1 B4:1 A4:1 F#4:1.5 G4:.5 A4:1 G4:3 -:3 '
+    b.melodia(mantice, A, 0, .11, .1); b.melodia(flauto, B_, 48, .13, .05); b.fine('locanda', .28, 1.8)
+def officina():  # ingranaggi esatti, e una ninna nanna che non arriva mai in fondo
+    b = Brano(84, 16, 4); giro = 'Dm Dm Bb Bb Gm Gm A A Dm Dm F C Bb Gm Asus A'.split()
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 4
+        for x in n[:3]: b.metti(archi(hz(x), 4 * b.q), q, .045, rng.uniform(-.4, .4))
+        for j in range(16): b.metti(maraca(.04), q + j * .25, .05 if j % 4 == 0 else .018, -.5 if j % 2 else .5)
+        for j in (0, 2.5): b.metti(tamburo(52, .5), q + j, .2)
+        b.metti(rullante(.08), q + 2, .06, .3)
+        for j, k in enumerate([1, 3, 2, 3]): b.metti(celesta(hz(n[k]) * 2, .8), q + j + .5, .05, .35)
+    b.melodia(celesta, 'A5:1 F5:1 G5:1 E5:1 F5:2 D5:2 D5:1 F5:1 Bb5:1 A5:1 F5:4 G5:1 D5:1 Bb4:1 D5:1 G5:2 F5:2 E5:4 -:4 A5:1 F5:1 G5:1 E5:1 F5:2 D5:2 C5:1 F5:1 A5:1 F5:1 G5:4 F5:1 D5:1 F5:1 Bb5:1 Bb5:2 G5:2 A5:4 -:4', 0, .12, .1); b.fine('officina', .4, 2.6)
+def ponte_notte():  # trecento persone al buio, una mano sulla spalla
+    b = Brano(70, 16, 4); giro = 'Em C G D Em C Am B7 Em C G D Am C D Em'.split()
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 4
+        for x in n: b.metti(archi(hz(x), 4 * b.q), q, .055, rng.uniform(-.5, .5))
+        for j in (0, 2): b.metti(tamburo(56, .5), q + j, .26 if j == 0 else .15)
+        for j, k in enumerate([1, 2, 3, 2]):
+            if i >= 4: b.metti(corda(hz(n[k]), 1.8, .85), q + j, .08, -.3)
+    A = 'E4:2 G4:1 B4:1 C5:3 B4:1 G4:2 B4:2 A4:3 F#4:1 G4:2 E4:1 G4:1 C5:2 E5:2 C5:2 A4:2 B4:4 '
+    B_ = 'E5:2 D5:1 B4:1 C5:3 E5:1 D5:2 B4:1 G4:1 A4:3 F#4:1 E4:1 A4:1 C5:2 E5:2 C5:1 G4:1 F#4:2 A4:2 E4:4 '
+    b.melodia(archi, A, 0, .12, .1); b.melodia(flauto, B_, 32, .13, .1); b.melodia(archi, B_, 32, .09, -.2, -1); b.fine('ponte_notte', .42, 3.0)
 def norm(x, v=.8): return x / np.abs(x).max() * v
 def soffio(d, a, b, e): t = t_(d); return filtra(rng.normal(0, 1, len(t)), a, b) * e(t)
 def somma(*L):
@@ -224,5 +284,6 @@ FX = {
  'vittoria': lambda: norm(somma(*[(mantice(hz(n), d), q, 1) for n, q, d in (('D4', 0, .18), ('F#4', .2, .18), ('A4', .4, .18), ('D5', .6, .55), ('B4', 1.2, .18), ('D5', 1.4, 1.4), ('A4', 1.4, 1.4), ('F#4', 1.4, 1.4))], (tamburo(), 0, .8), (tamburo(), .6, .8), (tamburo(), 1.4, 1)), .75),
 }
 if __name__ == '__main__':
-    M = dict(villaggio=villaggio, notte=notte, fondale=fondale, battaglia=battaglia, silenzio=silenzio, lanterna=lanterna, capo=capo, bracciamare=bracciamare, bracciamare_sera=bracciamare_sera, schiena=schiena, buonanotte=buonanotte, leggenda=leggenda)
+    M = dict(villaggio=villaggio, notte=notte, fondale=fondale, battaglia=battaglia, silenzio=silenzio, lanterna=lanterna, capo=capo, bracciamare=bracciamare, bracciamare_sera=bracciamare_sera, schiena=schiena, buonanotte=buonanotte, leggenda=leggenda,
+             ponteluce=ponteluce, ponteluce_giorno=ponteluce_giorno, casa=casa, locanda=locanda, officina=officina, ponte_notte=ponte_notte)
     for n in sys.argv[1:] or [*M, *FX]: M[n]() if n in M else salva(n, FX[n]())

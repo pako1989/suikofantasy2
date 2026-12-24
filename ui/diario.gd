@@ -30,6 +30,13 @@ static func righe(v: Dictionary) -> Array:
 		return [v]
 	return v.righe.filter(func(r: Dictionary) -> bool: return Gioco.vale(r.get("se", "")))
 
+## Un nome può cambiare quando si scopre chi è: {"segno": "nome nuovo"}.
+static func nome(v: Dictionary) -> String:
+	for s: String in v.get("nomi", {}):
+		if Gioco.vale(s):
+			return v.nomi[s]
+	return v.nome
+
 static func nuova(sez: String, v: Dictionary) -> bool:
 	return righe(v).size() > int(Gioco.letti.get(sez + "/" + v.id, 0))
 
@@ -75,7 +82,7 @@ func _apri(sez: String) -> void:
 	g.add_theme_constant_override("v_separation", 12)
 	_dentro.add_child(g)
 	for v: Dictionary in voci(sez):
-		var b := Tema.bottone(v.nome + ("  •" if nuova(sez, v) else ""), _mostra.bind(v), 0, 66)
+		var b := Tema.bottone(nome(v) + ("  •" if nuova(sez, v) else ""), _mostra.bind(v), 0, 66)
 		b.size_flags_horizontal = SIZE_EXPAND_FILL
 		b.custom_minimum_size.x = 380
 		b.mouse_filter = MOUSE_FILTER_PASS
@@ -91,7 +98,7 @@ func _mostra(v: Dictionary) -> void:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 22)
 	_dentro.add_child(h)
-	var faccia := "res://arte/ritratti/%s.png" % v.id
+	var faccia := Dialogo.volto(v.id)
 	if sezione == "personaggi" and ResourceLoader.exists(faccia):
 		var t := TextureRect.new()
 		var a := AtlasTexture.new()
@@ -102,7 +109,7 @@ func _mostra(v: Dictionary) -> void:
 		t.custom_minimum_size = Vector2(150, 150)
 		t.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		h.add_child(t)
-	var l := Tema.titolo(v.nome, 46, Tema.OTTONE)
+	var l := Tema.titolo(nome(v), 46, Tema.OTTONE)
 	h.add_child(l)
 	for x: Dictionary in r:
 		_testo(x.get("t", x.get("testo", "")))

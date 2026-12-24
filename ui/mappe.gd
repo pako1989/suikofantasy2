@@ -23,9 +23,11 @@ const LUOGHI := {
 		"punti": [["Nave spezzata", 3.4, -6.4, 0.0], ["Barca blu", -9.4, 0.8, 0.0, "barca_elio"]]},
 	"buonanotte": {"nome": "La Buonanotte", "carta": Vector2(0.80, 0.72), "se": "bordo_visto", "larga": 34.0, "centro": Vector2(1.0, 0.0),
 		"punti": [["Poppa", -10.4, 1.6, 0.0], ["Cabina", -4.8, -4.2, 0.0], ["Prua", 11.6, 1.6, 0.0]]},
+	"ponteluce": {"nome": "Ponteluce", "carta": Vector2(0.93, 0.88), "se": "p_arrivo", "larga": 46.0, "centro": Vector2(1.6, 0.6),
+		"punti": [["Il molo", -13.0, 6.4, 0.3], ["Il ponte", -4.0, 2.4, 0.6], ["Locanda di Brando", 3.6, -4.6, 0.3], ["Porta azzurra", 9.8, -2.6, 0.3], ["La diga", 20.0, -4.4, 0.3]]},
 }
 ## I luoghi senza una mappa loro stanno dentro, o accanto, a un altro.
-const DENTRO := {"sala": "lanterna", "strada": "santa_chiglia"}
+const DENTRO := {"sala": "lanterna", "strada": "santa_chiglia", "casa": "ponteluce", "locanda": "ponteluce", "laboratorio": "ponteluce"}
 
 static func qui() -> String:
 	var l: String = DENTRO.get(Gioco.luogo, Gioco.luogo)

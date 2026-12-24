@@ -17,22 +17,23 @@ func _ready() -> void:
 	c.add_child(v)
 	var m := int(Gioco.secondi / 60.0)
 	var aperti := Gioco.debiti.filter(func(d: Dictionary) -> bool: return not d.get("fatto", false)).size()
-	var due := Gioco.vale("cap2")
-	for r: Array in [["Capitolo %d" % (2 if due else 1), 34, Tema.OTTONE], ["Chi cammina sul fondo" if due else "Navi senza luci", 76, Tema.CARTA],
-			["Fine del capitolo. La partita è salvata: continuerà da qui." if due else "Fine del capitolo. La partita è salvata.", 30, Tema.CARTA],
+	var n := 3 if Gioco.vale("cap3") else 2 if Gioco.vale("cap2") else 1
+	var ultimo := n == 3
+	for r: Array in [["Capitolo %d" % n, 34, Tema.OTTONE], [["Navi senza luci", "Chi cammina sul fondo", "Il posto in più"][n - 1], 76, Tema.CARTA],
+			["Fine del capitolo. La partita è salvata: continuerà da qui." if ultimo else "Fine del capitolo. La partita è salvata.", 30, Tema.CARTA],
 			["Tempo di gioco: %d minuti.  In viaggio con Nora: %d.  Lettere: %d." % [m, Gioco.gruppo.size() - 1, Gioco.lettere.size()], 26, Tema.MARE],
 			["Debiti ancora aperti nel quaderno: %d." % aperti, 26, Tema.MARE]]:
 		var l := Tema.titolo(r[0], r[1], r[2]) if r[1] > 30 else Tema.etichetta(r[0], r[1], r[2])
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(l)
-	if not due:
-		var avanti := Tema.bottone("Continua: capitolo 2", Gioco.capitolo_due, 420, 90)
+	if not ultimo:
+		var avanti := Tema.bottone("Continua: capitolo %d" % (n + 1), Gioco.capitolo_due if n == 1 else Gioco.capitolo_tre, 420, 90)
 		avanti.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		v.add_child(avanti)
 		avanti.grab_focus.call_deferred()
 	var b := Tema.bottone("Torna al titolo", func() -> void: Gioco.vai("titolo"), 360, 90)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(b)
-	if due:
+	if ultimo:
 		b.grab_focus.call_deferred()
 	Suoni.musica("notte")

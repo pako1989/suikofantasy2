@@ -7,11 +7,13 @@ const NOMI := {"nora": "Nora", "lina": "Lina", "ulisse": "Ulisse", "zita": "Zita
 	"ufficiale": "Ufficiale", "berto": "Soldato", "soldato": "Soldato", "cala": "???", "usciere": "Usciere", "mercante": "Mercante", "pescivendola": "Pescivendola",
 	"cittadino": "Cittadino", "cittadina": "Cittadina", "esattore": "Esattore",
 	"iride": "Iride", "marosa": "Marosa", "pepe": "Pepe", "tessitrice": "Tessitrice", "nomade": "Nomade", "dragan": "Dragan", "gemma": "Gemma", "nico": "Nico",
-	"profugo": "Dino", "profuga": "Agnese", "dottoressa": "Dottoressa", "falco": "Falco", "capolampista": "Capo lampista"}
+	"profugo": "Dino", "profuga": "Agnese", "dottoressa": "Dottoressa", "falco": "Falco", "capolampista": "Capo lampista",
+	"delia": "Delia", "elio": "Elio", "nives": "Nives", "aren": "Uomo con la sciarpa", "milo": "Milo", "pia": "Pia", "brando": "Brando", "riparatore": "Teo", "dragan_la": "L'altro Dragan", "lina_la": "L'altra Lina", "provino": "Provino", "undici": "Undici"}
 const COLORI := {"nora": "b8701c", "lina": "3f6aa8", "ulisse": "2f4f78", "zita": "7a4a86", "orso": "a04438", "mirta": "3f7f6a", "tino": "b06a20",
 	"sandro": "2f6a50", "rocco": "5a6474", "anselmo": "9a7a2a", "tecla": "3a3440", "ada": "a85a2a", "oreste": "2f6280", "teo": "8a6238", "latta": "6a7a86",
 	"ufficiale": "2a3358", "berto": "2a3358", "soldato": "2a3358", "cala": "2a3358",
-	"iride": "b04a5a", "marosa": "2f7a74", "pepe": "b06a20", "dragan": "8a3a34", "gemma": "5a6490", "nico": "3f6aa8", "dottoressa": "7a5a64", "falco": "4a5a78"}
+	"iride": "b04a5a", "marosa": "2f7a74", "pepe": "b06a20", "dragan": "8a3a34", "gemma": "5a6490", "nico": "3f6aa8", "dottoressa": "7a5a64", "falco": "4a5a78",
+	"delia": "3f6f8a", "elio": "6a5a3a", "nives": "7a5a64", "milo": "9a4a7a", "pia": "a86a2a", "brando": "9a4a30", "riparatore": "5a6a4a", "dragan_la": "5a5a64", "lina_la": "2f4a5a", "provino": "4a7a90", "undici": "2a7aa0"}
 ## Le espressioni dei ritratti: arte/ritratti/<chi>_<umore>.png. Se manca, si usa il ritratto normale.
 const UMORI := ["sorriso", "triste", "arrabbiato", "sorpreso", "pianto"]
 static var storia: Array = []     # ultime battute, per Rileggi
@@ -83,8 +85,16 @@ func _ready() -> void:
 	resized.connect(_disponi)
 
 ## Il nome da mostrare. Chi non si conosce ancora resta un punto interrogativo.
+## Il file del ritratto. Nives e la dottoressa del capitolo 2 sono la stessa persona.
+static func volto(chi: String, umore := "") -> String:
+	var id := "dottoressa" if chi == "nives" else chi
+	var f := "res://arte/ritratti/%s_%s.png" % [id, umore]
+	return f if umore != "" and ResourceLoader.exists(f) else "res://arte/ritratti/%s.png" % id
+
 static func nome(chi: String) -> String:
-	return "Ufficiale" if chi == "cala" and Gioco.vale("cap1") else NOMI[chi]
+	if chi == "cala" and Gioco.vale("cap1"):
+		return "Cala" if Gioco.vale("c3") else "Ufficiale"
+	return NOMI[chi]
 
 func _disponi() -> void:
 	var w := minf(size.x - 60.0, 1180.0)
@@ -153,15 +163,13 @@ func riga(chi: String, testo: String, umore := "") -> void:
 	storia.append([chi, testo])
 	if storia.size() > 80:
 		storia.pop_front()
-	var faccia := "res://arte/ritratti/%s_%s.png" % [chi, umore]
-	if umore == "" or not ResourceLoader.exists(faccia):
-		faccia = "res://arte/ritratti/%s.png" % chi
+	var faccia := volto(chi, umore)
 	_ritratto.visible = chi != "" and ResourceLoader.exists(faccia)
 	_nome.visible = chi != ""
 	if chi != "":
 		if _ritratto.visible:
 			_ritratto.texture = load(faccia)
-			var chiusi := "res://arte/ritratti/palpebre/%s.png" % chi
+			var chiusi := "res://arte/ritratti/palpebre/%s.png" % ("dottoressa" if chi == "nives" else chi)
 			_palpebre.texture = load(chiusi) if umore != "sorpreso" and ResourceLoader.exists(chiusi) else null
 			_palpebre.visible = false
 			_batte = maxf(_batte, 0.4)

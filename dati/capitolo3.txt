@@ -137,6 +137,7 @@ iride: Fili! Si staccano! Non toccateli con le mani nude!
 : Hanno la forma di quello che è rimasto impigliato: una manica, una vela, il braccio di qualcuno che salutava.
 rocco: Vengono verso la lanterna.
 ulisse(arrabbiato): E io ve la faccio vedere bene, la lanterna!
+@segna varco_provato
 @scontro varco
 
 # varco_ancora
@@ -324,8 +325,8 @@ nives: Se avete ancora forza nelle braccia, Brando ha un problema in cantina. Ha
 ?luccio? brando: Tre colpi sul bordo: è buona! Adesso sì che si mangia. Sedetevi, chiamo gli altri.
 ?luccio? > A tavola. | cena
 ?luccio? > Finisco un giro. | attesa3
-?loc_brando !luccio? > Scendiamo in cantina. | cantina
-?loc_brando !luccio? > Prima mi guardo attorno. | attesa3
+?!luccio? > Scendiamo in cantina. | cantina
+?!luccio? > Prima mi guardo attorno. | attesa3
 
 # cantina
 : Undici scalini, poi l'acqua. In fondo, tra le botti, galleggia un coperchio. Sotto il coperchio ci sono due occhi.
@@ -464,7 +465,7 @@ rocco: Stamattina ho imparato il quarto nome. Oggi però ne uso uno alla volta.
 # m_iride
 iride: Qui sotto tirano da vicino. Tanto vicino che mi balla il dente. Viene dalla diga.
 
-# m_lina
+# m_lina_attesa
 ?!c3_verita? lina: Trecentododici, trecentotredici... Ti aspetto qui. Anzi: ti aspetto e basta.
 ?c3_verita !m_ulisse? lina: Ho sentito tutto. Le pareti sono sottili. Non dico niente. Però Ulisse è in fondo al molo da stamattina, e non ha con sé la lanterna.
 ?m_ulisse !lista_fatta? lina: La dottoressa ti cerca. Ha un quaderno in mano, e lo tiene come si tiene una cosa che scotta.
@@ -750,6 +751,7 @@ iride: Eccolo. Uno dei due.
 ?!off_provini? provino: BUONANOTTE BUONANOTTE BUONANOTTE.
 ?!off_provini? nora(triste): Sono tutti lui.
 ?!off_provini? rocco: Sono tutti quasi lui. E difendono l'argano.
+?!off_provini? @segna off_provati
 ?!off_provini? @scontro provini
 
 # off_provini_persi
