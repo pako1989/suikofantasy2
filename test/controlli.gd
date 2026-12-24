@@ -18,6 +18,7 @@ func _ready() -> void:
 	shader("res://shader")
 	dialoghi()
 	mappe()
+	await secondo_piano()
 	await tempo()
 	await finestre()
 	print("Controlli: %d fatti, %d falliti" % [fatti, errori])
@@ -50,6 +51,30 @@ func salvataggi() -> void:
 	e(Gioco.salvataggio(P).is_empty(), "contenuto senza senso rifiutato")
 	DirAccess.remove_absolute(P)
 	Gioco.avviso_salva = ""
+
+## L'app va in secondo piano mentre si guarda il titolo: la partita salvata non si tocca.
+func secondo_piano() -> void:
+	await get_tree().process_frame
+	var prima := [Gioco.luogo, Gioco.segni]
+	var buono := {"versione": Gioco.VERSIONE, "luogo": "casa", "punto": [1.5, -2.0], "segni": {"c3": true}, "debiti": [], "brodi": 3, "secondi": 60}
+	Gioco._scrivi(Gioco.SALVA, buono)
+	Gioco.luogo = "casa"
+	var t: Node = load("res://ui/titolo.tscn").instantiate()
+	get_tree().root.add_child(t)
+	get_tree().current_scene = t
+	for i in 2:
+		Gioco.notification(NOTIFICATION_APPLICATION_PAUSED)
+	var d: Dictionary = Gioco.salvataggio()
+	e(d.get("segni", {}).has("c3") and Gioco.avviso_salva == "", "in secondo piano dal titolo: il salvataggio resta intero")
+	Gioco.luogo = ""
+	e(not Gioco.salva() and Gioco.salvataggio().get("segni", {}).has("c3"), "senza un luogo non si salva")
+	get_tree().current_scene = self
+	t.queue_free()
+	await get_tree().process_frame
+	DirAccess.remove_absolute(Gioco.SALVA)
+	DirAccess.remove_absolute(Gioco.SALVA + ".bak")
+	Gioco.luogo = prima[0]
+	Gioco.segni = prima[1]
 
 func mappe() -> void:
 	for id: String in Mappe.LUOGHI:

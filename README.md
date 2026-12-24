@@ -1,7 +1,7 @@
 # L'Altra Riva
 
 Secondo capitolo di Suikofantasy: un JRPG in Godot 4.8 con personaggi in pixel in un mondo 3D.
-La versione 1.0.0 contiene **tutta la storia**: il prologo, i cinque capitoli e quattro finali. Ventuno luoghi, ventidue battaglie, due duelli, compagni da reclutare, perle da legare alle armi, lettere da trovare e il Diario con le mappe. Fra un capitolo e l'altro c'è un intermezzo a quadri, che si può saltare e rivedere. Niente anticipazioni sulla storia.
+La versione 1.0.1 contiene **tutta la storia**: il prologo, i cinque capitoli e quattro finali. Ventuno luoghi, ventidue battaglie, due duelli, compagni da reclutare, perle da legare alle armi, lettere da trovare e il Diario con le mappe. Fra un capitolo e l'altro c'è un intermezzo a quadri, che si può saltare e rivedere. Niente anticipazioni sulla storia.
 
 ## Giocare
 

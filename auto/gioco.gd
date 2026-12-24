@@ -201,6 +201,8 @@ func _valido(d: Variant) -> bool:
 		and d.get("segni") is Dictionary and d.get("debiti") is Array and d.get("punto") is Array and d.get("brodi") is float and d.get("secondi") is float
 
 func salva() -> bool:
+	if luogo not in LUOGHI:
+		return false
 	return _scrivi(SALVA, {"versione": VERSIONE, "luogo": luogo, "punto": [punto.x, punto.y] if punto.is_finite() else [], "segni": segni, "debiti": debiti, "brodi": brodi, "secondi": int(secondi),
 		"gruppo": gruppo, "squadra": squadra, "prove": prove, "perle": perle, "corde": corde, "lettere": lettere, "letti": letti, "dopo": dopo})
 
