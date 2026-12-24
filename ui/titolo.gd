@@ -5,6 +5,7 @@ func costruisci() -> void:
 	pass
 
 func _ready() -> void:
+	salvabile = false   # dal titolo non c'è una partita da salvare
 	Gioco.segni = {}
 	var v: Node3D = load("res://ui/sfondo_titolo.gd").new()
 	add_child(v)
