@@ -925,17 +925,16 @@ func battaglia() -> void:
 			continue
 		await bottone(b.azioni.get_node(m.ab))
 		await fermi(2)
-		var segnato: Dictionary = b.s.chi_in(m.b)   # un bersaglio grande è già in mira da una sua casella qualsiasi: ritoccarlo conferma
-		if b.mira != m.b and (segnato.is_empty() or b.mira not in b.s.caselle(segnato)):
+		# un bersaglio grande è in mira da una sua casella qualsiasi: ritoccarlo conferma
+		var segnato: Dictionary = b.s.chi_in(m.b)
+		var preso := func() -> bool: return b.mira == m.b or not segnato.is_empty() and b.mira in b.s.caselle(segnato)
+		if not preso.call():
 			await tocca(b.cam.unproject_position(b.centro(m.b) + Vector3(0, maxf(0.05, b.livello - b.centro(m.b).y), 0)))
 			await fermi(2)
-			if b.mira != m.b:
-				var t: Dictionary = b.s.chi_in(m.b)
-				if not t.is_empty():
-					await tocca(b.cam.unproject_position(b.fig[t.i].position + Vector3(0, 0.8, 0)))
-					await fermi(2)
-			var a: Dictionary = b.s.chi_in(m.b)
-			if b.mira.x < 0 or (not a.is_empty() and b.mira not in b.s.caselle(a)):
+			if not preso.call() and not segnato.is_empty():
+				await tocca(b.cam.unproject_position(b.fig[segnato.i].position + Vector3(0, 0.8, 0)))
+				await fermi(2)
+			if not preso.call():
 				e(false, "bersaglio %s non preso col dito (%s)" % [m.b, b.mira])
 				b.punta(m.b)
 		await fermi(4)
