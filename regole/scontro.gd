@@ -451,8 +451,12 @@ func _colpisci(u: Dictionary, v: Dictionary, pot: float, tipo: String, ev: Array
 	if v.pv > 0 and tipo in v.deboli:
 		_incrina(v, 2 if tipo == "fulmine" and bagnata(v) else 1, ev)
 
+## Certi scontri finiscono prima dell'ultimo colpo: sotto questa vita il capo non scende.
+func fermata(v: Dictionary) -> int:
+	return ceili(v.pvmax * float(piano.get("fine_a", 0.0))) if v.capo else 0
+
 func _ferisci(v: Dictionary, n: int, ev: Array[Dictionary], forte := false, tipo := "") -> void:
-	v.pv = maxi(0, v.pv - n)
+	v.pv = maxi(fermata(v), v.pv - n)
 	ev.append({"e": "danno", "u": v.i, "n": n, "forte": forte, "tipo": tipo, "pv": v.pv})
 	if v.pv == 0:
 		v.intento = {}
@@ -487,6 +491,25 @@ func _cuci(ev: Array[Dictionary]) -> void:
 		legati = []
 	else:
 		ev.append({"e": "cuce", "u": legati[0], "v": legati[1]})
+
+## I due eroi più vicini si scambiano le abilità: ognuno usa una volta quelle dell'altro, poi riprende le sue.
+func _scambia(ev: Array[Dictionary]) -> void:
+	var h := eroi().filter(func(u: Dictionary) -> bool: return not u.has("sue"))
+	var v := 99
+	var due: Array[Dictionary] = []
+	for i in h.size():
+		for j in range(i + 1, h.size()):
+			var k := distanza(h[i].c, h[j])
+			if k < v:
+				v = k
+				due.assign([h[i], h[j]])
+	if due.is_empty():
+		return
+	for u in due:
+		u.sue = u.abilita
+	due[0].abilita = due[1].sue
+	due[1].abilita = due[0].sue
+	ev.append({"e": "scambia", "u": due[0].i, "v": due[1].i})
 
 func _incrina(v: Dictionary, n: int, ev: Array[Dictionary]) -> void:
 	if v.guardiamax == 0 or v.rotta:
@@ -553,6 +576,9 @@ func inizia_eroe(u: Dictionary) -> Array[Dictionary]:
 func fine_turno(u: Dictionary) -> void:
 	u.t += 1000.0 / u.vel
 	turno += 1
+	if u.has("sue"):
+		u.abilita = u.sue
+		u.erase("sue")
 	_annulla = {}
 
 ## Fa agire la marea o un nemico.
@@ -616,7 +642,7 @@ func _controlla(ev: Array[Dictionary]) -> void:
 	# i ricci da soli non sono un nemico: se restano solo loro, è finita
 	if eroi().is_empty():
 		esito = "persa"
-	elif nemici().all(func(u: Dictionary) -> bool: return u.spine) or con_capo and not unita.any(func(u: Dictionary) -> bool: return u.capo and u.pv > 0):
+	elif nemici().all(func(u: Dictionary) -> bool: return u.spine) or con_capo and not unita.any(func(u: Dictionary) -> bool: return u.capo and u.pv > fermata(u)):
 		esito = "vinta"
 	if esito != "":
 		ev.append({"e": "fine", "esito": esito})
@@ -669,7 +695,7 @@ func _pianifica_mosse(u: Dictionary, h: Dictionary) -> void:
 		u.conta += 1
 	var d := _verso(u, h)
 	u.intento = {"tipo": "zona", "nome": m.nome, "pot": float(m.pot), "colpo": m.get("colpo", "zona"), "celle": []}
-	for k: String in ["fiato", "guardia", "arriva", "carica", "scudo", "apre", "cuce"]:
+	for k: String in ["fiato", "guardia", "arriva", "carica", "scudo", "apre", "cuce", "scambia"]:
 		if m.has(k):
 			u.intento[k] = m[k]
 	if m.has("spinta"):
@@ -698,10 +724,25 @@ func _pianifica_mosse(u: Dictionary, h: Dictionary) -> void:
 				for x in range(-L, L + 1):
 					if posmod(x + y, 2) == int(m.get("pari", 0)) and Vector2i(x, y) not in q:
 						u.intento.celle.append(Vector2i(x, y))
+		"luce":      # riempie tutto il campo, tranne le caselle all'ombra di un gradino
+			for y in A:
+				for x in L:
+					var c := Vector2i(x, y)
+					if c not in caselle(u) and not in_ombra(c, u.c):
+						u.intento.celle.append(c - u.c)
 		"spazzata":  # tre caselle affiancate davanti, più larga che lunga
 			for s in [-1, 0, 1]:
 				u.intento.celle.append(d + Vector2i(d.y, d.x) * s)
 		"intorno": u.intento.celle = _intorno(int(m.get("raggio", 1)), u.dim)
+
+## Fra la casella e la luce, sulla stessa fila, c'è un gradino più alto di lei.
+func in_ombra(c: Vector2i, da: Vector2i) -> bool:
+	var x := c.x + signi(da.x - c.x)
+	while x != da.x and x >= 0 and x < L:
+		if altezza(Vector2i(x, c.y)) > altezza(c):
+			return true
+		x += signi(da.x - c.x)
+	return false
 
 func _verso(u: Dictionary, h: Dictionary) -> Vector2i:
 	var m := Vector2i.LEFT
@@ -800,6 +841,8 @@ func _agisci(u: Dictionary, ev: Array[Dictionary]) -> void:
 		ev.append({"e": "apre", "u": u.i})
 	if n.get("cuce", false):
 		_cuci(ev)
+	if n.get("scambia", false):
+		_scambia(ev)
 	for q: Array in n.get("arriva", []):
 		for c: Vector2i in [Vector2i(7, 0), Vector2i(7, 4), Vector2i(6, 0), Vector2i(6, 4), Vector2i(7, 2)]:
 			if chi_in(c).is_empty():

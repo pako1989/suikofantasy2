@@ -29,6 +29,30 @@ const TESTI := {
 		"Impastò per quaranta. Poi ci pensò un momento, e andò a svegliare i vicini per farsi prestare altre sei madie."],
 	"flotte": ["Al largo, intanto, tre flotte si erano accorte della stessa cosa: il mare aveva uno strappo.",
 		"Ognuna mandò un messaggio alle altre due, per dire di andarsene. I tre messaggi si incrociarono a metà strada, e per la fretta si scontrarono."],
+	"lune": ["Quella notte, sopra Santa Chiglia, sorsero due lune. Rimasero una accanto all'altra, un po' in imbarazzo, come due signore con lo stesso cappello.",
+		"Nessuno sapeva dire quale fosse quella giusta. Zita, nel dubbio, mise fuori una sedia per tutte e due."],
+	"credenza": ["A Punta Sale un uomo aprì la credenza e ci trovò i piatti di un altro. Erano gli stessi, nello stesso ordine, con una scheggiatura in un punto diverso.",
+		"Dalla stanza accanto qualcuno, con la sua voce, chiese chi era. Si guardarono a lungo. Poi, siccome era tardi, misero su l'acqua per due."],
+	"imbuto": ["In mezzo al mare, intanto, si era aperto un buco tondo, largo quanto una piazza. Una nave storta ci girava dentro, scendendo piano.",
+		"A bordo erano in ventidue. Una di loro non sapeva più quale nome fosse il suo."],
+	"capo_riva": ["Il filo fece un rumore piccolo, come un bottone che salta. L'altra riva si allontanò senza rancore, e poi non ci fu più niente da guardare.",
+		"Cala non salutò. Fischiò la nota bassa. Nora aspettò tutta la notte quella alta. Verso l'alba la fece da sola."],
+	"capo_tavola": ["A Santa Chiglia tornarono le stelle giuste. Elio la sera cucina per tre, si ferma, e rimette un piatto nella credenza.",
+		"Nel quaderno di Nora c'è ancora la prima riga. «12 marzo. Mezza mela.» È l'unico debito che non sa più a chi portare."],
+	"riva_una": ["Le due rive diventarono una, e nessuno si accorse di aver perso qualcosa. Per qualche giorno ebbero tutti un leggero mal di testa.",
+		"C'era una ragazza, con due cicatrici sul mento. Sapeva fischiare due note, una dopo l'altra. Le sembrava sempre che la seconda dovesse farla qualcun altro."],
+	"riva_molo": ["Tino passò l'estate sul molo, con un'acciuga in tasca. Aveva fatto una scommessa, ne era sicuro, e l'aveva persa.",
+		"Solo che non si ricordava più con chi."],
+	"marea_filo": ["Il riparatore si sedette fra i due capi e li prese in mano. Disse che andava bene, davvero, e che ci era abituato.",
+		"Le due rive restarono dov'erano, né vicine né lontane. Certe notti il mare tira un poco. Laggiù qualcuno tira dall'altra parte, e tutto sta fermo."],
+	"marea_scodella": ["Una volta l'anno, con la marea più lunga, un robot di latta scende i gradini con una scodella coperta. Ci mette tutto il giorno.",
+		"«HAI GIÀ CENATO?» «Dopo, dopo.» Latta si siede lo stesso. La minestra si fredda, e lui la guarda finché non è ora di risalire."],
+	"minestra": ["Dall'altra parte, quella sera, un uomo si mise a tavola alle sette. Aveva apparecchiato con cura, poi aveva storto una forchetta, apposta.",
+		"Un robot di latta gli chiese che cosa c'era di buono. E lui glielo raccontò: le cipolle, il pesce, il sale. Tutto, dal principio. Nessuno dei due aveva fretta."],
+	"finestre": ["Il mare tornò con calma. Da una parte e dall'altra dell'acqua ci sono due paesi, e ognuno la notte lascia accesa una finestra.",
+		"Una sola per parte. Per dormire basta il buio, e per tornare basta quella."],
+	"in_ritardo": ["Molto più a nord era primavera. Su un ponte appena riparato un uomo con la sciarpa rossa aspettava qualcuno dalle sei del mattino. Non sapeva chi.",
+		"Verso mezzogiorno arrivò una donna con i capelli azzurri, di corsa. «Non so chi sia, lei» disse lui. «Però è in ritardo.»"],
 }
 ## Quadri girati in un luogo del gioco: quale, con quali segni, chi si vede. Gli altri li costruisce una funzione con il loro nome.
 const NEI_LUOGHI := {
@@ -38,6 +62,12 @@ const NEI_LUOGHI := {
 	"asciutto": {"luogo": "strada", "segni": [], "figure": [], "senza": ["ufficiale"]},
 	"sedie": {"luogo": "santa_chiglia", "segni": ["arrivo", "cappellino", "reso", "campana"], "figure": [["zita", -7.4, 2.2, "sx"], ["tino", -2.0, 6.6, "giu"]], "senza": ["zita", "tino"], "sedie": true},
 	"forno": {"luogo": "santa_chiglia", "segni": ["arrivo", "cappellino", "reso", "campana", "dormito"], "figure": [["orso", 3.4, -2.0, "sx"]], "senza": ["orso", "lina", "ulisse", "mirta", "berto", "soldato", "zita"], "forno": true},
+	"lune": {"luogo": "santa_chiglia", "segni": ["arrivo", "cappellino", "reso", "tecla", "cena"], "figure": [["zita", -7.4, 1.4, "su"]], "senza": ["zita", "orso", "rocco", "sandro", "mirta", "ulisse", "lina"], "lune": true},
+	"capo_riva": {"luogo": "nodo", "segni": ["nd_inizio", "nd_vinto", "nd_scelta", "nd_perla", "lettera_nodo"], "figure": [["nora", 0.4, 3.4, "dx"]], "senza": ["cala", "teo", "latta", "riparatore", "rocco", "iride", "ulisse"], "tagliato": true},
+	"riva_una": {"luogo": "incrocio", "segni": ["ic_inizio", "ic_vinto", "ic_punto1", "ic_punto2", "ic_punto3", "ic_perla", "lettera_porta"], "figure": [["nora", 0.6, 2.6, "giu"]], "senza": ["zita_la", "usciere_la", "pia", "tino", "brando", "zita", "orso"]},
+	"riva_molo": {"luogo": "santa_chiglia", "segni": ["arrivo", "cappellino", "reso", "cap1"], "figure": [["tino", 0.0, 8.4, "giu"]], "senza": ["tino", "lina", "ulisse", "rocco", "sandro", "mirta"]},
+	"marea_filo": {"luogo": "nodo", "segni": ["nd_inizio", "nd_vinto", "nd_scelta", "nd_perla", "lettera_nodo"], "figure": [["riparatore", 0.0, 0.6, "giu"]], "senza": ["cala", "teo", "latta", "riparatore", "rocco", "iride", "ulisse", "lina"]},
+	"marea_scodella": {"luogo": "nodo", "segni": ["nd_inizio", "nd_vinto", "nd_scelta", "nd_perla", "lettera_nodo"], "figure": [["riparatore", -0.5, 0.8, "dx"], ["latta", 0.9, 1.2, "sx"]], "senza": ["cala", "teo", "latta", "riparatore", "rocco", "iride", "ulisse", "lina"], "scodella": true},
 	"riva": {"luogo": "ponteluce", "segni": ["p_arrivo"], "figure": [], "senza": []},
 }
 ## Per ogni quadro: da dove a dove va la camera e che cosa guarda.
@@ -52,6 +82,18 @@ const CAMERA := {
 	"timbro": [Vector3(-2.4, 2.6, 3.4), Vector3(1.2, 2.2, 2.9), Vector3(0.2, 0.2, -0.3)],
 	"forno": [Vector3(-3.0, 3.4, 12.6), Vector3(1.0, 2.8, 9.0), Vector3(2.6, 1.2, -4)],
 	"flotte": [Vector3(-9.0, 5.0, 15.0), Vector3(6.0, 3.6, 12.0), Vector3(0, 3.4, -20)],
+	"lune": [Vector3(-3.0, 2.6, 14.0), Vector3(-6.0, 2.2, 12.0), Vector3(-5.0, 6.2, -20)],
+	"credenza": [Vector3(-2.6, 2.4, 7.6), Vector3(0.8, 2.0, 6.6), Vector3(0, 1.3, 0)],
+	"imbuto": [Vector3(-6.0, 15.0, 19.0), Vector3(3.0, 12.0, 16.0), Vector3(0, -1.5, 0)],
+	"capo_riva": [Vector3(-4.0, 3.0, 13.0), Vector3(-1.0, 2.4, 10.4), Vector3(1.4, 2.0, -6)],
+	"capo_tavola": [Vector3(2.4, 2.4, 7.4), Vector3(-0.4, 2.1, 6.2), Vector3(0, 1.1, 0)],
+	"riva_una": [Vector3(-3.0, 3.6, 14.0), Vector3(0.6, 2.2, 9.0), Vector3(0.6, 1.4, 0)],
+	"riva_molo": [Vector3(-3.4, 2.8, 17.4), Vector3(-1.2, 2.2, 14.6), Vector3(0.4, 1.2, 0)],
+	"marea_filo": [Vector3(5.0, 4.0, 15.0), Vector3(0.0, 2.6, 11.0), Vector3(0, 3.4, -4)],
+	"marea_scodella": [Vector3(-3.0, 2.0, 7.6), Vector3(-0.6, 1.6, 6.2), Vector3(0.2, 1.1, 0)],
+	"minestra": [Vector3(-2.4, 2.4, 7.4), Vector3(0.4, 2.0, 6.0), Vector3(0, 1.1, 0)],
+	"finestre": [Vector3(-7.0, 4.6, 20.0), Vector3(4.0, 4.0, 18.0), Vector3(0, 2.0, -8)],
+	"in_ritardo": [Vector3(4.0, 2.2, 12.0), Vector3(-0.6, 2.6, 9.4), Vector3(0, 2.6, -1)],
 	"foglio": [Vector3(-1.5, 3.6, 3.0), Vector3(1.1, 3.0, 2.5), Vector3(0.5, 0, -0.1)],
 	"riva": [Vector3(-12.0, 6.0, 26.0), Vector3(0.0, 4.6, 20.0), Vector3(5.0, 2.6, -6)],
 	"chiglia": [Vector3(-3.0, 6.6, 20.5), Vector3(4.0, 5.2, 18.0), Vector3(3.0, 0.2, 0)],
@@ -174,6 +216,8 @@ func _nel_luogo(q: Dictionary) -> void:
 	add_child(l)
 	for id: String in q.senza:
 		l.gente[id].fig.visible = false
+	for f in l.compagni:
+		f.visible = false
 	for f: Array in q.figure:
 		l.metti(f[0], Vector2(f[1], f[2]), f[3])
 	Gioco.segni = prima[0]
@@ -195,6 +239,21 @@ func _nel_luogo(q: Dictionary) -> void:
 		for i in 12:
 			c.forma(Arredi._uovo(), "sabbia", Color("cf8f46"), Arredi.T(Vector3(0.6 + (i % 6) * 0.42, 0.75 + 0.2 * (i / 6), -0.6)))
 		c.scatola(Vector3(3.0, 0.1, 0.8), "assi", Arredi.LEGNO, Arredi.T(Vector3(1.6, 0.6, -0.6)))
+		c.posa(l)
+	if q.has("lune"):
+		c = Costruttore.new()
+		var luna := Vector3(-19.0, 33.0, -92.0)   # l'altra è quella del cielo
+		c.sfera(3.4, "lume", Color("f4f6ff"), Costruttore.xf(luna), 20)
+		c.alone(luna + Vector3(0, 0, 5), 34.0, Color(0.85, 0.9, 1.0, 0.9))
+		c.posa(l)
+	if q.has("tagliato"):
+		l.filo.visible = false
+		l.telaio.visible = false
+	if q.has("scodella"):
+		l.telaio.visible = false
+		c = Costruttore.new()
+		c.cilindro(0.2, 0.14, 0.13, "intonaco", Color("f6f2e8"), Costruttore.xf(Vector3(0.36, 0.16, 1.5)), 14)
+		c.cilindro(0.21, 0.21, 0.03, "intonaco", Color("5a90b0"), Costruttore.xf(Vector3(0.36, 0.24, 1.5)), 14)
 		c.posa(l)
 	if q.has("sedie"):
 		c = Costruttore.new()
@@ -461,3 +520,142 @@ func _flotte() -> void:
 	a.set_shader_parameter("schiuma", Color("d8c8f0"))
 	Arredi.tre_flotte(c, -0.9)
 	Arredi.cucitura(c, Vector3(0, -0.8, -34.0), 34.0)
+
+## Una cucina: due metà di parete, una finestra, la credenza, la tavola. La usano tre quadri.
+func _stanza(sx: Color, dx: Color, fuori: Color, piatti: int) -> void:
+	Costruttore.ambiente(quadro, {"alto": Color("0c1030"), "mezzo": Color("1a2450"), "basso": Color("38487c"), "sole_col": Color("8a90c0"), "sole": Vector3(0, 0.4, -1), "stelle": 0.6, "ambiente": Color("c8a890"), "forza_ambiente": 0.55, "nebbia": Color("1a2450"), "luce": Color("8a9ad8"), "forza": 0.4, "angolo": Vector3(-46, 30, 0)})
+	for i in 24:
+		for k in 9:
+			c.scatola(Vector3(0.98, 0.2, 0.96), "assi", Arredi.LEGNO.darkened(0.12 + fposmod(i * 0.41 + k * 0.29, 0.18)), Costruttore.xf(Vector3(-11.5 + i, -0.1, -1.8 + k)))
+	c.zona = 1
+	for s: float in [-1.0, 1.0]:
+		var col := sx if s < 0 else dx
+		c.scatola(Vector3(11.6, 4.6, 0.3), "intonaco", col, Costruttore.xf(Vector3(s * 7.0, 2.3, -2.4)))
+		c.scatola(Vector3(1.2, 1.3, 0.3), "intonaco", col, Costruttore.xf(Vector3(s * 0.6, 0.65, -2.4)))
+		c.scatola(Vector3(1.2, 1.5, 0.3), "intonaco", col, Costruttore.xf(Vector3(s * 0.6, 3.85, -2.4)))
+		c.scatola(Vector3(12.6, 0.24, 0.4), "legno", Arredi.TRAVE, Costruttore.xf(Vector3(s * 6.4, 4.5, -2.3)))
+	c.scatola(Vector3(2.4, 1.8, 0.1), "vetro", fuori, Costruttore.xf(Vector3(0, 2.2, -2.6)))
+	for x: float in [-1.2, 0.0, 1.2]:
+		c.scatola(Vector3(0.1, 1.9, 0.2), "legno", Arredi.TRAVE, Costruttore.xf(Vector3(x, 2.2, -2.3)))
+	for y: float in [1.3, 2.2, 3.1]:
+		c.scatola(Vector3(2.5, 0.1, 0.2), "legno", Arredi.TRAVE, Costruttore.xf(Vector3(0, y, -2.3)))
+	c.zona = 2
+	c.scatola(Vector3(2.0, 1.0, 0.7), "assi", Color("7a5038"), Costruttore.xf(Vector3(3.4, 0.5, -1.9)))   # la credenza
+	for k in 3:
+		c.scatola(Vector3(2.0, 0.07, 0.42), "assi", Color("8a5a3c"), Costruttore.xf(Vector3(3.4, 1.7 + k * 0.62, -2.05)))
+		for i in 5:
+			c.cilindro(0.17, 0.17, 0.03, "intonaco", [Color("f6f2e8"), Color("bfe0e4"), Color("e8c8a8")][(i + k) % 3], Costruttore.xf(Vector3(2.66 + i * 0.37, 1.92 + k * 0.62, -2.08), Vector3(PI / 2 - 0.2, 0, 0)), 14)
+	c.scatola(Vector3(2.6, 0.12, 1.3), "assi", Color("a8744a"), Costruttore.xf(Vector3(0, 0.92, 0.3)))
+	for s: float in [-1.1, 1.1]:
+		c.scatola(Vector3(0.12, 0.9, 1.0), "legno", Arredi.TRAVE, Costruttore.xf(Vector3(s, 0.45, 0.3)))
+	for i in piatti:
+		var x := (i - (piatti - 1) * 0.5) * 0.8
+		c.cilindro(0.22, 0.15, 0.09, "intonaco", Color("f6f2e8"), Costruttore.xf(Vector3(x, 1.03, 0.4)), 16)
+		c.cilindro(0.18, 0.18, 0.02, "tela", Color("d8944a"), Costruttore.xf(Vector3(x, 1.075, 0.4)), 16)
+		c.scatola(Vector3(0.03, 0.01, 0.24), "metallo", Color("c8c8d0"), Costruttore.xf(Vector3(x + 0.3, 0.99, 0.42), Vector3(0, 0.3 if i == 0 else 0.0, 0)))
+	Arredi.lanterna(c, Vector3(0.05, 1.24, 0.0))
+	c.alone(Vector3(0.05, 1.3, 0.2), 3.4, Color(1.0, 0.78, 0.45, 0.6))
+	c.luce(Vector3(0.0, 2.0, 1.2), Color("ffc47a"), 3.2, 8.0)
+
+func _credenza() -> void:
+	_stanza(Color("e8dcc4"), Color("9aa4b4"), Color("2a3a78"), 2)
+	_figura("abitante", Vector3(-1.9, 0, 0.7), "dx")
+	_figura("abitante", Vector3(1.9, 0, 0.7), "sx").mat.set_shader_parameter("tinta", Color(0.7, 0.78, 1.0, 0.16))
+
+func _capo_tavola() -> void:
+	_stanza(Color("e8dcc4"), Color("e0d2b8"), Color("2a3a78"), 2)
+	c.sfera(0.09, "tela", Color("c8483a"), Costruttore.xf(Vector3(0.75, 1.06, 0.1)) * Transform3D(Basis.from_scale(Vector3(1, 1, 0.55)), Vector3.ZERO), 10)
+	_figura("nora", Vector3(-1.9, 0, 0.7), "dx")
+	_figura("elio", Vector3(2.3, 0, -0.4), "dx")
+
+func _minestra() -> void:
+	_stanza(Color("a8b0b8"), Color("b4aeb4"), Color("1c2a5c"), 1)
+	_figura("riparatore", Vector3(-1.8, 0, 0.7), "dx")
+	_figura("latta", Vector3(1.8, 0, 0.8), "sx", 0.95)
+
+func _imbuto() -> void:
+	Costruttore.ambiente(quadro, {"alto": Color("0a0a2c"), "mezzo": Color("1c2458"), "basso": Color("3a4a8c"), "sole_col": Color("d0dcff"), "sole": Vector3(0.0, 0.4, -1), "stelle": 2.0, "ambiente": Color("90a0dc"), "forza_ambiente": 0.7, "nebbia": Color("18305c"), "luce": Color("c8d8ff"), "forza": 1.1, "angolo": Vector3(-60, 20, 0), "da": 30.0, "a": 90.0})
+	for k in 9:   # gli anelli dell'imbuto, sempre più stretti
+		c.zona = k / 3
+		var r := 5.0 + pow(k, 1.45) * 0.95
+		for i in 30:
+			var a := i * TAU / 30 + k * 0.13
+			var col := Color("0e3a5c").lerp(Color("5ab0c4"), k / 9.0).lightened(0.06 * sin(i * 1.7 + k))
+			c.scatola(Vector3(r * TAU / 30 + 0.1, 0.4, 2.0 + k * 0.24), "vetro", col.darkened(0.25), Costruttore.xf(Vector3(cos(a) * r, -5.2 + k * 0.95, sin(a) * r), Vector3(0.0, -a + PI / 2, 0.0)))
+			if (i + k) % 4 == 0:
+				c.scatola(Vector3(r * TAU / 30, 0.06, 0.16), "biolume", Color("c8f0f4"), Costruttore.xf(Vector3(cos(a) * (r - 0.9), -4.95 + k * 0.95, sin(a) * (r - 0.9)), Vector3(0, -a + PI / 2, 0)))
+	c.zona = 4
+	c.cilindro(5.4, 5.4, 0.2, "tela", Color("061426"), Costruttore.xf(Vector3(0, -5.6, 0)), 30)
+	var o := Costruttore.xf(Vector3(0, -3.6, 0), Vector3(0.12, 0.6, -0.2))
+	c.scafo(6.6, 2.4, 1.7, -1.0, Color("a85a40"), o * Costruttore.xf(Vector3(0, 0.6, 0)))
+	c.scatola(Vector3(5.2, 0.14, 1.7), "assi", Arredi.LEGNO, o * Costruttore.xf(Vector3(0, 0.62, 0)))
+	c.scatola(Vector3(1.5, 0.9, 1.0), "assi", Color("e8d8b4"), o * Costruttore.xf(Vector3(-1.3, 1.1, 0)))
+	c.scatola(Vector3(1.7, 0.12, 1.2), "legno", Arredi.VERDE, o * Costruttore.xf(Vector3(-1.3, 1.6, 0)))
+	c.cilindro(0.16, 0.2, 1.3, "metallo", Color("c25a44"), o * Costruttore.xf(Vector3(-2.2, 1.8, 0)), 10)
+	c.cilindro(0.06, 0.1, 3.8, "legno", Arredi.TRAVE, o * Costruttore.xf(Vector3(1.0, 2.5, 0)), 8)
+	c.scatola(Vector3(1.6, 1.3, 0.05), "tela", Color("d8b890"), o * Costruttore.xf(Vector3(1.0, 2.6, 0.1)))
+	c.sfera(0.16, "lume", Color("ffd98a"), o * Costruttore.xf(Vector3(2.6, 1.1, 0.0)), 8)
+	c.alone(o * Vector3(2.6, 1.2, 0.3), 3.0, Color(1.0, 0.82, 0.5, 0.8))
+	c.luce(o * Vector3(1.0, 2.6, 1.6), Color("ffcf8a"), 3.0, 7.0)
+	Arredi.polvere(quadro, Vector3(8, 4, 8), Vector3(0, 0, 0), Color(0.8, 0.95, 1, 0.7), 50, 0.07)
+
+## Due paesi, ognuno con una finestra sola accesa, e il mare in mezzo.
+func _finestre() -> void:
+	Costruttore.ambiente(quadro, {"alto": Color("070b28"), "mezzo": Color("16224e"), "basso": Color("3a5088"), "sole_col": Color("d8e0ff"), "sole": Vector3(0.05, 0.36, -1), "stelle": 2.0, "ambiente": Color("7a8cd4"), "forza_ambiente": 0.6, "nebbia": Color("1c2a5c"), "luce": Color("a4b8ff"), "forza": 0.8, "angolo": Vector3(-44, 20, 0), "da": 30.0, "a": 120.0})
+	var quota := func(x: float, z: float) -> float: return smoothstep(3.4, 7.0, absf(x) - z * 0.1) * 1.3 - 0.9
+	Costruttore.distesa(quadro, Costruttore.assi(-26, 26, 0.7, 90), Costruttore.assi(-24, 16, 0.7, 60), quota, func(x: float, z: float, _y: float) -> Color:
+		return (Color("d8c49c") if x < 0 else Color("8a8898")).darkened(fposmod(x * 0.37 + z * 0.71, 0.08)), "sabbia", 4)
+	var a := Costruttore.acqua(quadro, Costruttore.assi(-26, 26, 0.8, 200), Costruttore.assi(-40, 18, 0.8, 200), quota, 3)
+	(quadro.get_node("Acqua") as Node3D).position.y = -0.3
+	a.set_shader_parameter("quota", -0.3)
+	a.set_shader_parameter("cielo", Color("5a74c4"))
+	a.set_shader_parameter("basso", Color("1d3e6c"))
+	a.set_shader_parameter("fondo", Color("0b1840"))
+	a.set_shader_parameter("schiuma", Color("a8bcec"))
+	c.spento = true
+	var tetti := [Arredi.BLU, Arredi.ROSSO, Arredi.OCRA, Arredi.VERDE]
+	for i in 4:
+		c.zona = 1 + i
+		Arredi.casa(c, -9.4 - (i % 2) * 5.6 - i * 0.5, 2.0 - i * 4.0, 0.3, tetti[i], 6.4, 4.4, 2.4, 1.9, 0.3, true, false)
+		Arredi.torre(c, Vector3(8.6 + (i % 2) * 4.6 + i * 0.4, 0.3, 2.0 - i * 3.6), 3.0, 3.4 + (i * 5 % 3) * 0.9, Color("a8a4b8"), -0.3, i, true, false)
+	c.spento = false
+	for q: Array in [[-7.5, 1.7, 4.1], [8.05, 2.1, 3.4]]:
+		c.scatola(Vector3(0.62, 0.7, 0.14), "vetro", Color("ffd98a"), Costruttore.xf(Vector3(q[0], q[1], q[2]), Vector3(0, 0.3 if q[0] < 0 else -0.3, 0)))
+		c.alone(Vector3(q[0], q[1], q[2] + 0.5), 3.8, Color(1.0, 0.8, 0.45, 0.8))
+		c.luce(Vector3(q[0], q[1], q[2] + 1.0), Color("ffc878"), 3.0, 6.0)
+
+## Un ponte di pietra, a primavera.
+func _in_ritardo() -> void:
+	Costruttore.ambiente(quadro, {"alto": Color("4f94d0"), "mezzo": Color("a4d0e8"), "basso": Color("f4f0dc"), "sole_col": Color("fffbe8"), "sole": Vector3(0.4, 0.5, -1), "stelle": 0.0, "ambiente": Color("d8e8ec"), "forza_ambiente": 0.8, "nebbia": Color("c8e0e4"), "luce": Color("fff2d4"), "forza": 1.8, "angolo": Vector3(-44, 36, 0), "da": 24.0, "a": 110.0})
+	var n := FastNoiseLite.new()
+	n.seed = 9
+	n.frequency = 0.05
+	var quota := func(x: float, z: float) -> float:
+		return smoothstep(3.0, 6.4, absf(x) - 0.4 * sin(z * 0.3)) * 1.9 - 1.6 + n.get_noise_2d(x * 3.0, z * 3.0) * 0.25 + smoothstep(-16.0, -40.0, z) * 9.0 * (0.6 + n.get_noise_2d(x, z))
+	Costruttore.distesa(quadro, Costruttore.assi(-24, 24, 0.7, 90), Costruttore.assi(-40, 14, 0.8, 40), quota, func(x: float, z: float, y: float) -> Color:
+		return Color("c8b48c").lerp(Color("7fae5e"), smoothstep(-0.7, 0.1, y)).darkened(0.16 * absf(n.get_noise_2d(x * 9.0, z * 9.0))), "sabbia", 4)
+	var a := Costruttore.acqua(quadro, Costruttore.assi(-24, 24, 0.8, 90), Costruttore.assi(-40, 14, 0.8, 40), quota, 3)
+	(quadro.get_node("Acqua") as Node3D).position.y = -0.8
+	a.set_shader_parameter("quota", -0.8)
+	a.set_shader_parameter("cielo", Color("b4e0f0"))
+	a.set_shader_parameter("basso", Color("5ab4b4"))
+	for i in 17:   # la schiena del ponte
+		var t := i / 16.0 * 2.0 - 1.0
+		var y := 0.5 + (1.0 - t * t) * 0.9
+		c.zona = 1 + i / 6
+		c.scatola(Vector3(0.96, 0.5, 2.6), "pietra", Color("cfc4b0").darkened(0.06 * (i % 3)), Costruttore.xf(Vector3(t * 7.2, y - 0.25, 0.0), Vector3(0, 0, -t * 0.22)))
+		for z: float in [-1.35, 1.35]:
+			if z < 0 or absf(t) > 0.62:
+				c.scatola(Vector3(0.96, 0.6, 0.24), "pietra", Color("bfb4a0").darkened(0.08 * (i % 2)), Costruttore.xf(Vector3(t * 7.2, y + 0.25, z), Vector3(0, 0, -t * 0.22)))
+	for i in 11:   # l'arco
+		var g := PI * i / 10
+		c.scatola(Vector3(0.8, 0.5, 2.4), "pietra", Color("a89c8a"), Costruttore.xf(Vector3(cos(g) * 3.4, -1.0 + sin(g) * 1.75, 0), Vector3(0, 0, g - PI / 2)))
+	for q: Array in [[-9.0, -3.0, 1.0], [9.6, -4.0, 1.2], [-13.0, 1.0, 1.1], [13.6, 0.6, 0.9], [-6.6, -9.0, 1.3], [6.0, -11.0, 1.2]]:   # meli in fiore
+		c.zona = 5
+		var p := Vector3(q[0], quota.call(q[0], q[1]), q[1])
+		c.tratto(p, p + Vector3(0.2, 2.2 * q[2], 0), 0.24, 0.14, "legno", Color("6a4a38"), 7)
+		for k in 7:
+			c.sfera((0.95 - 0.06 * k) * q[2], "tela", Color("f8b8cc") if k % 2 else Color("ffdce6"), Costruttore.xf(p + Vector3(cos(k * 1.1) * 0.9, 2.5 + (k % 3) * 0.5, sin(k * 1.1) * 0.7) * q[2]), 9)
+	_figura("aren", Vector3(-0.9, 1.4, 0.2), "dx")
+	_figura("azzurra", Vector3(1.2, 1.38, 0.2), "sx")
+	Arredi.polvere(quadro, Vector3(10, 3, 5), Vector3(0, 2.6, 0), Color(1, 0.86, 0.9, 0.9), 60, 0.09)

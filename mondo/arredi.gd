@@ -541,3 +541,71 @@ static func tre_flotte(c: Costruttore, y := -1.6, k := 1.0) -> void:
 	for i in 9:
 		nave_muta(c, Vector3(-22.0 + i * 5.5, y - 0.2, -42.0 - (i * 5 % 3) * 4.0), 8.0, 0.3 - i * 0.07)
 	c.zona = z + 4
+
+## Il mare tenuto fermo ai lati di una strada: strisce d'acqua sempre più chiare verso l'alto, con qualche pesce.
+static func pareti_acqua(c: Costruttore, mezza: float, h: float, z: float) -> void:
+	var zona := c.zona
+	var basso := Color("0f4a62")
+	var alto := Color("4fb4ba")
+	var strisce := 26
+	for k in strisce:
+		var t := float(k) / strisce
+		var y := t * h - 0.6 + h * 0.5 / strisce
+		var onda := sin(k * 0.55) * 0.3
+		var col := basso.lerp(alto, pow(t, 1.3)).lightened(0.025 * sin(k * 1.9)).darkened(0.2)
+		c.zona = zona + 1
+		c.scatola(Vector3(mezza * 2.4, h / strisce + 0.03, 0.4), "vetro", col, T(Vector3(0, y, z + onda)))
+		for s: float in [-1.0, 1.0]:
+			c.zona = zona + (2 if s < 0 else 3)
+			c.scatola(Vector3(0.4, h / strisce + 0.03, 24.0), "vetro", col.darkened(0.06), T(Vector3(s * (mezza + onda), y, z + 11.0)))
+	c.zona = zona + 5
+	for i in 9:   # lame di luce che scendono dall'alto
+		var x := -mezza + (i + 0.5) * mezza * 2.0 / 9
+		c.alone(Vector3(x, h * (0.45 + 0.06 * (i % 3)), z + 1.5), h * 0.55, Color(0.7, 1.0, 0.95, 0.1))
+	c.zona = zona + 4
+	for i in 11:   # pesci fermi a guardare
+		var x := -mezza * 0.9 + i * mezza * 0.18
+		var y := 5.0 + (i * 7 % 5) * h * 0.1
+		var s := 0.3 + 0.12 * (i % 3)
+		c.sfera(s, "tela", Color("0c3448"), T(Vector3(x, y, z + 1.0)) * Transform3D(Basis.from_scale(Vector3(1.7, 0.7, 0.4)), Vector3.ZERO), 8)
+		c.cilindro(0.0, s * 0.6, s, "tela", Color("0c3448"), T(Vector3(x - s * 1.8, y, z + 1.0), Vector3(0, 0, -PI / 2)) , 4)
+	c.zona = zona
+
+## La stanza tonda in cima a un faro (o in fondo): mezzo giro di conci di pietra e finestre strette.
+static func tamburo(c: Costruttore, p: Vector3, r: float, h: float, g: RandomNumberGenerator, chiaro := Color("8a86a8")) -> void:
+	var zona := c.zona
+	var n := 26
+	for i in n:
+		c.zona = zona + 1 + i / 9
+		var a := -PI * 0.06 + i * PI * 1.12 / (n - 1)
+		var q := p + Vector3(-cos(a) * r, 0, -sin(a) * r)
+		var ry := PI / 2 - a
+		var finestra := i % 5 == 2
+		var file := int(h / 0.9)
+		for k in file:
+			if finestra and k in [3, 4, 5]:
+				continue
+			c.scatola(Vector3(r * PI * 1.14 / n, 0.88, 0.6), "pietra", chiaro.darkened(g.randf() * 0.2), T(q + Vector3(0, 0.45 + k * 0.9, 0), Vector3(0, ry, 0)))
+		if finestra:
+			c.scatola(Vector3(r * PI * 1.1 / n, 2.7, 0.1), "vetro", Color("5a78b8"), T(q + Vector3(0, 4.05, 0), Vector3(0, ry, 0)))
+			c.alone(q * Vector3(0.94, 1, 0.94) + Vector3(0, 4.05, 0), 3.0, Color(0.55, 0.7, 1.0, 0.35))
+	c.zona = zona
+
+## Due fili grossi come tronchi che scendono da una parte e dall'altra e si toccano in p.
+static func due_fili(c: Costruttore, p: Vector3, h: float) -> void:
+	for s: float in [-1.0, 1.0]:
+		c.zona += 1
+		var vivo := Color("fff2cc") if s < 0 else Color("b9a6ff")
+		for k in 5:
+			var a := p
+			for i in 15:
+				var t := (i + 1) / 15.0
+				var giro := t * 15.0 + k * TAU / 5
+				var largo := 0.1 + 0.5 * minf(t * 4.0, 1.0)
+				var b := p + Vector3(s * (pow(t, 0.8) * h * 0.95) + cos(giro) * largo * 0.5, pow(t, 1.5) * h + sin(giro) * largo, cos(giro) * largo - t * 4.0)
+				c.tratto(a, b, 0.13, 0.13, "lume" if k % 2 == 0 else "tela", vivo.darkened(0.08 * k), 5)
+				a = b
+		for i in 6:
+			var t := (i + 1) / 7.0
+			c.alone(p + Vector3(s * pow(t, 0.8) * h * 0.95, pow(t, 1.5) * h, -t * 4.0 + 0.5), 3.6, Color(vivo, 0.32))
+	c.alone(p, 4.0, Color(1.0, 0.92, 0.8, 0.6))

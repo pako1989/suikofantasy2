@@ -27,9 +27,13 @@ const LUOGHI := {
 		"punti": [["Il molo", -13.0, 6.4, 0.3], ["Il ponte", -4.0, 2.4, 0.6], ["Locanda di Brando", 3.6, -4.6, 0.3], ["Porta azzurra", 9.8, -2.6, 0.3], ["La diga", 20.0, -4.4, 0.3]]},
 	"mezzomare": {"nome": "Il mare di mezzo", "carta": Vector2(0.70, 0.80), "se": "mm_inizio", "larga": 40.0, "centro": Vector2(0.0, -1.0),
 		"punti": [["Le zattere", 0.0, 5.6, 0.0], ["Navi della Compagnia", -13.0, -8.6, 0.0], ["Navi di Ostro", 13.0, -8.6, 0.0]]},
+	"incrocio": {"nome": "L'incrocio", "carta": Vector2(0.54, 0.88), "se": "ic_inizio", "larga": 36.0, "centro": Vector2(0.0, -1.6),
+		"punti": [["La strada di Santa Chiglia", -10.4, 6.2, 0.0], ["La strada di Ponteluce", 9.6, 6.2, 0.0], ["La casa con due facciate", -3.2, -7.6, 3.0]]},
+	"nodo": {"nome": "Il nodo", "carta": Vector2(0.37, 0.90), "se": "nd_inizio", "larga": 34.0, "centro": Vector2(0.0, -0.6),
+		"punti": [["Sabbia bianca", -8.0, 5.0, 0.0], ["Sabbia nera", 8.0, 5.0, 0.0]]},
 }
 ## I luoghi senza una mappa loro stanno dentro, o accanto, a un altro.
-const DENTRO := {"sala": "lanterna", "strada": "santa_chiglia", "casa": "ponteluce", "locanda": "ponteluce", "laboratorio": "ponteluce", "magazzino": "lanterna", "archivio": "lanterna"}
+const DENTRO := {"sala": "lanterna", "strada": "santa_chiglia", "casa": "ponteluce", "locanda": "ponteluce", "laboratorio": "ponteluce", "magazzino": "lanterna", "archivio": "lanterna", "faro_rovescio": "incrocio"}
 
 static func qui() -> String:
 	var l: String = DENTRO.get(Gioco.luogo, Gioco.luogo)

@@ -312,7 +312,7 @@ func _notification(cosa: int) -> void:
 
 # --- dialoghi ------------------------------------------------------------------
 
-## Righe: {c,t} parla · {se} salta la riga se falso · {segna} · {debito,id} · {fatto:id} · {scelta:[{t,vai,se}]} · {fai:metodo} · {vai:scena}
+## Righe: {c,t} parla · {se} salta la riga se falso · {segna} · {debito,id} · {fatto:id} · {scelta:[{t,vai,se}]} · {fai:metodo argomenti} · {vai:scena}
 func recita(id: String) -> void:
 	occupato = true
 	dialogo.apri()
@@ -342,7 +342,8 @@ func _righe(id: String) -> void:
 			avviso("Hai ricevuto: Brodo di Orso ×%d" % int(r.brodi))
 			Suoni.fx("premio")
 		if r.has("fai"):
-			await call(r.fai)
+			var f: PackedStringArray = r.fai.split(" ", false)
+			await callv(f[0], Array(f.slice(1)))
 		if r.has("regia"):
 			await _regia(r.regia[0], r.regia[1])
 		if r.has("scelta"):

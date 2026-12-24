@@ -8,12 +8,13 @@ const NOMI := {"nora": "Nora", "lina": "Lina", "ulisse": "Ulisse", "zita": "Zita
 	"cittadino": "Cittadino", "cittadina": "Cittadina", "esattore": "Esattore",
 	"iride": "Iride", "marosa": "Marosa", "pepe": "Pepe", "tessitrice": "Tessitrice", "nomade": "Nomade", "dragan": "Dragan", "gemma": "Gemma", "nico": "Nico",
 	"profugo": "Dino", "profuga": "Agnese", "dottoressa": "Dottoressa", "falco": "Falco", "capolampista": "Capo lampista",
-	"delia": "Delia", "elio": "Elio", "nives": "Nives", "aren": "Uomo con la sciarpa", "milo": "Milo", "pia": "Pia", "brando": "Brando", "riparatore": "Teo", "dragan_la": "L'altro Dragan", "lina_la": "L'altra Lina", "provino": "Provino", "undici": "Undici", "salaia": "Salinara", "marinaio": "Marinaio"}
+	"delia": "Delia", "elio": "Elio", "nives": "Nives", "aren": "Uomo con la sciarpa", "milo": "Milo", "pia": "Pia", "brando": "Brando", "riparatore": "Teo", "dragan_la": "L'altro Dragan", "lina_la": "L'altra Lina", "provino": "Provino", "undici": "Undici", "salaia": "Salinara", "marinaio": "Marinaio",
+	"nessuna": "?", "diciassette": "Il numero diciassette", "zita_la": "L'altra Zita", "usciere_la": "L'altro usciere", "lampista": "Lampista"}
 const COLORI := {"nora": "b8701c", "lina": "3f6aa8", "ulisse": "2f4f78", "zita": "7a4a86", "orso": "a04438", "mirta": "3f7f6a", "tino": "b06a20",
 	"sandro": "2f6a50", "rocco": "5a6474", "anselmo": "9a7a2a", "tecla": "3a3440", "ada": "a85a2a", "oreste": "2f6280", "teo": "8a6238", "latta": "6a7a86",
 	"ufficiale": "2a3358", "berto": "2a3358", "soldato": "2a3358", "cala": "2a3358",
 	"iride": "b04a5a", "marosa": "2f7a74", "pepe": "b06a20", "dragan": "8a3a34", "gemma": "5a6490", "nico": "3f6aa8", "dottoressa": "7a5a64", "falco": "4a5a78",
-	"delia": "3f6f8a", "elio": "6a5a3a", "nives": "7a5a64", "milo": "9a4a7a", "pia": "a86a2a", "brando": "9a4a30", "riparatore": "5a6a4a", "dragan_la": "5a5a64", "lina_la": "2f4a5a", "provino": "4a7a90", "undici": "2a7aa0", "salaia": "a04a3a", "marinaio": "4a5a78", "capolampista": "9a6a20", "usciere": "7a2f34"}
+	"delia": "3f6f8a", "elio": "6a5a3a", "nives": "7a5a64", "milo": "9a4a7a", "pia": "a86a2a", "brando": "9a4a30", "riparatore": "5a6a4a", "dragan_la": "5a5a64", "lina_la": "2f4a5a", "provino": "4a7a90", "undici": "2a7aa0", "salaia": "a04a3a", "marinaio": "4a5a78", "capolampista": "9a6a20", "usciere": "7a2f34", "nessuna": "7a6a5a", "diciassette": "6a5a4a", "zita_la": "8a3a5a", "usciere_la": "3a6a5a", "lampista": "9a6a20"}
 ## Le espressioni dei ritratti: arte/ritratti/<chi>_<umore>.png. Se manca, si usa il ritratto normale.
 const UMORI := ["sorriso", "triste", "arrabbiato", "sorpreso", "pianto"]
 static var storia: Array = []     # ultime battute, per Rileggi
@@ -87,7 +88,9 @@ func _ready() -> void:
 ## Il nome da mostrare. Chi non si conosce ancora resta un punto interrogativo.
 ## Il file del ritratto. Nives e la dottoressa del capitolo 2 sono la stessa persona.
 static func volto(chi: String, umore := "") -> String:
-	var id := "dottoressa" if chi == "nives" else chi
+	var id: String = {"nives": "dottoressa", "nessuna": "nora", "zita_la": "zita"}.get(chi, chi)
+	if chi == "diciassette" and Gioco.vale("svelato"):   # prima ha la sciarpa fin sul naso
+		id = "anselmo"
 	var f := "res://arte/ritratti/%s_%s.png" % [id, umore]
 	return f if umore != "" and ResourceLoader.exists(f) else "res://arte/ritratti/%s.png" % id
 

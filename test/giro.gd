@@ -1,6 +1,6 @@
 extends Node
 ## Partita intera fatta da sola, con tocchi veri sullo schermo:
-## godot --headless --path . --fixed-fps 30 res://test/giro.tscn [-- foto=/tmp/giro battaglia cap2 relitto cap3 cap4 scelta=0..2]
+## godot --headless --path . --fixed-fps 30 res://test/giro.tscn [-- foto=/tmp/giro battaglia cap2 relitto cap3 cap4 cap5 scelta=0..2]
 ## cap2 comincia dalla fine del capitolo 1; scelta dice che cosa rispondere alla ronda.
 ## Esce con 1 se qualcosa si blocca.
 
@@ -10,6 +10,7 @@ var da_cap2 := false
 var da_relitto := false
 var da_cap3 := false
 var da_cap4 := false
+var da_cap5 := false
 var scelta := 0
 var _k := 0
 var errori := 0
@@ -21,6 +22,8 @@ func _ready() -> void:
 			foto = a.substr(5)
 		if a == "relitto":
 			da_relitto = true
+		if a == "cap5":
+			da_cap5 = true
 		if a == "cap4":
 			da_cap4 = true
 		if a == "cap3":
@@ -49,6 +52,19 @@ func _sposta() -> void:
 		await scena("Battaglia")
 		await battaglia()
 		await scena("SantaChiglia")
+	elif da_cap5:
+		for x: String in ["arrivo", "reso", "campana", "dormito", "notte_fine", "nave_fine", "tecla", "cena", "cap1", "c2", "cap2", "bordo_visto", "lettera_compito", "c3", "c3_verita", "p_mattina", "lista_fatta", "c3_notte", "c3_ritorno", "cap3", "iride", "rocco", "sandro", "cala", "c4", "cap4", "casa_piatti"] + ([["sandro_dentro", "prova_resi", "prova_olio", "arc_olio", "arc_prima", "sedia3"], ["sandro_dentro", "prova_resi"], ["sandro_fuori"]][scelta] as Array):
+			Gioco.segna(x)
+		Gioco.gruppo = ["nora", "lina", "ulisse", "rocco", "iride", "cala"] + (["sandro"] if scelta < 2 else [])
+		Gioco.squadra = ["nora", "lina", "rocco", "iride"]
+		for i in 16:
+			Gioco.lettere.append(["conta_sale", "strada", "lampada", "tegola", "restituita", "compito", "elio_1", "elio_2", "elio_3", "x1", "x2", "x3", "x4", "x5", "x6", "x7"][i])
+		Gioco.debiti = [{"id": "cena", "t": "x"}]
+		Gioco.prove = 21
+		Gioco.brodi = 4
+		Gioco.vai("fine")
+		await scena("Fine")
+		await capitolo5()
 	elif da_cap4:
 		for x: String in ["arrivo", "reso", "campana", "dormito", "notte_fine", "nave_fine", "tecla", "cena", "cap1", "c2", "cap2", "bordo_visto", "lettera_compito", "c3", "c3_verita", "p_mattina", "lista_fatta", "c3_notte", "c3_ritorno", "cap3", "iride", "rocco", "sandro", "cala"]:
 			Gioco.segna(x)
@@ -61,6 +77,7 @@ func _sposta() -> void:
 		Gioco.vai("fine")
 		await scena("Fine")
 		await capitolo4()
+		await capitolo5()
 	elif da_cap3:
 		for x: String in ["arrivo", "reso", "campana", "dormito", "notte_fine", "nave_fine", "tecla", "cena", "cap1", "c2", "cap2", "bordo_visto", "lettera_compito"]:
 			Gioco.segna(x)
@@ -73,6 +90,7 @@ func _sposta() -> void:
 		await scena("Fine")
 		await capitolo3()
 		await capitolo4()
+		await capitolo5()
 	elif da_cap2 or da_relitto:
 		for x: String in ["arrivo", "reso", "campana", "dormito", "notte_fine", "nave_fine", "tecla", "cena", "cap1", "promessa_mirta", "lettera_strada", "rocco", "sandro", "ada", "oreste"]:
 			Gioco.segna(x)
@@ -95,11 +113,13 @@ func _sposta() -> void:
 			await capitolo2()
 		await capitolo3()
 		await capitolo4()
+		await capitolo5()
 	else:
 		await tutto()
 		await capitolo2()
 		await capitolo3()
 		await capitolo4()
+		await capitolo5()
 	print("GIRO FINITO, errori: ", errori, ", tempo di gioco ", int(Gioco.secondi), " s")
 	albero.quit(1 if errori else 0)
 
@@ -201,9 +221,9 @@ func cammina(a: Vector2) -> bool:
 func parla(vicino: Vector2, scelte: Array = [], che := "") -> void:
 	var l: Luogo = albero.current_scene
 	var fatto := false
-	for g in 16:
+	for g in 32:   # prima i posti ben lontani dagli altri, poi, fra due vicini, quelli appena più comodi
 		var p := vicino + Vector2.from_angle(PI / 2 + g * TAU / 16) * 1.25
-		var altri := l.punti.any(func(x: Dictionary) -> bool: return x.pos.distance_to(vicino) > 0.1 and x.pos.distance_to(p) < 1.25 + 0.5 and (x.get("se", "") == "" or Gioco.vale(x.se)))
+		var altri := l.punti.any(func(x: Dictionary) -> bool: return x.pos.distance_to(vicino) > 0.1 and x.pos.distance_to(p) < (1.75 if g < 16 else 1.4) and (x.get("se", "") == "" or Gioco.vale(x.se)))
 		if not altri and l.libero(p) and await cammina(p):
 			fatto = true
 			break
@@ -699,6 +719,114 @@ func capitolo4() -> void:
 	await scatta("fine 4")
 	e(Gioco.salvataggio().segni.has("cap4"), "la fine del capitolo 4 è nel salvataggio")
 	e(Gioco.lettere.size() == 16, "sedici lettere (%d)" % Gioco.lettere.size())
+
+func capitolo5() -> void:
+	var fuori := Gioco.vale("sandro_fuori !sandro_dentro")
+	await intermezzo(5)
+	await arriva("Buonanotte")
+	await parla(_punto("Quaderno"), [], "quaderno, troppo presto")
+	for id: String in ["lina", "ulisse", "iride", "rocco", "cala", "elio", "delia", "gemma", "dragan", "sandro", "teo", "latta", "diciassette"]:
+		await parla(albero.current_scene.gente[id].pos, [], "la discesa, " + id)
+	e(not fuori or "sandro" in Gioco.gruppo, "sandro è tornato")
+	await parla(_punto("Quaderno"), ["Aspetta. Dimmelo prima tu.", "Nora. Mi chiamo Nora."], "quaderno")
+	await arriva("Incrocio")
+	for id: String in ["zita", "zita_la", "usciere", "usciere_la", "tino", "orso", "brando"]:
+		await parla(albero.current_scene.gente[id].pos, [], "l'incrocio, " + id)
+	await parla(_punto("Raccogli"), [], "busta")
+	await parla(Vector2(1.2, 1.0), [], "perla delle due rive")
+	if scelta != 1:   # senza i punti d'oro la fiducia arriva più tardi
+		await parla(Vector2(-9.4, 4.0), ["È tuo, Cala."], "bottoni, sbagliato")
+		await parla(Vector2(-9.4, 4.0), ["È mio. Me l'ha lasciato papà la mattina che è partito."], "bottoni")
+		await parla(Vector2(0.4, 4.0), ["È tuo. Eri tu che apparecchiavi."], "piatto")
+		await parla(Vector2(8.6, 4.0), ["È di tutte e due."], "fischio")
+	e(Gioco.vale("fiducia_cala") == (scelta != 1), "la fiducia di Cala")
+	await parla(_punto("Scala"), ["Tagliamo questo filo e scendiamo."], "il filo")
+	await perdi("Incrocio")
+	await parla(_punto("Scala"), ["Tagliamo questo filo e scendiamo."], "di nuovo il filo")
+	await scontro("punti", "Incrocio")
+	await parla(_punto("Scala"), ["Scendiamo."], "scala")
+	await arriva("FaroRovescio")
+	await parla(_punto("Porta"), [], "porta, troppo presto")
+	await parla(albero.current_scene.gente.tecla.pos, [], "tecla")
+	await parla(albero.current_scene.gente.lampista.pos, [], "lampista")
+	await parla(_punto("Raccogli"), [], "perla di lume")
+	if scelta != 2:
+		await parla(Vector2(-4.6, -0.4), [], "casse")
+		await parla(Vector2(1.0, -0.7), [], "scrittoio")
+	await parla(_punto("Rocchetti"), ["Fermiamoli."], "rocchetti")
+	await perdi("FaroRovescio")
+	await parla(_punto("Rocchetti"), ["Fermiamoli."], "di nuovo i rocchetti")
+	await scontro("rocchetti", "FaroRovescio")
+	await parla(_punto("Porta"), ["Entriamo."], "porta")
+	await scena("FaroRovescio")
+	await fermi(6)
+	await dialoghi(["Il registro con il nastro nero. Sessantuno nomi.", "Con che cosa è accesa, questa luce?", "«Gentile signor Quaranta, di anni trentatré.»"])
+	var carte := ["prova_resi", "prova_olio", "arc_prima"].filter(func(x: String) -> bool: return Gioco.vale(x)).size()
+	e(Gioco.vale("causa_vinta") == (carte >= 2), "la causa (%d carte)" % carte)
+	await perdi("FaroRovescio")
+	await parla(_punto("Lampada"), [], "di nuovo la lampada")
+	await scena("Battaglia")
+	e(Gioco.scontro == ("lampada" if carte >= 2 else "lampada_dura"), "la lampada alta")
+	await battaglia()
+	var l: Node
+	await scena("FaroRovescio")
+	l = albero.current_scene
+	await fermi(6)
+	await dialoghi()
+	await _altra(l)
+	await arriva("FaroRovescio")
+	e(Gioco.vale("causa_chiusa fr_fatto"), "la causa è chiusa")
+	await parla(albero.current_scene.gente.anselmo.pos, [], "anselmo")
+	await parla(_punto("Il filo"), ["Scendiamo dal filo."], "botola")
+	await arriva("Nodo")
+	await parla(albero.current_scene.gente.riparatore.pos, [], "riparatore, troppo presto")
+	for id: String in ["lina", "ulisse", "iride", "rocco", "cala", "sandro"]:
+		await parla(albero.current_scene.gente[id].pos, [], "al nodo, " + id)
+	await parla(Vector2(-7.4, 3.8), [], "il patto")
+	await parla(Vector2(7.6, 4.0), [], "perla doppia")
+	await parla(_punto("Guarda"), [], "il nodo piccolo")
+	e(Gioco.vale("fiducia_cala nd_mela"), "la mela")
+	await parla(albero.current_scene.gente.riparatore.pos, ["Teo. Fermati."], "riparatore")
+	await perdi("Nodo")
+	await parla(albero.current_scene.gente.riparatore.pos, [], "di nuovo il telaio")
+	await scena("Battaglia")
+	await battaglia()
+	await scena("Nodo")
+	await fermi(6)
+	await dialoghi([["Com'era, lui?"], ["Hai già cenato?", "Com'era, lui?"], ["Perché proprio lei doveva ripararlo?", "Com'era, lui?"]][scelta])
+	e(Gioco.vale("teo_seduto nd_scelta"), "teo si è seduto")
+	await parla(albero.current_scene.gente.riparatore.pos, [], "riparatore, dopo")
+	# prima un altro finale, poi si torna al nodo e si fa quello vero
+	await parla(_punto("I due capi"), [["Tagliarlo.", "Lo taglio."], ["Stringerlo, finché le due rive diventano una.", "Lo stringo."], ["Lasciarlo a chi si è offerto di tenerlo.", "Glielo lascio."]][scelta], "i due capi")
+	await _finale(["capo", "riva", "marea"][scelta])
+	Gioco.vai("titolo")
+	await scena("Titolo")
+	await bottone(trova(albero.current_scene, "Continua"))
+	await scena("Fine")
+	await fermi(20)
+	await bottone(trova(albero.current_scene, "Torna al nodo"))
+	await arriva("Nodo")
+	e(not Gioco.vale("cap5"), "di nuovo prima della scelta")
+	await parla(_punto("I due capi"), ["Fare un nodo.", "«Dove sono nata.» Vado sulla riva di Ponteluce." if scelta == 1 else "«Dove sono cresciuta.» Resto sulla riva di Santa Chiglia."], "il nodo")
+	await arriva("SantaChiglia")
+	for id: String in ["tino", "zita", "orso", "mirta", "ulisse", "rocco", "gemma", "iride", "dragan", "sandro", "anselmo", "teo", "lina", "delia", "elio", "cala"]:
+		await parla(albero.current_scene.gente[id].pos, [], "sei mesi dopo, " + id)
+	await parla(Vector2(-6.6, 6.9), [], "baccala")
+	await parla(_punto("A tavola"), ["Sediamoci."], "a tavola")
+	await _finale("nodo")
+	e(Gioco.lettere.size() == 18 or scelta == 1 or da_cap5, "diciotto lettere (%d)" % Gioco.lettere.size())
+	print("  debiti aperti: ", Gioco.debiti.filter(func(d: Dictionary) -> bool: return not d.get("fatto", false)).map(func(d: Dictionary) -> String: return d.id))
+
+func _finale(quale: String) -> void:
+	await scena("Introduzione")
+	for i in 900:
+		if not albero.current_scene or albero.current_scene.name != "Introduzione":
+			break
+		await tocca(Vector2(700, 640))
+	await scena("Fine")
+	await fermi(20)
+	await scatta("finale " + quale)
+	e(Gioco.salvataggio().segni.has("visto_" + quale) and Gioco.vale("esito_" + quale), "finale " + quale)
 
 func _punto(testo: String) -> Vector2:
 	for x: Dictionary in albero.current_scene.punti:

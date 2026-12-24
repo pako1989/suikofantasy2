@@ -20,6 +20,8 @@ const CONSIGLI := {
 	"filo": "Due di voi sono cuciti insieme: quello che sente uno, a metà lo sente l'altro. Allontanali di quattro caselle e il filo si spezza.",
 	"eco": "Ogni eco assomiglia a uno di voi, ma teme cose diverse. Tocca un'eco per vedere quali.",
 	"scudo": "I provini si riparano a vicenda. Portane uno lontano dagli altri con una spinta, poi colpisci.",
+	"scambia": "Il filo vi ha scambiato le mani: per un turno ognuno usa le abilità dell'altro. Poi passa.",
+	"ombra": "La luce piena brucia tutto il campo, tranne chi ha un gradino più alto fra sé e la lampada. Le caselle in ombra restano libere.",
 	"due_mani": "Cala e Nora possono colpire insieme: basta che siano tutte e due vicine allo stesso bersaglio.",
 	"fascio": "Il fascio brucia tutta una riga. Chi ha i piedi nell'acqua si scotta la metà.",
 	"rotta": "Guardia rotta: perde il turno e subisce metà danni in più. È il momento di picchiare.",
@@ -126,6 +128,12 @@ const CAMPI := {
 		"cielo": {"alto": Color("050820"), "mezzo": Color("121a46"), "basso": Color("2a3870"), "sole_col": Color("c8d4f4"), "sole": Vector3(-0.4, 0.3, -1), "stelle": 2.2, "ambiente": Color("8a98dc"), "forza_ambiente": 0.72, "nebbia": Color("182250"), "luce": Color("b0c0f0"), "forza": 1.2, "angolo": Vector3(-38, 50, 0), "da": 22.0, "a": 90.0}},
 	"mezzo": {"scuro": "20264e", "chiaro": "5a5078", "caselle": ["b08c64", "c8a070", "8e6e54"], "acqua": ["c8a45a", "2c4488", "0c1444"], "liscio": true, "mat": ["assi", "assi", "legno"],
 		"cielo": {"alto": Color("0c0a30"), "mezzo": Color("38306e"), "basso": Color("8a7ab0"), "sole_col": Color("ffe9b0"), "sole": Vector3(0.0, 0.26, -1), "stelle": 2.2, "ambiente": Color("a49cdc"), "forza_ambiente": 0.8, "nebbia": Color("40386e"), "luce": Color("ffe8c0"), "forza": 1.3, "angolo": Vector3(-36, 40, 0), "da": 22.0, "a": 90.0}},
+	"incrocio": {"scuro": "2c4a5c", "chiaro": "7a9a98", "caselle": ["a8b0a8", "c4c0a8", "8ea0a8"], "acqua": ["9adce0", "2c8a98", "0e3a5c"], "liscio": true, "mat": ["ciottoli", "pietra", "pietra"],
+		"cielo": {"alto": Color("0a2a4c"), "mezzo": Color("1f6a86"), "basso": Color("7ac8c0"), "sole_col": Color("e8fff0"), "sole": Vector3(0.0, 0.5, -1), "stelle": 0.0, "ambiente": Color("a0d0d8"), "forza_ambiente": 0.85, "nebbia": Color("2c7088"), "luce": Color("e8fff0"), "forza": 1.3, "angolo": Vector3(-56, 24, 0), "da": 20.0, "a": 70.0}},
+	"rovescio": {"scuro": "2a2844", "chiaro": "5c5a80", "caselle": ["b4b0c4", "d0c8c8", "9490ac"], "acqua": ["5a5a9c", "20244a", "0c0e24"], "liscio": true, "mat": ["pietra", "pietra", "pietra"],
+		"cielo": {"alto": Color("0c0c20"), "mezzo": Color("1a1a38"), "basso": Color("2c2a50"), "sole_col": Color("2c2a50"), "sole": Vector3(0, -0.5, -1), "stelle": 0.0, "ambiente": Color("a8a8d4"), "forza_ambiente": 0.7, "nebbia": Color("1c1c3c"), "luce": Color("fff6e0"), "forza": 1.5, "angolo": Vector3(-34, -52, 0), "da": 24.0, "a": 90.0}},
+	"nodo": {"scuro": "3a3654", "chiaro": "d8d0c8", "caselle": ["e8e0d4", "f6f0e4", "c8c0c0"], "acqua": ["d8c8f0", "4a4888", "14123a"], "liscio": true, "mat": ["sabbia", "sabbia", "sabbia"], "meta": "4a4664",
+		"cielo": {"alto": Color("05040f"), "mezzo": Color("16123a"), "basso": Color("4a3a78"), "sole_col": Color("ffe9b0"), "sole": Vector3(0.0, 0.3, -1), "stelle": 3.0, "ambiente": Color("b4a8dc"), "forza_ambiente": 0.8, "nebbia": Color("221c4c"), "luce": Color("ffeccc"), "forza": 1.4, "angolo": Vector3(-44, 30, 0), "da": 24.0, "a": 90.0}},
 	"ponte": {"scuro": "1e2648", "chiaro": "4c5478", "caselle": ["8a7a6c", "a08c74", "6c6470"], "acqua": ["5a70b8", "183c64", "081230"], "liscio": true, "mat": ["assi", "ciottoli", "pietra"],
 		"cielo": {"alto": Color("050720"), "mezzo": Color("141c48"), "basso": Color("34406e"), "sole_col": Color("c0cce8"), "sole": Vector3(-0.4, 0.3, -1), "stelle": 1.5, "ambiente": Color("8492d0"), "forza_ambiente": 0.75, "nebbia": Color("1a2450"), "luce": Color("ffdc98"), "forza": 1.4, "angolo": Vector3(-46, 34, 0), "da": 24.0, "a": 80.0}},
 }
@@ -149,6 +157,8 @@ func _arena() -> void:
 			var h := s.altezza(Vector2i(x, y))
 			var p := centro(Vector2i(x, y))
 			var col := Color(tema.caselle[h])
+			if tema.has("meta") and x >= 4:   # dall'altra parte la sabbia è nera
+				col = Color(tema.meta).lightened(0.08 * h)
 			col = col.lightened(0.05 if (x + y) % 2 else 0.0)
 			c.scatola(Vector3(LX * 0.97, 0.7, LZ * 0.97), tema.get("mat", ["sabbia", "ciottoli", "roccia"])[h], col, Arredi.T(Vector3(p.x, p.y - 0.35, p.z)))
 			for k in 2:
@@ -380,6 +390,37 @@ func _scena_mezzo(c: Costruttore, g: RandomNumberGenerator) -> void:
 		var z := -5.6 - i * 1.1
 		c.tratto(Vector3(-0.8, -0.16, z), Vector3(0.8, -0.16, z - 0.6), 0.07, 0.07, "lume", Color("ffd97a"), 5)
 	_fili(c, g, 12)
+
+## La strada in fondo al mare, fra due pareti d'acqua: case di qua a sinistra, case di là a destra.
+func _scena_incrocio(c: Costruttore, g: RandomNumberGenerator) -> void:
+	c.scatola(Vector3(60.0, 1.0, 40.0), "ciottoli", Color("7a8a88"), Arredi.T(Vector3(0, -0.74, -6.0)))
+	for i in 4:
+		c.zona = 3 + i / 2
+		Arredi.casa(c, -17.0 + i * 4.4 - 0.6, -9.0 - i % 2 * 1.4, -0.4, [Arredi.OCRA, Arredi.BLU, Arredi.ROSSO, Arredi.VERDE][i], 5.4, 4.0, 2.3, 1.8, 0.0)
+	for i in 4:
+		c.zona = 5 + i / 2
+		Arredi.torre(c, Vector3(4.0 + i * 4.4, -0.4, -9.0 - i % 2 * 1.4), 3.6, 3.4 + (i * 7 % 3), Color("a8a4b0").darkened(0.1 * (i % 2)), 0.0, i, false, false)
+	Arredi.pareti_acqua(c, 15.0, 13.0, -12.5)
+	for q: Array in [[-7.4, -4.6], [7.4, -4.6]]:
+		c.cilindro(0.06, 0.09, 2.2, "legno", Arredi.TRAVE, Arredi.T(Vector3(q[0], 0.6, q[1])), 6)
+		Arredi.lanterna(c, Vector3(q[0], 1.7, q[1]))
+		c.luce(Vector3(q[0], 1.9, q[1] + 0.4), Color("ffb25a"), 2.6, 8.0)
+	_fili(c, g, 10)
+
+## La stanza della lampada, sottosopra: un tamburo di pietra con le finestre strette.
+func _scena_rovescio(c: Costruttore, g: RandomNumberGenerator) -> void:
+	c.cilindro(17.0, 17.0, 0.6, "pietra", Color("5a5878"), Arredi.T(Vector3(0, -0.62, 0)), 40)
+	Arredi.tamburo(c, Vector3(0, -0.4, 0), 11.5, 9.0, g)
+	_fili(c, g, 8)
+
+## La spiaggia sotto il mare: due sabbie e due fili che scendono dall'alto.
+func _scena_nodo(c: Costruttore, g: RandomNumberGenerator) -> void:
+	c.scatola(Vector3(30.0, 0.6, 40.0), "sabbia", Color("e8e0d4"), Arredi.T(Vector3(-15.0, -0.66, -4.0)))
+	c.scatola(Vector3(30.0, 0.6, 40.0), "sabbia", Color("3c3856"), Arredi.T(Vector3(15.0, -0.66, -4.0)))
+	Arredi.due_fili(c, Vector3(0, 3.4, -9.0), 16.0)
+	for i in 18:
+		var s := -1.0 if i % 2 else 1.0
+		c.roccia(Vector3(s * g.randf_range(8.0, 15.0), -0.4, g.randf_range(-8.0, 3.0)), g.randf_range(0.3, 1.0), Color("f4eee4") if s < 0 else Color("2c2844"), i, 0.8)
 
 func _livello(y: float) -> void:
 	livello = y
@@ -755,6 +796,10 @@ func _turno_eroe(u: Dictionary) -> void:
 		consiglia("fascio")
 	elif not s.legati.is_empty() and not Gioco.vale("consiglio_filo"):
 		consiglia("filo")
+	elif u.has("sue"):
+		consiglia("scambia")
+	elif s.nemici().any(func(v: Dictionary) -> bool: return v.tipo == "lampada") and not Gioco.vale("consiglio_ombra"):
+		consiglia("ombra")
 	elif s.nemici().any(func(v: Dictionary) -> bool: return v.tipo == "contabile") and not Gioco.vale("consiglio_conto"):
 		consiglia("conto")
 	elif s.nemici().any(func(v: Dictionary) -> bool: return v.tipo.begins_with("eco_")) and not Gioco.vale("consiglio_eco"):
@@ -1151,6 +1196,12 @@ func _mostra_eventi(ev: Array[Dictionary]) -> void:
 			"scuce":
 				numero((fig[e.u].position + fig[e.v].position) * 0.5 + Vector3(0, 1.6, 0), "il filo si spezza", Color("ffd97a"), 38)
 				Suoni.fx("colpo", 1.8, 0.6)
+			"scambia":
+				consiglia("scambia")
+				for k: int in [e.u, e.v]:
+					numero(fig[k].position + Vector3(0, 1.9, 0), "mani scambiate", Color("8fe0ff"), 38)
+				Suoni.fx("mira", 0.7)
+				await aspetta(0.5)
 			"apre":
 				fig[e.u].suona("aperto")
 				_scintille(self, fig[e.u].position + Vector3(0, 2.0, 0.6), Color("ffd97a"), 40)
