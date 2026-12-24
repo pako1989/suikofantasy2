@@ -2,17 +2,17 @@ extends Luogo
 ## Il ponte della Buonanotte, in mare di notte. Affollato, storto, con poche luci e molte voci.
 ## Tre notti diverse: la prima traversata, il varco fra le due rive e il ritorno.
 
-enum {BORDO, VARCO, RITORNO, VOTO}
+enum {BORDO, VARCO, RITORNO, VOTO, DISCESA}
 var notte := BORDO
 var _fili: Node3D
 
-var _nodo: Node3D
+var _giostra: Node3D
 
 func quota(_x: float, _z: float) -> float:
 	return 0.0
 
 func costruisci() -> void:
-	notte = VOTO if Gioco.vale("c4_voto") else RITORNO if Gioco.vale("c3_ritorno") else VARCO if Gioco.vale("c3_varco") else BORDO
+	notte = DISCESA if Gioco.vale("c5") else VOTO if Gioco.vale("c4_voto") else RITORNO if Gioco.vale("c3_ritorno") else VARCO if Gioco.vale("c3_varco") else BORDO
 	limiti = Rect2(-10.6, -2.2, 22.0, 5.6)
 	limiti_cam = Rect2(-6.0, 0.2, 12.4, 1.8)
 	cam_dist = 14.2
@@ -72,6 +72,8 @@ func costruisci() -> void:
 		return _ritorno()
 	if notte == VOTO:
 		return _voto()
+	if notte == DISCESA:
+		return _discesa()
 	_gente()
 	Suoni.musica("buonanotte")
 	if not Gioco.vale("bordo_visto"):
@@ -204,6 +206,34 @@ func _voto() -> void:
 		cartello("La Buonanotte", "Consiglio di bordo")
 		Gioco.dopo = "cv_inizio"
 
+## L'ultima notte: la nave gira in fondo a un imbuto d'acqua, e a bordo ognuno ha qualcosa di Nora.
+func _discesa() -> void:
+	(get_node("Acqua") as Node3D).position.y = -2.6
+	Arredi.pareti_acqua(c, 26.0, 26.0, -19.0)
+	Arredi.barile(c, 3.4, 0.4, 0.0)
+	c.scatola(Vector3(0.5, 0.05, 0.36), "tela", Color("4f6f9a"), Arredi.T(Vector3(3.4, 1.0, 0.4), Vector3(0, 0.2, 0)))
+	c.scatola(Vector3(0.44, 0.06, 0.32), "tela", Color("fbf4e2"), Arredi.T(Vector3(3.4, 1.03, 0.4), Vector3(0, 0.2, 0)))
+	Arredi.lanterna(c, Vector3(3.7, 1.3, 0.1))
+	c.luce(Vector3(3.6, 2.0, 1.0), Color("ffc878"), 2.4, 8.0)
+	for q: Array in [["lina", 2.2, -0.7, "dx", "ds_lina"], ["ulisse", -9.4, -0.9, "su", "ds_ulisse"], ["iride", 8.4, 2.4, "sx", "ds_iride"], ["rocco", 9.8, -0.6, "sx", "ds_rocco"], ["cala", 6.0, -1.4, "giu", "ds_cala"], ["elio", -4.2, 2.7, "dx", "ds_elio"], ["delia", -2.4, 1.6, "dx", "ds_delia"], ["gemma", -6.0, -1.5, "giu", "ds_gemma"], ["dragan", 0.4, 2.7, "dx", "ds_dragan"], ["sandro", -3.4, -1.5, "giu", "ds_sandro"], ["teo", -8.2, 1.8, "dx", "ds_teo"], ["latta", -6.1, 2.7, "dx", "ds_latta"], ["diciassette", 5.6, 2.7, "sx", "ds_vecchio"]]:
+		persona(q[0], Vector2(q[1], q[2]), recita.bind(q[4]), q[3])
+	metti("dragan_la", Vector2(1.3, 2.9), "sx")
+	c.blocca_tondo(Vector2(1.3, 2.9), 0.36)
+	punto(Vector2(3.4, 1.1), 1.7, "Quaderno", recita.bind("ds_quaderno"), "ds_inizio", 1.7)
+	_giostra = Node3D.new()
+	add_child(_giostra)
+	var k := Costruttore.new()
+	for i in 34:   # la schiuma che gira intorno alla nave
+		var a := i * 2.4
+		var r := 15.0 + (i % 5) * 1.6
+		var y := -1.6 + (i % 9) * 1.9
+		k.tratto(Vector3(cos(a) * r, y, sin(a) * r), Vector3(cos(a + 0.3) * r, y + 0.5, sin(a + 0.3) * r), 0.04, 0.11, "biolume", Color("9ad8e4"), 5)
+	k.posa(_giostra)
+	Suoni.musica("silenzio")
+	if not Gioco.vale("ds_inizio"):
+		cartello("La Buonanotte", "Verso il fondo")
+		Gioco.dopo = "ds_inizio"
+
 func conta_voti() -> void:
 	dialogo.nascondi()
 	Gioco.segni.erase("voto_pieno")
@@ -250,6 +280,9 @@ func dodici_navi() -> void:
 func _process(dt: float) -> void:
 	super(dt)
 	cam.rotation.z = sin(Time.get_ticks_msec() * 0.0007) * 0.012   # la nave dondola
+	if _giostra:
+		_giostra.rotation.y += dt * 0.22
+		cam.rotation.z += 0.035
 
 ## Da sola, più tardi, in cima alla nave.
 func prua() -> void:

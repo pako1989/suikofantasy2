@@ -80,7 +80,7 @@ func shader(dove: String) -> void:
 			e(not (load(dove.path_join(f)) as Shader).get_shader_uniform_list().is_empty(), "shader " + f)
 
 # personaggi ancora senza ritratto: qui si tolgono quando il file arriva
-const SENZA_RITRATTO := ["tessitrice", "nomade", "profugo", "profuga", "capolampista", "delia", "elio", "brando", "milo", "pia", "riparatore", "dragan_la", "lina_la", "provino", "undici", "marinaio", "salaia"]
+const SENZA_RITRATTO := ["tessitrice", "nomade", "profugo", "profuga", "capolampista", "provino", "undici", "marinaio", "salaia", "diciassette", "usciere_la", "lampista"]
 
 func arrivi_scontro(nome: String, arrivi: Dictionary) -> void:
 	var d: Dictionary = Scontro.carica_dati().scontri[nome]
@@ -137,7 +137,7 @@ func dialoghi() -> void:
 				if r.regia[0] == "lettera":
 					messi["lettera_" + r.regia[1]] = true
 			if r.has("fai"):
-				e(codice.contains("func %s(" % r.fai), "azione %s in %s" % [r.fai, id])
+				e(codice.contains("func %s(" % r.fai.get_slice(" ", 0)), "azione %s in %s" % [r.fai, id])
 			if r.has("scelta"):
 				# almeno una voce deve valere ogni volta che vale una delle altre
 				e(r.scelta.any(func(x: Dictionary) -> bool: return r.scelta.all(func(y: Dictionary) -> bool: return Array(x.get("se", "").split(" ", false)).all(func(k: String) -> bool: return k in y.get("se", "").split(" ", false)))), "scelta sempre possibile in " + id)

@@ -302,6 +302,76 @@ def mezzomare():  # tre flotte ferme: la stessa frase, prima diritta e poi allo 
     F = 'E4:2 G4:1 B4:1 E5:3 D5:1 C5:2 G4:2 E4:4 A4:2 C5:1 E5:1 A5:3 G5:1 F#5:2 D#5:2 B4:4 '
     S = 'E5:2 D5:1 B4:1 G4:3 B4:1 A4:2 F#4:2 E4:3 A4:1 G4:2 C5:2 A4:2 D5:2 B4:4 E4:4 '
     b.melodia(flauto, F, 0, .13, -.2); b.melodia(mantice, S, 32, .11, .2); b.melodia(archi, F, 64, .1, 0, 0); b.fine('mezzomare', .4, 2.6)
+def incrocio():  # due strade: la melodia dell'altra riva a destra, quella di casa a sinistra, sugli stessi accordi
+    b = Brano(80, 32, 4); giro = 'G D Bm G Em D Em A G D G D Em A D D'.split() * 2
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 4
+        for x in n[1:]: b.metti(archi(hz(x), 4 * b.q), q, .03, rng.uniform(-.6, .6))
+        if i >= 8: b.metti(basso(hz(n[0]) / (1 if n[0][-1] == '2' else 2), 3 * b.q), q, .13)
+        for j, k in enumerate([0, 2, 3, 2, 1, 3, 2, 3]): b.metti(corda(hz(n[k]), 1.8, .8), q + j * .5, .08 if j == 0 else .05, -.4 if j % 2 else .4)
+        if i % 4 == 0: b.metti(celesta(hz(n[3]) * 2, 2), q + 1.5, .06, .6); b.metti(celesta(hz(n[2]) * 2, 2), q + 2.5, .05, -.6)
+    Q = 'D4:1.5 B3:.5 G3:2 F#4:2 E4:2 D4:1.5 E4:.5 F#4:2 D4:3 -:1 B4:2 G4:2 A4:1 F#4:1 D4:2 E4:1.5 G4:.5 B4:2 C#5:2 A4:2 G4:2 B4:1 D5:1 F#4:3 A4:1 B4:2 G4:2 A4:2 F#4:2 E4:2 G4:1 B4:1 A4:3 G4:1 F#4:2 E4:2 D4:3 -:1'
+    b.melodia(flauto, PL, 0, .11, .5); b.melodia(flauto, PL, 64, .1, .5); b.melodia(mantice, Q, 64, .1, -.5); b.fine('incrocio', .4, 2.6)
+def faro_rovescio():  # il valzer di Lanterna letto dal basso: scende invece di salire, e non si ferma mai del tutto
+    b = Brano(72, 32, 3); giro = 'Dm Dm Gm Gm A7 A7 Dm A7 Dm Bb Gm Em A7 A7 Dm Dm'.split() * 2
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 3; b.metti(basso(hz(n[0]) / (1 if n[0][-1] == '2' else 2), 2.6 * b.q), q, .16)
+        for j in (1, 2): b.metti(corda(hz(n[j + 1]), 1.6, .6), q + j, .07, -.3)
+        for x in n[1:]: b.metti(archi(hz(x), 3 * b.q), q, .035, rng.uniform(-.5, .5))
+        if i % 2: b.metti(tamburo(44, .8), q, .18)
+        if i % 4 == 3: b.metti(campana(147, 4), q + 2, .06)
+    A = 'F5:2 D5:1 F5:3 D5:2 Bb4:1 D5:3 C#5:2 A4:1 G4:3 F4:2 A4:1 C#5:3 D5:2 A4:1 Bb4:3 G4:2 Bb4:1 E4:3 A4:2 G4:1 E4:3 D4:3 -:3 '
+    B_ = 'A5:2 F5:1 D5:3 Bb4:1 D5:1 G5:1 F5:3 E5:2 C#5:1 A4:3 D5:2 F5:1 E5:3 F5:1 E5:1 D5:1 D5:2 Bb4:1 Bb4:1 A4:1 G4:1 G4:2 B4:1 C#5:2 E5:1 G5:2 E5:1 D5:3 -:3 '
+    b.melodia(celesta, A, 0, .13, .1); b.melodia(flauto, A, 0, .05, -.2); b.melodia(archi, B_, 48, .12, -.1); b.melodia(celesta, B_, 48, .05, .4); b.fine('faro_rovescio', .5, 3.4)
+def nodo():  # sotto a tutto: due note lontane, una bassa e una alta, che ogni tanto si trovano
+    b = Brano(58, 20, 4); giro = 'D D Bm Bm G G A A Em Em Bm Bm G A D D G A D D'.split()
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 4
+        for x in n: b.metti(archi(hz(x), 4.4 * b.q), q, .05, rng.uniform(-.7, .7))
+        b.metti(filtra(rng.normal(0, 1, int(4 * b.q * SR)), 150, 700) * np.sin(np.pi * np.linspace(0, 1, int(4 * b.q * SR))) ** 2, q, .07, .6 if i % 2 else -.6)
+        for j, k in enumerate((3, 2, 1)): b.metti(celesta(hz(n[k]) * 2, 2), q + 1 + j, .035, -.5 + .5 * j)
+    F = 'A4:3 -:1 D5:3 -:1 F#4:3 -:1 B4:3 -:1 G4:2 D5:2 B4:3 -:1 A4:2 E5:2 C#5:3 -:1 '
+    b.melodia(flauto, F, 0, .13, -.4); b.melodia(celesta, 'G5:1.5 F#5:.5 E5:2 B4:3 -:1 F#5:1.5 E5:.5 D5:2 B4:3 -:1 B4:1 D5:1 G5:2 E5:1 C#5:1 A5:2 F#5:4 -:4 D5:2 B4:2 C#5:2 E5:2 D5:4 -:4', 32, .11, .3); b.fine('nodo', .6, 4.0)
+def nodo_finale():  # la scatola musicale e la canzone del villaggio, finalmente insieme
+    b = Brano(84, 32, 3); giro = 'D A Bm G D Em A A D A Bm G D A D D'.split() + 'G A F#m Bm G D Em A G A F#m Bm Em A7 D D'.split()
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 3; b.metti(basso(hz(n[0]) / (1 if n[0][-1] == '2' else 2), 2.6 * b.q), q, .12 if i < 8 else .2)
+        for x in n[1:]: b.metti(archi(hz(x), 3 * b.q), q, .035 if i < 16 else .055, rng.uniform(-.5, .5))
+        for j, k in enumerate([0, 2, 3, 1, 3, 2]): b.metti(corda(hz(n[k]) * 2, 1.4), q + j * .5, .05 if i < 8 else .07, -.4 + .16 * j)
+        if i >= 16: b.metti(tamburo(60, .4), q, .16)
+        if i % 8 == 0: b.metti(campana(147, 5), q, .1)
+    A = 'F#5:1.5 E5:.5 D5:1 C#5:2 A4:1 B4:1.5 C#5:.5 D5:1 B4:3 A4:1 D5:1 F#5:1 G5:2 E5:1 C#5:3 -:3 F#5:1.5 E5:.5 D5:1 C#5:1 E5:1 A5:1 F#5:1.5 E5:.5 D5:1 B4:3 A4:1 F#5:1 D5:1 E5:1.5 D5:.5 C#5:1 D5:3 -:3 '
+    B_ = 'D5:2 B4:1 C#5:1.5 D5:.5 E5:1 C#5:1 A4:1 F#4:1 B4:3 D5:1 B4:1 G4:1 A4:1.5 B4:.5 A4:1 G4:1 F#4:1 G4:1 A4:3 D5:2 E5:1 E5:1 D5:.5 C#5:.5 B4:1 A4:1 C#5:1 F#5:1 D5:2 B4:1 G4:1 B4:1 E5:1 C#5:1.5 B4:.5 C#5:1 D5:3 -:3 '
+    C_ = 'B4:3 E4:2 A4:1 A4:3 D5:2 B4:1 G4:3 F#4:3 E4:2 G4:1 C#5:3 B4:2 G4:1 A4:3 F#4:2 A4:1 F#4:3 G4:3 A4:2 G4:1 F#4:3 -:3 '
+    b.melodia(celesta, A, 0, .13, .1); b.melodia(flauto, A, 0, .07, -.1); b.melodia(archi, B_, 48, .13, -.15); b.melodia(mantice, B_, 48, .09, .2); b.melodia(celesta, C_, 48, .08, .4, 1); b.fine('nodo_finale', .42, 3.0)
+def telaio():  # la ninna nanna dell'officina, cucita di corsa sopra una battaglia
+    b = Brano(168, 32, 4); giro = 'Dm Dm Bb Bb Gm Gm A A Dm Dm F C Bb Gm Asus A'.split() + 'Gm Gm Dm Dm Bb C F A Gm C F Bb Gm A Dm A'.split()
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 4; r = hz(n[0]) / (1 if n[0][-1] == '2' else 2)
+        for j in range(8): b.metti(basso(r * (2 if j in (3, 6) else 1), .4 * b.q), q + j * .5, .27 if j % 3 == 0 else .16)
+        for j in range(16): b.metti(maraca(.035), q + j * .25, .07 if j % 4 == 0 else .025, -.5 if j % 2 else .5)
+        for x in n[1:]:
+            b.metti(archi(hz(x) * 2, 4 * b.q), q, .035, .3)
+            for j in (.5, 2, 3.5): b.metti(mantice(hz(x), .4 * b.q), q + j, .045, -.35)
+        for j in (0, 1.5, 3): b.metti(tamburo(54, .4), q + j, .42)
+        for j in (1, 3) if i % 4 != 3 else (1, 2, 2.5, 3, 3.25, 3.5, 3.75): b.metti(rullante(), q + j, .14, .1)
+        if i % 8 == 0: b.metti(campana(147, 4), q, .13)
+    N = 'A5:1 F5:1 G5:1 E5:1 F5:2 D5:2 D5:1 F5:1 Bb5:1 A5:1 F5:4 G5:1 D5:1 Bb4:1 D5:1 G5:2 F5:2 E5:4 -:4 A5:1 F5:1 G5:1 E5:1 F5:2 D5:2 C5:1 F5:1 A5:1 F5:1 G5:4 F5:1 D5:1 F5:1 Bb5:1 Bb5:2 G5:2 A5:4 -:4 '
+    B_ = 'Bb4:1.5 D5:.5 G5:2 F5:1 D5:1 Bb4:2 A4:1.5 D5:.5 F5:2 E5:1 D5:1 A4:2 D5:1.5 F5:.5 Bb5:2 G5:2 E5:2 C5:1 F5:1 A5:2 G5:1 E5:1 C#5:2 D5:1.5 Bb4:.5 G4:2 E5:2 C5:2 A5:1.5 G5:.5 F5:2 D5:2 F5:2 G5:1 F5:1 D5:2 E5:2 C#5:2 D5:4 E5:2 C#5:2 '
+    b.melodia(celesta, N, 0, .16, .3); b.melodia(mantice, N, 0, .1, -.1, -1); b.melodia(archi, B_, 64, .14, -.2); b.melodia(mantice, B_, 64, .1, .1); b.melodia(celesta, B_, 64, .06, .4, 1); b.fine('telaio', .2, 1.4, .82)
+def primavera():  # Santa Chiglia sei mesi dopo: la canzone di casa, con piu' gente che la suona
+    b = Brano(116, 32, 3); giro = 'D G D A Bm G Em A D G D F#m G D A7 D'.split() + 'G A F#m Bm G D Em A G A F#m Bm Em A7 D D'.split()
+    for i, a in enumerate(giro):
+        n = AC[a].split(); q = i * 3; b.metti(basso(hz(n[0]) / (1 if n[0][-1] == '2' else 2), 2.2 * b.q), q, .28)
+        for k in (1, 2):
+            for j, x in enumerate(n[1:]): b.metti(corda(hz(x), 1.2), q + k + j * .015, .13, -.35); b.metti(mantice(hz(x), .45 * b.q), q + k, .03, .35)
+        for j in (0, .5, 1, 1.5, 2, 2.5): b.metti(maraca(), q + j, .05 if j % 1 == 0 else .025, .5)
+        b.metti(tamburo(62, .3), q, .2); b.metti(tamburo(120, .12), q + 2, .12)
+        if i >= 16: b.metti(celesta(hz(n[3]) * 2, 1), q + 1.5, .05, .6)
+    A = 'A4:1.5 B4:.5 A4:1 G4:2 B4:1 A4:1.5 F#4:.5 D4:1 E4:3 D4:1 F#4:1 B4:1 A4:1.5 G4:.5 D4:1 G4:1 F#4:1 E4:1 E4:3 A4:1.5 B4:.5 A4:1 G4:1 B4:1 D5:1 C#5:1.5 B4:.5 A4:1 C#5:1 A4:1 F#4:1 B4:1.5 A4:.5 G4:1 F#4:2 D4:1 E4:1 G4:.5 F#4:.5 E4:1 D4:3 '
+    T = 'F#5:3 D5:3 F#5:2 A5:1 C#5:3 D5:2 F#5:1 B5:3 G5:2 B4:1 C#5:3 D5:3 B4:2 D5:1 F#5:3 A5:2 F#5:1 G5:3 A5:2 F#5:1 C#5:3 F#5:3 '
+    B_ = 'D5:2 B4:1 C#5:1.5 D5:.5 E5:1 C#5:1 A4:1 F#4:1 B4:3 D5:1 B4:1 G4:1 A4:1.5 B4:.5 A4:1 G4:1 F#4:1 G4:1 A4:3 D5:2 E5:1 E5:1 D5:.5 C#5:.5 B4:1 A4:1 C#5:1 F#5:1 D5:2 B4:1 G4:1 B4:1 E5:1 C#5:1.5 B4:.5 C#5:1 D5:3 -:3 '
+    b.melodia(mantice, A, 0, .14, -.2); b.melodia(flauto, T, 0, .08, .4); b.melodia(flauto, B_, 48, .14, .2); b.melodia(mantice, B_, 48, .09, -.3); b.melodia(corda, B_, 48, .07, .5, 1); b.fine('primavera', .25, 1.8)
 def norm(x, v=.8): return x / np.abs(x).max() * v
 def soffio(d, a, b, e): t = t_(d); return filtra(rng.normal(0, 1, len(t)), a, b) * e(t)
 def somma(*L):
@@ -327,5 +397,6 @@ FX = {
 if __name__ == '__main__':
     M = dict(villaggio=villaggio, notte=notte, fondale=fondale, battaglia=battaglia, silenzio=silenzio, lanterna=lanterna, capo=capo, bracciamare=bracciamare, bracciamare_sera=bracciamare_sera, schiena=schiena, buonanotte=buonanotte, leggenda=leggenda,
              ponteluce=ponteluce, ponteluce_giorno=ponteluce_giorno, casa=casa, locanda=locanda, officina=officina, ponte_notte=ponte_notte,
-             magazzino=magazzino, archivio=archivio, citta_buia=citta_buia, mezzomare=mezzomare)
+             magazzino=magazzino, archivio=archivio, citta_buia=citta_buia, mezzomare=mezzomare,
+             incrocio=incrocio, faro_rovescio=faro_rovescio, nodo=nodo, nodo_finale=nodo_finale, telaio=telaio, primavera=primavera)
     for n in sys.argv[1:] or [*M, *FX]: M[n]() if n in M else salva(n, FX[n]())
