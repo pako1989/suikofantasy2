@@ -23,6 +23,12 @@ const TESTI := {
 		"Lei ci incollò un foglio bianco, aspettò che asciugasse, e in alto scrisse: «Seguito»."],
 	"riva": ["La Buonanotte andava avanti piano, con una lanterna sola. Davanti c'era un paese con tutte le finestre spente.",
 		"Dietro una di quelle finestre, a quell'ora, qualcuno stava apparecchiando."],
+	"timbro": ["A Lanterna Prima, quella notte, un impiegato timbrò quattrocento fogli. A metà finì l'inchiostro rosso, e andò avanti con il sugo.",
+		"Su ogni foglio c'era posto per un numero. Per il nome c'era una riga sola, piccola, in fondo."],
+	"forno": ["A Santa Chiglia Orso accese il forno alle tre. Nessuno sapeva dirgli quanti sarebbero tornati, e lui non lo aveva chiesto.",
+		"Impastò per quaranta. Poi ci pensò un momento, e andò a svegliare i vicini per farsi prestare altre sei madie."],
+	"flotte": ["Al largo, intanto, tre flotte si erano accorte della stessa cosa: il mare aveva uno strappo.",
+		"Ognuna mandò un messaggio alle altre due, per dire di andarsene. I tre messaggi si incrociarono a metà strada, e per la fretta si scontrarono."],
 }
 ## Quadri girati in un luogo del gioco: quale, con quali segni, chi si vede. Gli altri li costruisce una funzione con il loro nome.
 const NEI_LUOGHI := {
@@ -31,6 +37,7 @@ const NEI_LUOGHI := {
 	"fari": {"luogo": "lanterna", "segni": ["lanterna_vista"], "figure": [], "senza": []},
 	"asciutto": {"luogo": "strada", "segni": [], "figure": [], "senza": ["ufficiale"]},
 	"sedie": {"luogo": "santa_chiglia", "segni": ["arrivo", "cappellino", "reso", "campana"], "figure": [["zita", -7.4, 2.2, "sx"], ["tino", -2.0, 6.6, "giu"]], "senza": ["zita", "tino"], "sedie": true},
+	"forno": {"luogo": "santa_chiglia", "segni": ["arrivo", "cappellino", "reso", "campana", "dormito"], "figure": [["orso", 3.4, -2.0, "sx"]], "senza": ["orso", "lina", "ulisse", "mirta", "berto", "soldato", "zita"], "forno": true},
 	"riva": {"luogo": "ponteluce", "segni": ["p_arrivo"], "figure": [], "senza": []},
 }
 ## Per ogni quadro: da dove a dove va la camera e che cosa guarda.
@@ -42,6 +49,9 @@ const CAMERA := {
 	"fari": [Vector3(-6.0, 3.0, 17.0), Vector3(-1.0, 4.0, 14.0), Vector3(0, 21.0, -34)],
 	"asciutto": [Vector3(-9.0, 2.2, 8.0), Vector3(-5.0, 1.6, 6.4), Vector3(6.0, 1.4, -8)],
 	"sedie": [Vector3(-3.0, 4.4, 15.0), Vector3(-6.0, 3.4, 12.6), Vector3(-7.0, 1.0, 0)],
+	"timbro": [Vector3(-2.4, 2.6, 3.4), Vector3(1.2, 2.2, 2.9), Vector3(0.2, 0.2, -0.3)],
+	"forno": [Vector3(-3.0, 3.4, 12.6), Vector3(1.0, 2.8, 9.0), Vector3(2.6, 1.2, -4)],
+	"flotte": [Vector3(-9.0, 5.0, 15.0), Vector3(6.0, 3.6, 12.0), Vector3(0, 3.4, -20)],
 	"foglio": [Vector3(-1.5, 3.6, 3.0), Vector3(1.1, 3.0, 2.5), Vector3(0.5, 0, -0.1)],
 	"riva": [Vector3(-12.0, 6.0, 26.0), Vector3(0.0, 4.6, 20.0), Vector3(5.0, 2.6, -6)],
 	"chiglia": [Vector3(-3.0, 6.6, 20.5), Vector3(4.0, 5.2, 18.0), Vector3(3.0, 0.2, 0)],
@@ -177,6 +187,15 @@ func _nel_luogo(q: Dictionary) -> void:
 		Arredi.cassa(c, 5.9, 4.0, 0.15, 0.7, 0.4)
 		c.posa(l)
 
+	if q.has("forno"):
+		c = Costruttore.new()
+		c.scatola(Vector3(1.3, 0.9, 0.1), "brace", Color("ff9a40"), Arredi.T(Vector3(4.6, 1.0, -2.5)))
+		c.alone(Vector3(4.6, 1.2, -1.6), 5.0, Color(1.0, 0.6, 0.3, 0.7))
+		c.luce(Vector3(4.2, 1.6, -0.6), Color("ffa050"), 4.0, 9.0)
+		for i in 12:
+			c.forma(Arredi._uovo(), "sabbia", Color("cf8f46"), Arredi.T(Vector3(0.6 + (i % 6) * 0.42, 0.75 + 0.2 * (i / 6), -0.6)))
+		c.scatola(Vector3(3.0, 0.1, 0.8), "assi", Arredi.LEGNO, Arredi.T(Vector3(1.6, 0.6, -0.6)))
+		c.posa(l)
 	if q.has("sedie"):
 		c = Costruttore.new()
 		for i in 8:
@@ -400,3 +419,45 @@ func _foglio() -> void:
 	Arredi.lanterna(c, Vector3(0.1, 0.6, -1.5))
 	c.alone(Vector3(0.1, 0.5, -1.4), 2.6, Color(1.0, 0.8, 0.45, 0.6))
 	c.luce(Vector3(0.1, 1.4, -0.7), Color("ffd08a"), 2.6, 6.0)
+
+## La scrivania di chi timbra: quattrocento fogli, un numero per ognuno.
+func _timbro() -> void:
+	Costruttore.ambiente(quadro, {"alto": Color("3a2e20"), "mezzo": Color("4a3a28"), "basso": Color("5a4630"), "sole_col": Color("8a7a50"), "sole": Vector3(0, 0.4, -1), "stelle": 0.0, "ambiente": Color("f0dcb8"), "forza_ambiente": 0.75, "nebbia": Color("4a3a28"), "luce": Color("ffe8c0"), "forza": 0.9, "angolo": Vector3(-56, 24, 0)})
+	for i in 9:
+		c.scatola(Vector3(9.0, 0.2, 0.68), "assi", Color("7a4a34").darkened(0.05 * (i % 3)), Costruttore.xf(Vector3(0, -0.14, -3.2 + i * 0.7)))
+	var g := RandomNumberGenerator.new()
+	g.seed = 3
+	c.zona = 2
+	for i in 5:   # le pile di fogli
+		var n := [26, 18, 31, 12, 22][i] as int
+		for j in n:
+			c.scatola(Vector3(0.8, 0.018, 1.05), "tela", Color("fbf4e2").darkened(g.randf() * 0.07), Costruttore.xf(Vector3(-2.6 + i * 1.1 + (1.0 if i > 2 else 0.0), 0.01 + j * 0.02, -1.5), Vector3(0, g.randf_range(-0.06, 0.06), 0)))
+	c.scatola(Vector3(1.0, 0.02, 1.3), "tela", Color("fffaf0"), Costruttore.xf(Vector3(0.1, 0.0, 0.3), Vector3(0, 0.08, 0)))
+	for i in 5:
+		c.scatola(Vector3(0.6 if i < 4 else 0.24, 0.006, 0.03), "tela", Color("8a7a70"), Costruttore.xf(Vector3(0.02 if i < 4 else -0.16, 0.014, 0.0 + i * 0.15), Vector3(0, 0.08, 0)))
+	c.anello(0.12, 0.16, "tela", Color("b0303c"), Costruttore.xf(Vector3(0.36, 0.016, 0.72)))
+	c.zona = 3
+	c.scatola(Vector3(0.42, 0.14, 0.3), "legno", Color("8a2f3a"), Costruttore.xf(Vector3(1.0, 0.07, 0.6), Vector3(0, 0.4, 0)))
+	c.cilindro(0.06, 0.08, 0.3, "legno", Arredi.TRAVE, Costruttore.xf(Vector3(1.0, 0.28, 0.6)), 10)
+	c.sfera(0.1, "legno", Color("b8784a"), Costruttore.xf(Vector3(1.0, 0.46, 0.6)), 10)
+	c.cilindro(0.24, 0.17, 0.12, "intonaco", Color("f6f2e8"), Costruttore.xf(Vector3(1.8, 0.05, 0.2)), 16)   # la scodella del sugo
+	c.cilindro(0.21, 0.21, 0.02, "tela", Color("c0402c"), Costruttore.xf(Vector3(1.8, 0.11, 0.2)), 16)
+	c.cilindro(0.1, 0.12, 0.2, "vetro", Color("6a2430"), Costruttore.xf(Vector3(-0.9, 0.1, 0.1)), 12)
+	Arredi.lanterna(c, Vector3(-1.4, 0.7, -0.5))
+	Arredi.lanterna(c, Vector3(2.6, 0.7, -0.5))
+	c.alone(Vector3(-1.4, 0.6, -0.4), 2.4, Color(1.0, 0.82, 0.5, 0.6))
+	c.alone(Vector3(2.6, 0.6, -0.4), 2.4, Color(1.0, 0.82, 0.5, 0.6))
+	c.luce(Vector3(0.6, 1.6, 0.4), Color("ffdca0"), 2.0, 6.0)
+
+## Le tre flotte intorno allo strappo, da lontano.
+func _flotte() -> void:
+	Costruttore.ambiente(quadro, {"alto": Color("0c0a30"), "mezzo": Color("38306e"), "basso": Color("9a80a8"), "sole_col": Color("ffe9b0"), "sole": Vector3(0.0, 0.2, -1), "stelle": 2.0, "ambiente": Color("a49cdc"), "forza_ambiente": 0.7, "nebbia": Color("40386e"), "luce": Color("ffe8c0"), "forza": 1.0, "angolo": Vector3(-36, 30, 0), "da": 34.0, "a": 130.0})
+	var a := Costruttore.acqua(quadro, Costruttore.assi(-30, 30, 1.2, 260), Costruttore.assi(-40, 20, 1.2, 260), func(_x: float, _z: float) -> float: return -4.0, 3)
+	(quadro.get_node("Acqua") as Node3D).position.y = -0.7
+	a.set_shader_parameter("quota", -0.7)
+	a.set_shader_parameter("cielo", Color("8a80c8"))
+	a.set_shader_parameter("basso", Color("2c4488"))
+	a.set_shader_parameter("fondo", Color("0c1444"))
+	a.set_shader_parameter("schiuma", Color("d8c8f0"))
+	Arredi.tre_flotte(c, -0.9)
+	Arredi.cucitura(c, Vector3(0, -0.8, -34.0), 34.0)

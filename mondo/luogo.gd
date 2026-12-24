@@ -405,6 +405,7 @@ func _regia(cosa: String, resto: String) -> void:
 			await dialogo.riga("", v.testo)
 			await dialogo.toccato
 		"unisce": Gioco.unisci(resto)
+		"lascia": Gioco.lascia(resto)
 		"avviso": avviso(resto)
 		"luogo":
 			dialogo.chiudi()
@@ -441,6 +442,24 @@ func pagine_perse(fino := DA_TROVARE.size()) -> void:
 	for x: String in DA_TROVARE.slice(0, fino):
 		if x not in Gioco.lettere:
 			await _regia("lettera", x)
+
+## Chi dorme: tre zeta che salgono piano.
+func dorme(f: Figura, y := 2.2) -> void:
+	for i in 3:
+		var z := Label3D.new()
+		z.text = "z"
+		z.font_size = 44 + i * 16
+		z.pixel_size = 0.006
+		z.outline_size = 10
+		z.modulate = Color("cfd8ff")
+		z.outline_modulate = Tema.INCHIOSTRO
+		z.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		f.add_child(z)
+		var w := z.create_tween().set_loops()
+		var x := 0.2 + i * 0.2
+		w.tween_method(func(t: float) -> void:
+			z.position = Vector3(x + sin(t * 6.0) * 0.06, y + i * 0.22 + t * 0.25, 0.1)
+			z.modulate.a = sin(t * PI), 0.0, 1.0, 2.2 + randf()).set_delay(i * 0.3)
 
 ## Un personaggio va in un punto da solo, durante una scena.
 func cammina(id: String, a: Vector2, v := 2.6) -> void:

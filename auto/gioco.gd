@@ -4,7 +4,7 @@ extends Node
 const SALVA := "user://salvataggio.json"
 const OPZ := "user://opzioni.json"
 const VERSIONE := 2
-const LUOGHI := ["santa_chiglia", "fondale", "secca", "lanterna", "sala", "nave", "strada", "via", "bracciamare", "relitto", "buonanotte", "casa", "ponteluce", "locanda", "laboratorio"]
+const LUOGHI := ["santa_chiglia", "fondale", "secca", "lanterna", "sala", "nave", "strada", "via", "bracciamare", "relitto", "buonanotte", "casa", "ponteluce", "locanda", "laboratorio", "magazzino", "archivio", "mezzomare"]
 const PERLE := {
 	"corallo": {"nome": "Perla di corallo", "testo": "+15% vita", "pv": 0.15},
 	"ambra": {"nome": "Perla d'ambra", "testo": "+12% attacco", "att": 0.12},
@@ -13,6 +13,8 @@ const PERLE := {
 	"scintilla": {"nome": "Perla di scintilla", "testo": "Il primo colpo diventa fulmine", "tipo": "fulmine"},
 	"respiro": {"nome": "Perla di respiro", "testo": "Comincia con 2 fiati in più", "fiato": 2},
 	"pioggia": {"nome": "Perla di pioggia", "testo": "+10% vita, +10% difesa", "pv": 0.1, "dif": 0.1},
+	"sonno": {"nome": "Perla di sonno", "testo": "+25% vita, turni un po' più lenti", "pv": 0.25, "vel": -0.5},
+	"ago": {"nome": "Perla d'ago", "testo": "+10% attacco, comincia con 1 fiato in più", "att": 0.1, "fiato": 1},
 	"brace": {"nome": "Perla di brace", "testo": "+18% attacco", "att": 0.18},
 }
 
@@ -21,6 +23,7 @@ const RACCONTI := {
 	"inizio": {"nome": "La storia fin qui", "se": "", "musica": "leggenda", "quadri": ["marca", "torre", "muro", "carta", "chiglia"]},
 	"cap2": {"nome": "Quella notte", "se": "c2", "musica": "notte", "quadri": ["pentole", "fari", "asciutto"]},
 	"cap3": {"nome": "Il bordo del foglio", "se": "c3", "musica": "notte", "quadri": ["sedie", "foglio", "riva"]},
+	"cap4": {"nome": "Trecentodue", "se": "c4", "musica": "notte", "quadri": ["timbro", "forno", "flotte"]},
 }
 
 var segni: Dictionary = {}
@@ -118,8 +121,17 @@ func unisci(id: String) -> void:
 	if id not in squadra and squadra.size() < 4:
 		squadra.append(id)
 
+## Chi se ne va lascia le perle che portava.
+func lascia(id: String) -> void:
+	gruppo.erase(id)
+	squadra.erase(id)
+	corde.erase(id)
+	for x: String in gruppo:   # il posto libero lo prende chi c'è
+		if squadra.size() < 4 and x not in squadra:
+			squadra.append(x)
+
 func livello() -> int:
-	return 1 + mini(prove, 15)
+	return 1 + mini(prove, 24)
 
 ## Quello che le perle e il livello cambiano a un eroe.
 func doni(id: String) -> Dictionary:
@@ -210,7 +222,7 @@ func introduzione(poi: String, quale := "inizio", p := Vector2.INF) -> void:
 
 ## Il capitolo a cui si è arrivati.
 func capitolo() -> int:
-	return 3 if segni.has("c3") else 2 if segni.has("c2") else 1
+	return 4 if segni.has("c4") else 3 if segni.has("c3") else 2 if segni.has("c2") else 1
 
 ## Dal saluto di fine capitolo 1 si riparte la mattina dopo.
 func capitolo_due() -> void:
@@ -223,6 +235,14 @@ func capitolo_tre() -> void:
 	dopo = ""
 	introduzione("casa", "cap3")
 
+## Dal saluto di fine capitolo 3: gli altri sono in città, chi è stato contato no.
+func capitolo_quattro() -> void:
+	segna("c4")
+	dopo = ""
+	lascia("sandro")
+	lascia("cala")
+	introduzione("magazzino", "cap4")
+
 func continua() -> void:
 	var d := salvataggio()
 	if d.is_empty():
@@ -233,7 +253,7 @@ func continua() -> void:
 	secondi = d.secondi
 	_aggiunte(d)
 	# fra un capitolo e l'altro si riparte dal saluto di fine capitolo
-	if segni.has("cap3") or segni.has("cap2") and not segni.has("c3") or segni.has("cap1") and d.luogo == "strada":
+	if segni.has("cap4") or segni.has("cap3") and not segni.has("c4") or segni.has("cap2") and not segni.has("c3") or segni.has("cap1") and d.luogo == "strada":
 		luogo = d.luogo
 		return vai("fine")
 	var p := Vector2(d.punto[0], d.punto[1]) if d.punto.size() == 2 else Vector2.INF
@@ -261,6 +281,7 @@ func salva_opzioni() -> void:
 
 const SCENE := {"titolo": "res://ui/titolo.tscn", "santa_chiglia": "res://mondo/santa_chiglia.tscn", "fondale": "res://mondo/fondale.tscn", "secca": "res://mondo/secca.tscn", "lanterna": "res://mondo/lanterna.tscn", "sala": "res://mondo/sala.tscn", "nave": "res://mondo/nave.tscn", "strada": "res://mondo/strada.tscn",
 	"via": "res://mondo/via.tscn", "bracciamare": "res://mondo/bracciamare.tscn", "relitto": "res://mondo/relitto.tscn", "buonanotte": "res://mondo/buonanotte.tscn", "casa": "res://mondo/casa.tscn", "ponteluce": "res://mondo/ponteluce.tscn", "locanda": "res://mondo/locanda.tscn", "laboratorio": "res://mondo/laboratorio.tscn",
+	"magazzino": "res://mondo/magazzino.tscn", "archivio": "res://mondo/archivio.tscn", "mezzomare": "res://mondo/mezzomare.tscn",
 	"battaglia": "res://battaglia/battaglia.tscn", "fine": "res://ui/fine.tscn", "introduzione": "res://ui/introduzione.tscn"}
 
 func vai(dove: String, p := Vector2.INF) -> void:

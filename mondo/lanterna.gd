@@ -3,6 +3,8 @@ extends Luogo
 
 const ALTO := 2.1
 const FARO := Vector3(0, 0, -34)
+enum {LUCE, PIEDE, NOTTE}
+var ora := LUCE        # NOTTE: la città spenta
 var _fasci: Node3D
 
 func quota(x: float, z: float) -> float:
@@ -15,16 +17,25 @@ func quota(x: float, z: float) -> float:
 	return ALTO
 
 func costruisci() -> void:
+	ora = NOTTE if Gioco.vale("nl_inizio") else PIEDE if Gioco.vale("c4") else LUCE
+	c.spento = ora == NOTTE
 	limiti = Rect2(-15.4, -5.0, 30.8, 13.8)
 	limiti_cam = Rect2(-9.5, -2.6, 19, 8.0)
 	cam_su = 0.8
 	if pos == Vector2.ZERO:
 		pos = Vector2(-8.4, 7.6)
-	ambiente({"alto": Color("4a5f9c"), "mezzo": Color("e8a878"), "basso": Color("ffe2a8"), "sole_col": Color("fff0c0"), "sole": Vector3(0.0, 0.22, -1), "stelle": 0.0, "ambiente": Color("e8d8c8"), "forza_ambiente": 0.95, "nebbia": Color("f0cfa4"), "luce": Color("ffe4b4"), "forza": 1.05, "angolo": Vector3(-52, 20, 0), "da": 26.0, "a": 120.0, "densita": 0.6})
+	if ora == NOTTE:
+		ambiente({"alto": Color("050820"), "mezzo": Color("101a48"), "basso": Color("2a3c78"), "sole_col": Color("d0dcff"), "sole": Vector3(-0.5, 0.36, -1), "stelle": 2.4, "ambiente": Color("8494dc"), "forza_ambiente": 0.62, "nebbia": Color("162254"), "luce": Color("b0c0f4"), "forza": 0.85, "angolo": Vector3(-42, 40, 0), "da": 30.0, "a": 120.0})
+	else:
+		ambiente({"alto": Color("4a5f9c"), "mezzo": Color("e8a878"), "basso": Color("ffe2a8"), "sole_col": Color("fff0c0"), "sole": Vector3(0.0, 0.22, -1), "stelle": 0.0, "ambiente": Color("e8d8c8"), "forza_ambiente": 0.95, "nebbia": Color("f0cfa4"), "luce": Color("ffe4b4"), "forza": 1.05, "angolo": Vector3(-52, 20, 0), "da": 26.0, "a": 120.0, "densita": 0.6})
 	var a := Costruttore.acqua(self, Costruttore.assi(-20, 20, 0.8, 200), Costruttore.assi(9, 16, 0.6, 60), func(_x: float, _z: float) -> float: return -1.4, 2)
 	a.set_shader_parameter("cielo", Color("ffd8a0"))
 	a.set_shader_parameter("basso", Color("4a9a9c"))
 	a.set_shader_parameter("fondo", Color("2a5a78"))
+	if ora == NOTTE:
+		a.set_shader_parameter("cielo", Color("4a62b4"))
+		a.set_shader_parameter("basso", Color("1a3a6c"))
+		a.set_shader_parameter("fondo", Color("0a1638"))
 	_piani()
 	_citta()
 	_moli()
@@ -32,6 +43,15 @@ func costruisci() -> void:
 	_cantiere()
 	_terrazza()
 	_faro()
+	if ora != LUCE:
+		_magazzino()
+	if ora == NOTTE:
+		_fasci.visible = false
+		_gente_notte()
+		return
+	if ora == PIEDE:
+		_gente_piede()
+		return
 	Arredi.polvere(self, Vector3(14, 3, 6), Vector3(0, 4, 0), Color(1, 0.92, 0.7, 0.7), 50, 0.05)
 	_gente()
 	seguaci(["lina", "ulisse", "rocco"] + (["sandro"] if Gioco.vale("sandro") else []))
@@ -196,6 +216,134 @@ func _gente() -> void:
 	punto(Vector2(-13.4, 3.6), 1.6, "Apri", recita.bind("scrigno_lanterna"), "!scrigno_lanterna", 1.6)
 	punto(Vector2(-9.0, 3.0), 1.7, "Raccogli", recita.bind("perla_mercato"), "!perla_mercato", 0.8)
 	punto(Vector2(-8.4, 8.2), 1.8, "Barca", recita.bind("lanterna_addio"), "patto", 1.6)
+
+# --- capitolo 4 ----------------------------------------------------------------
+
+## Il portone del Magazzino Nove, in fondo al molo.
+func _magazzino() -> void:
+	c.zona = 24
+	c.scatola(Vector3(1.0, 5.2, 5.4), "assi", Color("d8c8a4"), Arredi.T(Vector3(16.0, 2.9, 6.4)))
+	c.scatola(Vector3(1.6, 0.3, 6.0), "legno", Color("7a2f34"), Arredi.T(Vector3(15.9, 5.6, 6.4)))
+	c.scatola(Vector3(0.14, 2.9, 2.4), "assi", Color("7a2f34"), Arredi.T(Vector3(15.46, 1.75, 6.6)))
+	c.scatola(Vector3(0.18, 0.16, 2.6), "metallo", Arredi.FERRO, Arredi.T(Vector3(15.42, 1.7, 6.6)))
+	c.scatola(Vector3(0.1, 0.9, 1.0), "tela", Color("f4ead2"), Arredi.T(Vector3(15.44, 4.1, 6.6)))
+	c.blocca(Vector2(16.0, 6.4), Vector2(0.7, 2.8))
+
+func _gente_piede() -> void:
+	persona("usciere", Vector2(-2.6, -4.3), recita.bind("lp_usciere"), "giu")
+	persona("ada", Vector2(9.4, 6.4), recita.bind("lp_ada"), "su")
+	persona("mercante", Vector2(6.0, 3.7), recita.bind("lp_mercante"), "giu")
+	persona("pescivendola", Vector2(-7.0, 3.7), recita.bind("lp_pescivendola"), "giu")
+	persona("teo", Vector2(12.2, 4.2), recita.bind("lp_teo"), "giu")
+	metti("latta", Vector2(14.2, 4.0), "sx", 0.95)
+	c.blocca_tondo(Vector2(14.2, 4.0), 0.5)
+	persona("oreste", Vector2(-12.4, 6.2), recita.bind("lp_oreste"), "dx")
+	persona("cittadino", Vector2(1.2, 6.6), recita.bind("lp_cittadino"), "sx")
+	persona("cittadina", Vector2(8.6, -3.4), recita.bind("lp_cittadina"), "sx")
+	if not Gioco.vale("sandro_dentro"):
+		persona("sandro", Vector2(1.7, -3.7), recita.bind("lp_sandro"), "giu", "Parla", "!lp_sandro !arc_chiave")
+	for z: float in [5.2, 8.0]:
+		metti("esattore", Vector2(14.7, z), "sx")
+		c.blocca_tondo(Vector2(14.7, z), 0.4)
+	punto(Vector2(-5.2, -5.2), 1.7, "Leggi", recita.bind("lp_avviso"), "", 2.4)
+	punto(Vector2(-4.0, -4.6), 1.9, "Grata", recita.bind("lp_grata"), "", 0.9)
+	c.zona = 25
+	for i in 5:
+		c.scatola(Vector3(0.08, 0.06, 0.9), "metallo", Arredi.FERRO, Arredi.T(Vector3(-4.3 + i * 0.16, ALTO + 0.03, -4.9)))
+	c.scatola(Vector3(0.9, 0.05, 1.0), "metallo", Color("1a1620"), Arredi.T(Vector3(-3.98, ALTO + 0.01, -4.9)))
+	seguaci(["lina", "ulisse", "rocco", "iride"] + (["sandro"] if Gioco.vale("sandro_dentro") else []))
+	Suoni.musica("lanterna")
+	if not Gioco.vale("lp_inizio"):
+		cartello("Lanterna Prima", "Tre giorni alla marea")
+		Gioco.dopo = "lp_inizio"
+	elif Gioco.vale("c4_buio") and not Gioco.vale("nl_inizio"):
+		Gioco.dopo = "nl_inizio"
+
+func _gente_notte() -> void:
+	for q: Array in [["usciere", -2.6, -4.3, "giu", "nl_usciere"], ["ada", 9.0, 5.4, "giu", "nl_ada"], ["mercante", 6.0, 3.7, "giu", "nl_mercante"], ["cittadino", 0.8, 6.4, "dx", "nl_cittadini"]]:
+		dorme(persona(q[0], Vector2(q[1], q[2]), recita.bind(q[4]), q[3], "Guarda"))
+	metti("cittadina", Vector2(1.35, 6.45), "sx")
+	for q: Array in [["pescivendola", -7.0, 3.7, "giu"], ["lampista", -10.8, 5.6, "dx"], ["esattore", 14.6, 5.0, "sx"], ["esattore", 14.7, 4.4, "sx"], ["esattore", 5.4, -3.0, "giu"]]:
+		var f := metti(q[0], Vector2(q[1], q[2]), q[3])
+		c.blocca_tondo(Vector2(q[1], q[2]), 0.38)
+		dorme(f)
+	persona("oreste", Vector2(-12.4, 6.2), recita.bind("nl_oreste"), "dx")
+	# la poltrona sulla terrazza, girata verso il mare
+	c.zona = 25
+	var p := Vector3(3.6, ALTO, -2.8)
+	c.scatola(Vector3(1.1, 0.5, 0.9), "tela", Color("8a3a44"), Arredi.T(p + Vector3(0, 0.3, -0.3)))
+	c.scatola(Vector3(1.1, 1.3, 0.26), "tela", Color("7a2f3a"), Arredi.T(p + Vector3(0, 0.75, -0.75)))
+	for s: float in [-0.56, 0.56]:
+		c.scatola(Vector3(0.22, 0.75, 0.9), "tela", Color("7a2f3a"), Arredi.T(p + Vector3(s, 0.45, -0.3)))
+	dorme(persona("anselmo", Vector2(p.x, p.z), recita.bind("nl_anselmo"), "giu", "Guarda"))
+	var b := metti("baccala", Vector2(-4.0, 7.6), "sx", 0.8)
+	b.suona("cappello")
+	c.blocca_tondo(Vector2(-4.0, 7.6), 0.3)
+	punto(Vector2(-4.0, 7.6), 1.7, "Saluta", recita.bind("nl_baccala"), "", 1.3)
+	persona("latta", Vector2(4.2, 7.4), recita.bind("nl_latta"), "dx", "Parla", "!nl_latta")
+	var vivo := Costruttore.new()   # l'unica luce rimasta
+	vivo.alone(Vector3(0, 1.1, 0.4), 2.4, Color(0.5, 0.85, 1.0, 0.7))
+	vivo.luce(Vector3(0, 1.3, 0.9), Color("8fdcff"), 2.6, 6.0)
+	vivo.posa(gente.latta.fig)
+	var prima := not Gioco.vale("nl_vinto") and Gioco.dopo != "nl_vince"
+	persona("capolampista", Vector2(12.0, 7.6), func() -> void: pass, "sx", "", "mai")
+	vivo = Costruttore.new()
+	if prima:
+		vivo.alone(Vector3(-0.4, 1.7, 0.4), 2.8, Color(1.0, 0.75, 0.4, 0.7))
+		vivo.luce(Vector3(-0.4, 1.7, 0.9), Color("ffc070"), 2.4, 6.0)
+		vivo.posa(gente.capolampista.fig)
+	else:
+		gente.capolampista.fig.suona("ko")
+		gente.capolampista.ingombro.c = Vector2.INF
+	punto(Vector2(14.0, 6.8), 2.0, "Portone", recita.bind("nl_magazzino"), "!nl_vinto", 3.0)
+	seguaci(["lina", "ulisse", "rocco", "iride"] + (["sandro"] if Gioco.vale("sandro_dentro") else []))
+	if Gioco.vale("nl_latta"):
+		unisci_seguace("latta")
+	Suoni.musica("citta_buia")
+
+func spegni_uno() -> void:
+	dialogo.nascondi()
+	Suoni.fx("luce", 0.6)
+	var k := Costruttore.new()
+	k.spento = true
+	k.sfera(0.27, "lume", Color("fff0c8"), Arredi.T(Vector3(9.6, 3.2, 4.6)), 10)
+	var n := Node3D.new()
+	add_child(n)
+	k.posa(n)
+	await get_tree().create_timer(0.5).timeout
+
+## Il buio scende per la spirale; al ritorno della vista la città dorme.
+func spegni_tutto() -> void:
+	dialogo.chiudi()
+	Gioco.segna("nl_inizio")
+	Suoni.musica("")
+	var w := get_tree().get_first_node_in_group("ambiente") as WorldEnvironment
+	var t := create_tween().set_parallel()
+	t.tween_property(w.environment, "ambient_light_energy", 0.1, 1.8)
+	t.tween_property(get_node("Sole"), "light_energy", 0.0, 1.8)
+	t.tween_property(self, "cam_pitch", 5.0, 1.8)
+	await t.finished
+	Gioco.dopo = "nl_buio"
+	Gioco.vai("lanterna", pos)
+	await mai
+
+func apre_magazzino() -> void:
+	dialogo.nascondi()
+	cam_fissa = Vector2(9.5, 6.6)
+	Suoni.fx("schianto", 0.7)
+	await cammina("nora", Vector2(10.6, 6.6), 3.0)
+	var fila := [["cala", 11.9, 6.2], ["delia", 13.0, 5.8], ["elio", 13.6, 7.4], ["pia", 12.6, 7.9], ["nives", 14.6, 6.4], ["brando", 13.9, 8.4], ["profuga", 11.4, 8.4], ["riparatore", 12.4, 4.6]]
+	for q: Array in fila:
+		persona(q[0], Vector2(15.0, 6.6), func() -> void: pass, "sx", "", "mai", "dottoressa" if q[0] == "nives" else "")
+		cammina(q[0], Vector2(q[1], q[2]), 2.4)
+		await get_tree().create_timer(0.35).timeout
+	await get_tree().create_timer(1.2).timeout
+	for q: Array in fila:
+		gente[q[0]].fig.verso = "su" if q[0] in ["pia", "profuga", "brando"] else "sx"
+	var l := figura("latta")
+	compagni.erase(l)
+	gente["latta"] = {"fig": l, "pos": Vector2(l.position.x, l.position.z), "verso": "dx", "ingombro": {"c": Vector2.INF}}
+	await cammina("latta", Vector2(10.9, 4.8), 2.6)
 
 func _process(dt: float) -> void:
 	super(dt)

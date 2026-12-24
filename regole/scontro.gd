@@ -23,13 +23,27 @@ var ciclo: Array = [0]
 var fase := 0
 var t_marea := 0.0
 var periodo_marea := 160.0
+var legati: Array = []           # i due eroi cuciti insieme: quello che sente uno, a metà lo sente l'altro
 var brodi := 1
 var turno := 0                  # quanti turni di unità sono passati
 var esito := ""                 # "", "vinta", "persa"
 var _annulla: Dictionary = {}
 
+## Agli eroi si aggiunge la loro eco: stesso disegno, dall'altra parte del campo.
 static func carica_dati() -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string("res://dati/scontro.json"))
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dati/scontro.json"))
+	for id: String in d.unita.keys():
+		var b: Dictionary = d.unita[id]
+		if b.lato != "eroi":
+			continue
+		var lontano: bool = id in ["lina", "ulisse", "sandro", "iride"]
+		var x := {"nome": "Quasi " + b.nome, "lato": "nemici", "figura": id, "pv": int(b.pv) + 110, "att": float(b.att) + 24.0, "dif": float(b.dif) + 4.0, "vel": float(b.vel) - 1.5, "mov": 3, "guardia": 3,
+			"deboli": ["fulmine", "fuoco"] if id in ["nora", "rocco", "cala"] else ["punta", "urto"], "alto": 2.15, "vicino": 3 if lontano else 1,
+			"mosse": [{"nome": "Da lontano", "forma": "croce", "gittata": 4, "pot": 0.8}, {"nome": "Quasi uguale", "forma": "davanti", "pot": 1.0}] if lontano else [{"nome": "Passo gemello", "forma": "insegue", "pot": 0.95}, {"nome": "Colpo gemello", "forma": "linea", "pot": 0.85}]}
+		if b.has("faccia"):
+			x.faccia = b.faccia
+		d.unita["eco_" + id] = x
+	return d
 
 ## squadra = chi scende in campo; doni(id) = quello che livello e perle cambiano (vedi Gioco.doni).
 static func crea(nome: String, brodi_portati := 1, facile := false, squadra: Array = ["nora", "lina", "ulisse"], doni := Callable()) -> Scontro:
@@ -55,6 +69,10 @@ static func crea(nome: String, brodi_portati := 1, facile := false, squadra: Arr
 	for u in s.unita:
 		u.fiato = mini(FIATO_MAX, u.fiato + int(d.get("fiato", 0)))
 	for u: Array in d.nemici:
+		if u[0] == "eco":   # l'eco di chi sta in quel posto della squadra
+			if int(u[3]) < squadra.size():
+				s.aggiungi("eco_" + squadra[int(u[3])], Vector2i(int(u[1]), int(u[2])), facile)
+			continue
 		s.aggiungi(u[0], Vector2i(int(u[1]), int(u[2])), facile)
 	s.con_capo = s.unita.any(func(u: Dictionary) -> bool: return u.capo)
 	for u in s.nemici():
@@ -303,6 +321,7 @@ func copia() -> Scontro:
 	s.t_marea = t_marea
 	s.periodo_marea = periodo_marea
 	s.brodi = brodi
+	s.legati = legati.duplicate()
 	s.turno = turno
 	return s
 
@@ -438,6 +457,36 @@ func _ferisci(v: Dictionary, n: int, ev: Array[Dictionary], forte := false, tipo
 	if v.pv == 0:
 		v.intento = {}
 		ev.append({"e": "ko", "u": v.i})
+	if tipo != "filo" and v.i in legati:
+		_filo(ev)
+		if not legati.is_empty():
+			var w: Dictionary = unita[legati[0] if legati[1] == v.i else legati[1]]
+			_ferisci(w, maxi(1, roundi(n * 0.5)), ev, false, "filo")
+
+## Il filo si spezza se i due si allontanano di quattro caselle, o se uno cade.
+func _filo(ev: Array[Dictionary]) -> void:
+	if legati.is_empty():
+		return
+	var a: Dictionary = unita[legati[0]]
+	var b: Dictionary = unita[legati[1]]
+	if a.pv <= 0 or b.pv <= 0 or distanza(a.c, b) > 3:
+		legati = []
+		ev.append({"e": "scuce", "u": a.i, "v": b.i})
+
+## L'Ago lega i due eroi più vicini fra loro.
+func _cuci(ev: Array[Dictionary]) -> void:
+	var h := eroi()
+	var v := 99
+	for i in h.size():
+		for j in range(i + 1, h.size()):
+			var k := distanza(h[i].c, h[j])
+			if k < v:
+				v = k
+				legati = [h[i].i, h[j].i]
+	if v > 3:
+		legati = []
+	else:
+		ev.append({"e": "cuce", "u": legati[0], "v": legati[1]})
 
 func _incrina(v: Dictionary, n: int, ev: Array[Dictionary]) -> void:
 	if v.guardiamax == 0 or v.rotta:
@@ -563,6 +612,7 @@ func _livello(n: int, ev: Array[Dictionary]) -> void:
 func _controlla(ev: Array[Dictionary]) -> void:
 	if esito != "":
 		return
+	_filo(ev)
 	# i ricci da soli non sono un nemico: se restano solo loro, è finita
 	if eroi().is_empty():
 		esito = "persa"
@@ -619,7 +669,7 @@ func _pianifica_mosse(u: Dictionary, h: Dictionary) -> void:
 		u.conta += 1
 	var d := _verso(u, h)
 	u.intento = {"tipo": "zona", "nome": m.nome, "pot": float(m.pot), "colpo": m.get("colpo", "zona"), "celle": []}
-	for k: String in ["fiato", "guardia", "arriva", "carica", "scudo", "apre"]:
+	for k: String in ["fiato", "guardia", "arriva", "carica", "scudo", "apre", "cuce"]:
 		if m.has(k):
 			u.intento[k] = m[k]
 	if m.has("spinta"):
@@ -642,6 +692,12 @@ func _pianifica_mosse(u: Dictionary, h: Dictionary) -> void:
 				for s in [-1, 0, 1]:
 					u.intento.celle.append(d * k + Vector2i(d.y, d.x) * s)
 		"davanti": u.intento.celle = _davanti(d, u.dim)
+		"scacchi":   # una casella sì e una no: basta un passo per salvarsi
+			var q := caselle(u, Vector2i.ZERO)
+			for y in range(-A, A + 1):
+				for x in range(-L, L + 1):
+					if posmod(x + y, 2) == int(m.get("pari", 0)) and Vector2i(x, y) not in q:
+						u.intento.celle.append(Vector2i(x, y))
 		"spazzata":  # tre caselle affiancate davanti, più larga che lunga
 			for s in [-1, 0, 1]:
 				u.intento.celle.append(d + Vector2i(d.y, d.x) * s)
@@ -742,6 +798,8 @@ func _agisci(u: Dictionary, ev: Array[Dictionary]) -> void:
 	if n.get("apre", false):
 		u.aperto = true
 		ev.append({"e": "apre", "u": u.i})
+	if n.get("cuce", false):
+		_cuci(ev)
 	for q: Array in n.get("arriva", []):
 		for c: Vector2i in [Vector2i(7, 0), Vector2i(7, 4), Vector2i(6, 0), Vector2i(6, 4), Vector2i(7, 2)]:
 			if chi_in(c).is_empty():

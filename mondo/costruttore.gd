@@ -54,6 +54,8 @@ static func materiale(m: String) -> Material:
 	_materiali[m] = s
 	return s
 
+var spento := false        # una città che dorme: lumi e vetri diventano superfici qualsiasi
+
 func _secchio(m: String) -> Dictionary:
 	var k := [m, zona]
 	if not secchi.has(k):
@@ -62,6 +64,9 @@ func _secchio(m: String) -> Dictionary:
 
 ## Aggiunge una forma. scala_uv = false tiene le UV della forma (scafi).
 func forma(a: Array, m: String, col: Color, t: Transform3D, ricalca := true) -> void:
+	if spento and m in ["lume", "vetro"]:
+		m = "metallo"
+		col = col.lerp(Color("3a4680"), 0.8).darkened(0.25)
 	var s := _secchio(m)
 	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 	var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
@@ -198,6 +203,8 @@ func scafo(l: float, w: float, h: float, su: float, col: Color, t: Transform3D) 
 	forma(st.commit_to_arrays(), "scafo", col, t, false)
 
 func luce(p: Vector3, col := Color("ffb860"), forza := 2.2, raggio := 6.0) -> void:
+	if spento:
+		return
 	luci.append({"p": p, "col": col, "f": forza, "r": raggio})
 
 func blocca(c: Vector2, mezze: Vector2, angolo := 0.0) -> void:
@@ -243,6 +250,8 @@ func posa(padre: Node3D, ombre := true) -> void:
 	secchi.clear()
 
 func alone(p: Vector3, s: float, col := Color(1.0, 0.68, 0.32, 0.5)) -> void:
+	if spento:
+		return
 	aloni.append({"p": p, "s": s, "col": col})
 
 func _posa_aloni(padre: Node3D) -> void:
