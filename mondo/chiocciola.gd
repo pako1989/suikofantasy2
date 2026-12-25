@@ -126,7 +126,7 @@ func _faro() -> void:
 	if ora == NOTTE:
 		return
 	c.alone(LAMPADA + Vector3(0, 0, 5), 26.0 if ora == LUCE else 50.0, Color(1.0, 0.9, 0.66, 0.85))
-	if ora == LUCE and not Gioco.vale("ch_stella"):
+	if ora == LUCE and not Gioco.vale("ch_stella") and Gioco.dopo != "ch_vinto":
 		_falene = Node3D.new()
 		_falene.position = LAMPADA + Vector3(0, 0, 3)
 		add_child(_falene)
@@ -176,12 +176,12 @@ func _cortile() -> void:
 			c.sfera(0.18, "tela", Citta.FOGLIA.darkened(0.1 * (k % 2)), Arredi.T(Vector3(q[0] + cos(k * 0.9) * 0.2, 0.62, q[1] + sin(k * 0.9) * 0.16)), 6)
 			c.sfera(0.1, "tela", Citta.FIORI[(k + int(q[0] + 30)) % 5], Arredi.T(Vector3(q[0] + cos(k * 0.9 + 0.4) * 0.26, 0.78, q[1] + 0.08 + sin(k * 0.9) * 0.16)), 6)
 	if ora == LUCE:
-		_telo = _tenda(Gioco.vale("ch_stella"))
-		_telo.visible = Gioco.vale("ch_stella")
+		_telo = _tenda(Gioco.vale("ch_stella") or Gioco.dopo == "ch_vinto")
+		_telo.visible = Gioco.vale("ch_provato")
 		_ombra = _buio()
 		_ombra.visible = _telo.visible
 		_stella = _astro()
-		_stella.visible = _telo.visible
+		_stella.visible = Gioco.vale("ch_stella")
 	elif ora == PIEDE:   # la lampada in più, dove c'era il telo
 		c.tratto(CAMPANILE + Vector3(1.4, 7.4, 1.0), Vector3(5.4, 7.0, -6.0), 0.05, 0.05, "metallo", Arredi.FERRO, 6)
 		c.sfera(0.7, "lume", Color("fffbe8"), Arredi.T(Vector3(1.8, 6.5, -6.2)), 14)
@@ -377,6 +377,7 @@ func _notte() -> void:
 	var a := persona("astolfo", Vector2(16.4, 1.4), recita.bind("chn_astolfo"), "dx", "Guarda")
 	if not Gioco.vale("chn_cielo"):
 		dorme(a)
+	_firmamento()
 	c.zona = 50   # le finestre sono chiuse, ma nel pozzo ce ne sono sette
 	for i in 7:
 		c.sfera(0.035, "biolume", Color("f0f4ff"), Arredi.T(Vector3(CENTRO.x + cos(i * 2.4) * (0.15 + i * 0.08), 0.5, CENTRO.y + sin(i * 2.4) * (0.15 + i * 0.08))), 6)
@@ -385,6 +386,25 @@ func _notte() -> void:
 	if not Gioco.vale("chn_visto"):
 		cartello("La Chiocciola", "Notte")
 		Gioco.dopo = "chn_inizio"
+
+## Tutte le stelle che il professore aveva dimenticato, con la scia chiara in mezzo.
+func _firmamento() -> void:
+	var d := Costruttore.new()
+	var g := RandomNumberGenerator.new()
+	g.seed = 21
+	for i in 420:
+		var x := g.randf_range(-62.0, 86.0)
+		var y := g.randf_range(12.0, 58.0)
+		if i % 3 == 0:   # la via lattea: si raccolgono lungo un arco
+			y = 26.0 + sin((x + 40.0) * 0.03) * 16.0 + g.randfn(0.0, 3.0)
+		var r := 0.06 + pow(g.randf(), 3.0) * 0.2
+		d.sfera(r, "lume", [Color("ffffff"), Color("dfe8ff"), Color("fff0d0")][i % 3], Arredi.T(Vector3(x, y, -66.0)), 5)
+		if r > 0.17:
+			d.alone(Vector3(x, y, -65.0), 2.6, Color(0.7, 0.8, 1.0, 0.8))
+	for i in 26:
+		var x := -60.0 + i * 5.8
+		d.alone(Vector3(x, 26.0 + sin((x + 40.0) * 0.03) * 16.0, -67.0), 17.0, Color(0.42, 0.46, 0.85, 0.1))
+	d.posa(self, false)
 
 # --- regia ---------------------------------------------------------------------
 
@@ -429,7 +449,7 @@ func guarda_su() -> void:
 	dialogo.nascondi()
 	_dritto = cam_pitch
 	var w := create_tween()
-	w.tween_property(self, "cam_pitch", cam_pitch - 14.0, 1.4).set_trans(Tween.TRANS_SINE)
+	w.tween_property(self, "cam_pitch", cam_pitch - (20.0 if ora == NOTTE else 14.0), 1.4).set_trans(Tween.TRANS_SINE)
 	await w.finished
 
 func guarda_giu() -> void:

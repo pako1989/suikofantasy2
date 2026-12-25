@@ -194,14 +194,14 @@ rocco: Quante sono?
 astolfo: Tutte!
 @segna ch_provato
 > Tenete su il telo! Ci pensiamo noi! | ch_combatti
-> Tiriamolo giù un momento. | ch_aspetta
+> Un momento, per prepararci. | ch_aspetta
 
 # ch_aspetta
 lucetta: Io tengo la corda. Voi fate con calma. Cioè, svelti.
 
 # ch_prova2
 lucetta: Sono ancora lassù che girano. Cerino gli ha detto di fare la fila.
-> Su il telo. Adesso. | ch_combatti
+> Eccole. Adesso. | ch_combatti
 > Ancora un momento. | ch_aspetta
 
 # ch_combatti
