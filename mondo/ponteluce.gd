@@ -5,6 +5,7 @@ enum {SERA, MATTINA, NOTTE}
 const RIVA := 0.3
 const PONTE := Rect2(-7.2, 1.0, 6.6, 2.4)
 const PORTA := Vector2(9.6, -1.9)        # la casa azzurra
+const LAMPIONI := [Vector2(-16.4, -2.6), Vector2(-9.0, -2.6), Vector2(7.5, -2.9), Vector2(12.0, -2.9), Vector2(16.0, 6.4), Vector2(0.8, 6.0)]
 const LOCANDA := Vector2(5.4, -2.2)
 var ora := SERA
 var mare := -0.3
@@ -44,6 +45,8 @@ func costruisci() -> void:
 	_molo()
 	_ponte()
 	_diga()
+	for i in LAMPIONI.size():   # spenti; l'ultima notte si passano la fiammella della locanda
+		Citta.lampione(c, Vector3(LAMPIONI[i].x, RIVA, LAMPIONI[i].y), false, ora == NOTTE and Gioco.vale("sl_specchi"))
 	Arredi.polvere(self, Vector3(15, 3, 6), Vector3(2, 2, 2), Color(1, 0.95, 0.8, 0.5) if ora == MATTINA else Color(0.75, 0.85, 1.0, 0.5), 45, 0.05)
 	match ora:
 		SERA: _sera()
@@ -106,6 +109,7 @@ func _locanda() -> void:
 	var o := Arredi.T(Vector3(3.6, RIVA, -5.4))
 	_casa(3.6, -5.4, 7.4, 2, 0, {"d": 4.0, "porta": 1.8, "terra": false, "fronte": true, "tetto": Color("b8584a"), "muro": Color("f0d4a8"), "anta": Color("7a4a34")})
 	c.scatola(Vector3(2.0, 0.6, 0.1), "assi", Color("f1e0b8"), o * Arredi.T(Vector3(1.8, 2.7, 2.4)))
+	insegna("Da Brando", o * Vector3(1.8, 2.7, 2.46), 50)
 	for x: float in [0.95, 2.65]:
 		c.scatola(Vector3(0.07, 0.5, 0.07), "metallo", Arredi.FERRO, o * Arredi.T(Vector3(x, 3.1, 2.38)))
 	# la finestra grande: l'unica che si vede da tutto il paese
@@ -170,7 +174,17 @@ func _diga() -> void:
 	c.blocca(Vector2(21.0, -4.0), Vector2(2.2, 2.0))
 	if Gioco.vale("loc_notte") and not Gioco.vale("off_undici"):   # da sotto esce una luce che trema
 		c.alone(Vector3(19.9, 0.6, -1.5), 2.6, Color(1.0, 0.85, 0.5, 0.6))
-	for q: Array in [[17.4, -1.4], [17.4, 6.6]]:
+	# la scala della Salita, fra l'ultima casa e la diga
+	for i in 9:
+		c.scatola(Vector3(1.9, 0.24, 0.42), "pietra", Color("d8c8ac").darkened(0.05 * (i % 2)), Arredi.T(Vector3(17.5, RIVA + 0.08 + i * 0.22, -3.0 - i * 0.4)))
+		c.scatola(Vector3(1.9, 0.24 + i * 0.22, 0.42), "pietra", Color("9a8e82"), Arredi.T(Vector3(17.5, RIVA - 0.04 + i * 0.11, -3.0 - i * 0.4)))
+	for x: float in [16.45, 18.6]:
+		c.scatola(Vector3(0.34, 3.0, 0.5), "pietra", Color("cbbca8"), Arredi.T(Vector3(x, RIVA + 1.5, -2.9)))
+		c.blocca(Vector2(x, -2.9), Vector2(0.2, 0.3))
+	c.scatola(Vector3(2.6, 0.4, 0.6), "pietra", Color("b8a898"), Arredi.T(Vector3(17.5, RIVA + 3.1, -2.9)))
+	c.scatola(Vector3(1.5, 0.42, 0.08), "assi", Color("f1e0b8"), Arredi.T(Vector3(17.5, RIVA + 3.1, -2.58)))
+	insegna("La Salita", Vector3(17.5, RIVA + 3.1, -2.53), 46)
+	for q: Array in [[17.4, 6.6]]:
 		c.cilindro(0.16, 0.2, 2.6, "legno", Arredi.TRAVE, Arredi.T(Vector3(q[0], 1.3, q[1])), 8)
 		c.blocca_tondo(Vector2(q[0], q[1]), 0.25)
 
@@ -245,6 +259,7 @@ func _mattina() -> void:
 		c.sfera(0.11, "lume", Color("ff8a5a"), Arredi.T(Vector3(14.6, RIVA + 0.16, -1.8)))
 		c.alone(Vector3(14.6, RIVA + 0.2, -1.6), 1.2, Color(1, 0.6, 0.35, 0.6))
 	if dopo:
+		punto(Vector2(17.5, -2.4), 1.8, "La Salita", recita.bind("sl_scala"), "m_ulisse !officina", 2.2)
 		persona("ulisse", Vector2(-16.0, 6.2), recita.bind("m_ulisse"), "giu")
 		persona("nives", Vector2(10.6, 5.2), recita.bind("m_nives"), "sx", "Parla", "", "dottoressa")
 		persona("elio", Vector2(12.0, -1.8), recita.bind("m_elio"), "su")
@@ -290,6 +305,19 @@ func _notte() -> void:
 	persona("rocco", Vector2(6.0, 3.8), func() -> void: pass, "sx", "", "mai")
 	persona("riparatore", Vector2(12.0, 2.8), recita.bind("n_teo"), "sx")
 	persona("iride", Vector2(2.8, 5.6), func() -> void: pass, "sx", "", "mai")
+	if Gioco.vale("sl_specchi"):
+		persona("fosco", Vector2(15.2, 5.6), recita.bind("n_fosco"), "dx")
+	if Gioco.vale("sl_spec1"):   # l'armadio, finalmente al suo mestiere
+		var a := Costruttore.new()
+		preload("res://mondo/salita.gd").armadio(a, Vector3.ZERO, true)
+		var n := Node3D.new()
+		a.posa(n)
+		add_child(n)
+		n.position = Vector3(14.6, 0.72, -0.4)
+		n.rotation = Vector3(-PI / 2, 0.24, 0)
+		c.blocca(Vector2(14.6, -1.0), Vector2(1.2, 1.4))
+		persona("primo", Vector2(12.9, -0.9), recita.bind("n_trasloco"), "dx")
+		persona("secondo", Vector2(16.2, 0.2), func() -> void: pass, "sx", "", "mai")
 	var l := metti("latta_spento", Vector2(6.6, -1.1), "sx", 0.6)
 	l.name = "LattaSpento"
 	# la fila, con la mano sulla spalla di chi sta davanti

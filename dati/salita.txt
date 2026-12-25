@@ -1,0 +1,327 @@
+// La Salita: il quartiere asciutto di Ponteluce. Facoltativo, fra la verità in casa e l'officina (capitolo 3).
+
+# sl_scala
+?!sl_visto? : Tra l'ultima casa e la diga c'è una scala stretta. Nora ha già un piede sul primo gradino, e non l'ha deciso lei.
+?!sl_visto? cala: Dove vai?
+?!sl_visto? nora: Su. Non lo so. I piedi lo sanno.
+?!sl_visto? cala: Allora digli che il terzo gradino è più alto.
+?!sl_visto? : Nora lo ha già scavalcato.
+?!sl_visto? cala: ... Appunto. Vengo anch'io.
+@luogo salita
+
+# sl_inizio
+@pausa 1.4
+: Dopo la prima svolta il rumore dell'acqua smette, tutto insieme, come quando si chiude una porta.
+cala: La Salita. Quando il mare prende una casa, chi ci abitava viene su, e quelli di qui si stringono.
+nora(sorriso): È bellissima.
+cala: È stretta.
+nora: È stretta e bellissima.
+cala: Undici anni fa sono arrivata in un paese dove tutti chiamavano un'altra. Venivo quassù. Qui si inciampa, e nessuno ha il tempo di guardarti in faccia.
+nora(triste): L'altra ero io.
+cala: L'altra eri tu. Avevi lasciato un sacco di posti vuoti, sai? Ci sbattevo contro.
+@segna sl_visto
+
+// ---------------------------------------------------------------- Il lampionaio
+
+# sl_fosco
+?sl_specchi? @vai sl_fosco_fine
+?sl_spec1 sl_spec2 sl_spec3? @vai sl_prova
+?sl_fosco? @vai sl_fosco2
+: Un uomo magro lucida il vetro di un lampione, un lato alla volta. Dentro il lampione non c'è niente.
+fosco: Fosco Bellanotte, lampionaio. Trentadue lampioni, nessuno acceso. In diciotto anni, mai un reclamo.
+nora: E la sera che cosa fa?
+fosco: Il giro. Li tocco con la pertica e gli dico buonanotte. Uno per uno. Se salto il diciannove, si offende.
+cala: È vero. Il giorno dopo cigola.
+nora: Perché non li accende?
+fosco(triste): Perché i fili vanno dove c'è luce. L'ultimo che ha acceso un lampione intero è stato il mio maestro, il primo inverno. Sono arrivati fino al mercato. Ci abbiamo rimesso una tenda, due oche e il mio maestro.
+: Passa lo straccio su un vetro già pulito.
+fosco: Però stanotte ho visto la finestra della locanda. Una fiammella grande così. E non è arrivato nessuno.
+fosco: Allora ho pensato una cosa stupida. Se una sola è accesa, ed è piccola... le altre non potrebbero guardarla?
+nora: Con che cosa guarda, un lampione?
+fosco: Con uno specchio. Uno la passa all'altro. Luce di seconda mano. Magari i fili non la riconoscono.
+fosco: Me ne mancano tre. Quassù ce ne sono tre, e nessuno me ne vuole dare neanche uno.
+@segna sl_fosco
+@debito specchi | Tre specchi per i lampioni di Fosco. Alla Salita ce ne sono tre, e nessuno li vuole dare.
+
+# sl_fosco2
+?!sl_spec1? fosco: Uno è dentro l'armadio dei Traslochi Concordia. Li riconosce: sono sulla scala. Da sei anni.
+?!sl_spec2? fosco: Uno ce l'ha Ersilia, la parrucchiera, sotto un lenzuolo. Le chieda lei perché. Io non ho avuto il coraggio.
+?!sl_spec3? fosco: Uno è a scuola. È grande come un biscotto, e i bambini lo difendono come una fortezza.
+fosco: Io intanto lucido. Non si sa mai: magari stasera qualcuno li guarda.
+
+# sl_fosco_fine
+fosco: Trentadue. Stasera il giro lo faccio con il cappello buono.
+cala: Non ha un cappello buono.
+fosco(sorriso): Ho tutto il pomeriggio.
+
+// ---------------------------------------------------------------- Primo specchio: l'armadio
+
+# sl_trasloco
+?sl_spec1? @vai sl_trasloco_fine
+?!sl_tras? : Due uomini e un armadio, a metà della scala. L'armadio è enorme, e ha l'aria di essere lui il capo.
+?!sl_tras? primo: Piano.
+?!sl_tras? secondo: Sono fermo.
+?!sl_tras? primo: Allora più piano.
+?!sl_tras? nora: Serve una mano?
+?!sl_tras? secondo: Signorina, noi siamo la Traslochi Concordia. Facciamo un gradino all'anno.
+?!sl_tras? nora(sorpreso): Uno all'anno?
+?!sl_tras? primo: È la velocità del mare. Lui sale di uno, noi saliamo di uno. In sei anni non ci ha ancora presi.
+?!sl_tras? secondo: Si vede che è stanco anche lui.
+?!sl_tras? nora: E di chi è?
+?!sl_tras? primo(triste): Di una signora di via dei Cordai. Ci aveva pagato fino in cima, in anticipo. Poi lei non è salita.
+?!sl_tras? secondo(triste): E un lavoro pagato si finisce.
+@segna sl_tras
+?sl_fosco? > Ci serve lo specchio che c'è dentro l'anta. | sl_trasloco_si
+> Buon lavoro. | sl_trasloco_ciao
+
+# sl_trasloco_ciao
+primo: Piano.
+secondo: Sono fermo.
+
+# sl_trasloco_si
+primo: Quello è incluso nel trasloco.
+secondo: Però pesa.
+primo: Però pesa.
+secondo: Undici chili. Io ho una schiena che parla, e dice: undici.
+cala: Facciamo così. Lo specchio viene con noi, e noi spingiamo. Un gradino oggi. In anticipo.
+: I due si guardano. Nessuno aveva mai proposto un anticipo sul mare.
+@fai armadio_su
+: In quattro, un gradino. Poi un altro, perché c'erano. Poi non si ferma più nessuno, e a un certo punto i gradini finiscono.
+@pausa 0.8
+primo: ... È in cima.
+secondo: È in cima.
+primo: E adesso?
+secondo: Non lo so. Sono sei anni che non penso al dopo.
+: Dentro l'anta, sotto lo specchio, c'è un biglietto spillato con cura. «Se siete arrivati in cima, l'armadio è vostro. A me bastava sapere che qualcuno ci provava.»
+@pausa 0.8
+primo(pianto): Secondo.
+secondo(pianto): Piano.
+primo(pianto): Sono fermo.
+@segna sl_spec1
+@avviso Uno specchio per Fosco
+
+# sl_trasloco_fine
+primo: Ci abbiamo messo le nostre camicie. Due.
+secondo: Ci balla dentro l'aria. È di lusso.
+
+// ---------------------------------------------------------------- Secondo specchio: la parrucchiera
+
+# sl_ersilia
+?sl_spec2? @vai sl_ersilia_fine
+?!sl_ers? : Una bottega con un palo a strisce e una sedia che gira. Davanti alla sedia, dove ci si dovrebbe guardare, c'è un lenzuolo.
+?!sl_ers? ersilia: Taglio, trecce o consigli? I consigli sono gratis, e si vede.
+?!sl_ers? : Guarda Nora. Poi Cala. Poi di nuovo Nora. Le forbici restano aperte.
+?!sl_ers? ersilia(sorpreso): ... La frangia.
+?!sl_ers? nora: Come?
+?!sl_ers? ersilia: Avevi otto anni e non stavi ferma. Ti ho tagliato la frangia storta. Tua madre ha detto: «Cresce». Il giorno dopo c'è stata la tempesta.
+?!sl_ers? ersilia(triste): Sono undici anni che penso a quella frangia.
+?!sl_ers? nora(triste): Io non me la ricordo.
+?!sl_ers? ersilia: Meglio. Era bruttissima.
+@segna sl_ers
+> Che cosa c'è sotto il lenzuolo? | sl_ersilia_si
+> Torno per i consigli. | sl_ersilia_ciao
+
+# sl_ersilia_ciao
+ersilia: Il primo te lo do subito: non pettinarti mai con un arpione.
+
+# sl_ersilia_si
+ersilia: Chiedilo a lei.
+@pausa 1.0
+cala: Uno specchio. L'ho coperto io.
+cala: La prima settimana mi hanno portata qui. Ersilia mi ha messa sulla sedia, mi ha girata, e tutti quelli in fila hanno detto un nome. Sottovoce. Il tuo.
+cala(triste): Lo specchio non diceva niente. Però era d'accordo con loro.
+ersilia: Ha preso un lenzuolo dal cesto e l'ha appeso. Alta così. Poi si è seduta e ha detto: «Adesso tagli».
+nora: E da allora...
+ersilia: Da allora taglio a memoria. Vai a vedere in piazza come sono pettinati: si capisce tutto.
+@pausa 1.0
+cala: Toglilo tu.
+nora: Insieme.
+@fai specchio_scoperto
+: Il lenzuolo viene giù in una nuvola di polvere. Dentro la cornice ci sono due facce, una accanto all'altra. Due cicatrici, sullo stesso mento.
+@pausa 1.0
+cala: ... Siamo due.
+nora(sorriso): Si vede benissimo che siamo due.
+: La faccia di destra fa la linguaccia. Quella di sinistra, stavolta, era già pronta.
+ersilia(pianto): State ferme. Tutte e due. ... Ecco. Ce l'avete ancora storta, la frangia. Dalla stessa parte.
+ersilia: Portatelo a Fosco. E ditegli che se lo rompe gli faccio i baffi. A memoria.
+@segna sl_spec2
+@avviso Uno specchio per Fosco
+
+# sl_ersilia_fine
+ersilia: Senza lenzuolo c'è più posto. Senza specchio pure. Quasi quasi ci metto una seconda sedia.
+?!sl_consiglio? nora: E il consiglio gratis?
+?!sl_consiglio? ersilia: Quando non sapete chi delle due deve parlare, parlate insieme. Tanto fate la stessa faccia.
+@segna sl_consiglio
+
+// ---------------------------------------------------------------- Terzo specchio: la scuola
+
+# sl_maestro
+?!sl_maes? : Una scuola con il cortile più grande delle aule. Sulla lavagna c'è scritto: «LUCE. Parola antica».
+?!sl_maes? maestro: Oggi, cose che non si vedono. Ieri il coraggio, domani le balene. Oggi la luce.
+?!sl_maes? nora: Ma c'è il sole.
+?!sl_maes? maestro: Quello è il giorno. La luce è un'altra cosa. È quando è buio, e qualcuno ci ha pensato.
+?!sl_maes? cala: È stato il mio maestro. Mi ha dato quattro in geografia, perché dicevo che di là c'era un faro.
+@segna sl_maes
+maestro: Le devo un voto, lo so. L'ho già scritto sul registro. Aspettavo di averla davanti, per farle vedere che lo cancello.
+
+# sl_bambini
+?sl_spec3? @vai sl_bambini_fine
+?!sl_bimbi? bimba(arrabbiato): Ferma! È la Lucciola! Non si calpesta!
+?!sl_bimbi? : Sul muro corre una macchia di sole. I bambini la rincorrono, e chi la prende la tiene in mano finché non scappa.
+?!sl_bimbi? nora: Ma è uno specchietto.
+?!sl_bimbi? bimba: È la LUCCIOLA. Nello specchietto ci abita.
+@segna sl_bimbi
+?sl_fosco? > Le abbiamo trovato una casa più grande. | sl_bambini_si
+?!sl_presa? > Mi fate provare? | sl_bambini_prova
+> Scusate. Passo dal muro. | sl_bambini_ciao
+
+# sl_bambini_ciao
+bimba: Il muro va bene. Però di profilo.
+
+# sl_bambini_prova
+: Nora la prende al terzo tentativo. È tiepida. Pesa come niente, e undici persone le urlano nelle orecchie.
+bimba(sorriso): Brava! Adesso lasciala andare. Si tiene solo un pochino, se no si spaventa.
+: Cala la prende al primo.
+cala: Allenamento.
+@segna sl_presa
+
+# sl_bambini_si
+bimba: Grande quanto?
+nora: Come un lampione. E la notte si vede da tutto il paese.
+: Riunione. Undici teste vicine, molto sussurrare, e un voto per alzata di mano. Qualcuno le alza tutte e due.
+bimba: Va bene. Però la sera qualcuno le deve dire buonanotte.
+nora: Fosco lo fa già. A tutti e trentadue.
+bimba: ... A tutti?
+nora: Se salta il diciannove, si offende.
+bimba(sorriso): Allora è uno serio.
+@segna sl_spec3
+@avviso Uno specchio per Fosco
+
+# sl_bambini_fine
+bimba: Adesso giochiamo a Fosco. Io faccio il diciannove.
+
+// ---------------------------------------------------------------- La prova
+
+# sl_prova
+?sl_provato? @vai sl_prova2
+: Tre specchi, tre lampioni. Fosco li monta con mani che non tremano. Gli trema tutto il resto.
+fosco: Proviamo col sole. Poco. Un assaggio. Signorina Cala, mi giri il ventuno.
+@fai lampo
+: Un pezzo di sole entra nel primo vetro, salta nel secondo, nel terzo. Corre giù per la Salita come un gatto che ha rubato qualcosa.
+fosco(pianto): Eccola. Eccola, eccola...
+@suono tira 0.7
+@scossa 0.7
+: Sopra i tetti l'aria si sfilaccia.
+cala: È troppa! Fosco, è troppa!
+: Cala fischia. Due note. Dalla piazza rispondono dei passi, di corsa, su per la scala.
+rocco: Abbiamo visto un lampo. Poi loro.
+@segna sl_provato
+> Teniamoli lontani dai lampioni. | sl_combatti
+> Un momento, per prepararci. | sl_aspetta
+
+# sl_aspetta
+fosco: Li copro col cappotto. Sono trentadue, e ho un cappotto solo. Fate con comodo, ma non troppo.
+
+# sl_prova2
+fosco: Sono ancora lassù. Girano. Mi dica lei quando.
+> Adesso. | sl_combatti
+> Ancora un momento. | sl_aspetta
+
+# sl_combatti
+@scontro salita
+
+# sl_perso
+fosco: Li ho coperti col cappotto. Tutti tranne il diciannove, che non ha voluto. Riprendete fiato.
+
+# sl_vinto
+: I fili si posano sui tetti, tiepidi, e si sciolgono come neve sul bucato.
+fosco(triste): Il sole no, allora. Il sole è troppo. Però una finestra... una sola, piccola...
+nora: Ulisse. Quanta fiamma fa, la tua lanterna?
+ulisse: Un'unghia. Quando è in forma.
+fosco: Un'unghia. Sono diciotto anni che mi preparo per un'unghia.
+: Si guardano. Un guardiano che ha paura del faro, e un lampionaio che non ha mai acceso niente. Si danno la mano con molta serietà.
+ulisse(sorriso): Collega.
+fosco(pianto): ... Collega.
+fosco: Questa la tenga lei, signorina. Era nel lampione del mio maestro. L'unica cosa che i fili non hanno voluto.
+@perla riflesso
+@segna sl_specchi
+@fatto specchi
+
+// ---------------------------------------------------------------- Altre porte
+
+# sl_campanelli
+?sl_camp? @vai sl_campanelli2
+: Una porta sola, e accanto quattordici campanelli. Ogni targhetta è scritta da una mano diversa.
+amabile: Non suoni! Se ne suona uno, rispondono tutti.
+nora: Abitate in quattordici?
+amabile: In quattordici famiglie. Io avevo sei stanze e un gatto. Poi il mare ha preso via del Forno, e ho fatto posto. Poi ha preso via dei Cordai, e ne ho fatto dell'altro. Il gatto dorme in piedi.
+nora: Le pesa?
+amabile: Moltissimo. Russano in quattordici modi. Quello del terzo piano, in due tempi.
+amabile(triste): L'anno scorso una famiglia è partita con le navi. Quella notte non ho chiuso occhio. Troppo silenzio.
+@segna sl_camp
+
+# sl_campanelli2
+: «Forno Riva, per ora senza forno.» «Cordai. Suonare piano, il piccolo dorme.» «Siamo quelli del pesce con il cappello.» L'ultima targhetta è bianca.
+amabile: Quella è per chi arriva. Ce n'è sempre uno, che arriva.
+
+# sl_belvedere
+?sl_belv? @vai sl_belvedere2
+?!sl_spec2? : Da quassù si vede tutto: i tetti, il ponte storto, la porta azzurra, piccola come un'unghia. E attorno il mare, che aspetta con educazione.
+?!sl_spec2? cala: Qui di solito sto zitta.
+?!sl_spec2? nora: Va bene.
+?!sl_spec2? : Stanno zitte. Riesce bene a tutte e due.
+?sl_spec2? @vai sl_belvedere1
+
+# sl_belvedere1
+: Da quassù si vede tutto: i tetti, il ponte storto, la porta azzurra, piccola come un'unghia. E attorno il mare, che aspetta con educazione.
+cala: Qui contavo le case. Ogni inverno ricominciavo, e finivo prima.
+nora: Io contavo le lampade, dall'altra parte. Ogni anno ne accendevano una in più.
+@pausa 0.8
+cala: Che cos'hai pensato, la prima volta che mi hai vista?
+nora: Che avevi i miei piedi. E tu?
+cala: Che eri abbronzata.
+: Ridono, e smettono nello stesso momento.
+nora(triste): Stanotte, se va male...
+cala: Se va male ci troviamo qui. È il posto più alto.
+nora: E se va bene?
+cala(triste): Se va bene non ci torniamo più.
+@pausa 1.2
+: Restano ancora un po'. Nessuna delle due dice che bisogna andare. Poi lo dicono insieme.
+@segna sl_belv
+
+# sl_belvedere2
+: Quarantasei tetti. Nora li conta da capo, per averli contati.
+
+# sl_uscita
+> Scendiamo in piazza. | sl_giu
+> Restiamo ancora un po'. | sl_resta
+
+# sl_giu
+@luogo ponteluce 17.4 -0.4
+
+# sl_resta
+cala: Tanto la piazza non scappa. Al massimo si bagna.
+
+// ---------------------------------------------------------------- Quello che torna
+
+# n_fosco
+fosco: Diciannove. Venti. Ventuno. Buonanotte.
+: A ogni lampione tocca il vetro con la pertica. Dentro, piccolissima, c'è la fiamma di Ulisse, passata di mano in mano.
+?!n_fosco? fosco(triste): Il mio maestro diceva: un lampionaio si giudica da quello che si vede quando se ne va.
+@segna n_fosco
+
+# n_trasloco
+?!n_trasloco? primo: Galleggia.
+?!n_trasloco? secondo: Sei anni su per una scala. E galleggia.
+@segna n_trasloco
+primo: Non dirlo a nessuno.
+: Sull'armadio ci sono già due nonne, un gatto e il signore del terzo piano. Russa in due tempi.
+
+# mag_fosco
+?!mag_fosco? : Fosco è in piedi sotto una lampada, con la pertica e la faccia di chi deve dire una cosa a un superiore.
+?!mag_fosco? fosco: Ventidue. Tutte accese, tutte insieme, tutta la notte. E nessuno ha detto buonanotte a nessuna.
+?!mag_fosco? cala: C'è un cartello. «Vietato spegnere.»
+?!mag_fosco? fosco: Io non spengo. Io giro il vetro dall'altra parte.
+?!mag_fosco? : Lo fa con la punta della pertica, piano. Sulle brande dei bambini scende un po' di buio. Qualcuno, nel sonno, sospira.
+@segna mag_fosco
+fosco: La prima lampada della mia carriera.

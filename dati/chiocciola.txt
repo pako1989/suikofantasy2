@@ -1,0 +1,385 @@
+// La Chiocciola: il quartiere alto di Lanterna Prima. Facoltativo, dal capitolo 1; torna nel capitolo 4, due volte.
+
+# ch_arco
+?!ch_visto? : Fra due case c'è un arco basso. Dall'altra parte la strada sale girando, come se cercasse qualcosa che le è caduto.
+?!ch_visto !nl_inizio? lina: Sulla pianta della città questo pezzo non c'è. C'è scritto «eccetera».
+@luogo chiocciola
+
+# ch_inizio
+@pausa 1.4
+: Un cortile tondo, in fondo a una spirale. Le case stanno in cerchio, spalla contro spalla, come persone che guardano una partita. Sopra tutti i tetti, il faro.
+ulisse: Che bello. Non si vede nemmeno un angolo.
+lucetta: È per quello che non si può giocare.
+nora: A che cosa?
+lucetta(triste): A nascondino.
+@segna ch_visto
+
+// ---------------------------------------------------------------- I bambini
+
+# ch_lucetta
+?ch_stella? @vai ch_lucetta_fine
+?ch_telo1 ch_telo2 ch_telo3? @vai ch_prova
+?ch_lucetta? @vai ch_lucetta2
+lucetta: Le regole le so. Uno conta e gli altri spariscono. Qui però nessuno sparisce mai. Al massimo si mettono di profilo.
+cerino: Io ero sotto il lenzuolo.
+lucetta: Eri un lenzuolo con dietro il faro. Ti si vedevano le orecchie.
+cerino: Lucetta, chiedile della cosa.
+lucetta: Non è vera, la cosa. Te l'ha raccontata il professore.
+cerino: Il professore dice che in cielo ci sono dei buchini. Dice che fanno luce, ma piano. E che non li accende nessuno.
+nora: Le stelle?
+: I due bambini si guardano. Lei incrocia le braccia. Lui le toglie dalle tasche.
+lucetta(sorpreso): Le conosce anche lei?
+nora(sorriso): A casa mia ce n'è così tante che la sera bisogna spostarle per passare.
+cerino: Domani compio sei anni. Io ne vorrei una. Non da tenere. Da vedere.
+rocco: Con quel faro? Ragazzo, neanche se la chiami per nome.
+lina: Non serve spegnere il faro. Basta mettergli davanti qualcosa. Un telo grande, fra il campanile e quel tetto. Il cortile finisce in ombra, e da qui sotto si guarda in su.
+lucetta: Un telo quanto?
+lina: Un telo più un telo più un telo.
+@segna ch_lucetta
+@debito stella | Una stella per Cerino, che compie sei anni. Ci vogliono tre teli neri, in una città dove il nero è di contrabbando.
+
+# ch_lucetta2
+?!ch_telo1? lucetta: L'Onorina ha delle tende così nere che ci è entrato un gatto e non l'abbiamo più visto.
+?!ch_telo2? cerino: Il signor Ettore ha un mantello lungo fino a terra. Non se lo mette mai. Dice che non è ancora ora.
+?!ch_telo3? cerino: Il professore copre il cannocchiale con un drappo. Così il cannocchiale dorme. Almeno lui.
+lucetta: Io intanto conto. Uno. Due. Cerino, ti vedo.
+
+# ch_lucetta_fine
+lucetta: Quarantotto, quarantanove, cinquanta! Chi c'è c'è!
+: Nella striscia d'ombra non si muove niente. Poi l'ombra ride.
+lucetta(sorriso): Non lo trovo! Non lo trovo davvero! È bellissimo!
+
+// ---------------------------------------------------------------- Primo telo: l'Albergo del Buio
+
+# ch_onorina
+?ch_telo1? @vai ch_onorina_fine
+?!ch_onorina? : Una porta stretta, una campanella avvolta in un calzino. Sull'insegna: «Albergo del Buio. Si affitta a ore».
+?!ch_onorina? onorina: Piano con quella voce. Al due c'è uno che dorme dalle quattro.
+?!ch_onorina? nora: Affittate camere?
+?!ch_onorina? onorina: Camere, no. Quelle le hanno tutti. Io affitto quello che c'è dentro quando si chiude la porta.
+?!ch_onorina? : Apre un armadio. Dentro c'è una sedia, un cuscino e un buio così pulito che viene voglia di entrare in punta di piedi.
+?!ch_onorina? onorina(sorriso): Buio di prima scelta, cucito a mano. Quattro strati di velluto, porta imbottita, serratura tappata con la cera. Tre soldi l'ora. I lampionai entrano gratis: a loro lo devo.
+?!ch_onorina? ulisse: E la Compagnia lo permette?
+?!ch_onorina? onorina: Alla Compagnia ho detto che è un guardaroba. Vengono anche loro. Dormono in piedi, fra i cappotti.
+@segna ch_onorina
+?ch_lucetta? > Ci presta una tenda? | ch_onorina_si
+> E lei quando dorme? | ch_onorina_no | !ch_ono_no
+> Buon riposo ai signori. | ch_onorina_ciao
+
+# ch_onorina_ciao
+onorina: Glielo dico. Sottovoce.
+
+# ch_onorina_no
+onorina: Io sto alla porta. Se dormo io, chi bussa ai signori quando è ora?
+onorina(triste): Mio marito russava. Trentaquattro anni di litigi, per quel russare. Poi è arrivato il faro grande, e lui ha smesso di dormire. Prima un'ora in meno, poi due. Alla fine se ne stava seduto sul letto, gentile, con gli occhi aperti.
+onorina: L'armadio l'ho cucito per lui. L'ho finito di giovedì. Lui è morto il mercoledì.
+@pausa 0.8
+rocco(triste): ... Mi dispiace.
+onorina: Adesso ci russano dentro in sei al giorno. È un rumore bruttissimo. Non me ne perdo uno.
+@segna ch_ono_no
+
+# ch_onorina_si
+onorina: Una tenda? È come chiedere a un fornaio di prestare il forno.
+nora: È per un bambino. Vuole vedere una stella.
+: L'Onorina guarda verso il cortile. Cerino è in piedi dietro un lampione, immobile. Si vedono tutti e due i lati di Cerino.
+onorina: È nato con il faro grande già acceso. Non ha mai avuto un buio suo.
+onorina: Prendete quella della numero tre. È il mio migliore. Ci ho messo dentro anche il silenzio.
+nora: Quanto le dobbiamo?
+onorina: Se vedete la stella, venite a dirmi se è rimasta dov'era.
+@segna ch_telo1
+@suono pagina
+@avviso Un telo nero: la tenda dell'Albergo del Buio
+
+# ch_onorina_fine
+?!ch_stella? onorina: La numero tre oggi è chiusa per luce.
+?ch_stella !ch_ono_fine? nora: È rimasta dov'era.
+?ch_stella !ch_ono_fine? onorina(pianto): Un po' a destra del campanile?
+?ch_stella !ch_ono_fine? nora: Un po' a destra del campanile.
+?ch_stella !ch_ono_fine? onorina: Ci siamo fidanzati, lì sotto. Allora non me la sono inventata.
+?ch_stella !ch_ono_fine? @segna ch_ono_fine
+?ch_ono_fine? onorina: Al due si è svegliato. Ha chiesto se era già ieri.
+
+// ---------------------------------------------------------------- Secondo telo: la guardia notturna
+
+# ch_ettore
+?ch_telo2? @vai ch_ettore_fine
+?!ch_ettore? : Un uomo in uniforme, con una lanterna spenta e i bottoni lucidissimi, sta sull'attenti accanto a una garitta. Ha l'aria di aspettare un treno.
+?!ch_ettore? ettore: Buongiorno. Se cercate la guardia notturna, sono io. Se cercate la notte, prendete un numero.
+?!ch_ettore? nora: Fa la guardia di notte?
+?!ch_ettore? ettore: Dal tramonto all'alba. È scritto sul contratto. L'ultimo tramonto è stato dieci anni fa, di martedì. Da allora il mio turno non comincia.
+?!ch_ettore? lina: E la pagano?
+?!ch_ettore? ettore: Ogni mese. È la cosa che mi pesa di più. Così vengo lo stesso, e aspetto. Non vorrei che la notte arrivasse e non trovasse nessuno.
+?!ch_ettore? ulisse: E quando dorme?
+?!ch_ettore? ettore: Di giorno, naturalmente. Sono una guardia notturna.
+?!ch_ettore? : Ci pensano tutti un momento.
+?!ch_ettore? lina(sorpreso): Ma qui è sempre giorno.
+?!ch_ettore? ettore: Eh. Sono dieci anni che riposo benissimo.
+@segna ch_ettore
+?ch_lucetta? > Ci presta il suo mantello? | ch_ettore_si
+> Buona attesa. | ch_ettore_ciao
+
+# ch_ettore_ciao
+ettore: Grazie. È la parte in cui sono più bravo.
+
+# ch_ettore_si
+ettore: Il mantello è per la notte. Regolamento, articolo due. Non è ancora ora.
+nora: E se fossimo noi a portarla qui? Poca. Una striscia.
+: L'uomo non risponde subito. Gli si raddrizza qualcosa nella schiena che era già dritto.
+ettore(sorpreso): Una striscia larga quanto?
+lina: Dal campanile al pozzo. Undici passi.
+ettore: Undici passi, avanti e indietro, fanno ventidue. È una ronda corta. Ma è una ronda.
+: Toglie il mantello dal gancio. Ha ancora le pieghe del negozio.
+ettore: Ve lo affido. Però quando è pronta mi chiamate. Per iscritto, se si può. No. Anche solo con la mano.
+@segna ch_telo2
+@suono pagina
+@avviso Un telo nero: il mantello della guardia notturna
+
+# ch_ettore_fine
+?!ch_stella? ettore: Ho dato l'olio alla lanterna. Non si sa mai: magari è una notte secca.
+?ch_stella? : Undici passi in là, undici in qua. A metà striscia si ferma, alza la lanterna, e lo dice sottovoce, per non svegliare il giorno.
+?ch_stella? ettore(sorriso): È notte, e tutto va bene.
+
+// ---------------------------------------------------------------- Terzo telo: l'astronomo
+
+# ch_astolfo
+?ch_telo3? @vai ch_astolfo_fine
+?!ch_astolfo? : In cima alla scala c'è un cannocchiale grande come un cavallo, coperto da un drappo. Accanto, un signore in vestaglia misura il cielo con il pollice.
+?!ch_astolfo? astolfo: Le sei e quaranta di sera. Lo dico perché vedo che siete forestieri, e di solito si offendono.
+?!ch_astolfo? nora: È già sera?
+?!ch_astolfo? astolfo: Da un'ora e un quarto. In questa città lo sappiamo in due: io e le ostriche.
+?!ch_astolfo? : Alla parete sono appesi trecento fogli neri, puntinati di bianco. Sono tutti lo stesso cielo.
+?!ch_astolfo? astolfo: Professor Astolfo Merighi, astronomo. Undici anni di osservazioni, più dieci a memoria. Ogni sera lo ridisegno, così non si perde.
+?!ch_astolfo? lina: Le disegna tutte? Senza vederle?
+?!ch_astolfo? astolfo(triste): Quasi tutte. Venga a vedere. Questa. La prima della sera, a destra del campanile. L'ho guardata per undici anni. Il mese scorso sono arrivato lì con la matita, e non sapevo più come si chiama.
+?!ch_astolfo? : In mezzo a trecento cieli, tutti con i nomi scritti in piccolo, c'è un puntino senza nome.
+?!ch_astolfo? lina(triste): L'avrà scritto da qualche parte.
+?!ch_astolfo? astolfo: Dappertutto. Vado a leggerlo, lo leggo benissimo. Poi alzo gli occhi e non c'è più. Era una notte che il faro bruciava forte.
+@segna ch_astolfo
+?ch_lucetta? > Ci presta il drappo del cannocchiale? | ch_astolfo_si
+> Continui a disegnare. | ch_astolfo_ciao
+
+# ch_astolfo_ciao
+astolfo: Devo. Se salto una sera, domani manca una stella, e qualcuno potrebbe averne bisogno.
+
+# ch_astolfo_si
+astolfo: Il drappo? Ma lui dorme. Se lo scopro si sveglia, vede tutta quella luce e si fa del male.
+nora: Lo giriamo noi, dove non c'è luce. Domani Cerino compie sei anni.
+astolfo(sorpreso): Cerino ci crede?
+nora: Lucetta dice di no. Però ha chiesto quanto dev'essere grande il telo.
+: Il professore guarda i suoi trecento cieli. Poi, con un gesto che ha l'aria di costargli moltissimo, tira via il drappo. Sotto, l'ottone è lucido come il primo giorno.
+astolfo: Facciamo presto. Prima che mi torni il buon senso. A quest'ora ce n'è una sola, di abbastanza coraggiosa.
+@segna ch_telo3
+@suono pagina
+@avviso Un telo nero: il drappo del cannocchiale
+
+# ch_astolfo_fine
+?!ch_stella? astolfo: Sei e quarantasei. Sei e quarantasette. Lei è puntuale. Sono io che sono emozionato.
+?ch_stella? astolfo: Ho strappato il cielo di oggi e l'ho rifatto da capo. Ne ho disegnata una sola. È il migliore di tutti.
+
+// ---------------------------------------------------------------- La striscia di notte
+
+# ch_prova
+?ch_provato? @vai ch_prova2
+: La tenda, il mantello e il drappo, cuciti insieme da Ulisse con lo spago delle reti. È la cosa più nera della città. La gente ci gira intorno come intorno a una buca.
+ulisse: Tirate piano. È cucito bene, ma è cucito da me.
+@fai tende_su
+: Il telo sale fra il campanile e il tetto. Sul cortile cade un'ombra, lunga e dritta, fino al pozzo. Dentro fa subito più fresco.
+@pausa 0.8
+cerino: ... Che cos'è?
+nora: Ombra.
+cerino: È morbida.
+: Poi, da intorno al faro, qualcosa di bianco si stacca. E qualcos'altro. Fanno il rumore di una biblioteca che cade.
+astolfo(sorpreso): Le falene del faro! Girano da dieci anni senza potersi posare! Hanno visto il buio!
+rocco: Quante sono?
+astolfo: Tutte!
+@segna ch_provato
+> Tenete su il telo! Ci pensiamo noi! | ch_combatti
+> Un momento, per prepararci. | ch_aspetta
+
+# ch_aspetta
+lucetta: Io tengo la corda. Voi fate con calma. Cioè, svelti.
+
+# ch_prova2
+lucetta: Sono ancora lassù che girano. Cerino gli ha detto di fare la fila.
+> Eccole. Adesso. | ch_combatti
+> Ancora un momento. | ch_aspetta
+
+# ch_combatti
+@scontro chiocciola
+
+# ch_perso
+ettore: Il telo ha tenuto. Voi un po' meno. Riprendete fiato: di notte, se arriva, comando io, e dico che c'è tempo.
+
+# ch_vinto
+: Le falene smettono di sbattere. Una alla volta si posano sul telo, chiudono le ali e non si muovono più. Sembrano lettere bianche, infilate in una cassetta.
+lucetta: Sono morte?
+ulisse: Dormono. Senti.
+: È un rumore piccolissimo. Il telo intero respira.
+@fai stella
+@pausa 1.0
+: A destra del campanile, dove l'ombra taglia il cielo, c'è un puntino.
+@pausa 1.2
+cerino: È piccola.
+nora: È lontana.
+cerino: E chi l'accende?
+nora: Nessuno. Fa da sola.
+: Lucetta non dice niente. Tiene la testa così indietro che le è caduto il cerchietto.
+lucetta(pianto): Trema.
+astolfo(pianto): Tremano. L'avevo dimenticato. Ho trecento cieli, là sopra, e le ho disegnate tutte ferme.
+@pausa 0.8
+esattore: Buio non autorizzato! Chi ha dato il permesso? Tiratelo giù!
+: Un esattore, sull'arco, con un taccuino. Davanti a lui, sul confine esatto fra la luce e l'ombra, c'è un uomo con i bottoni lucidissimi. Si è rimesso il cappello.
+ettore: Articolo uno. Di notte, in questo cortile, comanda la guardia notturna.
+esattore: Ma è giorno!
+ettore: Dove è lei, sì.
+: L'esattore guarda l'ombra. Ha due occhiaie che gli arrivano ai baffi. Fa un passo dentro, forse per scrivere meglio.
+esattore: ... Fa fresco.
+onorina: Al quattro si è liberato, giovanotto.
+@pausa 0.8
+: Quando ripassano, dorme fra i cappotti. Il taccuino glielo hanno messo sotto la guancia.
+astolfo: Signorina. Questa stava sul fondo del cannocchiale, avvolta nella bambagia. L'ha lasciata il mio maestro. «Per quando si vedrà di nuovo.»
+@fai guarda_giu
+@perla sera
+@segna ch_stella
+@fatto stella
+
+// ---------------------------------------------------------------- Altri angoli
+
+# ch_faro
+?!ch_stella? : Da qui il faro è così vicino che si sente. Fa un ronzio, come di qualcuno che pensa a bocca chiusa. Intorno alla lampada girano dei punti bianchi.
+?!ch_stella !ch_faro? nora: Gabbiani?
+?!ch_stella !ch_faro? rocco: No. I gabbiani a un certo punto smettono.
+?ch_stella? : Intorno alla lampada non gira più niente. Per la prima volta da quando sono arrivati, il faro sembra solo.
+@segna ch_faro
+
+# ch_cieli
+: Trecento cieli su carta nera. Guardandoli in fretta, tutti insieme, sembra che si muovano.
+?!ch_cieli? lina: Sbaglia sempre lo stesso angolo. Qui in basso.
+?!ch_cieli? ulisse: Forse è lì che appoggia la tazza.
+@segna ch_cieli
+
+# ch_pozzo
+: Un pozzo rotondo. In fondo, dove dovrebbe esserci il buio, c'è il riflesso del faro.
+?!ch_pozzo? nora: Nemmeno lì.
+?!ch_pozzo? ulisse(triste): Una volta nei pozzi si vedevano le stelle anche di giorno. Me l'ha detto la nonna. Poi mi ha anche detto che la nonna si sbagliava spesso.
+@segna ch_pozzo
+
+# ch_su
+@fai guarda_su
+: È ancora lì. Trema.
+@pausa 0.6
+@fai guarda_giu
+
+# ch_uscita
+> Torniamo in piazza. | ch_giu
+> Restiamo ancora un po'. | ch_resta
+
+# ch_giu
+@luogo lanterna -10.4 -3.4
+
+# ch_resta
+lina: Va bene. Tanto qui non si fa mai tardi.
+
+// ---------------------------------------------------------------- Capitolo 4, a piede libero
+
+# chp_inizio
+@pausa 1.2
+?ch_stella? : Il telo non c'è più. Al suo posto, fra il campanile e il tetto, hanno montato una lampada.
+?!ch_stella? : Il cortile tondo in cima alla spirale. Hanno montato una lampada in più, fra il campanile e il tetto. Non serviva.
+iride: Qui sotto la corda suona così forte che mi prudono i denti.
+@segna chp_visto
+
+# chp_lucetta
+?ch_stella? lucetta(triste): Hanno portato via l'ombra. Sono venuti in quattro, con una scala.
+?ch_stella? cerino: Però io l'ho vista. Quella non possono venire a prenderla.
+?!ch_stella? lucetta: Uno, due, tre. Cerino, ti vedo.
+?!ch_stella? cerino: Io ti vedevo anche prima.
+
+# chp_onorina
+?!chp_onorina? onorina: Mi hanno messo i sigilli all'armadio. «Oscurità detenuta senza licenza.»
+?!chp_onorina? nora(arrabbiato): E i suoi clienti?
+?!chp_onorina? onorina(triste): Vengono lo stesso. Si siedono sulle scale, uno accanto all'altro, e chiudono gli occhi. Fanno finta. Io faccio finta di bussargli.
+@segna chp_onorina
+onorina: Quello del ventitré è un lampionaio. Ha chiesto se si può dormire a rate.
+
+# chp_ettore
+?!chp_ettore? ettore: Mi hanno mandato una lettera. «Posto soppresso per mancanza di notte.»
+?!chp_ettore? rocco: Mi dispiace.
+?!chp_ettore? ettore: L'ho letta con attenzione. C'è scritto che il posto è soppresso finché la notte manca. Se torna, sono in servizio. È una bella lettera, a leggerla dal fondo.
+@segna chp_ettore
+ettore: Ho dato l'olio alla lanterna.
+
+# chp_astolfo
+?!chp_astolfo? astolfo: Quattordici. Da ieri sono quattordici, quelle senza nome.
+?!chp_astolfo? lina(triste): I dodici fari sono al massimo. Brucia più forte, e...
+?!chp_astolfo? astolfo: Lo so, signorina. Sono distratto, non stupido. Le disegno più in fretta di come me le portano via. Per ora vinco io.
+@segna chp_astolfo
+: Ha le dita nere di grafite fino al polso. Il foglio di oggi è appena cominciato, e la mano sa ancora la strada.
+
+// ---------------------------------------------------------------- Capitolo 4, la notte
+
+# chn_inizio
+@pausa 1.4
+: La Chiocciola è buia da cima a fondo. Le case respirano. In mezzo al cortile cammina una lanterna: undici passi, poi si gira.
+@segna chn_visto
+
+# chn_ettore
+?!chn_ettore? ettore: Alto là. Chi va... Ah. Siete voi.
+?!chn_ettore? nora: Lei è sveglio?
+?!chn_ettore? ettore: Signorina, io di giorno dormo. E qui è stato giorno per dieci anni. In tutta Lanterna Prima, stanotte, sono l'unico riposato.
+?!chn_ettore? : Ha il mantello. Ha il cappello. Ha la faccia di uno a cui è arrivato il treno.
+?!chn_ettore? ettore(pianto): Ho cominciato il turno alle nove e un quarto. Ho già fatto la spirale tre volte. C'è una finestra aperta al dodici, e un gatto. È tutto... è tutto in ordine.
+?!chn_ettore? lina: Ettore. Se qualcuno si svegliasse, e chiedesse che cosa succede giù al molo...
+?!chn_ettore? ettore: Gli direi la verità, signorina. È il mio mestiere.
+?!chn_ettore? @pausa 0.8
+?!chn_ettore? ettore(sorriso): È notte, e tutto va bene.
+@segna chn_ettore
+?chn_ettore !chn_cielo? ettore: Se avete un minuto, passate dal professore. Si è addormentato con l'occhio nel cannocchiale. Io non mi sono permesso.
+?chn_cielo? ettore: Undici passi. Mi sembravano pochi. Adesso ho tutta la città.
+
+# chn_bambini
+: Lucetta e Cerino dormono sul bordo del pozzo, schiena contro schiena. Lui ha un braccio alzato, con il dito che indica in su. Si è addormentato indicando.
+?!chn_bambini? : Nel pozzo, in fondo, ce ne sono sette.
+?!chn_bambini? ulisse(sorriso): La nonna aveva ragione.
+@segna chn_bambini
+
+# chn_onorina
+: L'armadio ha ancora i sigilli. L'Onorina dorme sulla sedia accanto alla porta, con la mano sul chiavistello. Stanotte non deve svegliare nessuno.
+?!chn_onorina? : Russa. In due tempi, profondo, da far tremare i bicchieri.
+?!chn_onorina? rocco(sorriso): Trentaquattro anni. Chissà chi dei due russava davvero.
+@segna chn_onorina
+
+# chn_astolfo
+?chn_cielo? @vai chn_astolfo2
+: Il professore dorme in piedi, piegato sul cannocchiale, con l'occhio contro la lente e la matita dietro l'orecchio. Sopra di lui, da un tetto all'altro, c'è tutto quello che ha disegnato per dieci anni.
+> Svegliarlo. | chn_sveglia
+> Lasciarlo dormire. | chn_lascia
+
+# chn_lascia
+nora: Dorme da un'ora. Prima non dormiva da mesi.
+lina(triste): E se domani le riaccendono?
+: Nessuno dei due è un torto da poco. Nora resta lì, con la mano a metà.
+
+# chn_sveglia
+nora: Professore. Professore, sono le undici di sera.
+astolfo: Mmh... le undici e otto... chi ha...
+@pausa 1.0
+@fai sveglia
+astolfo(sorpreso): Oh.
+@fai guarda_su
+@pausa 1.4
+: Non dice i nomi. Non prende la matita. Si siede per terra, come i bambini, e guarda in su.
+astolfo(pianto): Sono molte di più. Io ne disegnavo trecento. Come ho fatto a dimenticare che fossero così tante?
+nora: Le mancano i nomi?
+astolfo: Sì. Quattordici. ... No. Guardi. Quella, la prima, a destra del campanile. Gliene ho dato uno nuovo.
+nora: Quale?
+astolfo(sorriso): Sei anni appena compiuti. Trema. Mi è sembrato giusto.
+@pausa 0.8
+@fai guarda_giu
+: La cerca sul foglio, e questa volta, invece di un puntino, disegna due righe storte tutt'intorno. Così si capisce che si muove. Accanto scrive: «Cerino».
+@segna chn_cielo
+@avviso Il cielo di Lanterna Prima ha di nuovo tutti i nomi
+
+# chn_astolfo2
+astolfo: Vada, vada. Io ho da fare. Ho tutta la notte.
+: Lo dice ridendo, e poi lo ripete, perché gli è piaciuto. Tutta la notte.

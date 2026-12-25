@@ -93,6 +93,8 @@ func _gente() -> void:
 	persona("elio", Vector2(-3.4, -1.6), recita.bind("mag_elio"), "su")
 	persona("pia", Vector2(-7.9, -1.4), recita.bind("mag_bambini"), "giu")
 	persona("nives", Vector2(10.4, 1.6), recita.bind("mag_nives"), "dx", "Parla", "", "dottoressa")
+	if Gioco.vale("sl_specchi"):
+		persona("fosco", Vector2(-6.0, 0.4), recita.bind("mag_fosco"), "su")
 	persona("anselmo", Vector2(12.8, 2.6), func() -> void: pass, "sx", "", "mai")
 	gente.anselmo.fig.visible = false
 	gente.anselmo.ingombro.c = Vector2.INF

@@ -38,8 +38,16 @@ func costruisci() -> void:
 	# la cabina, dietro
 	c.scatola(Vector3(5.6, 2.5, 1.8), "assi", Color("e8d8b4"), Arredi.T(Vector3(-4.6, 1.25, -4.0)))
 	c.scatola(Vector3(6.2, 0.2, 2.4), "legno", Arredi.VERDE, Arredi.T(Vector3(-4.6, 2.6, -3.9)))
-	for i in 3:
-		c.scatola(Vector3(0.8, 0.8, 0.08), "vetro", Color("8a6a4a"), Arredi.T(Vector3(-6.2 + i * 1.6, 1.5, -3.06)))
+	for x: float in [-6.6, -5.3, -2.5]:
+		Citta.finestra(c, Arredi.T(Vector3(x, 1.5, -3.1)), 0.7, 0.8, true, false, Arredi.VERDE, int(x * 10.0))
+	Citta.porta(c, Arredi.T(Vector3(-3.9, 0.0, -3.1)), Color("3f6a78"), false)
+	c.alone(Vector3(-4.6, 1.5, -2.7), 3.4, Color(1.0, 0.7, 0.36, 0.22))
+	c.luce(Vector3(-4.6, 1.9, -1.9), Color("ffb868"), 1.5, 6.0)
+	for x: float in [-7.5, -1.7]:   # gli spigoli di legno e la grondaia
+		c.scatola(Vector3(0.16, 2.5, 0.16), "legno", Arredi.TRAVE, Arredi.T(Vector3(x + (0.1 if x < -5 else -0.1), 1.25, -3.08)))
+	c.scatola(Vector3(5.7, 0.3, 0.1), "legno", Arredi.TRAVE, Arredi.T(Vector3(-4.6, 0.15, -3.08)))
+	_attrezzi()
+	insegna("La Buonanotte", Vector3(-4.6, 3.0, -2.75), 40)
 	c.scatola(Vector3(2.6, 0.5, 0.06), "assi", Color("f1e6cc"), Arredi.T(Vector3(-4.6, 3.0, -2.8)))
 	c.cilindro(0.5, 0.6, 3.6, "metallo", Color("c25a44"), Arredi.T(Vector3(-8.6, 2.6, -3.6), Vector3(0, 0, 0.08)), 14)
 	c.cilindro(0.53, 0.53, 0.5, "metallo", Color("f1e6cc"), Arredi.T(Vector3(-8.7, 3.8, -3.6), Vector3(0, 0, 0.08)), 14)
@@ -79,6 +87,33 @@ func costruisci() -> void:
 	if not Gioco.vale("bordo_visto"):
 		cartello("La Buonanotte", "In mare, più o meno")
 		Gioco.dopo = "bordo_inizio"
+
+## Quello che una nave vissuta si porta addosso: sartie, salvagenti, panni, cime.
+func _attrezzi() -> void:
+	var testa := Vector3(4.86, 9.4, -2.5)
+	for s: float in [-1.0, 1.0]:   # le sartie, con le griselle per salire
+		var piede: Array = []
+		for i in 3:
+			var q := Vector3(4.6 + s * (2.5 + i * 0.7), 1.0, -3.05)
+			c.tratto(q, testa, 0.035, 0.03, "tela", Color("7a6a5c"), 4)
+			piede.append(q)
+		for j in 9:
+			var k := 0.08 + j * 0.085
+			c.tratto((piede[0] as Vector3).lerp(testa, k), (piede[2] as Vector3).lerp(testa, k), 0.022, 0.022, "tela", Color("8a7a68"), 4)
+	for x: float in [-9.6, 2.6, 9.4]:   # i salvagenti appesi alla murata
+		for i in 8:
+			var a := i * TAU / 8.0
+			var b := a + TAU / 8.0
+			var m := Vector3(x, 0.62, -2.88)
+			c.tratto(m + Vector3(cos(a), sin(a), 0) * 0.3, m + Vector3(cos(b), sin(b), 0) * 0.3, 0.085, 0.085, "tela", Color("f1e6cc") if i % 2 else Color("c8503c"), 6)
+	Arredi.festone(c, Vector3(-1.6, 3.1, -2.9), Vector3(4.4, 4.2, -2.6), 7, 0.7, false)
+	Arredi.festone(c, Vector3(5.0, 4.2, -2.6), Vector3(11.0, 2.3, -2.9), 7, 0.6, false)
+	c.tratto(Vector3(11.0, 0.6, -2.95), Vector3(11.0, 2.4, -2.95), 0.06, 0.05, "legno", Arredi.TRAVE, 6)
+	Arredi.lanterna(c, Vector3(4.6, 2.6, -2.1))
+	c.luce(Vector3(4.6, 2.6, -1.2), Color("ffc070"), 1.3, 6.0)
+	for q: Array in [[6.9, -2.45, 0.34], [-8.9, -2.3, 0.4]]:   # cime arrotolate
+		for i in 3:
+			c.cilindro(q[2] - i * 0.04, q[2] - i * 0.04, 0.09, "tela", Color("b89a70").darkened(i * 0.06), Arredi.T(Vector3(q[0], 0.05 + i * 0.09, q[1])), 12)
 
 ## Dalla parte della prua, una riva con le case spente.
 func _riva_lontana() -> void:

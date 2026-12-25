@@ -4,7 +4,7 @@ extends Node
 const SALVA := "user://salvataggio.json"
 const OPZ := "user://opzioni.json"
 const VERSIONE := 2
-const LUOGHI := ["santa_chiglia", "fondale", "secca", "lanterna", "sala", "nave", "strada", "via", "bracciamare", "relitto", "buonanotte", "casa", "ponteluce", "locanda", "laboratorio", "magazzino", "archivio", "mezzomare", "incrocio", "faro_rovescio", "nodo",
+const LUOGHI := ["santa_chiglia", "fondale", "secca", "lanterna", "sala", "nave", "strada", "via", "bracciamare", "relitto", "buonanotte", "casa", "ponteluce", "locanda", "salita", "chiocciola", "laboratorio", "magazzino", "archivio", "mezzomare", "incrocio", "faro_rovescio", "nodo",
 	"ir_borgo", "ir_ancore", "ir_canne", "ir_citta", "ir_costole", "ir_corsa", "ir_dorso", "ir_lumaca"]
 const PERLE := {
 	"corallo": {"nome": "Perla di corallo", "testo": "+15% vita", "pv": 0.15},
@@ -16,6 +16,8 @@ const PERLE := {
 	"pioggia": {"nome": "Perla di pioggia", "testo": "+10% vita, +10% difesa", "pv": 0.1, "dif": 0.1},
 	"sonno": {"nome": "Perla di sonno", "testo": "+25% vita, turni un po' più lenti", "pv": 0.25, "vel": -0.5},
 	"ago": {"nome": "Perla d'ago", "testo": "+10% attacco, comincia con 1 fiato in più", "att": 0.1, "fiato": 1},
+	"riflesso": {"nome": "Perla di riflesso", "testo": "+10% vita, +1 passo", "pv": 0.1, "mov": 1},
+	"sera": {"nome": "Perla della sera", "testo": "+10% vita, comincia con 1 fiato in più", "pv": 0.1, "fiato": 1},
 	"brace": {"nome": "Perla di brace", "testo": "+18% attacco", "att": 0.18},
 	"due_rive": {"nome": "Perla delle due rive", "testo": "+10% attacco, +15% difesa", "att": 0.1, "dif": 0.15},
 	"lume": {"nome": "Perla di lume", "testo": "+15% vita, comincia con 1 fiato in più", "pv": 0.15, "fiato": 1},
@@ -358,7 +360,7 @@ func salva_opzioni() -> void:
 # --- scene ---------------------------------------------------------------------
 
 const SCENE := {"titolo": "res://ui/titolo.tscn", "santa_chiglia": "res://mondo/santa_chiglia.tscn", "fondale": "res://mondo/fondale.tscn", "secca": "res://mondo/secca.tscn", "lanterna": "res://mondo/lanterna.tscn", "sala": "res://mondo/sala.tscn", "nave": "res://mondo/nave.tscn", "strada": "res://mondo/strada.tscn",
-	"via": "res://mondo/via.tscn", "bracciamare": "res://mondo/bracciamare.tscn", "relitto": "res://mondo/relitto.tscn", "buonanotte": "res://mondo/buonanotte.tscn", "casa": "res://mondo/casa.tscn", "ponteluce": "res://mondo/ponteluce.tscn", "locanda": "res://mondo/locanda.tscn", "laboratorio": "res://mondo/laboratorio.tscn",
+	"via": "res://mondo/via.tscn", "bracciamare": "res://mondo/bracciamare.tscn", "relitto": "res://mondo/relitto.tscn", "buonanotte": "res://mondo/buonanotte.tscn", "casa": "res://mondo/casa.tscn", "ponteluce": "res://mondo/ponteluce.tscn", "locanda": "res://mondo/locanda.tscn", "laboratorio": "res://mondo/laboratorio.tscn", "salita": "res://mondo/salita.tscn", "chiocciola": "res://mondo/chiocciola.tscn",
 	"magazzino": "res://mondo/magazzino.tscn", "archivio": "res://mondo/archivio.tscn", "mezzomare": "res://mondo/mezzomare.tscn", "incrocio": "res://mondo/incrocio.tscn", "faro_rovescio": "res://mondo/faro_rovescio.tscn", "nodo": "res://mondo/nodo.tscn",
 	"ir_borgo": "res://mondo/ir_borgo.tscn", "ir_ancore": "res://mondo/ir_ancore.tscn", "ir_canne": "res://mondo/ir_canne.tscn", "ir_citta": "res://mondo/ir_citta.tscn", "ir_costole": "res://mondo/ir_costole.tscn", "ir_corsa": "res://mondo/ir_corsa.tscn", "ir_dorso": "res://mondo/ir_dorso.tscn", "ir_lumaca": "res://mondo/ir_lumaca.tscn",
 	"battaglia": "res://battaglia/battaglia.tscn", "fine": "res://ui/fine.tscn", "introduzione": "res://ui/introduzione.tscn"}
