@@ -276,16 +276,6 @@ func armadio_su() -> void:
 	_camera(1.0)
 	await Gioco.velo(0.0, 0.5)
 
-func _sposta(id: String, p: Vector2, verso: String) -> void:
-	var g: Dictionary = gente[id]
-	g.pos = p
-	g.ingombro.c = p
-	g.fig.position = Vector3(p.x, suolo(p), p.y)
-	g.fig.verso = verso
-	for x in punti:
-		if x.get("chi", "") == id:
-			x.pos = p
-
 func specchio_scoperto() -> void:
 	dialogo.nascondi()
 	Suoni.fx("pagina", 0.7)

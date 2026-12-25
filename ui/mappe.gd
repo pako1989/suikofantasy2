@@ -21,6 +21,8 @@ const LUOGHI := {
 		"punti": [["La strada antica", 2.0, 4.6, 0.0]]},
 	"bracciamare": {"nome": "Bracciamare", "carta": Vector2(0.44, 0.76), "se": "braccia_vista", "larga": 44.0, "centro": Vector2(2.0, 0.4),
 		"punti": [["Corda dei nodi", -0.6, -0.4, 0.42], ["Il telaio", -8.0, 0.6, 0.42], ["Il fuoco", 0.6, 5.6, 0.42], ["La Buonanotte", 15.4, 0.4, 0.42]]},
+	"isola": {"nome": "Isola Piccola", "carta": Vector2(0.44, 0.585), "se": "ip_visto", "larga": 52.0, "centro": Vector2(2.6, 1.0),
+		"punti": [["I centoquattro gradini", -18.6, 4.0, 1.6], ["Il municipio", -1.2, -2.6, 0.0], ["Il monumento", 3.6, 3.6, 0.0], ["Il molo", 13.4, 2.4, 0.0], ["La fermata", 19.6, -0.4, 0.0]]},
 	"relitto": {"nome": "La Schiena", "carta": Vector2(0.24, 0.86), "se": "relitto_visto", "larga": 44.0, "centro": Vector2(0.5, 0.0),
 		"punti": [["Nave spezzata", 3.4, -6.4, 0.0], ["Barca blu", -9.4, 0.8, 0.0, "barca_elio"]]},
 	"buonanotte": {"nome": "La Buonanotte", "carta": Vector2(0.80, 0.72), "se": "bordo_visto", "larga": 34.0, "centro": Vector2(1.0, 0.0),

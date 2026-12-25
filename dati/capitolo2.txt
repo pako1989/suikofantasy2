@@ -330,6 +330,7 @@ nomade: Il fondale è di tutti. Quelli della Compagnia ci hanno piantato un cart
 ?passaggio !nave_presa? > La contessa viaggiava con due capre? | dr_sangue | cl_targa !dr_sangue
 ?passaggio !nave_presa? > Nella stiva ci sono le triglie. | dr_acqua | cl_stiva !dr_acqua
 ?passaggio !nave_presa? > Affare fatto. | dr_compra
+?passaggio !nave_presa? > Ho l'atto di proprietà. È di Isola Piccola. | dr_isola | ip_fine
 ?passaggio !nave_presa? > Ci penso, e guardo meglio la nave. | dr_dopo
 ?nave_presa? dragan: Trattatela bene! E se vi chiede di me, ditele che sono morto in modo spettacolare.
 

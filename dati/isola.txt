@@ -1,0 +1,341 @@
+// Isola Piccola: una capitale di quarantun abitanti, all'asciutto da due giorni. Facoltativa, nel capitolo 2, di giorno, da Bracciamare.
+
+# ip_cartello
+?!ip_visto? : Un palo con una freccia: «ISOLA PICCOLA. MEZZ'ORA A PIEDI». Le parole «a piedi» sono state aggiunte ieri, con molta emozione.
+?!ip_visto? iride: ··· amico. ··· ombrello.
+?!ip_visto? lina: Ha un amico, o ha un ombrello. Andiamo a vedere quale dei due.
+@luogo isola
+
+# ip_inizio
+@pausa 1.4
+: Centoquattro gradini tagliati nella roccia, incrostati di cozze fino all'ottantesimo. In cima comincia una città.
+: Case alte, una addosso all'altra, un orologio, una piazza, un molo. Il molo finisce nel vuoto. Le barche sono ancora legate, e pendono.
+ottavio: Alt! Passaporto, visto, e una dichiarazione di... Signorina Iride?!
+: Iride alza le braccia ad arco sopra la testa, largo abbastanza per due.
+ottavio(sorriso): Abbastanza per due. Sempre.
+nora: Vi conoscete?
+ottavio: Mi trovò lei su uno scoglio, due anni fa. Ottavio Belgrado degli Scogli, ambasciatore di Isola Piccola. Al momento sono ambasciatore in patria. È la sede più difficile.
+@segna ip_visto
+
+// ---------------------------------------------------------------- Ottavio
+
+# ip_ottavio
+?ip_fine? @vai ip_ottavio_fine
+?ip_ottavio? @vai ip_ottavio2
+ottavio: Lei capita in un momento delicato, signorina. Dall'altro ieri siamo una montagna.
+nora: Il mare torna. Torna sempre.
+ottavio: Può darsi. Ma la nostra Costituzione non dice «può darsi». Articolo uno: «Isola Piccola è circondata dal mare». È l'unico articolo rimasto. Gli altri li mangiarono le capre.
+lina: E se non siete circondati?
+ottavio(triste): Allora non siamo. E se non siamo, decade tutto. Il trattato. Il formaggio. Io.
+nora: Lei è qui. La sto guardando.
+ottavio: È già molto. Però mi dica, come si fa a restare la stessa cosa, quando è cambiato tutto quello che c'era intorno?
+: Nora apre la bocca per rispondere. Poi la richiude. Se lo chiede anche lei, da una notte e mezza.
+@segna ip_ottavio
+
+# ip_ottavio2
+ottavio: Oggi si vota sull'articolo uno. Chieda alla sindaca: è quella con la farina.
+
+# ip_ottavio_fine
+ottavio(sorriso): Ho scritto agli undici governi che siamo ancora un'isola. Non risponderà nessuno, ma stavolta è una bella notizia, e le belle notizie si spediscono lo stesso.
+
+// ---------------------------------------------------------------- La sindaca
+
+# ip_celeste
+?ip_fine? @vai ip_celeste_fine
+?ip_capre? @vai ip_voto
+?ip_celeste? @vai ip_celeste2
+: Una ragazza esce di corsa dal municipio. Ha la fascia da sindaca, il grembiule da fornaia e una borsa piena di lettere.
+celeste: Buongiorno! Se è per il pane, sono fornaia dalle undici. Se è per la posta, sono postina fino alle dieci e mezza. Se è per lamentarvi sono sindaca adesso, ma fate presto.
+nora: Fa tutto lei?
+celeste: Siamo quarantuno, e i mestieri sono novanta. La città la costruirono in novecento, quando di qui passavano tutte le navi. Le case vuote le spolveriamo a turno. Così, se qualcuno torna, non si offende.
+lina: Quarantuno per due fa ottantadue. Ne mancano otto.
+celeste: Gli altri otto li fa mio zio Ottavio.
+@pausa 0.4
+celeste(triste): Stamattina abbiamo votato. Venti per cancellare l'articolo uno, venti per lasciarlo. Io voto solo in caso di parità, e solo insieme alla vicesindaca. E la vicesindaca non c'è.
+rocco: Dov'è?
+celeste: È scesa dal molo all'alba, con le altre trentasette. Hanno scoperto che il mondo continua. Si stanno mangiando le cime delle barche.
+sandro(sorpreso): La vicesindaca mangia le cime?
+celeste: Si chiama Contessa. È una capra. Ha vinto con uno scarto enorme.
+@segna ip_celeste
+@debito isola | Riportare in municipio la vicesindaca di Isola Piccola. È sotto il molo. È una capra.
+
+# ip_celeste2
+> Ve la riportiamo noi. | ip_celeste_si
+> Perché avete eletto una capra? | ip_perche | !ip_perche
+
+# ip_celeste_si
+celeste: Dal fondo del molo, le sentite masticare. Portate qualcosa di buono. Non promettete niente: è molto attenta alle promesse.
+
+# ip_perche
+celeste: Mio nonno era sindaco, e prometteva. Un anno promise un ponte. Un altro anno promise un secondo ponte, per arrivare al primo. Alle elezioni dopo si presentò lei. Non prometteva niente, e teneva corte le aiuole.
+celeste(sorriso): È la migliore vicesindaca che abbiamo avuto. Ascolta tutti fino in fondo. Ogni tanto morde, ma sempre a ragione.
+@segna ip_perche
+
+# ip_celeste_fine
+celeste: Sono le undici passate, quindi sono fornaia! Prendete, è ancora caldo. La mattina dopo un voto si fa sempre il pane doppio.
+?!ip_pane? @brodi 2
+@segna ip_pane
+
+// ---------------------------------------------------------------- La pastora
+
+# ip_assunta
+?ip_capre? @vai ip_assunta_fine
+?!ip_assunta? assunta: Trentotto capre in vent'anni, e mai persa una. Sa perché? Perché c'era il mare. Io credevo di essere brava.
+?!ip_assunta? nora: Magari lo è lo stesso.
+?!ip_assunta? assunta(triste): Restavano perché non c'era altro posto. È una cosa brutta da scoprire. Di una capra o di chiunque.
+@segna ip_assunta
+assunta: Se le vede, si ricordi: Contessa non sopporta la fretta, i cappelli e chi le tocca il campanaccio. Per il resto è un angelo. Con le corna.
+
+# ip_assunta_fine
+assunta(sorriso): Sono tornate. Le scale sono lì, il mondo è lì, aperto da tutte le parti, e loro sono tornate su. Non mi dica niente. Mi lasci la giornata.
+
+// ---------------------------------------------------------------- La guardia costiera
+
+# ip_lello
+?ip_fine? @vai ip_lello_fine
+?ip_lello? @vai ip_lello2
+lello: Fermi! Guardia costiera! La costa c'è. Il resto lo stiamo cercando.
+nora: E come va, il servizio?
+lello: Male! Ho un cannocchiale, un fischietto e nessun mare. Ieri ho fermato un granchio. Era in regola.
+nora: Scusa, dovevo immaginarlo.
+lello: Però là sotto ho ritrovato la mia palla rossa, quella di quando avevo quattro anni. E una scarpa di papà. E quattordici cucchiaini della nonna. Il mare si era tenuto tutto.
+lello(triste): Se torna, mi dispiace, perché laggiù ho appena cominciato a guardare. Se non torna, mi dispiace di più. Non so quale dei due devo essere.
+: Iride gli mostra un dito. Poi un altro. Poi li mette vicini, e li fa camminare insieme.
+iride: ··· tutti e due.
+lello(sorpreso): Si può?
+@segna ip_lello
+
+# ip_lello2
+lello: Tutti e due. Lo sto provando. Per adesso tiene.
+
+# ip_lello_fine
+lello(sorriso): Ho fatto il verbale: «Stranieri: sei. Capre: trentotto. Mare: assente giustificato».
+
+// ---------------------------------------------------------------- Le cose da guardare
+
+# ip_pozzo
+: Un pozzo con una ringhiera e una targa di marmo: «MONUMENTO NAZIONALE. NON DATE DA BERE ALLE CAPRE. NON DATE DA MANGIARE ALLE CAPRE. NON DISCUTETE CON LE CAPRE».
+?!ip_pozzo? sandro: L'ultima riga è di un'altra mano. L'ha aggiunta qualcuno che ci ha provato.
+@segna ip_pozzo
+
+# ip_porta
+: Sulla porta chiusa c'è un cartoncino: «Torniamo subito». La data è di trent'anni fa. La maniglia è lucida, e davanti c'è una bottiglia di latte di stamattina.
+?!ip_porta? ulisse: Il latte lo cambiano?
+?!ip_porta? iride: ··· ogni giorno.
+?!ip_porta? : Nora questo segno lo conosceva già. È lo stesso di «pane».
+@segna ip_porta
+
+# ip_vista
+@camera 3.0 -0.4
+: Da quassù il fondo del mare sembra una stanza prima di mettere i mobili. Si vedono la strada antica, le tende di Bracciamare e, lontana e nera, la Schiena.
+?!ip_vista? lina: È la mappa più bella che abbia mai visto. E non l'ha disegnata nessuno.
+?!ip_vista? nora: E quando torna il mare?
+?!ip_vista? lina(sorriso): Quando torna il mare, non sarà colpa mia se qualcuno l'ha copiata. Tienimi il calamaio.
+@camera
+@segna ip_vista
+
+# ip_orario
+: L'orario, dipinto su una tavola: «SERVIZIO TRAGHETTI. PARTENZE: QUANDO È PRONTO. RITORNI: QUANDO HA FINITO. VIETATO SALIRE CON PIÙ DI DUE CAPRE».
+?!ip_orario cl_targa? lina(sorpreso): Questa frase l'abbiamo già letta. Sotto tre mani di vernice.
+?!ip_orario !cl_targa? sandro: Due capre. Vorrei sapere com'è andata con la terza.
+@segna ip_orario
+
+# ip_bitta
+: Una bitta di ferro. Ai piedi c'è una cima vecchia, arrotolata in un cerchio perfetto, come si piega una coperta.
+?!ip_bitta? rocco: Il vento strappa. Non arrotola.
+@segna ip_bitta
+
+// ---------------------------------------------------------------- Il traghettatore
+
+# ip_geremia
+?ip_fine? @vai ip_geremia_fine
+?ip_confessa? @vai ip_geremia2
+?!ip_geremia? : In fondo al molo c'è una pensilina, con una panca lunghissima. Un vecchio sta seduto in punta, con il viso girato verso un mare che non c'è.
+?!ip_geremia? geremia: Il traghetto è in ritardo.
+?!ip_geremia? nora: Di quanto?
+?!ip_geremia? geremia: Sei anni.
+?!ip_geremia? : Sulla panca ci sono quaranta cuscini in fila. Ognuno ha un nome ricamato.
+?!ip_geremia? geremia: La sera vengono tutti. Si siedono, aspettano un poco, dicono «sarà per domani» e vanno a cena. Io glielo dico, di non aspettare. Sono testardi.
+?!ip_geremia? ulisse: E lei?
+?!ip_geremia? geremia: Io ero il traghettatore. Quarantatré anni avanti e indietro. Se non aspetto io...
+?!ip_geremia? nora: Che cosa gli è successo, al traghetto?
+?!ip_geremia? geremia: Una notte di vento. La mattina non c'era più. Il mare, sa com'è. Si prende le cose.
+?!ip_geremia? : Lo dice senza un inciampo, come una poesia imparata a scuola.
+@segna ip_geremia
+> La cima è arrotolata. Il vento non arrotola. | ip_confesso | ip_bitta
+> C'è un traghetto, a Bracciamare. Con una targa sulle capre. | ip_confesso | ip_orario cl_targa
+> Sarà per domani. | ip_domani
+
+# ip_domani
+geremia: Ecco. L'ha imparato subito.
+
+# ip_confesso
+: Il vecchio non si volta. Le mani, sul bastone, si fermano.
+geremia(triste): Gli occhi hanno cominciato dai bordi. Il molo lo sapevo a memoria, finché una sera il molo era un po' più in là. A bordo ce n'erano sei, e un bambino piccolo. Nessuno si è fatto niente. Ho detto che era il vento.
+geremia: Quella notte sono sceso e ho sciolto il nodo. Se non c'era il traghetto, non c'era più nessuno da portare a sbattere.
+geremia(triste): La mattina erano tutti qui, sul molo, che mi consolavano. Io li ho lasciati fare. Sono sei anni che li lascio fare.
+@segna ip_confessa
+> Glielo dica lei. | ip_dillo
+> Se vuole, glielo dico io. | ip_diconoi
+> Non lo dirò a nessuno. | ip_taccio
+
+# ip_dillo
+geremia: E se si alzano e se ne vanno?
+nora: Allora avrà la panca più comoda dell'isola.
+geremia: Lei è una persona terribile. Come si chiama?
+nora: Nora. Credo. Ci stiamo lavorando.
+
+# ip_diconoi
+geremia: No. Il traghettatore scende per ultimo. Però scende con i suoi piedi.
+
+# ip_taccio
+geremia: Grazie. È gentile. Sono tutti così gentili, qui. È questo che non mi fa dormire.
+
+# ip_geremia2
+geremia: Ci sto pensando. Alla mia età si pensa seduti.
+
+# ip_geremia_fine
+geremia(sorriso): Stasera vengono lo stesso. Gli ho chiesto: e che cosa aspettiamo, adesso? Hanno detto: la cena.
+
+// ---------------------------------------------------------------- Le capre
+
+# ip_chiama
+?ip_capre? @vai ip_vista
+?!ip_celeste? : Sotto il molo, sulla sabbia, trentotto macchie bianche e marroni masticano qualcosa con grande impegno. Una ha una fascia a tracolla.
+?!ip_celeste? lina: Meglio chiedere a qualcuno prima di dare confidenza.
+?ip_celeste !ip_chiamate? : Una rampa di assi scende dal molo alla sabbia. Nora fa quello che si fa con le capre: chiama, e lascia intendere che c'è da mangiare.
+?ip_celeste !ip_chiamate? nora: Contessa! Signora vicesindaca! Ho mezza mela!
+?ip_celeste !ip_chiamate? : Trentotto teste si alzano insieme.
+?ip_celeste !ip_chiamate? rocco: Mezza mela. Per trentotto.
+?ip_celeste !ip_chiamate? ulisse: Forse bisognava dirlo dopo.
+?ip_celeste !ip_chiamate? @fai salgono
+?ip_celeste !ip_chiamate? sandro: Signora vicesindaca, a norma di regolamento... Sta guardando il mio colletto. Perché guarda il mio colletto?
+?ip_celeste !ip_chiamate? iride: ··· piedi! ··· tanti!
+?ip_celeste? @segna ip_chiamate
+?ip_chiamate? > Una alla volta! Una alla volta! | ip_combatti
+?ip_chiamate? > Nascondete la mela, e i cappelli. | ip_aspetta
+
+# ip_aspetta
+rocco: Buona idea. Riproviamo quando siamo pronti. Senza guardarle negli occhi.
+
+# ip_combatti
+@scontro isola
+
+# ip_perso
+assunta: Le ha fatto vedere che aveva fretta. Con Contessa bisogna fare come con la marea: piantare i piedi, e lasciarla venire.
+
+# ip_vinto
+: Contessa si siede. Le altre si siedono dopo di lei, in ordine di anzianità. Poi mastica la mezza mela con calma, e appoggia la fronte al ginocchio di Nora.
+lina: È una resa?
+sandro: No. È un accordo. Guardi come tiene la testa alta.
+: Il campanaccio dondola, e fa un suono sbagliato per una capra: basso, pulito, lungo. Iride ci appoggia il palmo e spalanca gli occhi.
+iride: ··· nave!
+: Sul bordo di bronzo c'è un'incisione consumata: «Servizio traghetti».
+@suono premio 0.5
+: In fondo al molo, sulla panca lunga, un vecchio si è alzato in piedi.
+@segna ip_capre
+@perla scoglio
+nora: Andiamo, vicesindaca. La aspettano in municipio.
+
+// ---------------------------------------------------------------- Il voto
+
+# ip_voto
+@fai assemblea
+celeste: Cittadini! Presenti quarantuno, più la vice, più sei stranieri. Articolo uno: «Isola Piccola è circondata dal mare». Venti contro venti.
+ottavio: Se il mare non torna, quella frase è una bugia. E noi ci abitiamo dentro.
+assunta: E se la cancelliamo, che cosa restiamo? Una collina con un orologio.
+celeste: La vicesindaca si astiene. Si sta mangiando la scheda.
+celeste: Allora decide chi l'ha riportata su. È nel regolamento. L'ho scritto adesso. Signorina, lei che cosa farebbe?
+: Si voltano tutti. Nora pensa a un elmo che cade, e a una faccia sotto.
+> «Circondata dal mare, quando c'è.» | ip_art1
+> «Circondata.» E basta. | ip_art2
+> Lasciatela com'è. | ip_art3
+
+# ip_art1
+lina(sorriso): È preciso. Mi piace.
+ottavio: È la prima Costituzione al mondo con dentro un «quando». È quasi una promessa.
+celeste: È meglio di una promessa. È un orario.
+@segna ip_art1
+@vai ip_voto2
+
+# ip_art2
+celeste: Circondata da che cosa?
+nora: Da chi arriva.
+: Per un momento non parla nessuno. Poi Lello comincia a contare gli stranieri con il dito, e si illumina.
+lello(sorriso): Siamo circondati!
+@segna ip_art2
+@vai ip_voto2
+
+# ip_art3
+nora: A me manca un pezzo. Prima degli otto anni non ricordo niente. Però non mi sembra di essere di un'altra. È mio lo stesso, anche se non c'è.
+@pausa 0.5
+assunta: Metteteci un chiodo in più, a quella tavola. Che non caschi.
+@segna ip_art3
+@vai ip_voto2
+
+# ip_voto2
+: Si alzano quaranta mani, una zampa e un ombrello.
+celeste(sorriso): Unanimità! È la prima volta da quando abbiamo le capre!
+@suono premio
+@pausa 0.6
+: Resta sul tavolo la campana, slacciata dal collo di Contessa. La guardano tutti, e nessuno chiede niente. Lo si sente benissimo.
+geremia: È del traghetto. Gliel'ho messa al collo io, sei anni fa, che lei era alta così. Per sentirla ancora andare avanti e indietro.
+?ip_confessa? : Gira la testa verso il punto dove pensa che ci sia Nora. Poi si alza, con i suoi piedi.
+geremia(triste): Il traghetto non se l'è preso il mare. L'ho sciolto io. Non ci vedevo più, e ho avuto vergogna a dirlo.
+@pausa 1.2
+: Non si alza nessuno. Non se ne va nessuno.
+celeste: Geremia. Lo sappiamo.
+geremia(sorpreso): ...
+celeste: La cima era arrotolata. Sull'isola le cime le arrotola così solo lei.
+lello: Lo sapevo pure io, e avevo tre anni!
+geremia: E allora la panca? Tutte le sere? Che cosa ci venivate a fare?
+assunta: C'era lei, sulla panca.
+@pausa 0.8
+ottavio: Un popolo non lascia da solo il suo traghettatore alla fermata. Era l'articolo due. Lo mangiarono le capre, ma noi lo sapevamo a memoria.
+: Geremia cerca il berretto per nasconderci dentro la faccia. Ce l'ha già in testa.
+geremia(pianto): Allora... sarà per domani.
+: Glielo rispondono tutti insieme, come ogni sera.
+@pausa 0.8
+geremia: Ragazza. L'ho sentita parlare di una nave. Com'è messa, la mia?
+?dragan? nora: Storta. La vende un uomo con una benda, e racconta che era di una contessa.
+?dragan? : Contessa smette di masticare. Poi ricomincia.
+?!dragan? iride: ··· casa mia. ··· nave ··· storta.
+?!dragan? lina: Dice che a Bracciamare c'è una nave storta. Potrebbe essere la sua.
+geremia: Tira a sinistra. Le cose bisogna dirgliele con calma, e una alla volta. Prenda la campana: una nave senza campana non sa quando è arrivata.
+celeste: E questo è l'atto di proprietà. Il Comune la cede a chi la fa navigare. È timbrato. La vicesindaca ha morso soltanto l'angolo.
+@segna ip_campana
+@segna ip_fine
+@fatto isola
+@avviso Avete la campana del traghetto
+
+// ---------------------------------------------------------------- Via
+
+# ip_uscita
+> Scendiamo a Bracciamare. | ip_giu
+> Restiamo ancora un po'. | ip_resta
+
+# ip_giu
+@luogo bracciamare -12.6 6.0
+
+# ip_resta
+lina: Volentieri. Non capita tutti i giorni di stare in cima al mare.
+
+// ---------------------------------------------------------------- Dopo: Dragan e la nave
+
+# dr_isola
+@segna dr_isola
+: Dragan legge l'atto. Poi legge anche l'angolo morso.
+dragan(triste): Girava da sola, al largo, di notte. Ha bussato a un molo, poi a un altro. Io ci sono salito sopra e ho cominciato a chiedere scusa per lei.
+lina: E la contessa?
+dragan: C'erano dei peli bianchi, sul ponte, e una ciotola con scritto «Contessa». Ho immaginato una signora. Con la pelliccia.
+nora: È una capra. È vicesindaca.
+dragan(sorpreso): È ancora meglio!
+: Poi guarda il traghetto, e per una volta la voce gli viene piccola.
+dragan: Però allora non è mia. Non posso vendervela. Che cosa si fa, in questi casi? La si dà e basta?
+nora(sorriso): Racconti una storia vera. La pago con mezza mela. L'altra metà l'ha avuta la contessa.
+@vai dr_vera
+
+# ip_bordo
+: La campana del traghetto. Accanto, la bandiera di Isola Piccola: un ombrello, uno scoglio e due corna.
+?!ip_bordo? : Nora la tocca appena. Da qualche parte, più in basso, le triglie smettono di litigare.
+@segna ip_bordo

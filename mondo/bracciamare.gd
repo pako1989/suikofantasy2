@@ -173,10 +173,29 @@ func _gente_giorno() -> void:
 	for q: Array in [["nomade", -13.8, 5.8, "dx"], ["tessitrice", 9.0, 2.6, "sx"], ["nomade", 7.6, 0.6, "dx"]]:
 		metti(q[0], Vector2(q[1], q[2]), q[3])
 		c.blocca_tondo(Vector2(q[1], q[2]), 0.4)
+	_verso_isola()
 	seguaci(["lina", "ulisse", "rocco", "sandro", "iride"])
 	var b := metti("baccala", Vector2(11.2, 3.4), "sx", 0.8)
 	b.name = "Baccala"
 	b.suona("cappello" if Gioco.vale("reso") else "fermo")
+
+## Il palo con la freccia, e in fondo lo scoglio con una città in cima.
+func _verso_isola() -> void:
+	c.zona = 54
+	var p := Vector3(-14.6, PONTE, 7.0)
+	c.cilindro(0.07, 0.09, 2.3, "legno", Arredi.TRAVE, Arredi.T(p + Vector3(0, 1.15, 0)), 7)
+	c.scatola(Vector3(1.9, 0.5, 0.07), "assi", Color("f4e6c8"), Arredi.T(p + Vector3(-0.3, 1.95, 0.08)))
+	c.scatola(Vector3(0.36, 0.36, 0.07), "assi", Color("f4e6c8"), Arredi.T(p + Vector3(-1.25, 1.95, 0.08), Vector3(0, 0, PI / 4)))
+	insegna("Isola Piccola", p + Vector3(-0.3, 1.95, 0.13), 34)
+	c.blocca_tondo(Vector2(p.x, p.z), 0.2)
+	punto(Vector2(p.x, 6.4), 1.7, "Segui la freccia", recita.bind("ip_cartello"), "", 2.8)
+	c.zona = 55
+	var q := Vector3(-34.0, -1.0, -62.0)
+	for i in 7:
+		c.roccia(q + Vector3(-9.0 + i * 3.0, 1.5 + (i % 2), (i % 3) * 1.5), 5.0, Color("8f8a94"), i + 9, 1.3)
+	for i in 12:
+		var x := -9.0 + (i % 6) * 3.3 + (i / 6) * 1.6
+		Citta.palazzo(c, q + Vector3(x, 6.0 + (i / 6) * 2.6 + sin((x + 9.0) / 18.0 * PI) * 1.5, 1.0 - (i / 6) * 3.4), 3.0, 3.0, 2 + i % 2, i, {"porta": false, "cieca": true, "fronte": i % 3 == 0, "accese": 0, "sfondo": true})
 
 func _fuoco() -> void:
 	c.zona = 52

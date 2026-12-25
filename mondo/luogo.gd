@@ -532,3 +532,14 @@ func cartello(t: String, sotto: String) -> void:
 	w.tween_interval(3.0)
 	w.tween_property(v, "modulate:a", 0.0, 1.0)
 	w.tween_callback(v.queue_free)
+
+## Una persona cambia posto di colpo, mentre lo schermo è nero.
+func _sposta(id: String, p: Vector2, verso: String) -> void:
+	var g: Dictionary = gente[id]
+	g.pos = p
+	g.ingombro.c = p
+	g.fig.position = Vector3(p.x, suolo(p), p.y)
+	g.fig.verso = verso
+	for x in punti:
+		if x.get("chi", "") == id:
+			x.pos = p

@@ -13,6 +13,7 @@ var da_cap4 := false
 var da_cap5 := false
 var scelta := 0
 var da_chiocciola := false
+var da_isola := false
 var da_iride := false
 var _k := 0
 var errori := 0
@@ -22,6 +23,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("foto="):
 			foto = a.substr(5)
+		if a == "isola":
+			da_isola = true
 		if a == "chiocciola":
 			da_chiocciola = true
 		if a == "iride":
@@ -58,6 +61,19 @@ func _sposta() -> void:
 		await scena("Battaglia")
 		await battaglia()
 		await scena("SantaChiglia")
+	elif da_isola:
+		for x: String in ["arrivo", "reso", "campana", "strada_affiora", "c2", "via_vista", "via1", "iride_vista", "iride", "braccia", "braccia_vista", "marosa", "corda", "passaggio"]:
+			Gioco.segna(x)
+		Gioco.gruppo = ["nora", "lina", "ulisse", "rocco", "sandro", "iride"]
+		Gioco.squadra = ["nora", "lina", "ulisse", "rocco"]
+		Gioco.prove = 5
+		Gioco.brodi = 2
+		Gioco.vai("bracciamare")
+		await arriva("Bracciamare")
+		await _isola()
+		await parla(Vector2(13.0, 0.9), ["Ho l'atto di proprietà. È di Isola Piccola."], "dragan e l'atto")
+		await arriva("Bracciamare")
+		e(Gioco.vale("gratis nave_presa dr_isola"), "la nave torna di chi la fa navigare")
 	elif da_chiocciola:
 		for x: String in ["arrivo", "reso", "campana", "dormito", "notte_fine", "secca_vista", "lanterna_vista", "sandro_visto"]:
 			Gioco.segna(x)
@@ -527,6 +543,7 @@ func capitolo2() -> void:
 	e(Gioco.vale("passaggio"), "serve una nave")
 	for q: Array in [[3.6, 3.8, "pepe"], [-8.0, -0.8, "tessitrice"], [-11.6, 3.4, "nomade"], [-7.4, 5.4, "bottiglia"], [6.4, 5.6, "biglia"], [10.8, -1.4, "scafo"], [15.4, -1.4, "targa"], [19.0, -1.4, "stiva"]]:
 		await parla(Vector2(q[0], q[1]), [], q[2])
+	await _isola()
 	await parla(Vector2(13.0, 0.9), ["La gloria? Quelle ammaccature sono moli.", "Continuiamo.", "La contessa viaggiava con due capre?", "Continuiamo.", "Nella stiva ci sono le triglie."], "dragan")
 	e(Gioco.vale("gratis nave_presa"), "nave gratis")
 	await arriva("Bracciamare")
@@ -977,6 +994,34 @@ func _chiocciola() -> void:
 	for q: Array in [[-5.6, -1.6, "albergatrice"], [2.4, -2.4, "ronda"], [16.0, 1.0, "astronomo"], [2.6, 4.2, "nascondino"]]:
 		await parla(Vector2(q[0], q[1]), [], "dopo la stella, " + q[2])
 	await _arco_giu()
+
+func _isola() -> void:
+	await parla(Vector2(-14.6, 6.4), [], "la freccia per Isola Piccola")
+	await arriva("Isola")
+	await fermi(20)
+	for q: Array in [[-13.6, 0.2, "ambasciatore"], [-17.3, -2.6, "torniamo subito"], [-3.2, 4.6, "guardia costiera"], [3.2, 1.7, "monumento"], [6.0, 0.4, "pastora"], [13.4, -1.4, "dal molo"], [25.4, 2.4, "capre, prima di chiedere"]]:
+		await parla(Vector2(q[0], q[1]), [], q[2])
+	await parla(Vector2(18.2, -0.4), ["Sarà per domani."], "traghettatore")
+	await parla(Vector2(16.0, -0.8), [], "orario")
+	await parla(Vector2(24.2, -0.2), [], "la cima arrotolata")
+	await parla(Vector2(18.2, -0.4), ["La cima è arrotolata. Il vento non arrotola.", "Glielo dica lei."], "il nodo")
+	e(Gioco.vale("ip_confessa"), "il nodo sciolto")
+	await parla(Vector2(0.4, -1.4), [], "sindaca")
+	await parla(Vector2(0.4, -1.4), ["Perché avete eletto una capra?"], "perché una capra")
+	await parla(Vector2(0.4, -1.4), ["Ve la riportiamo noi."], "ve la riportiamo")
+	await parla(Vector2(25.4, 2.4), ["Nascondete la mela, e i cappelli."], "salgono")
+	await parla(Vector2(25.4, 2.4), ["Una alla volta! Una alla volta!"], "adesso")
+	await perdi("Isola")
+	await parla(Vector2(25.4, 2.4), ["Una alla volta! Una alla volta!"], "di nuovo le capre")
+	await scontro("isola", "Isola")
+	await fermi(20)
+	e(Gioco.vale("ip_capre") and "scoglio" in Gioco.perle, "un accordo")
+	await parla(Vector2(0.4, -1.4), [["«Circondata dal mare, quando c'è.»", "«Circondata.» E basta.", "Lasciatela com'è."][scelta]], "il voto")
+	e(Gioco.vale("ip_fine ip_campana ip_art%d" % (scelta + 1)), "articolo uno")
+	for q: Array in [[-2.4, -1.0, "ambasciatore"], [-0.4, -1.8, "fornaia"], [2.8, 0.2, "pastora"], [-3.6, 1.6, "verbale"], [1.8, 1.8, "traghettatore"]]:
+		await parla(Vector2(q[0], q[1]), [], "dopo il voto, " + q[2])
+	await parla(Vector2(-19.8, 3.0), ["Scendiamo a Bracciamare."], "giù a Bracciamare")
+	await arriva("Bracciamare")
 
 # --- battaglia -----------------------------------------------------------------
 
