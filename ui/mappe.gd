@@ -25,6 +25,8 @@ const LUOGHI := {
 		"punti": [["Poppa", -10.4, 1.6, 0.0], ["Cabina", -4.8, -4.2, 0.0], ["Prua", 11.6, 1.6, 0.0]]},
 	"ponteluce": {"nome": "Ponteluce", "carta": Vector2(0.93, 0.88), "se": "p_arrivo", "larga": 46.0, "centro": Vector2(1.6, 0.6),
 		"punti": [["Il molo", -13.0, 6.4, 0.3], ["Il ponte", -4.0, 2.4, 0.6], ["Locanda di Brando", 3.6, -4.6, 0.3], ["Porta azzurra", 9.8, -2.6, 0.3], ["La diga", 20.0, -4.4, 0.3]]},
+	"salita": {"nome": "La Salita", "carta": Vector2(0.945, 0.735), "se": "sl_visto", "larga": 48.0, "centro": Vector2(2.6, 1.2),
+		"punti": [["Quattordici campanelli", -14.6, -2.6, 0.0], ["Ersilia", -1.0, -1.8, 1.6], ["La scuola", 5.4, -1.8, 1.6], ["Il belvedere", 20.0, -1.0, 3.2]]},
 	"mezzomare": {"nome": "Il mare di mezzo", "carta": Vector2(0.70, 0.80), "se": "mm_inizio", "larga": 40.0, "centro": Vector2(0.0, -1.0),
 		"punti": [["Le zattere", 0.0, 5.6, 0.0], ["Navi della Compagnia", -13.0, -8.6, 0.0], ["Navi di Ostro", 13.0, -8.6, 0.0]]},
 	"incrocio": {"nome": "L'incrocio", "carta": Vector2(0.54, 0.88), "se": "ic_inizio", "larga": 36.0, "centro": Vector2(0.0, -1.6),

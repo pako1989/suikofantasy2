@@ -11,14 +11,16 @@ const NOMI := {"nora": "Nora", "lina": "Lina", "ulisse": "Ulisse", "zita": "Zita
 	"delia": "Delia", "elio": "Elio", "nives": "Nives", "aren": "Uomo con la sciarpa", "milo": "Milo", "pia": "Pia", "brando": "Brando", "riparatore": "Teo", "dragan_la": "L'altro Dragan", "lina_la": "L'altra Lina", "provino": "Provino", "undici": "Undici", "salaia": "Salinara", "marinaio": "Marinaio",
 	"nessuna": "?", "diciassette": "Il numero diciassette", "zita_la": "L'altra Zita", "usciere_la": "L'altro usciere", "lampista": "Lampista",
 	"iride15": "Iride", "tazio": "Tazio", "nerina": "Nerina", "ottavio": "Ottavio", "palmira": "Palmira", "ivo": "Ivo", "costanzo": "Costanzo",
-	"vespera": "Vespera", "oste": "Oste", "guardaporta": "Guardia", "zoe": "Zoe", "fabbra": "Fabbra"}
+	"vespera": "Vespera", "oste": "Oste", "guardaporta": "Guardia", "zoe": "Zoe", "fabbra": "Fabbra",
+	"fosco": "Fosco", "ersilia": "Ersilia", "maestro": "Maestro", "amabile": "Amabile", "primo": "Primo", "secondo": "Secondo", "bimba": "Bambina"}
 const COLORI := {"nora": "b8701c", "lina": "3f6aa8", "ulisse": "2f4f78", "zita": "7a4a86", "orso": "a04438", "mirta": "3f7f6a", "tino": "b06a20",
 	"sandro": "2f6a50", "rocco": "5a6474", "anselmo": "9a7a2a", "tecla": "3a3440", "ada": "a85a2a", "oreste": "2f6280", "teo": "8a6238", "latta": "6a7a86",
 	"ufficiale": "2a3358", "berto": "2a3358", "soldato": "2a3358", "cala": "2a3358",
 	"iride": "b04a5a", "marosa": "2f7a74", "pepe": "b06a20", "dragan": "8a3a34", "gemma": "5a6490", "nico": "3f6aa8", "dottoressa": "7a5a64", "falco": "4a5a78",
 	"delia": "3f6f8a", "elio": "6a5a3a", "nives": "7a5a64", "milo": "9a4a7a", "pia": "a86a2a", "brando": "9a4a30", "riparatore": "5a6a4a", "dragan_la": "5a5a64", "lina_la": "2f4a5a", "provino": "4a7a90", "undici": "2a7aa0", "salaia": "a04a3a", "marinaio": "4a5a78", "capolampista": "9a6a20", "usciere": "7a2f34", "nessuna": "7a6a5a", "diciassette": "6a5a4a", "zita_la": "8a3a5a", "usciere_la": "3a6a5a", "lampista": "9a6a20",
 	"iride15": "2a8a80", "tazio": "2c4a78", "nerina": "c0503c", "ottavio": "7a4488", "palmira": "4a7fb0", "ivo": "5a8a62", "costanzo": "8a2f4a",
-	"vespera": "5f4a8a", "oste": "8a3a3a", "guardaporta": "a83a34", "zoe": "4a7ab0", "fabbra": "8a5a30"}
+	"vespera": "5f4a8a", "oste": "8a3a3a", "guardaporta": "a83a34", "zoe": "4a7ab0", "fabbra": "8a5a30",
+	"fosco": "4a4f74", "ersilia": "2f7f7a", "maestro": "5f6f40", "amabile": "9a4f70", "primo": "3f5f80", "secondo": "3f5f80", "bimba": "b85a2a"}
 ## Le espressioni dei ritratti: arte/ritratti/<chi>_<umore>.png. Se manca, si usa il ritratto normale.
 const UMORI := ["sorriso", "triste", "arrabbiato", "sorpreso", "pianto"]
 static var storia: Array = []     # ultime battute, per Rileggi

@@ -143,6 +143,17 @@ func persona(id: String, p: Vector2, scena: Callable, verso := "giu", verbo := "
 	punti.append({"pos": p, "r": 1.9, "testo": verbo, "fa": scena, "chi": id, "alto": 2.35 if id != "tino" else 1.7, "se": se})
 	return f
 
+## Un'insegna dipinta: il testo sta su una tavola già messa.
+func insegna(t: String, p: Vector3, misura := 34) -> void:
+	var l := Label3D.new()
+	l.text = t
+	l.font_size = misura
+	l.pixel_size = 0.006
+	l.outline_size = 0
+	l.modulate = Tema.INCHIOSTRO
+	l.position = p
+	add_child(l)
+
 ## Chi cammina dietro a Nora.
 func seguaci(chi: Array) -> void:
 	for id: String in chi:

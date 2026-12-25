@@ -146,6 +146,8 @@ const CAMPI := {
 		"cielo": {"alto": Color("2f78b4"), "mezzo": Color("8cc8d0"), "basso": Color("ffe6b0"), "sole_col": Color("fff4cc"), "sole": Vector3(0.35, 0.34, -1), "stelle": 0.0, "ambiente": Color("c4c8d4"), "forza_ambiente": 0.9, "nebbia": Color("d8d0b0"), "luce": Color("ffe2ac"), "forza": 1.6, "angolo": Vector3(-46, 40, 0), "da": 24.0, "a": 90.0}},
 	"piazza": {"scuro": "8a7f92", "chiaro": "cfc6c6", "caselle": ["b4aab8", "d2c8c4", "9a8ca8"], "acqua": ["bfe4ee", "4fa8c4", "2a6a94"], "liscio": true, "mat": ["ciottoli", "pietra", "pietra"],
 		"cielo": {"alto": Color("3f86c8"), "mezzo": Color("94cce0"), "basso": Color("fde8c0"), "sole_col": Color("fff4d0"), "sole": Vector3(-0.5, 0.3, -1), "stelle": 0.0, "ambiente": Color("c4cce4"), "forza_ambiente": 0.88, "nebbia": Color("c4dce0"), "luce": Color("ffe2b0"), "forza": 1.8, "angolo": Vector3(-44, -38, 0), "da": 30.0, "a": 140.0, "densita": 0.6}},
+	"salita": {"scuro": "8a7f92", "chiaro": "cfc6c6", "caselle": ["b4aab8", "d2c8c4", "9a8ca8"], "acqua": ["bfe4ee", "4fa8c4", "2a6a94"], "liscio": true, "mat": ["ciottoli", "pietra", "pietra"],
+		"cielo": {"alto": Color("3f86c8"), "mezzo": Color("94cce0"), "basso": Color("fde8c0"), "sole_col": Color("fff4d0"), "sole": Vector3(-0.5, 0.3, -1), "stelle": 0.0, "ambiente": Color("c4cce4"), "forza_ambiente": 0.88, "nebbia": Color("c4dce0"), "luce": Color("ffe2b0"), "forza": 1.8, "angolo": Vector3(-44, -38, 0), "da": 30.0, "a": 140.0, "densita": 0.6}},
 	"canne": {"scuro": "8a6a96", "chiaro": "ecccc8", "caselle": ["d8b8bc", "f0d8cc", "b89cc0"], "acqua": ["c8b8e0", "5a80b8", "2c3c80"],
 		"cielo": {"alto": Color("3a4a9a"), "mezzo": Color("a08ac8"), "basso": Color("ffd0b8"), "sole_col": Color("ffeed0"), "sole": Vector3(-0.4, 0.26, -1), "stelle": 0.0, "ambiente": Color("c8b8dc"), "forza_ambiente": 0.9, "nebbia": Color("c8a8c8"), "luce": Color("ffdcb8"), "forza": 1.55, "angolo": Vector3(-44, -38, 0), "da": 22.0, "a": 82.0}},
 	"costole": {"scuro": "6a6478", "chiaro": "c8b8a4", "caselle": ["b8a898", "d4c4ac", "9a94a4"], "acqua": ["5a6ab0", "24407c", "0c1440"],
@@ -471,6 +473,25 @@ func _scena_piazza(c: Costruttore, g: RandomNumberGenerator) -> void:
 	for i in 26:
 		var x := g.randf_range(-12.0, 12.0)
 		Citta.ciuffo(c, Vector3(x, -0.3, g.randf_range(6.2, 7.6)), i)
+
+## Una terrazza della Salita: case addosso ad altre case, panni stesi e lampioni spenti.
+func _scena_salita(c: Costruttore, _g: RandomNumberGenerator) -> void:
+	c.scatola(Vector3(30.0, 1.2, 14.0), "ciottoli", Color("b4a898"), Arredi.T(Vector3(0, -0.8, -0.4)))
+	for q: Array in [[-12.4, 5.0, 3, 1, false, -0.25], [-6.6, 4.8, 3, 3, true, -0.25], [-0.8, 5.2, 3, 0, false, 0.5], [5.4, 5.4, 2, 2, true, 1.2], [11.8, 5.0, 3, 4, false, 1.9]]:
+		c.zona += 1
+		Citta.palazzo(c, Vector3(q[0], q[5], -8.4), q[1], 4.2, q[2], q[3], {"fronte": q[4], "accese": 0})
+		c.scatola(Vector3(q[1] + 0.9, 3.0, 5.4), "pietra", Color("a89a8c"), Arredi.T(Vector3(q[0], q[5] - 1.5, -8.0)))
+	for i in 8:
+		c.zona = 20 + i / 4
+		Citta.palazzo(c, Vector3(-19.0 + i * 5.4, 2.4 + (i % 2) * 1.4, -15.0 - (i % 2) * 2.0), 4.8, 3.8, 3, i + 1, {"porta": false, "cieca": true, "fronte": i % 3 == 1, "accese": 0})
+	c.zona = 30
+	for q: Array in [[-7.4, -4.4, -0.2], [0.2, -5.0, 0.5], [8.0, -4.4, 0.9]]:
+		c.scatola(Vector3(0.9, 1.6, 0.9), "pietra", Color("9a8e84"), Arredi.T(Vector3(q[0], q[2] - 0.8, q[1])))
+		Citta.lampione(c, Vector3(q[0], q[2], q[1]), true)
+	c.tratto(Vector3(-6.0, 4.6, -5.6), Vector3(4.6, 5.0, -5.6), 0.025, 0.025, "tela", Color("e8e0d0"), 4)
+	for i in 10:
+		c.scatola(Vector3(0.5, 0.64 + 0.14 * (i % 3), 0.03), "tela", [Color("f4ead6"), Color("d86a5a"), Color("8ab0c8"), Color("f0d080"), Color("9ab87a")][i % 5], Arredi.T(Vector3(-5.4 + i * 1.06, 4.2 + i * 0.04, -5.6), Vector3(0.06 * (i % 3 - 1), 0, 0)))
+	Citta.muretto(c, Vector2(-14.0, 6.9), Vector2(14.0, 6.9), -0.6)
 
 ## Le canne d'organo di corallo, fitte come un bosco.
 func _scena_canne(c: Costruttore, g: RandomNumberGenerator) -> void:

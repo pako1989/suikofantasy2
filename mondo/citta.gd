@@ -206,6 +206,25 @@ static func campana(padre: Node3D, p: Vector3, k := 1.0) -> Node3D:
 	n.position = p
 	return n
 
+## Lampione spento: gabbia di vetro su un palo di ferro. Con lo specchio, dentro c'è una lastra che prende la luce degli altri.
+static func lampione(c: Costruttore, p: Vector3, specchio := false, riflesso := false) -> void:
+	var b := T(p)
+	c.cilindro(0.16, 0.24, 0.3, "metallo", Arredi.FERRO, b * T(Vector3(0, 0.15, 0)), 8)
+	c.cilindro(0.06, 0.09, 2.5, "metallo", Arredi.FERRO, b * T(Vector3(0, 1.4, 0)), 8)
+	c.scatola(Vector3(0.7, 0.06, 0.06), "metallo", Arredi.FERRO, b * T(Vector3(0, 2.3, 0)))
+	c.cilindro(0.3, 0.2, 0.1, "metallo", Arredi.FERRO, b * T(Vector3(0, 2.68, 0), Vector3(0, PI / 4, 0)), 4)
+	c.cilindro(0.3, 0.19, 0.56, "lume" if riflesso else "vetro", Color("ffdf9a") if riflesso else Color("9fc4d4"), b * T(Vector3(0, 3.0, 0), Vector3(0, PI / 4, 0)), 4)
+	for i in 4:
+		var v := Vector3(0.21 if i % 2 else -0.21, 0, 0.21 if i > 1 else -0.21)
+		c.tratto(b * (Vector3(0, 2.7, 0) + v * 0.66), b * (Vector3(0, 3.3, 0) + v), 0.025, 0.025, "metallo", Arredi.FERRO, 4)
+	if specchio:
+		c.scatola(Vector3(0.3, 0.46, 0.04), "metallo", Color("f4f0dc"), b * T(Vector3(0, 3.0, 0.2), Vector3(-0.12, 0.2, 0)))
+	c.cilindro(0.02, 0.4, 0.3, "metallo", Color("4a5a7a"), b * T(Vector3(0, 3.44, 0), Vector3(0, PI / 4, 0)), 4)
+	c.sfera(0.07, "metallo", Color("d8a24a"), b * T(Vector3(0, 3.64, 0)), 8)
+	if riflesso:
+		c.alone(p + Vector3(0, 3.0, 0.3), 1.7, Color(1.0, 0.82, 0.5, 0.55))
+	c.blocca_tondo(Vector2(p.x, p.z), 0.2)
+
 static func fontana(c: Costruttore, p: Vector3, r := 1.9) -> void:
 	var b := T(p)
 	c.cilindro(r + 0.35, r + 0.45, 0.18, "pietra", Color("a89ca4"), b * T(Vector3(0, 0.09, 0)), 24)

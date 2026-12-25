@@ -624,6 +624,7 @@ func capitolo3() -> void:
 	await parla(Vector2(12.0, -1.8), [], "elio")
 	await parla(Vector2(10.6, 5.2), [], "nives, prima")
 	await parla(Vector2(-16.0, 6.2), [], "ulisse")
+	await _salita()
 	await parla(Vector2(10.6, 5.2), [["Leggiamola in piazza. Tutta, ad alta voce.", "Bruciamola. Si parte tutti, o ci si prova.", "Manca un nome. Lo scrivo io."][scelta]], "la lista")
 	e(Gioco.vale("lista_fatta"), "deciso")
 	await parla(Vector2(7.4, 2.6), [], "lina, dopo la lista")
@@ -643,7 +644,7 @@ func capitolo3() -> void:
 	await parla(Vector2(2.0, -2.0), [], "ancora l'argano")
 	await scontro("undici", "Laboratorio")
 	await arriva("Ponteluce")
-	for q: Array in [[-1.4, 3.1, "aren"], [5.6, -0.8, "brando"], [1.4, 4.6, "elio"], [5.0, 3.6, "pia"], [12.0, 2.8, "teo"]]:
+	for q: Array in [[-1.4, 3.1, "aren"], [5.6, -0.8, "brando"], [1.4, 4.6, "elio"], [5.0, 3.6, "pia"], [12.0, 2.8, "teo"], [15.2, 5.6, "fosco"], [12.9, -0.9, "traslochi"]]:
 		if q[2] != "aren":
 			await parla(Vector2(q[0], q[1]), [], "la notte, " + q[2])
 	await parla(Vector2(9.4, -0.6), [], "la notte, delia")
@@ -885,6 +886,37 @@ func dialoghi_duello() -> void:
 		if not await _mossa_duello(l) and l.dialogo.aperto and l.dialogo._attesa:
 			await tocca(Vector2(700, 640))
 	muori("duello senza fine")
+
+## Il quartiere facoltativo di Ponteluce, in quest'ordine: chi chiede, chi non vuole dare, la prova.
+func _salita() -> void:
+	await parla(Vector2(17.5, -2.4), [], "la scala della Salita")
+	await arriva("Salita")
+	await parla(Vector2(-14.2, -2.3), [], "campanelli")
+	await parla(Vector2(-6.3, -0.6) + Vector2(-1.5, -0.5), ["Buon lavoro."], "traslochi")
+	await parla(Vector2(-1.1, -1.4), ["Torno per i consigli."], "parrucchiera")
+	await parla(Vector2(5.4, -0.6), ["Mi fate provare?"], "bambini")
+	await parla(Vector2(2.0, -1.7), [], "maestro")
+	await parla(Vector2(19.8, -1.2), [], "belvedere, zitte")
+	await parla(Vector2(-11.0, -1.3), [], "lampionaio")
+	await parla(Vector2(-11.0, -1.3), [], "lampionaio, tre specchi")
+	await parla(Vector2(-6.3, -0.6) + Vector2(-1.5, -0.5), ["Ci serve lo specchio che c'è dentro l'anta."], "un gradino in anticipo")
+	e(Gioco.vale("sl_spec1"), "primo specchio")
+	await scatta("armadio in cima")
+	await parla(Vector2(-1.1, -1.4), ["Che cosa c'è sotto il lenzuolo?"], "lo specchio coperto")
+	await parla(Vector2(-1.1, -1.4), [], "il consiglio")
+	await parla(Vector2(5.4, -0.6), ["Le abbiamo trovato una casa più grande."], "la lucciola")
+	await parla(Vector2(19.8, -1.2), [], "belvedere")
+	e(Gioco.vale("sl_belv"), "al belvedere")
+	await parla(Vector2(-11.0, -1.3), ["Un momento, per prepararci."], "la prova col sole")
+	await parla(Vector2(-11.0, -1.3), ["Adesso."], "adesso")
+	await perdi("Salita")
+	await parla(Vector2(-11.0, -1.3), ["Adesso."], "di nuovo i fili sui tetti")
+	await scontro("salita", "Salita")
+	await fermi(20)
+	e(Gioco.vale("sl_specchi") and "riflesso" in Gioco.perle, "collega")
+	await parla(Vector2(-11.0, -1.3), [], "lampionaio, dopo")
+	await parla(Vector2(-18.0, 3.4), ["Scendiamo in piazza."], "giù in piazza")
+	await arriva("Ponteluce")
 
 # --- battaglia -----------------------------------------------------------------
 

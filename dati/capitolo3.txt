@@ -836,6 +836,8 @@ nives: Uno alla volta. Mano sulla spalla di chi avete davanti. Chi ha paura cant
 : Alla finestra della locanda la lanterna di Ulisse è ancora accesa. È l'unica cosa che si vede. Camminano tutti verso quella.
 ulisse: Funziona. Nora, guarda. Funziona come un faro.
 nora(pianto): È un faro, Ulisse. È quello giusto.
+?sl_specchi? : Poi un vetro spento, sulla piazza, si accende da solo. Poi un altro. Trentadue lampioni si passano la stessa fiammella, e nessuno sfilaccio se ne accorge.
+?sl_specchi? ulisse(pianto): Collega.
 @segna n_inizio
 
 # n_aren
