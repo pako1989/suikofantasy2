@@ -12,6 +12,7 @@ var da_cap3 := false
 var da_cap4 := false
 var da_cap5 := false
 var scelta := 0
+var da_chiocciola := false
 var da_iride := false
 var _k := 0
 var errori := 0
@@ -21,6 +22,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("foto="):
 			foto = a.substr(5)
+		if a == "chiocciola":
+			da_chiocciola = true
 		if a == "iride":
 			da_iride = true
 		if a == "relitto":
@@ -55,6 +58,16 @@ func _sposta() -> void:
 		await scena("Battaglia")
 		await battaglia()
 		await scena("SantaChiglia")
+	elif da_chiocciola:
+		for x: String in ["arrivo", "reso", "campana", "dormito", "notte_fine", "secca_vista", "lanterna_vista", "sandro_visto"]:
+			Gioco.segna(x)
+		Gioco.gruppo = ["nora", "lina", "ulisse", "rocco"]
+		Gioco.squadra = ["nora", "lina", "ulisse", "rocco"]
+		Gioco.prove = 3
+		Gioco.brodi = 2
+		Gioco.vai("lanterna")
+		await arriva("Lanterna")
+		await _chiocciola()
 	elif da_iride:
 		await iride()
 	elif da_cap5:
@@ -443,6 +456,7 @@ func capitolo1() -> void:
 	await parla(Vector2(1.2, 6.6), [], "cittadino")
 	await parla(Vector2(-9.0, 3.0), [], "perla del mercato")
 	await parla(Vector2(-13.4, 3.6), [], "barattolo")
+	await _chiocciola()
 	await parla(Vector2(1.7, -3.7), ["Saliamo dal Provveditore."], "sandro")
 	await arriva("Sala")
 	await parla(Vector2(4.6, -1.8), [], "pietra")
@@ -673,6 +687,10 @@ func capitolo4() -> void:
 	await arriva("Lanterna")
 	for q: Array in [[-2.6, -4.3, "usciere"], [9.4, 6.4, "ada"], [6.0, 3.7, "mercante"], [-7.0, 3.7, "pescivendola"], [12.2, 4.2, "teo"], [-12.4, 6.2, "oreste"], [1.2, 6.6, "cittadino"], [8.6, -3.4, "cittadina"], [-5.2, -5.2, "avviso"], [-4.0, -4.6, "grata chiusa"]]:
 		await parla(Vector2(q[0], q[1]), [], "di giorno, " + q[2])
+	await _arco_su()
+	for q: Array in [[2.6, 4.2, "i bambini"], [-5.6, -1.6, "onorina"], [2.4, -2.4, "ettore"], [18.8, 3.6, "astolfo"]]:
+		await parla(Vector2(q[0], q[1]), [], "alla Chiocciola, " + q[2])
+	await _arco_giu()
 	await parla(Vector2(1.7, -3.7), ["Prendi la chiave. Lui resta qui." if scelta == 2 else "Prendi la chiave. E vieni con noi."], "sandro sui gradini")
 	e(Gioco.vale("sandro_dentro") == (scelta != 2), "sandro dentro o fuori")
 	if Gioco.luogo != "archivio" and not Gioco.in_cambio:
@@ -690,6 +708,14 @@ func capitolo4() -> void:
 	e(Gioco.vale("nl_fatto"), "la città dorme")
 	for q: Array in [[-2.6, -4.3, "usciere"], [9.0, 5.4, "ada"], [6.0, 3.7, "mercante"], [0.8, 6.4, "cittadini"], [-12.4, 6.2, "oreste"], [3.6, -2.8, "poltrona"], [-4.0, 7.6, "baccala"], [14.0, 6.8, "portone, troppo presto"], [4.2, 7.4, "latta"]]:
 		await parla(Vector2(q[0], q[1]), [], "al buio, " + q[2])
+	await _arco_su()
+	for q: Array in [[-3.2, 0.6, "ettore"], [1.5, 2.6, "i bambini"], [-5.6, -1.6, "onorina"]]:
+		await parla(Vector2(q[0], q[1]), [], "la Chiocciola di notte, " + q[2])
+	await parla(Vector2(16.4, 1.4), ["Lasciarlo dormire."], "astolfo che dorme")
+	await parla(Vector2(16.4, 1.4), ["Svegliarlo."], "il cielo intero")
+	e(Gioco.vale("chn_cielo"), "il cielo ha di nuovo i nomi")
+	await parla(Vector2(16.4, 1.4), [], "astolfo, tutta la notte")
+	await _arco_giu()
 	await parla(Vector2(14.0, 6.8), [], "portone")
 	await perdi("Lanterna")
 	await parla(Vector2(14.0, 6.8), [], "di nuovo il portone")
@@ -917,6 +943,40 @@ func _salita() -> void:
 	await parla(Vector2(-11.0, -1.3), [], "lampionaio, dopo")
 	await parla(Vector2(-18.0, 3.4), ["Scendiamo in piazza."], "giù in piazza")
 	await arriva("Ponteluce")
+
+func _arco_su() -> void:
+	await parla(Vector2(-10.9, -3.6), [], "l'arco della Chiocciola")
+	await arriva("Chiocciola")
+
+func _arco_giu() -> void:
+	await parla(Vector2(-13.0, 3.0), ["Torniamo in piazza."], "giù in piazza")
+	await arriva("Lanterna")
+
+func _chiocciola() -> void:
+	await _arco_su()
+	await parla(Vector2(-5.6, -1.6), ["E lei quando dorme?"], "albergatrice")
+	await parla(Vector2(2.4, -2.4), ["Buona attesa."], "guardia notturna")
+	await parla(Vector2(16.0, 1.0), ["Continui a disegnare."], "astronomo")
+	await parla(Vector2(13.4, -1.4), [], "trecento cieli")
+	await parla(Vector2(-0.6, 3.4), [], "pozzo")
+	await parla(Vector2(0.4, -4.4), [], "faro da vicino")
+	await parla(Vector2(2.6, 4.2), [], "nascondino")
+	await parla(Vector2(2.6, 4.2), [], "nascondino, tre teli")
+	await parla(Vector2(-5.6, -1.6), ["Ci presta una tenda?"], "la tenda numero tre")
+	await parla(Vector2(2.4, -2.4), ["Ci presta il suo mantello?"], "il mantello")
+	await parla(Vector2(16.0, 1.0), ["Ci presta il drappo del cannocchiale?"], "il drappo")
+	e(Gioco.vale("ch_telo1 ch_telo2 ch_telo3"), "tre teli")
+	await parla(Vector2(2.6, 4.2), ["Tiriamolo giù un momento."], "il telo sale")
+	await parla(Vector2(2.6, 4.2), ["Su il telo. Adesso."], "adesso")
+	await perdi("Chiocciola")
+	await parla(Vector2(2.6, 4.2), ["Su il telo. Adesso."], "di nuovo le falene")
+	await scontro("chiocciola", "Chiocciola")
+	await fermi(20)
+	e(Gioco.vale("ch_stella") and "sera" in Gioco.perle, "la prima della sera")
+	await parla(Vector2(-0.6, 3.4), [], "in su")
+	for q: Array in [[-5.6, -1.6, "albergatrice"], [2.4, -2.4, "ronda"], [16.0, 1.0, "astronomo"], [2.6, 4.2, "nascondino"]]:
+		await parla(Vector2(q[0], q[1]), [], "dopo la stella, " + q[2])
+	await _arco_giu()
 
 # --- battaglia -----------------------------------------------------------------
 

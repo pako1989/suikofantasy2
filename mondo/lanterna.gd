@@ -43,6 +43,7 @@ func costruisci() -> void:
 	_cantiere()
 	_terrazza()
 	_faro()
+	_arco()
 	if ora != LUCE:
 		_magazzino()
 	if ora == NOTTE:
@@ -111,6 +112,23 @@ func _citta() -> void:
 		Citta.palazzo(c, p, 3.7 + (i % 3) * 0.5, 3.4, 2 + i * 7 % 5 / 3, i + 1, {"porta": false, "cieca": true, "accese": 1, "fronte": i % 3 == 0})
 	c.zona = 12
 	c.cilindro(20.0, 27.0, 14.0, "roccia", Color("c8b498"), Arredi.T(FARO + Vector3(0, 1.0, 0)), 24)
+
+## L'arco fra due case, da cui la strada continua a salire.
+func _arco() -> void:
+	c.zona = 19
+	var p := Vector3(-10.9, ALTO, -5.2)
+	for s: float in [-0.85, 0.85]:
+		c.scatola(Vector3(0.36, 2.5, 0.7), "pietra", Color("f0e2c4"), Arredi.T(p + Vector3(s, 1.25, 0)))
+	for i in 7:
+		var a := PI * (i + 0.5) / 7.0
+		c.scatola(Vector3(0.46, 0.4, 0.76), "pietra", Color("ecdcbc").darkened(0.06 * (i % 2)), Arredi.T(p + Vector3(cos(a) * 0.86, 2.5 + sin(a) * 0.7, 0), Vector3(0, 0, a - PI / 2)))
+	for i in 5:
+		c.scatola(Vector3(1.5, 0.2, 0.5), "pietra", Color("d8c8a8").darkened(0.05 * (i % 2)), Arredi.T(p + Vector3(0, 0.1 + i * 0.2, -0.6 - i * 0.45)))
+	c.scatola(Vector3(1.6, 0.4, 0.08), "assi", Color("f4e6c8"), Arredi.T(p + Vector3(0, 3.6, 0.42)))
+	insegna("La Chiocciola", p + Vector3(0, 3.6, 0.48), 38)
+	if ora != NOTTE:
+		c.alone(p + Vector3(0, 1.6, -0.6), 3.4, Color(1.0, 0.88, 0.6, 0.5))
+	punto(Vector2(p.x, -3.6), 1.9, "Sali", recita.bind("ch_arco"), "", 2.4)
 
 func _faro() -> void:
 	c.zona = 13
@@ -203,7 +221,7 @@ func _terrazza() -> void:
 	for i in 8:
 		c.scatola(Vector3(0.09, 0.34, 0.06), "metallo", oro, Arredi.T(Vector3(sin(i * PI / 4) * 0.6, ALTO + 5.0 + cos(i * PI / 4) * 0.6, -5.79), Vector3(0, 0, -i * PI / 4)))
 	c.cilindro(0.3, 0.3, 0.24, "vetro", Color("ffd98e"), Arredi.T(Vector3(0, ALTO + 5.0, -5.9), Vector3(PI / 2, 0, 0)), 16)
-	for x: float in [-10.6, -5.6, 5.6, 10.6]:
+	for x: float in [-13.0, -5.6, 5.6, 10.6]:
 		Arredi.globo(c, x, -1.6, ALTO, absf(x) < 6)
 	c.scatola(Vector3(1.4, 1.0, 0.08), "assi", Color("e8dcc0"), Arredi.T(Vector3(-5.2, ALTO + 1.5, -5.6)))
 	c.scatola(Vector3(1.6, 0.1, 0.12), "legno", Arredi.TRAVE, Arredi.T(Vector3(-5.2, ALTO + 2.05, -5.6)))

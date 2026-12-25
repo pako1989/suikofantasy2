@@ -15,6 +15,8 @@ const LUOGHI := {
 		"punti": [["I pali della Compagnia", -8.0, -6.4, 0.0], ["La strada antica", 11.2, 5.6, 0.0, "strada_affiora"]]},
 	"lanterna": {"nome": "Lanterna Prima", "carta": Vector2(0.80, 0.33), "se": "lanterna_vista", "larga": 36.0, "centro": Vector2(0.0, -1.5),
 		"punti": [["Palazzo della Compagnia", 0.0, -6.2, 2.1], ["Mercato", -7.0, 4.7, 0.3], ["Mercato", 6.0, 4.7, 0.3], ["Cantiere", 13.0, 5.2, 0.3], ["Il motore di Oreste", -12.0, 8.6, 0.3]]},
+	"chiocciola": {"nome": "La Chiocciola", "carta": Vector2(0.885, 0.215), "se": "ch_visto", "larga": 40.0, "centro": Vector2(3.0, 0.6),
+		"punti": [["Albergo del Buio", -5.6, -2.6, 0.0], ["Il campanile", -2.4, -5.8, 0.0], ["Il pozzo", 0.0, 3.8, 0.0], ["L'osservatorio", 16.6, 0.4, 2.4]]},
 	"via": {"nome": "La Via Sommersa", "carta": Vector2(0.60, 0.62), "se": "via_vista", "larga": 60.0, "centro": Vector2(2.0, 0.6),
 		"punti": [["La strada antica", 2.0, 4.6, 0.0]]},
 	"bracciamare": {"nome": "Bracciamare", "carta": Vector2(0.44, 0.76), "se": "braccia_vista", "larga": 44.0, "centro": Vector2(2.0, 0.4),
