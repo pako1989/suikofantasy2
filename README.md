@@ -32,6 +32,7 @@ godot --headless --path . --script res://test/prove.gd                 # regole
 godot --headless --path . res://test/controlli.tscn       # salvataggi, audio, shader, dialoghi, finestre
 godot --headless --path . --fixed-fps 30 res://test/giro.tscn          # partita intera, con tocchi sullo schermo
 godot --headless --path . --fixed-fps 30 res://test/giro.tscn -- iride # la storia a parte
+godot --headless --path . --fixed-fps 30 res://test/giro.tscn -- isola # solo la città del capitolo 2
 ```
 
 ## APK

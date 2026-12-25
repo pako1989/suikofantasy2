@@ -33,3 +33,8 @@ jobs:
           set -o pipefail
           godot --headless --path . --fixed-fps 30 res://test/giro.tscn -- iride 2>&1 | tee iride.log
           ! grep -E "SCRIPT ERROR" iride.log
+      - name: Isola Piccola
+        run: |
+          set -o pipefail
+          godot --headless --path . --fixed-fps 30 res://test/giro.tscn -- isola 2>&1 | tee isola.log
+          ! grep -E "SCRIPT ERROR" isola.log
