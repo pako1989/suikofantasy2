@@ -928,6 +928,7 @@ ulisse: Sette.
 : Dalla strada asciutta arrivano con le sedie in spalla. L'avviso diceva: ognuno porti la sua. Le capre no.
 ?nora_qua? tino(sorriso): Arrivano! ARRIVANO! Ne ho contati cinquantuno! E una capra!
 ?nora_la? tino(sorriso): Nora! NORA! È tornata Nora! Ha i capelli più lunghi! E ha portato una capra!
+?bp_nome? : In cima alla fila non c'è nessuno, perché Beppe e Pina sono arrivati prima, dal mare. La barca ha la vernice graffiata su un fianco. Beppe lo mostra a tutti.
 ?ip_fine? : La capra ha una fascia a tracolla. Dietro di lei un vecchio con il bastone scende dalla strada, e un ragazzino con il fischietto gli conta i passi a voce alta.
 ?nora_qua? nora: Cala è in testa. Cammina come me quando ho fretta.
 ?nora_la? nora(sorriso): Il pontile. Lo scoglio. Il pellicano. Ho dormito sei mesi al buio come un sasso, e ho sognato questo.

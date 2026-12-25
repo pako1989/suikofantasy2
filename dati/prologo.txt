@@ -19,3 +19,100 @@ tino(sorriso): Agli ordini! Cioè, no: gli ordini li do io!
 @muovi tino -5.4 5.6
 @guarda tino dx
 @segna apertura
+
+// ---------------------------------------------------------------- Il porto con l'acqua bassa
+
+# bp_beppe
+?bp_nome? @vai bp_beppe_dopo
+beppe: Piano, che la vernice è fresca.
+nora: Beppe, lo era anche l'anno scorso.
+beppe: È sempre fresca. Sono nove anni che è fresca.
+pina: Ormai è una barca di vernice, con un po' di legno dentro.
+lina: Nove mani all'anno per nove anni. Ottantuno strati.
+beppe: Ottantadue. Ieri ero nervoso.
+beppe: È pronta, eh. Mi manca solo il nome. Se una barca non ha un nome, il mare non sa come chiamarla quando la rimanda indietro.
+ulisse: Questo è vero.
+lina: Questo non è vero per niente.
+beppe: Tu sul quaderno ne scrivi tanti, di nomi. Dammene uno che ti avanza.
+> «Quasi». | bp_n_quasi
+> «Domani». | bp_n_domani
+> «Pina». | bp_n_pina
+> Ci penso. | bp_n_poi
+
+# bp_n_poi
+beppe: Fai con calma. Intanto le do un'altra mano.
+
+# bp_n_quasi
+@segna bp_quasi
+beppe: Quasi. La Quasi.
+: Beppe lo ripete tre volte, come si prova una scarpa.
+beppe(sorriso): Mi piace. Così non dico bugie a nessuno.
+pina(sorriso): Quasi dritta, quasi asciutta. Le sta a pennello.
+@vai bp_dipinge
+
+# bp_n_domani
+@segna bp_domani
+beppe(sorpreso): Domani. Allora, quando Pina mi chiede quando la metto in acqua, io le dico il nome.
+pina: Ti ho sentito.
+beppe(sorriso): Lo so. È per questo che mi piace.
+@vai bp_dipinge
+
+# bp_n_pina
+@segna bp_col_nome
+: Beppe diventa del colore delle boe.
+beppe(sorpreso): Pina non è un nome da barca.
+pina: E perché?
+beppe: Perché poi mi tocca metterla in acqua. E se va a fondo?
+pina: Allora vai a riprenderla.
+: Pina si volta e ricomincia a contare le vongole. Le conta due volte.
+@vai bp_dipinge
+
+# bp_dipinge
+@suono gesso
+: Beppe intinge il pennello, trattiene il fiato e scrive il nome sul fianco. Una lettera viene più grande delle altre. Non la corregge.
+nora: Adesso non hai più scuse.
+beppe: Eh. Era questo che mi preoccupava.
+@segna bp_nome
+
+# bp_beppe_dopo
+beppe: Il nome asciuga. Quando torna l'acqua si vede se le piace.
+?bp_quasi? pina: Quasi si vede.
+?bp_domani? pina: Domani, quindi.
+?bp_col_nome? pina: Se le piace a lei. A me nessuno ha chiesto niente.
+
+# bp_pina
+?!bp_pina? pina: Le vongole vanno prese quando l'acqua se ne va. Quando torna sono già offese.
+?!bp_pina? nora: Buona pesca?
+?!bp_pina? pina: Troppo buona. Oggi stanno tutte in superficie e tutte girate da una parte. Verso il paese.
+?!bp_pina? lina: Le vongole non si girano.
+?!bp_pina? pina: Dillo a loro.
+@segna bp_pina
+pina: Se vai verso la boa, cammina dove la sabbia è a righe. Dove è liscia, sotto c'è ancora il mare.
+
+# bp_polena
+: Una donna di legno, sepolta fino alla vita. Si ripara gli occhi con la mano e guarda lontano.
+?!bp_polena? ulisse: Buonasera, signora.
+?!bp_polena? nora: La conosci?
+?!bp_polena? ulisse: Da quando ero ragazzo. Solo che allora guardava la riva.
+?!bp_polena? lina: Le statue non si voltano, Ulisse.
+?!bp_polena? ulisse: Lo so. Per questo la saluto.
+@segna bp_polena
+
+# bp_festa
+?!bp_festa bp_quasi? beppe(sorriso): L'acqua è tornata e la Quasi galleggia! È quasi dritta!
+?!bp_festa bp_domani? beppe(sorriso): L'acqua è tornata e io l'ho messa giù! La Domani! Oggi!
+?!bp_festa bp_col_nome? beppe(sorpreso): Galleggia. La Pina galleggia.
+?!bp_festa bp_col_nome? pina: Non dirlo con quella faccia sorpresa.
+?!bp_festa? nora(sorriso): Nove anni di vernice, e poi in un'ora sola.
+?!bp_festa? pina: Quando ha suonato la campana si è alzato e l'ha spinta. Senza dire niente. Io stavo ancora scolando le vongole.
+@segna bp_festa
+beppe: Domattina le do un'altra mano. Una sola.
+pina(sorriso): Una sola, dice.
+
+# bp_barca
+?!notte_fine? : La barca di Beppe dondola nella pozza grande. È la cosa più lucida di tutta Santa Chiglia.
+?notte_fine !cap1 !tecla? : La barca di Beppe. Sul sedile c'è una coperta piegata, come davanti alle porte. Hanno contato anche lei fra le case.
+?tecla !c4_rifugio? : La barca di Beppe. Qualcuno ha aggiunto una riga di vernice sotto il nome, per farlo sembrare più importante.
+?c4_rifugio !ep_inizio? : La barca di Beppe ha la vernice graffiata su un fianco e il fondo pieno di impronte. Stanotte ha fatto la spola con le navi: undici viaggi.
+?c4_rifugio !ep_inizio? nora: Undici.
+?ep_inizio? : La barca di Beppe. A prua c'è una seconda sedia, inchiodata bene, con un cuscino.

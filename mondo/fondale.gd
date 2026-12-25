@@ -1,12 +1,16 @@
 extends Luogo
-## Il fondale durante la bassa marea: relitti, pozze, coralli. Porta alla boa campanara.
+## Il fondale durante la bassa marea: il porto di Santa Chiglia rimasto all'asciutto, poi pozze, coralli e
+## un cimitero di navi. Porta alla boa campanara.
 
 const POZZE := [Vector4(-19, 5.6, 3.2, 1.3), Vector4(-9.5, -2.8, 4.0, 1.4), Vector4(2.5, 1.0, 2.6, 9.0), Vector4(12, 5.4, 3.0, 1.2), Vector4(18, -3.0, 4.2, 1.3), Vector4(28, 5.2, 3.0, 1.2)]
 const PONTE := Vector2(2.5, 1.4)
+const BANCHINA := {"z": -6.9, "alta": 2.7, "da": -38.0, "a": -5.6}   # il muro del porto e la strada che ci corre sopra
+const BARCA := Vector2(-20.4, -4.4)
 var _n := FastNoiseLite.new()
 var zattera: Node3D
 var tratto_ponte: Dictionary
 var fune: MeshInstance3D
+var _scritta: Label3D
 
 func _init() -> void:
 	_n.seed = 33
@@ -17,7 +21,9 @@ func quota(x: float, z: float) -> float:
 	for p: Vector4 in POZZE:
 		var d := Vector2((x - p.x) / p.z, (z - p.y) / p.w).length() + _n.get_noise_2d(x * 30.0, z * 30.0) * 0.22
 		h -= smoothstep(1.12, 0.5, d) * 0.8
-	h += smoothstep(-5.6, -11.0, z + _n.get_noise_2d(x * 7.0, 9.0) * 3.0) * 3.4
+	var duna := smoothstep(-5.6, -11.0, z + _n.get_noise_2d(x * 7.0, 9.0) * 3.0) * 3.4
+	var porto := (BANCHINA.alta - 0.35 if z < BANCHINA.z - 0.3 else 0.0) as float
+	h += lerpf(porto, duna, smoothstep(BANCHINA.a - 0.6, BANCHINA.a + 1.6, x))
 	h -= smoothstep(-13.0, -24.0, z) * 5.0
 	h -= smoothstep(9.0, 14.0, z) * 2.4
 	return h
@@ -42,8 +48,10 @@ func costruisci() -> void:
 	a.set_shader_parameter("fondo", Color("142c50"))
 	for i in 6:
 		c.scatola(Vector3(1.0, 0.2, 2.4), "pietra", Arredi.PIETRA, Arredi.T(Vector3(-27.6 + i * 0.5, 1.2 - i * 0.18, 1.4)))
+	_porto()
 	_relitto(-13.5, -4.6)
 	_relitto_grande(22.0, -8.6)
+	_cimitero()
 	var g := RandomNumberGenerator.new()
 	g.seed = 21
 	var zone := func(x: float) -> void: c.zona = 100 + int((x + 40.0) / 13.0)
@@ -52,13 +60,15 @@ func costruisci() -> void:
 		var z := g.randf_range(-11, -5.4) if i % 3 else g.randf_range(8.2, 10.5)
 		zone.call(x)
 		var r := g.randf_range(0.7, 2.2) if z < 0 else g.randf_range(0.3, 0.7)
+		if z < 0 and x < BANCHINA.a + 3.0:
+			continue
 		c.roccia(Vector3(x, quota(x, z) + r * 0.2, z), r, Color("7d7488").lightened(g.randf() * 0.15), i, 0.9)
 		c.blocca_tondo(Vector2(x, z), r * 0.9)
 	var tinte := [Color("ef7f78"), Color("d65f96"), Color("f0a95e"), Color("7fd6c8"), Color("9f7fe0")]
 	for i in 30:
 		var x := g.randf_range(-28, 36)
 		var z := g.randf_range(-5.2, -3.4) if i % 2 else g.randf_range(6.6, 9.2)
-		if absf(x - PONTE.x) < 3.5:
+		if absf(x - PONTE.x) < 3.5 or z < 0.0 and (absf(x - BARCA.x) < 4.0 or absf(x - 7.0) < 1.6):
 			continue
 		zone.call(x)
 		var acceso := i % 5 >= 3
@@ -70,7 +80,7 @@ func costruisci() -> void:
 	for i in 34:
 		var x := g.randf_range(-28, 36)
 		var z := g.randf_range(-6, 10)
-		if absf(z - 2.0) < 1.6:
+		if absf(z - 2.0) < 1.6 or z < 0.0 and absf(x - BARCA.x) < 4.0:
 			continue
 		zone.call(x)
 		Arredi.alga(c, x, z, quota(x, z), g.randf_range(0.6, 1.5), Color("6fae72") if i % 3 else Color("b0688a"), i)
@@ -81,7 +91,7 @@ func costruisci() -> void:
 		var r := 0.08 + g.randf() * 0.2
 		c.roccia(Vector3(x, quota(x, z), z), r, Color("f0dccb") if i % 3 == 0 else Color("857c90"), i)
 	c.zona = 200
-	for q: Array in [[-21.0, 3.6], [-6.5, 4.4], [8.5, -1.6], [24.0, 3.8], [32.0, -1.0]]:
+	for q: Array in [[-21.0, 3.6], [-6.5, 4.4], [10.6, -1.8], [24.0, 3.8], [32.0, -1.0]]:
 		_paletto(q[0], q[1])
 	_ponte()
 	punto(Vector2(-13.5, -2.6), 2.2, "Leggi", recita.bind("nome_sullo_scafo"), "!scafo", 1.6)
@@ -109,6 +119,145 @@ func _dopo_sconfitta() -> void:
 	occupato = true
 	await get_tree().create_timer(1.2).timeout
 	await recita("sconfitta")
+
+## Il porto con l'acqua bassa: la banchina di pietra, le case sopra, le barche appoggiate sulla sabbia.
+func _porto() -> void:
+	var z: float = BANCHINA.z
+	var h: float = BANCHINA.alta
+	var g := RandomNumberGenerator.new()
+	g.seed = 5
+	var n := 15
+	var passo: float = (BANCHINA.a - BANCHINA.da) / n
+	for i in n:
+		c.zona = 220 + i / 4
+		var x: float = BANCHINA.da + (i + 0.5) * passo
+		c.scatola(Vector3(passo, h + 0.6, 0.7), "pietra", Color("b8a89c").darkened(g.randf() * 0.1), Arredi.T(Vector3(x, h * 0.5 - 0.3, z - 0.2)))
+		c.scatola(Vector3(passo, 1.0, 0.74), "pietra", Color("5f7a68").darkened(g.randf() * 0.12), Arredi.T(Vector3(x, 0.5, z - 0.19)))   # fin dove arriva il mare
+		c.scatola(Vector3(passo - 0.05, 0.24, 1.5), "pietra", Color("d0c0b0").darkened(g.randf() * 0.08), Arredi.T(Vector3(x, h + 0.08, z - 0.4)))
+		if i % 2:
+			c.cilindro(0.16, 0.22, 0.6, "metallo", Arredi.FERRO, Arredi.T(Vector3(x, h + 0.45, z - 0.1)), 9)
+			c.anello(0.13, 0.19, "metallo", Color("b0584a"), Arredi.T(Vector3(x, 1.7, z + 0.2), Vector3(PI / 2, 0, 0)))
+	c.scatola(Vector3(0.9, h + 0.6, 6.0), "pietra", Color("b8a89c"), Arredi.T(Vector3(BANCHINA.a, h * 0.5 - 0.3, z - 2.9)))
+	c.blocca(Vector2((BANCHINA.da + BANCHINA.a) * 0.5, z - 0.2), Vector2((BANCHINA.a - BANCHINA.da) * 0.5 + 0.4, 0.5))
+	for q: Array in [[-26.0, Arredi.BLU, 7.0, 0.12], [-18.2, Arredi.OCRA, 7.6, 0.0], [-10.2, Arredi.VERDE, 7.0, -0.1]]:
+		Arredi.casa(c, q[0], z - 4.4, h, q[1], q[2], 4.4, 2.3, 1.95, q[3])
+	c.zona = 224
+	for x: float in [-22.2, -14.2, -6.4]:
+		Arredi.lampione(c, x, z - 0.9, h + 0.1, 2.5, 1.6)
+	Arredi.festone(c, Vector3(-22.2, h + 2.5, z - 0.9), Vector3(-14.2, h + 2.5, z - 0.9), 12, 0.6)
+	Arredi.festone(c, Vector3(-14.2, h + 2.5, z - 0.9), Vector3(-6.4, h + 2.5, z - 0.9), 12, 0.6)
+	for x: float in [-23.6, -8.0]:   # le scalette di ferro
+		for s: float in [-0.24, 0.24]:
+			c.scatola(Vector3(0.07, h, 0.07), "metallo", Color("8a5a50"), Arredi.T(Vector3(x + s, h * 0.5, z + 0.28)))
+		for i in 7:
+			c.scatola(Vector3(0.5, 0.06, 0.06), "metallo", Color("8a5a50"), Arredi.T(Vector3(x, 0.3 + i * 0.38, z + 0.3)))
+	# la gru, con una rete piena di niente
+	c.zona = 225
+	var b := Vector3(-6.7, h, z - 0.3)
+	c.cilindro(0.16, 0.24, 3.4, "legno", Arredi.TRAVE, Arredi.T(b + Vector3(0, 1.7, 0)), 8)
+	c.tratto(b + Vector3(0, 3.0, 0), b + Vector3(2.9, 3.9, 1.7), 0.13, 0.08, "legno", Arredi.TRAVE)
+	c.tratto(b + Vector3(0, 1.4, 0), b + Vector3(1.5, 3.4, 0.9), 0.08, 0.08, "legno", Arredi.TRAVE)
+	c.tratto(b + Vector3(2.9, 3.9, 1.7), b + Vector3(2.9, 0.9, 1.7), 0.03, 0.03, "tela", Arredi.CORDA)
+	for i in 8:
+		var a := i * TAU / 8.0
+		var su := b + Vector3(2.9, 0.9, 1.7)
+		c.tratto(su, su + Vector3(cos(a) * 0.42, -0.7, sin(a) * 0.42), 0.025, 0.025, "tela", Arredi.CORDA, 4)
+		c.tratto(su + Vector3(cos(a) * 0.42, -0.7, sin(a) * 0.42), su + Vector3(0, -1.25, 0), 0.025, 0.025, "tela", Arredi.CORDA, 4)
+	_reti(-4.0, -4.4)
+	_reti(-24.4, 6.9)
+	# ceste, barili e casse in attesa dell'acqua
+	c.zona = 226
+	for q: Array in [[-16.6, -2.4], [-7.4, -5.6], [-25.6, -4.9]]:
+		Arredi.barile(c, q[0], q[1], quota(q[0], q[1]))
+	Arredi.cassa(c, -24.6, -5.4, quota(-24.6, -5.4), 0.8, 0.3)
+	Arredi.cassa(c, -6.5, -4.9, quota(-6.5, -4.9), 0.9, -0.2)
+	for i in 3:
+		var q := Vector2(-16.9 + i * 0.75, 4.3 + (i % 2) * 0.5)
+		var y := quota(q.x, q.y)
+		c.cilindro(0.34, 0.24, 0.42, "tela", Color("c89a5c"), Arredi.T(Vector3(q.x, y + 0.2, q.y)), 10)
+		for k in 6:
+			c.sfera(0.09, "intonaco", Color("e8dcd0") if k % 2 else Color("8a7f90"), Arredi.T(Vector3(q.x + cos(k * 1.1) * 0.17, y + 0.43, q.y + sin(k * 1.1) * 0.17)), 6)
+		c.blocca_tondo(q, 0.36)
+	_barca_di_beppe()
+	Arredi.faro(c, Vector3(-3.0, 0.0, -48))
+	persona("beppe", Vector2(-18.3, -2.3), recita.bind("bp_beppe"), "sx")
+	persona("pina", Vector2(-15.0, 3.4), recita.bind("bp_pina"), "sx")
+
+func _barca_di_beppe() -> void:
+	c.zona = 227
+	var y := quota(BARCA.x, BARCA.y)
+	Arredi.barchetta(c, Vector3(BARCA.x, y, BARCA.y), 0.06)
+	for q: Array in [[-1.0, 1.6, Color("e8c05a")], [-0.5, 1.75, Color("5fb0a8")]]:   # i barattoli di vernice
+		c.cilindro(0.16, 0.16, 0.28, "metallo", Color("9a9aa4"), Arredi.T(Vector3(BARCA.x + q[0], y + 0.14, BARCA.y + q[1])), 10)
+		c.cilindro(0.14, 0.14, 0.02, "tela", q[2], Arredi.T(Vector3(BARCA.x + q[0], y + 0.29, BARCA.y + q[1])), 10)
+	c.blocca(BARCA, Vector2(2.5, 1.1))
+	_scritta = Arredi.nome_barca(self, Vector3(BARCA.x, y, BARCA.y), 0.06)
+
+## Reti stese ad asciugare fra due pali.
+func _reti(x: float, z: float) -> void:
+	c.zona = 228 + int(x < -10.0)
+	var y := quota(x, z)
+	for s: float in [-1.5, 1.5]:
+		c.cilindro(0.06, 0.09, 2.1, "legno", Arredi.TRAVE, Arredi.T(Vector3(x + s, y + 1.0, z), Vector3(0, 0, s * 0.04)), 6)
+		c.blocca_tondo(Vector2(x + s, z), 0.12)
+	c.tratto(Vector3(x - 1.5, y + 1.95, z), Vector3(x + 1.5, y + 1.95, z), 0.04, 0.04, "legno", Arredi.TRAVE)
+	for i in 11:
+		var a := x - 1.4 + i * 0.28
+		var giu := y + 0.35 + 0.16 * sin(i * 1.3)
+		for k: float in [-0.28, 0.28]:
+			c.tratto(Vector3(a, y + 1.93, z), Vector3(clampf(a + k * 2.0, x - 1.45, x + 1.45), giu, z + 0.12), 0.018, 0.018, "tela", Color("4f8a86"), 4)
+		if i % 3 == 0:
+			c.sfera(0.1, "legno", Color("d8703a"), Arredi.T(Vector3(a, giu, z + 0.14)), 7)
+	c.blocca(Vector2(x, z), Vector2(1.5, 0.14))
+
+## Oltre la pozza: le navi che non sono risalite.
+func _cimitero() -> void:
+	c.zona = 230
+	for i in 9:   # le costole di una nave grande, alte come case
+		var x := 3.0 + i * 1.25
+		var y := quota(x, -8.6)
+		var h := 5.4 - absf(i - 4.0) * 0.55
+		for s: float in [-1.0, 1.0]:
+			if (i * 5 + int(s)) % 7 == 0:
+				continue
+			var a := Vector3(x, y - 0.4, -8.6 + s * 0.5)
+			var b := Vector3(x + 0.1, y + h * 0.45, -8.6 + s * 2.1)
+			c.tratto(a, b, 0.2, 0.17, "legno", Color("6d5058"), 7)
+			c.tratto(b, Vector3(x + 0.2, y + h, -8.6 + s * 1.7), 0.17, 0.09, "legno", Color("6d5058"), 7)
+	c.scatola(Vector3(11.6, 0.45, 0.6), "legno", Color("5a424c"), Arredi.T(Vector3(8.0, quota(8.0, -8.6) + 0.1, -8.6), Vector3(0, 0, 0.02)))
+	c.zona = 231
+	for q: Array in [[1.0, -13.0, 7.0, 0.22], [13.4, -14.0, 9.0, -0.16], [31.5, -10.5, 8.0, 0.2], [36.5, -12.0, 6.0, -0.3]]:   # alberi rimasti in piedi
+		var y := quota(q[0], q[1]) - 0.6
+		var o := Arredi.T(Vector3(q[0], y, q[1]), Vector3(0.06, 0, q[3]))
+		c.cilindro(0.12, 0.26, q[2], "legno", Color("5f4650"), o * Arredi.T(Vector3(0, q[2] * 0.5, 0)), 8)
+		c.scatola(Vector3(3.2, 0.16, 0.16), "legno", Color("5f4650"), o * Arredi.T(Vector3(0.2, q[2] * 0.78, 0), Vector3(0, 0, 0.12)))
+		c.scatola(Vector3(1.9, 1.5, 0.04), "tela", Color("b09a9a"), o * Arredi.T(Vector3(-0.4, q[2] * 0.62, 0.05), Vector3(0, 0, 0.1)))
+		c.tratto(o * Vector3(0, q[2] * 0.95, 0), Vector3(q[0] + 3.4, y + 0.8, q[1] + 0.8), 0.025, 0.025, "tela", Arredi.CORDA, 4)
+	# l'ancora che nessuno è tornato a prendere
+	c.zona = 232
+	var ya := quota(28.4, -4.6)
+	Arredi.ancora(c, Arredi.T(Vector3(28.4, ya + 1.3, -4.6), Vector3(0.1, 0.3, 0.42)), 3.0)
+	Arredi.catena(c, Vector3(27.6, ya + 2.8, -4.4), Vector3(23.6, quota(23.6, -4.0) + 0.1, -4.0), 0.13)
+	c.blocca(Vector2(28.4, -4.6), Vector2(1.3, 0.5))
+	_polena(Vector2(7.0, -4.3))
+
+func _polena(p: Vector2) -> void:
+	c.zona = 233
+	var o := Arredi.T(Vector3(p.x, quota(p.x, p.y) - 0.1, p.y), Vector3(-0.2, 0.35, -0.16))
+	var legno := Color("c8a08a")
+	c.cilindro(0.3, 0.52, 1.0, "legno", Color("4f86a0"), o * Arredi.T(Vector3(0, 0.5, 0)), 12)
+	c.cilindro(0.34, 0.26, 0.6, "legno", Color("4f86a0"), o * Arredi.T(Vector3(0, 1.25, 0)), 12)
+	c.anello(0.24, 0.33, "legno", Color("e0b050"), o * Arredi.T(Vector3(0, 1.0, 0)))
+	c.cilindro(0.1, 0.13, 0.22, "legno", legno, o * Arredi.T(Vector3(0, 1.62, 0)), 9)
+	c.sfera(0.25, "legno", legno, o * Arredi.T(Vector3(0, 1.88, 0)), 12)
+	c.sfera(0.29, "legno", Color("9a4a3a"), o * Arredi.T(Vector3(0, 1.95, -0.09)), 12)
+	for i in 5:
+		c.sfera(0.19 - i * 0.018, "legno", Color("9a4a3a"), o * Arredi.T(Vector3(-0.2 - i * 0.06, 1.75 - i * 0.2, -0.16)), 8)
+	c.tratto(o * Vector3(0.3, 1.45, 0.05), o * Vector3(0.62, 1.7, 0.2), 0.09, 0.08, "legno", legno, 8)
+	c.tratto(o * Vector3(0.62, 1.7, 0.2), o * Vector3(0.22, 2.04, 0.3), 0.08, 0.06, "legno", legno, 8)
+	c.tratto(o * Vector3(-0.3, 1.45, 0.05), o * Vector3(-0.4, 0.8, 0.25), 0.09, 0.07, "legno", legno, 8)
+	c.blocca_tondo(p, 0.6)
+	punto(p, 2.0, "Guarda", recita.bind("bp_polena"), "", 2.5)
 
 func _paletto(x: float, z: float) -> void:
 	var y := quota(x, z)
@@ -234,5 +383,7 @@ func _scontro() -> void:
 
 func _process(dt: float) -> void:
 	super(dt)
+	if _scritta and _scritta.text == "":
+		_scritta.text = Gioco.nome_barca()
 	if zattera and not Gioco.vale("ponte"):
 		zattera.position.y = sin(Time.get_ticks_msec() * 0.0016) * 0.05
