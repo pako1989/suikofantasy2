@@ -184,6 +184,30 @@ static func barca(c: Costruttore, x: float, z: float, y: float, ry: float) -> vo
 		c.tratto(Vector3(x + s, y, z + 1.6), Vector3(x + s, y + 1.2, z + 0.5), 0.07, 0.07, "legno", TRAVE)
 	c.blocca(Vector2(x, z), Vector2(2.9, 1.1), ry)
 
+## La barca di Beppe: piccola, dritta sui suoi puntelli, con troppe mani di vernice.
+static func barchetta(c: Costruttore, p: Vector3, ry: float, puntelli := true) -> void:
+	var o := T(p + Vector3(0, 1.25, 0), Vector3(0.05, ry, 0.03))
+	c.scafo(4.6, 2.0, 1.1, -1.0, Color("5fb0a8"), o)
+	c.scatola(Vector3(3.3, 0.07, 1.3), "assi", LEGNO, o * T(Vector3(0, -0.3, 0)))
+	for s: float in [-0.9, 0.7]:
+		c.scatola(Vector3(0.32, 0.09, 1.6), "legno", TRAVE, o * T(Vector3(s, 0.0, 0)))
+	c.scatola(Vector3(1.9, 0.34, 0.05), "assi", Color("f4e6c8"), o * T(Vector3(0, -0.24, 0.99), Vector3(-0.16, 0, 0)))
+	if not puntelli:
+		return
+	for s: float in [-1.1, 1.1]:
+		for z: float in [-1.0, 1.0]:
+			c.tratto(p + Vector3(s, 0, z * 1.35), p + Vector3(s, 0.95, z * 0.7), 0.06, 0.06, "legno", TRAVE)
+
+static func nome_barca(padre: Node3D, p: Vector3, ry: float) -> Label3D:
+	var l := Label3D.new()
+	l.font_size = 46
+	l.pixel_size = 0.006
+	l.outline_size = 0
+	l.modulate = Color("8a3a34")
+	l.transform = T(p + Vector3(0, 1.25, 0), Vector3(0.05, ry, 0.03)) * T(Vector3(0, -0.24, 1.045), Vector3(-0.16, 0, 0))
+	padre.add_child(l)
+	return l
+
 static func passerella(c: Costruttore, a: Vector2, b: Vector2, y: float, larga := 1.7) -> Dictionary:
 	var d := b - a
 	var n := int(d.length() / 0.62)

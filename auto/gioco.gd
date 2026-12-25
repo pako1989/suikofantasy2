@@ -222,6 +222,10 @@ func _valido(d: Variant) -> bool:
 	return d is Dictionary and int(d.get("versione", 0)) >= 1 and d.get("luogo") in LUOGHI \
 		and d.get("segni") is Dictionary and d.get("debiti") is Array and d.get("punto") is Array and d.get("brodi") is float and d.get("secondi") is float
 
+## Il nome che Nora ha dato alla barca di Beppe. Vuoto finché non ne ha uno.
+func nome_barca() -> String:
+	return "Quasi" if vale("bp_quasi") else "Domani" if vale("bp_domani") else "Pina" if vale("bp_col_nome") else ""
+
 func salva() -> bool:
 	if luogo not in LUOGHI:
 		return false

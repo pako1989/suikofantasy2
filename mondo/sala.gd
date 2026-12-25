@@ -12,15 +12,25 @@ func costruisci() -> void:
 	ambiente({"alto": Color("ffe8b8"), "mezzo": Color("ffe8b8"), "basso": Color("fff2d0"), "sole_col": Color("fff6dc"), "sole": Vector3(0, 0.1, -1), "stelle": 0.0, "ambiente": Color("f0d8c0"), "forza_ambiente": 0.7, "nebbia": Color("ffe8c0"), "luce": Color("fff0d0"), "forza": 0.9, "angolo": Vector3(-58, 16, 0), "da": 60.0, "a": 200.0})
 	c.zona = 1
 	for i in 15:
-		for k in 9:
+		for k in 13:
 			c.scatola(Vector3(0.98, 0.2, 0.98), "assi", Color("8a5a40").lightened(0.07 if (i + k) % 2 else 0.0), Arredi.T(Vector3(-7.0 + i, -0.1, -4.0 + k)))
+	c.scatola(Vector3(15.0, 0.1, 13.0), "legno", Color("4a2c24"), Arredi.T(Vector3(0, -0.2, 2.0)))
 	# pareti con zoccolo e cornice
 	for x: float in [-5.4, 5.4]:
 		c.scatola(Vector3(4.0, 5.0, 0.3), "intonaco", Color("4f6f6a"), Arredi.T(Vector3(x, 2.5, -4.4)))
 	c.scatola(Vector3(7.0, 1.0, 0.3), "intonaco", Color("4f6f6a"), Arredi.T(Vector3(0, 0.5, -4.4)))
 	c.scatola(Vector3(7.0, 0.6, 0.3), "intonaco", Color("4f6f6a"), Arredi.T(Vector3(0, 4.7, -4.4)))
 	for s: float in [-1.0, 1.0]:
-		c.scatola(Vector3(0.3, 5.0, 9.4), "intonaco", Color("46625e"), Arredi.T(Vector3(s * 7.4, 2.5, 0)))
+		c.scatola(Vector3(0.3, 7.4, 13.4), "intonaco", Color("46625e"), Arredi.T(Vector3(s * 7.4, 3.7, 2.0)))
+	# sopra la cornice: il fregio con una fila di fari, e le travi del soffitto
+	c.scatola(Vector3(15.0, 2.4, 0.3), "intonaco", Color("3d5652"), Arredi.T(Vector3(0, 6.2, -4.4)))
+	for i in 15:
+		var x := -7.0 + i
+		c.scatola(Vector3(0.2, 0.5, 0.06), "legno", Color("e8dcc0"), Arredi.T(Vector3(x, 4.75, -4.22)))
+		c.sfera(0.1, "lume", Color("ffd060"), Arredi.T(Vector3(x, 5.08, -4.2)), 7)
+	for x: float in [-6.0, -3.0, 0.0, 3.0, 6.0]:
+		c.scatola(Vector3(0.34, 0.4, 8.0), "legno", Color("5a362c"), Arredi.T(Vector3(x, 5.75, -0.6)))
+	c.scatola(Vector3(15.0, 0.12, 8.0), "assi", Color("7a4c3a"), Arredi.T(Vector3(0, 6.05, -0.6)))
 	c.scatola(Vector3(15.0, 0.9, 0.1), "assi", Color("6a3f34"), Arredi.T(Vector3(0, 0.45, -4.2)))
 	c.scatola(Vector3(15.0, 0.12, 0.2), "legno", Color("d8a848"), Arredi.T(Vector3(0, 0.96, -4.18)))
 	c.scatola(Vector3(15.0, 0.16, 0.3), "legno", Color("d8a848"), Arredi.T(Vector3(0, 4.3, -4.2)))

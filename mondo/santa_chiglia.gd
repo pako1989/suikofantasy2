@@ -100,6 +100,8 @@ func costruisci() -> void:
 	Arredi.cassa(c, -12.6, 4.6, 0.1, 0.7, 0.5)
 	_tavola_di_zita()
 	_molo()
+	if Gioco.nome_barca() != "":
+		_barca_di_beppe()
 	c.zona += 1
 	for q: Array in [[15.9, 9.0, 1.2], [-14.8, 8.2, 1.2], [3.6, 9.6, 0.8], [-6.9, 9.3, 0.8], [15.4, 1.0, 1.2], [6.9, -8.4, 1.0], [-1.5, 8.9, 0.6]]:
 		Arredi.corallo(c, q[0], q[1], quota(q[0], q[1]), q[2], Color("ea7f6c") if int(q[0]) % 2 else Color("d0668a"), int(q[0] * 3))
@@ -147,6 +149,15 @@ func _tavola_di_zita() -> void:
 	c.cilindro(0.035, 0.04, 0.18, "intonaco", Color("f6f2e8"), Arredi.T(p + Vector3(0, 0.9, 0)), 6)
 	c.sfera(0.045, "lume", Arredi.LUME, Arredi.T(p + Vector3(0, 1.03, 0)), 6)
 	c.blocca(Vector2(p.x, p.z), Vector2(1.45, 0.6))
+
+## La barca del porto, dopo che Nora le ha dato un nome: finalmente in acqua, anche se è una pozza.
+func _barca_di_beppe() -> void:
+	c.zona += 1
+	var p := Vector3(5.9, -0.42, 8.9)
+	Arredi.barchetta(c, p, -0.08, false)
+	Arredi.nome_barca(self, p, -0.08).text = Gioco.nome_barca()
+	c.blocca(Vector2(p.x, p.z), Vector2(2.4, 0.9))
+	punto(Vector2(p.x, p.z - 1.4), 2.3, "Guarda", recita.bind("bp_barca"), "", 1.3)
 
 func _molo() -> void:
 	# la scala che scende al fondale
@@ -465,6 +476,9 @@ func _gente() -> void:
 		persona("lina", Vector2(2.4, 2.4), recita.bind("festa_lina"), "sx")
 		persona("ulisse", Vector2(4.2, 3.0), recita.bind("festa_ulisse"), "sx")
 		_baccala(Vector2(-2.9, 4.6))
+		if Gioco.nome_barca() != "":
+			persona("beppe", Vector2(3.0, 7.6), recita.bind("bp_festa"), "dx")
+			persona("pina", Vector2(2.2, 8.0), recita.bind("bp_festa"), "dx")
 		return
 	persona("orso", Vector2(3.0, -2.1), func() -> void: await recita("orso_dopo" if Gioco.vale("reso") else "orso"), "giu")
 	persona("mirta", Vector2(7.4, 4.5), recita.bind("mirta"), "sx")

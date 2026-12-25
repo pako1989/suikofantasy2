@@ -10,7 +10,7 @@ const LUOGHI := {
 	"santa_chiglia": {"nome": "Santa Chiglia", "carta": Vector2(0.16, 0.36), "larga": 38.0, "centro": Vector2(0.3, 1.8),
 		"punti": [["Casa di Nora", -13.4, -0.6, 0.0], ["Zita", -9.0, -3.4, 0.0], ["Banco di Orso", 4.6, -3.6, 0.0], ["Il molo", 0.0, 9.4, 0.0]]},
 	"fondale": {"nome": "Il fondale", "carta": Vector2(0.34, 0.50), "se": "campana", "larga": 66.0, "centro": Vector2(3.5, 0.6),
-		"punti": [["Relitto", -13.5, -4.6, 0.0], ["Il canale", 2.5, -4.6, 0.0], ["Boa campanara", 31.0, 2.6, 0.0, "campana"]]},
+		"punti": [["Il porto", -21.0, -5.4, 0.0], ["Relitto", -13.5, -3.4, 0.0], ["Il canale", 2.5, -4.6, 0.0], ["Boa campanara", 31.0, 2.6, 0.0, "campana"]]},
 	"secca": {"nome": "Secca dei Pali", "carta": Vector2(0.52, 0.40), "se": "secca_vista", "larga": 60.0, "centro": Vector2(2.0, 1.0),
 		"punti": [["I pali della Compagnia", -8.0, -6.4, 0.0], ["La strada antica", 11.2, 5.6, 0.0, "strada_affiora"]]},
 	"lanterna": {"nome": "Lanterna Prima", "carta": Vector2(0.80, 0.33), "se": "lanterna_vista", "larga": 36.0, "centro": Vector2(0.0, -1.5),
