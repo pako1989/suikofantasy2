@@ -15,7 +15,7 @@ const NOMI := {"nora": "Nora", "lina": "Lina", "ulisse": "Ulisse", "zita": "Zita
 	"fosco": "Fosco", "ersilia": "Ersilia", "maestro": "Maestro", "amabile": "Amabile", "primo": "Primo", "secondo": "Secondo", "bimba": "Bambina",
 	"lucetta": "Lucetta", "cerino": "Cerino", "onorina": "Onorina", "ettore": "Ettore", "astolfo": "Astolfo",
 	"celeste": "Celeste", "geremia": "Geremia", "assunta": "Assunta", "lello": "Lello",
-	"beppe": "Beppe", "pina": "Pina"}
+	"beppe": "Beppe", "pina": "Pina", "bice": "Bice", "nello": "Nello"}
 const COLORI := {"nora": "b8701c", "lina": "3f6aa8", "ulisse": "2f4f78", "zita": "7a4a86", "orso": "a04438", "mirta": "3f7f6a", "tino": "b06a20",
 	"sandro": "2f6a50", "rocco": "5a6474", "anselmo": "9a7a2a", "tecla": "3a3440", "ada": "a85a2a", "oreste": "2f6280", "teo": "8a6238", "latta": "6a7a86",
 	"ufficiale": "2a3358", "berto": "2a3358", "soldato": "2a3358", "cala": "2a3358",
@@ -26,7 +26,7 @@ const COLORI := {"nora": "b8701c", "lina": "3f6aa8", "ulisse": "2f4f78", "zita":
 	"fosco": "4a4f74", "ersilia": "2f7f7a", "maestro": "5f6f40", "amabile": "9a4f70", "primo": "3f5f80", "secondo": "3f5f80", "bimba": "b85a2a",
 	"lucetta": "b8862a", "cerino": "a83a2a", "onorina": "4a3f78", "ettore": "2f4a80", "astolfo": "5a3f8a",
 	"celeste": "2f7fb0", "geremia": "4a6474", "assunta": "5f7034", "lello": "2f4a8a",
-	"beppe": "8a5a30", "pina": "a04a5a"}
+	"beppe": "8a5a30", "pina": "a04a5a", "bice": "8a2f34", "nello": "4a6a8a"}
 ## Le espressioni dei ritratti: arte/ritratti/<chi>_<umore>.png. Se manca, si usa il ritratto normale.
 const UMORI := ["sorriso", "triste", "arrabbiato", "sorpreso", "pianto"]
 static var storia: Array = []     # ultime battute, per Rileggi

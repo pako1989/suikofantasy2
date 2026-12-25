@@ -191,6 +191,9 @@ export const GENTE = {
   // il porto di Santa Chiglia
   beppe: { eta: 1, h: 1.0, largo: 1.22, pelle: '#c98d66', capelli: '#b8a890', barba: '#b8a890', iride: '#4a8a8a', taglio: 'corti', cappello: 'fazzoletto', capp: '#e8c05a', abito: 'maglia', maglia: '#f0e8d6', righe: '#5fb0a8', grembiule: '#8a6a4a', pant: '#4a5a6a', stiv: '#33291f' },
   pina: { eta: 1, fem: 1, h: .93, largo: 1.14, pelle: '#b87a54', capelli: '#5a3a3a', iride: '#5a7a3a', taglio: 'crocchia', nastro: '#d8504a', abito: 'gonna', sopra: '#c85a5a', maglia: '#f6eee0', gonna: '#3f6f7a', bordo: '#f0d890', orlo: .6, pant: '#3a3444', stiv: '#5a7a4a', stivAlti: 1, arma: 'secchio' },
+  // Secca dei Pali
+  bice: { fem: 1, h: .94, largo: .9, pelle: '#f4cdb0', capelli: '#2c2734', iride: '#7a6aa0', taglio: 'corti', cappello: 'marinaio', capp: '#8a2f34', abito: 'giaccone', sopra: '#8a2f34', bottoni: '#e6bd62', collo: '#f4ead2', pant: '#3a3448', stiv: '#4a3430', polso: '#e6bd62' },
+  nello: { eta: 1, h: .97, largo: 1.16, pelle: '#c98d66', capelli: '#f4f0ea', barba: '#f4f0ea', iride: '#3a7ac0', taglio: 'corti', cappello: 'marinaio', capp: '#f0e6d0', abito: 'maglia', maglia: '#9ab8d0', manica: '#9ab8d0', grembiule: '#f4eee0', pant: '#6a7080', stiv: '#5a4030', sciarpa: '#f8f4ea', arma: 'bastone' },
   // Isola Piccola
   celeste: { fem: 1, h: .98, largo: .94, pelle: '#f2c8a6', capelli: '#e08a4a', iride: '#3a8ac0', taglio: 'treccia', nastro: '#4aa0d8', abito: 'gonna', sopra: '#4aa0d8', maglia: '#f8f2e4', gonna: '#f0d890', bordo: '#d86a5a', orlo: .58, pant: '#5a4a5a', stiv: '#7a5236', grembiule: '#fbf4e6', tracolla: '#8a5a38', borsa: '#c87a3a' },
   geremia: { eta: 1, h: .96, largo: 1.12, pelle: '#c08a64', capelli: '#f0ece6', barba: '#f0ece6', iride: '#a8bcc8', taglio: 'corti', cappello: 'marinaio', capp: '#4a5a6a', abito: 'cappotto', sopra: '#5a7a8a', maglia: '#f0e8d6', righe: '#3a6a8a', pant: '#4a4a58', stiv: '#33291f', stivAlti: 1, arma: 'bastone' },

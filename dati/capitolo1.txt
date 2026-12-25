@@ -268,6 +268,71 @@ rocco: Scegliete voi. Io non ho detto niente.
 ?!palo? ulisse(triste): Una luce sospesa per morosità. È la frase più triste che io abbia mai letto.
 @segna palo
 
+# cs_bice
+?cs_fatto? @vai cs_bice_dopo
+bice: Buongiorno! Casello Undici, Compagnia del Faro! Siete i primi! Cioè, non i primi di oggi. I primi.
+nora(sorriso): Da quando?
+bice: Da martedì. È il mio primo lavoro. Il casellante di prima ha lasciato le chiavi e un biglietto: «Non chiedere dei lumi».
+bice: Dunque. Il pedaggio per la luce è di undici soldi. Uno a palo.
+lina: I pali sono spenti.
+bice(triste): Lo so. L'ho cercato, nel regolamento. Dice «pedaggio per la luce». Non dice «accesa».
+ulisse: Signorina, senza offesa: è un regolamento scritto da qualcuno che ha paura del buio e dei soldi degli altri.
+bice(triste): Ho anche il timbro. Me l'hanno dato con una cerimonia piccola.
+> Undici soldi. Te li devo, li scrivo nel quaderno. | cs_b_debito
+> Niente luce, niente pedaggio. | cs_b_no
+> E se ne accendessimo uno? | cs_b_lume
+> Torniamo dopo. | cs_b_poi
+
+# cs_b_poi
+bice: Certo! Io sono qui. Per contratto.
+
+# cs_b_debito
+bice(sorpreso): Li scrive davvero?
+nora: Io scrivo tutto quello che devo.
+bice: Allora scrivo anch'io. «Tre persone. Undici soldi a credito. Hanno detto buongiorno.»
+bice(sorriso): Non c'è una casella per il buongiorno. L'ho fatta io.
+@segna cs_debito
+@segna cs_fatto
+
+# cs_b_no
+nora: Se il lume è spento, avete un debito voi con chi passa. Non il contrario.
+: Bice apre la bocca, la richiude, sfoglia il registro fino in fondo e poi di nuovo dall'inizio.
+bice(sorpreso): Allora a me la Compagnia deve... quaranta caselle di arretrati.
+lina: Per quanti caselli?
+bice(sorriso): Lo scrivo. A matita, per adesso. «Passate tre persone. Un reclamo. Fondato.»
+@segna cs_no
+@segna cs_fatto
+
+# cs_b_lume
+bice(triste): Non ho olio. L'olio lo mandano solo ai fari grandi.
+: Ulisse guarda il palo. Poi si sfila dalla cintura una delle due lanterne di riserva e la tiene un momento con tutte e due le mani.
+nora: Ulisse. È la tua.
+ulisse: È di riserva. Una riserva serve a questo.
+@fai accendi_lume
+: In mezzo a cinquanta pali spenti ce n'è uno acceso.
+bice(pianto): È il mio primo lume. Che faccio, adesso, vi faccio pagare?
+ulisse(sorriso): Lo tenga acceso. È quello il pedaggio.
+@segna cs_lume
+@segna cs_fatto
+
+# cs_bice_dopo
+?cs_debito? bice(sorriso): Buon viaggio, undici soldi a credito!
+?cs_no? bice: Sto scrivendo una lettera alla Compagnia. Per ora ho «Spettabile». Il resto viene da solo, credo.
+?cs_lume? bice(sorriso): Si vede dal mulino! Il nonno dice che si vede dal mulino!
+?cs_lume? ulisse(sorriso): Si vede anche da qui.
+
+# cs_nello
+?!cs_nello? nello: Sale fino, sale grosso, sale per litigare. Che vi serve?
+?!cs_nello? nora: Per litigare?
+?!cs_nello? nello: Lo rovesci e dai la colpa a lui. In casa mia funziona da cinquant'anni.
+?!cs_nello? nello: La ragazza del casello è mia nipote. Se vi ha chiesto dei soldi, scusatela. Se non ve li ha chiesti, scusatela lo stesso: non dormirà.
+?!cs_nello? lina: Il mulino gira al contrario?
+?!cs_nello? nello: Da due notti. Il vento viene da terra, le pale girano come se venisse dal mare. Io macino lo stesso. Però il sale esce più freddo.
+?!cs_nello? nello(sorriso): Tenete. Brodo di mia moglie: il sale ce l'ho messo io.
+?!cs_nello? @brodi 1
+@segna cs_nello
+nello: Se vedete girare qualcosa dalla parte sbagliata, non fermatelo con le mani. È l'unico consiglio che ho.
+
 # strada_affiora
 : Fra le alghe affiora una lastra squadrata, poi un'altra. La stessa pietra della strada di Santa Chiglia.
 lina: Ieri notte il faro grande bruciava al massimo. Stamattina, strada nuova. Due notti fa: faro al massimo, strada nuova.

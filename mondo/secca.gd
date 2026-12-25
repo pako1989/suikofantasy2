@@ -1,8 +1,11 @@
 extends Luogo
-## Secca dei Pali: una distesa all'asciutto fra il villaggio e la città. Si percorre da sinistra a destra.
+## Secca dei Pali: una distesa all'asciutto fra il villaggio e la città, con un borgo di palafitte, il casello e
+## il mulino del sale. Si percorre da sinistra a destra.
 
 const POZZE := [Vector4(-19, -3.6, 3.4, 1.4), Vector4(-7.5, 1.4, 4.2, 2.6), Vector4(-1.0, 6.6, 3.0, 1.1), Vector4(6.0, -3.2, 3.6, 1.2), Vector4(18.6, 3.4, 2.8, 1.3), Vector4(26, -3.4, 3.6, 1.2)]
+const CASELLO := Vector2(-0.6, -4.0)
 var _n := FastNoiseLite.new()
+var pale: Node3D
 
 func _init() -> void:
 	_n.seed = 71
@@ -44,7 +47,7 @@ func costruisci() -> void:
 		Arredi.palo_secca(c, x, -1.6 - (i % 2) * 0.5, quota(x, -1.8), i)
 	for i in 16:
 		var x := -30.0 + i * 4.6
-		var z := -13.0 - (i * 5 % 7) * 3.2
+		var z := -17.0 - (i * 5 % 7) * 3.2
 		c.zona = 90
 		Arredi.palo_secca(c, x, z, quota(x, z), i + 20)
 	for i in 26:
@@ -52,6 +55,8 @@ func costruisci() -> void:
 		var z := g.randf_range(-10, -5.2) if i % 3 else g.randf_range(8.2, 10.0)
 		zone.call(x)
 		var r := g.randf_range(0.3, 1.1) if z < 0 else g.randf_range(0.2, 0.5)
+		if z < 0 and x > -19.0 and x < 25.0:
+			continue
 		c.roccia(Vector3(x, quota(x, z) + r * 0.15, z), r, Color("cdbfae").lightened(g.randf() * 0.12), i, 0.7)
 		c.blocca_tondo(Vector2(x, z), r * 0.9)
 	for i in 40:
@@ -70,6 +75,9 @@ func costruisci() -> void:
 		zone.call(-26.0 + i * 13.0)
 		Arredi.corallo(c, -26.0 + i * 13.0, 8.4, quota(-26.0 + i * 13.0, 8.4), 0.8, Color("ea8f7c"), i)
 	_barca_ancorata()
+	_borgo()
+	_casello()
+	_saline()
 	_carena()
 	_strada()
 	_citta_lontana()
@@ -86,6 +94,104 @@ func _barca_ancorata() -> void:
 	c.zona = 80
 	Arredi.barca(c, -28.0, 5.2, -0.1, 0.2)
 	c.tratto(Vector3(-25.6, 1.4, 5.4), Vector3(-24.0, 0.1, 6.4), 0.03, 0.03, "tela", Arredi.CORDA)
+
+## Le palafitte in fila sul bordo dell'acqua, unite da passerelle.
+func _borgo() -> void:
+	c.zona = 300
+	var su := 1.9
+	var case := [[-15.6, 3.9, "7fb0a8", "c25a44"], [-9.6, 4.3, "e8b86a", "4a7f9c"], [-3.4, 3.7, "d88a7a", "66917a"], [2.6, 4.1, "8fb4d0", "c8964c"], [8.6, 3.8, "e6d6b0", "c25a44"]]
+	for i in case.size():
+		var q: Array = case[i]
+		var z := -10.2 - 0.8 * (i % 2)
+		Citta.palafitta(c, Vector3(q[0], -0.25, z), q[1], su + 0.25, Color(q[2]), Color(q[3]), i, i != 2)
+		if i:
+			var prima: Array = case[i - 1]
+			var a := Vector3(prima[0] + prima[1] * 0.5 + 0.3, su, -9.2 - 0.8 * ((i - 1) % 2))
+			var b := Vector3(q[0] - q[1] * 0.5 - 0.3, su, z + 1.0)
+			for k in 5:
+				c.scatola(Vector3(0.34, 0.07, 0.9), "legno", Arredi.LEGNO, Arredi.T(a.lerp(b, (k + 0.5) / 5.0) - Vector3(0, 0.16 * sin((k + 0.5) / 5.0 * PI), 0)))
+			for s: float in [-0.45, 0.45]:
+				c.tratto(a + Vector3(0, 0.6, s), b + Vector3(0, 0.6, s), 0.025, 0.025, "tela", Arredi.CORDA, 4)
+	# i panni stesi fra una casa e l'altra
+	c.zona = 306
+	for q: Array in [[-13.4, -11.8], [5.0, 6.4]]:
+		c.tratto(Vector3(q[0], su + 2.3, -8.8), Vector3(q[1], su + 2.3, -9.4), 0.02, 0.02, "tela", Arredi.CORDA, 4)
+	for i in 4:
+		c.scatola(Vector3(0.34, 0.5, 0.03), "tela", [Arredi.ROSSO, Color("f6ead2"), Arredi.BLU, Arredi.OCRA][i], Arredi.T(Vector3(-13.2 + i * 0.42, su + 2.02, -8.9 - i * 0.12), Vector3(0, 0, 0.06 * sin(i * 2.0))))
+	for q: Array in [[-12.6, -7.4, 0.5], [5.8, -7.8, -0.4]]:   # barchini in secca sotto le case
+		var o := Arredi.T(Vector3(q[0], quota(q[0], q[1]) + 0.55, q[1]), Vector3(0.24, q[2], 0.05))
+		c.scafo(2.9, 1.2, 0.6, -1.0, Arredi.VERDE if q[2] > 0 else Arredi.OCRA, o)
+		c.scatola(Vector3(0.26, 0.06, 1.0), "legno", Arredi.LEGNO, o * Arredi.T(Vector3(0.2, -0.08, 0)))
+		c.blocca(Vector2(q[0], q[1]), Vector2(1.5, 0.6), q[2])
+	for q: Array in [["abitante", -10.6, -6.6, "giu"], ["abitante_f", 9.2, -6.2, "sx"]]:
+		var f := metti(q[0], Vector2(q[1], q[2]), q[3])
+		f.name = "Borgo_" + q[0]
+		c.blocca_tondo(Vector2(q[1], q[2]), 0.38)
+
+## La casetta del pedaggio e la sbarra a strisce, sempre alzata.
+func _casello() -> void:
+	c.zona = 310
+	var p := CASELLO
+	var y := quota(p.x, p.y)
+	var o := Arredi.T(Vector3(p.x, y, p.y))
+	c.scatola(Vector3(1.9, 0.3, 1.7), "pietra", Arredi.PIETRA, o * Arredi.T(Vector3(0, 0.1, 0)))
+	for i in 4:
+		c.scatola(Vector3(0.44, 2.2, 1.4), "assi", Color("8a2f34") if i % 2 else Color("f0e4c8"), o * Arredi.T(Vector3(-0.68 + i * 0.45, 1.3, 0)))
+	c.scatola(Vector3(1.05, 0.95, 0.1), "vetro", Color("ffdf9a"), o * Arredi.T(Vector3(0, 1.62, 0.7)))
+	c.scatola(Vector3(1.4, 0.1, 0.5), "legno", Arredi.TRAVE, o * Arredi.T(Vector3(0, 1.1, 0.86)))
+	c.cilindro(0.12, 1.5, 0.8, "scafo", Color("8a2f34"), o * Arredi.T(Vector3(0, 3.05, 0), Vector3(0, PI / 4, 0)), 4)
+	c.sfera(0.13, "metallo", Color("e6bd62"), o * Arredi.T(Vector3(0, 3.5, 0)), 8)
+	c.scatola(Vector3(1.7, 0.42, 0.06), "assi", Color("f4e6c8"), o * Arredi.T(Vector3(0, 2.4, 1.06)))
+	insegna("CASELLO 11", Vector3(p.x, y + 2.4, p.y + 1.1), 42)
+	c.blocca(p, Vector2(1.05, 0.95))
+	c.luce(Vector3(p.x, y + 1.8, p.y + 1.6), Color("ffcf90"), 1.0, 4.0)
+	var b := Vector3(p.x + 1.7, y, p.y + 0.9)
+	c.cilindro(0.13, 0.18, 1.3, "legno", Arredi.TRAVE, Arredi.T(b + Vector3(0, 0.6, 0)), 8)
+	var da := b + Vector3(0, 1.1, 0.1)
+	var a := da + Vector3(0.5, 3.0, 1.9)
+	for i in 8:
+		c.tratto(da.lerp(a, i / 8.0), da.lerp(a, (i + 1) / 8.0), 0.08, 0.08, "legno", Color("c8483c") if i % 2 else Color("f8f0dc"), 7)
+	c.scatola(Vector3(0.4, 0.4, 0.4), "pietra", Arredi.PIETRA, Arredi.T(da - Vector3(0.1, 0.35, 0.35), Vector3(0.5, 0, 0)))
+	c.blocca_tondo(Vector2(b.x, b.z), 0.2)
+	persona("bice", Vector2(-0.6, -2.2), recita.bind("cs_bice"), "giu")
+	if Gioco.vale("cs_lume"):
+		_lume_acceso()
+
+## Il lume che Ulisse regala al palo del casello: l'unico acceso di tutta la Secca.
+func _lume_acceso() -> void:
+	var k := Costruttore.new()
+	var q := Vector3(-3.0, quota(-3.0, -2.1), -2.1)
+	k.cilindro(0.17, 0.19, 0.4, "lume", Color("ffd98a"), Arredi.T(q + Vector3(0.65, 3.36, 0.06)), 8)
+	k.alone(q + Vector3(0.65, 3.4, 0.4), 3.4, Color(1, 0.82, 0.45, 0.7))
+	k.luce(q + Vector3(0.65, 3.2, 0.7), Color("ffc870"), 2.6, 7.0)
+	var n := Node3D.new()
+	add_child(n)
+	k.posa(n)
+
+func accendi_lume() -> void:
+	Suoni.fx("luce")
+	_lume_acceso()
+	await get_tree().create_timer(0.9).timeout
+
+## I mucchi di sale davanti al mulino.
+func _saline() -> void:
+	pale = Citta.mulino(c, self, Vector3(14.6, -0.1, -9.6))
+	c.zona = 321
+	for q: Array in [[17.8, -7.0, 1.0], [19.6, -8.2, 1.3], [21.6, -7.0, 0.9], [23.6, -8.0, 1.2], [11.4, -7.2, 0.8]]:
+		var y := quota(q[0], q[1])
+		c.cilindro(0.06, q[2] * 1.05, q[2] * 1.15, "sabbia", Color("fbfaf6"), Arredi.T(Vector3(q[0], y + q[2] * 0.5, q[1])), 14)
+		c.blocca_tondo(Vector2(q[0], q[1]), q[2])
+	for x: float in [18.8, 22.6]:   # le pale di legno piantate nel sale
+		c.tratto(Vector3(x, 0.2, -7.0), Vector3(x + 0.3, 1.9, -7.3), 0.04, 0.04, "legno", Arredi.LEGNO)
+		c.scatola(Vector3(0.36, 0.44, 0.06), "assi", Arredi.LEGNO, Arredi.T(Vector3(x + 0.33, 2.05, -7.33), Vector3(0.2, 0, -0.17)))
+	for i in 3:
+		c.sfera(0.36, "tela", Color("e4d4b4"), Arredi.T(Vector3(12.6 + i * 0.7, quota(12.6 + i * 0.7, -6.4) + 0.26, -6.4 - 0.2 * (i % 2))).scaled_local(Vector3(0.9, 1.0, 0.75)), 9)
+	persona("nello", Vector2(14.0, -5.0), recita.bind("cs_nello"), "giu")
+
+func _process(dt: float) -> void:
+	super(dt)
+	if pale:
+		pale.rotation.z += dt * 0.5
 
 func _carena() -> void:
 	# lo scafo rovesciato su cui siede Rocco

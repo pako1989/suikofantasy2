@@ -456,6 +456,10 @@ func capitolo1() -> void:
 	await avanza(Vector2(-8.8, 2.2), "di nuovo il primo scontro")
 	await scontro("secca1", "Secca")
 	await parla(Vector2(-3.4, 5.4), [], "nassa")
+	await parla(Vector2(-0.6, -2.2), [["Undici soldi. Te li devo, li scrivo nel quaderno.", "Niente luce, niente pedaggio.", "E se ne accendessimo uno?"][scelta]], "bice al casello")
+	e(Gioco.vale("cs_fatto") and Gioco.vale(["cs_debito", "cs_no", "cs_lume"][scelta]), "il pedaggio è deciso")
+	await parla(Vector2(-0.6, -2.2), [], "bice dopo")
+	await parla(Vector2(14.0, -5.0), [], "nello al mulino")
 	await parla(Vector2(2.6, -3.4), [], "chiave")
 	await parla(Vector2(7.4, 5.9), [], "seconda lettera")
 	await parla(Vector2(11.2, 2.2), [], "strada che affiora")
@@ -747,6 +751,8 @@ func capitolo4() -> void:
 	await arriva("SantaChiglia")
 	for q: Array in [[3.0, -2.1, "orso"], [7.0, 4.7, "mirta"], [-3.4, 4.6, "tino"], [-9.6, 1.2, "zita"], [2.4, 7.0, "marosa"], [-6.0, 0.9, "nives"], [10.6, 1.2, "rocco"], [13.9, 5.8, "ulisse"], [-10.9, 4.4, "dragan"], [8.6, 0.4, "salinara"], [0.0, 8.6, "bottiglia"], [12.8, 7.6, "perla"]]:
 		await parla(Vector2(q[0], q[1]), [], "al rifugio, " + q[2])
+	if Gioco.vale("cs_fatto"):
+		await parla(Vector2(-11.4, 6.6), [], "al rifugio, bice")
 	if scelta != 2:
 		await parla(Vector2(2.4, 2.2), [], "al rifugio, sandro")
 	await parla(Vector2(-0.4, 2.6), ["È ora di cena."], "lina, la cena")

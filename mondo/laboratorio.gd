@@ -22,6 +22,12 @@ func costruisci() -> void:
 	var g := RandomNumberGenerator.new()
 	g.seed = 5
 	Arredi.parete_officina(c, -5.6, 13.0, g)
+	c.zona = 3
+	for s: float in [-1.0, 1.0]:   # i fianchi, con i tubi che vanno verso la diga
+		for i in 6:
+			c.scatola(Vector3(0.5, 7.0, 1.96), "metallo", Color("414d5e").darkened(fposmod(i * 0.31, 0.18)), Arredi.T(Vector3(s * 13.1, 2.4, -4.6 + i * 2.0)))
+		for k in 2:
+			c.cilindro(0.16, 0.16, 12.0, "metallo", Color("8a6a4a") if k else Color("6a7688"), Arredi.T(Vector3(s * 12.7, 3.4 + k * 0.5, 0.4), Vector3(PI / 2, 0, 0)), 10)
 	c.zona = 4
 	Arredi.argano(c, ARGANO, false)
 	c.blocca(Vector2(ARGANO.x, ARGANO.z), Vector2(2.3, 1.4))
