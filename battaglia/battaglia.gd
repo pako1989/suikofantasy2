@@ -148,6 +148,8 @@ const CAMPI := {
 		"cielo": {"alto": Color("3f86c8"), "mezzo": Color("94cce0"), "basso": Color("fde8c0"), "sole_col": Color("fff4d0"), "sole": Vector3(-0.5, 0.3, -1), "stelle": 0.0, "ambiente": Color("c4cce4"), "forza_ambiente": 0.88, "nebbia": Color("c4dce0"), "luce": Color("ffe2b0"), "forza": 1.8, "angolo": Vector3(-44, -38, 0), "da": 30.0, "a": 140.0, "densita": 0.6}},
 	"salita": {"scuro": "8a7f92", "chiaro": "cfc6c6", "caselle": ["b4aab8", "d2c8c4", "9a8ca8"], "acqua": ["bfe4ee", "4fa8c4", "2a6a94"], "liscio": true, "mat": ["ciottoli", "pietra", "pietra"],
 		"cielo": {"alto": Color("3f86c8"), "mezzo": Color("94cce0"), "basso": Color("fde8c0"), "sole_col": Color("fff4d0"), "sole": Vector3(-0.5, 0.3, -1), "stelle": 0.0, "ambiente": Color("c4cce4"), "forza_ambiente": 0.88, "nebbia": Color("c4dce0"), "luce": Color("ffe2b0"), "forza": 1.8, "angolo": Vector3(-44, -38, 0), "da": 30.0, "a": 140.0, "densita": 0.6}},
+	"isola": {"scuro": "8a7a68", "chiaro": "d8c8a8", "caselle": ["c09468", "d4ac7c", "a88058"], "acqua": ["fbf2d8", "ecdcb0", "d2bd90"], "liscio": true, "mat": ["assi", "assi", "legno"],
+		"cielo": {"alto": Color("3a86cc"), "mezzo": Color("94cfe4"), "basso": Color("fdf0d0"), "sole_col": Color("fff6dc"), "sole": Vector3(0.4, 0.34, -1), "stelle": 0.0, "ambiente": Color("ccd6e8"), "forza_ambiente": 0.88, "nebbia": Color("cfe4e0"), "luce": Color("ffe8bc"), "forza": 1.75, "angolo": Vector3(-44, -34, 0), "da": 36.0, "a": 190.0, "densita": 0.55}},
 	"chiocciola": {"scuro": "8a7a68", "chiaro": "e0ccaa", "caselle": ["c8b08c", "e4d0a8", "a8947c"], "acqua": ["ffe0a8", "4a9a9c", "2a5a78"], "liscio": true, "mat": ["ciottoli", "pietra", "pietra"],
 		"cielo": {"alto": Color("4a5498"), "mezzo": Color("e0a080"), "basso": Color("ffe2a8"), "sole_col": Color("fff4cc"), "sole": Vector3(0.0, 0.3, -1), "stelle": 0.0, "ambiente": Color("e0ccd0"), "forza_ambiente": 0.86, "nebbia": Color("f0cca0"), "luce": Color("ffe4b4"), "forza": 1.25, "angolo": Vector3(-46, -28, 0), "da": 30.0, "a": 140.0, "densita": 0.6}},
 	"canne": {"scuro": "8a6a96", "chiaro": "ecccc8", "caselle": ["d8b8bc", "f0d8cc", "b89cc0"], "acqua": ["c8b8e0", "5a80b8", "2c3c80"],
@@ -519,6 +521,37 @@ func _scena_chiocciola(c: Costruttore, _g: RandomNumberGenerator) -> void:
 	for x: float in [-8.4, 8.4]:
 		Arredi.globo(c, x, -4.6, -0.2)
 	Citta.muretto(c, Vector2(-14.0, 6.9), Vector2(14.0, 6.9), -0.6)
+
+## Il molo di Isola Piccola: la città da una parte, il vuoto dall'altra.
+func _scena_isola(c: Costruttore, _g: RandomNumberGenerator) -> void:
+	for i in 48:
+		c.scatola(Vector3(0.6, 1.0, 12.6), "assi", Color("b88a5c").darkened(fposmod(i * 0.37, 0.16)), Arredi.T(Vector3(-14.6 + i * 0.62, -0.72, 0.9)))
+	c.zona = 3
+	for q: Array in [[-13.0, 4.8, 3, 1, false], [-8.2, 4.6, 3, 2, true], [-3.8, 4.0, 2, 4, false]]:
+		c.zona += 1
+		Citta.palazzo(c, Vector3(q[0], -0.25, -8.6), q[1], 4.0, q[2], q[3], {"fronte": q[4], "accese": 0})
+	for i in 5:
+		c.zona = 8 + i / 3
+		Citta.palazzo(c, Vector3(-18.0 + i * 4.2, 2.6 + (i % 2) * 1.3, -14.0 - (i % 2) * 2.0), 4.2, 3.8, 3, i + 1, {"porta": false, "cieca": true, "fronte": i % 2 == 1, "accese": 0})
+	c.zona = 12
+	for i in 7:
+		var x := -0.6 + i * 2.2
+		c.cilindro(0.09, 0.11, 1.2, "legno", Arredi.TRAVE, Arredi.T(Vector3(x, 0.4, -5.2)), 7)
+		if i < 6:
+			c.tratto(Vector3(x, 0.8, -5.2), Vector3(x + 1.1, 0.55, -5.2), 0.03, 0.03, "tela", Arredi.CORDA, 5)
+			c.tratto(Vector3(x + 1.1, 0.55, -5.2), Vector3(x + 2.2, 0.8, -5.2), 0.03, 0.03, "tela", Arredi.CORDA, 5)
+	for q: Array in [[2.6, Arredi.ROSSO, 0.14], [8.4, Color("3f8ab8"), -0.12]]:   # le barche appese
+		var x: float = q[0]
+		c.zona += 1
+		c.cilindro(0.12, 0.16, 5.0, "legno", Arredi.TRAVE, Arredi.T(Vector3(x - 1.5, 2.3, -5.6)), 8)
+		c.tratto(Vector3(x - 1.5, 4.6, -5.6), Vector3(x + 1.7, 4.9, -6.8), 0.1, 0.08, "legno", Arredi.TRAVE, 7)
+		c.scafo(3.0, 1.1, 0.6, -0.5, q[1], Arredi.T(Vector3(x + 0.8, 1.7, -6.6), Vector3(0, 0.25, q[2])))
+		for k: float in [-1.2, 1.2]:
+			c.tratto(Vector3(x + 0.8, 4.8, -6.6), Vector3(x + 0.8 + k, 1.9 + k * q[2], -6.6), 0.03, 0.03, "tela", Arredi.CORDA, 5)
+	preload("res://mondo/isola.gd").drappo(c, Vector3(-0.9, -0.2, -5.4), 5.0)
+	c.zona = 20
+	for i in 9:   # lontano, la Schiena
+		c.roccia(Vector3(-10.0 + i * 11.0, -6.0, -92.0 - (i % 3) * 5.0), 8.0 + (i * 5 % 4) * 1.6, Color("5a5a78"), i, 0.8)
 
 ## Le canne d'organo di corallo, fitte come un bosco.
 func _scena_canne(c: Costruttore, g: RandomNumberGenerator) -> void:

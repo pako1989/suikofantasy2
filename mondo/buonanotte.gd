@@ -109,6 +109,15 @@ func _attrezzi() -> void:
 	Arredi.festone(c, Vector3(-1.6, 3.1, -2.9), Vector3(4.4, 4.2, -2.6), 7, 0.7, false)
 	Arredi.festone(c, Vector3(5.0, 4.2, -2.6), Vector3(11.0, 2.3, -2.9), 7, 0.6, false)
 	c.tratto(Vector3(11.0, 0.6, -2.95), Vector3(11.0, 2.4, -2.95), 0.06, 0.05, "legno", Arredi.TRAVE, 6)
+	if Gioco.vale("ip_campana"):   # la campana del traghetto è tornata a casa
+		for s: float in [-0.42, 0.42]:
+			c.scatola(Vector3(0.1, 1.5, 0.1), "legno", Arredi.TRAVE, Arredi.T(Vector3(9.4 + s, 0.75, -2.5)))
+		c.scatola(Vector3(1.1, 0.12, 0.14), "legno", Arredi.TRAVE, Arredi.T(Vector3(9.4, 1.55, -2.5)))
+		c.cilindro(0.12, 0.27, 0.4, "metallo", Color("e6a83c"), Arredi.T(Vector3(9.4, 1.24, -2.5)), 14)
+		c.anello(0.24, 0.31, "metallo", Color("f4c860"), Arredi.T(Vector3(9.4, 1.05, -2.5)))
+		c.sfera(0.07, "metallo", Color("6a4a30"), Arredi.T(Vector3(9.4, 1.0, -2.5)), 8)
+		preload("res://mondo/isola.gd").drappo(c, Vector3(10.4, 0.6, -2.95), 3.4, 0.62)
+		punto(Vector2(9.4, -1.7), 1.4, "Guarda", recita.bind("ip_bordo"), "", 1.8)
 	Arredi.lanterna(c, Vector3(4.6, 2.6, -2.1))
 	c.luce(Vector3(4.6, 2.6, -1.2), Color("ffc070"), 1.3, 6.0)
 	for q: Array in [[6.9, -2.45, 0.34], [-8.9, -2.3, 0.4]]:   # cime arrotolate
