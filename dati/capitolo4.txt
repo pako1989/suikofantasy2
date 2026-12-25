@@ -481,6 +481,19 @@ dragan: Ci hanno chiesto se siamo fratelli. Io ho detto gemelli separati da un d
 ?!sr_punta? salaia(sorriso): Eravamo dispersi! Adesso siamo qui.
 @segna sr_punta
 
+# sr_bice
+?!sr_bice? bice: Casello Undici, trasferito! Ho portato la sbarra. Adesso è una panca.
+?!sr_bice cs_lume? bice(pianto): Stanotte ne sono passati centosei. Dal mare aperto, al buio. Hanno detto che c'era un lume solo e che hanno camminato verso quello.
+?!sr_bice cs_lume? ulisse(pianto): ... Era di riserva.
+?!sr_bice cs_no? bice: La Compagnia ha risposto alla mia lettera! «Reclamo respinto.» Allora ho aperto la sbarra e ho lasciato la risposta sul bancone, così chi passava poteva leggerla. Ne sono passati centosei.
+?!sr_bice cs_no? nora(sorriso): E il pedaggio?
+?!sr_bice cs_no? bice(sorriso): L'ho messo sul conto della Compagnia.
+?!sr_bice cs_debito? bice: Stanotte ne sono passati centosei e nessuno aveva soldi. Ho fatto come lei: li ho scritti. Nome, cognome, buongiorno. Adesso ho l'elenco di chi è arrivato vivo.
+?!sr_bice cs_debito? nora(sorpreso): Bice. È l'unico che esiste.
+?!sr_bice cs_debito? bice(sorpreso): ... Allora lo ricopio in bella.
+@segna sr_bice
+bice: Il nonno dice che stasera, se si vota, lui porta il sale. Per litigare.
+
 # sr_lettera
 : Sul pontile, legata con uno spago, c'è una bottiglia. Dentro un foglio scritto da due mani diverse.
 @lettera due_mani

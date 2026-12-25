@@ -305,6 +305,12 @@ func _gente_rifugio() -> void:
 	persona("dragan_la", Vector2(-9.8, 4.8), recita.bind("sr_dragan"), "sx")
 	persona("salaia", Vector2(8.6, 0.4), recita.bind("sr_punta"), "giu")
 	persona("lina", Vector2(-0.4, 2.6), recita.bind("sr_lina_l"), "giu")
+	if Gioco.vale("cs_fatto"):
+		persona("bice", Vector2(-11.4, 6.6), recita.bind("sr_bice"), "dx")
+		for i in 6:   # la sbarra del casello, appoggiata su due casse
+			c.scatola(Vector3(0.42, 0.14, 0.34), "assi", Color("c8483c") if i % 2 else Color("f8f0dc"), Arredi.T(Vector3(-12.4 + i * 0.42, 0.62, 7.7)))
+		for x: float in [-12.2, -10.6]:
+			Arredi.cassa(c, x, 7.7, 0.1, 0.46, 0.1)
 	if Gioco.vale("sandro_dentro"):
 		persona("sandro", Vector2(2.4, 2.2), recita.bind("sr_sandro"), "sx")
 	punto(Vector2(0.0, 8.6), 1.8, "Leggi", recita.bind("sr_lettera"), "!lettera_due_mani", 0.9)

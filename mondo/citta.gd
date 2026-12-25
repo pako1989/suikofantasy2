@@ -313,6 +313,73 @@ static func banco(c: Costruttore, p: Vector3, col: Color, merce: String, l := 2.
 					c.sfera(0.12, "tela", [Color("e8544c"), Color("f0a040"), Color("8ab84a"), Color("f0d050")][i % 4], q * T(Vector3((k - 1) * 0.15, 0.06 + 0.08 * (k % 2), 0)), 7)
 	c.blocca(Vector2(p.x, p.z), Vector2(l * 0.5 + 0.1, 0.62))
 
+## Casa su palafitte: assito dipinto, tetto a due falde, veranda e scaletta. p è a livello della sabbia, su è l'altezza del piano.
+static func palafitta(c: Costruttore, p: Vector3, l: float, su: float, col: Color, tetto: Color, seme := 0, scala := true) -> void:
+	c.zona += 1
+	var o := T(p)
+	var d := 2.9
+	for x: float in [-l * 0.5 + 0.2, 0.0, l * 0.5 - 0.2]:
+		for z: float in [-d * 0.5, d * 0.5 + 1.2]:
+			c.cilindro(0.12, 0.16, su + 0.9, "legno", TRAVE, o * T(Vector3(x, su * 0.5 - 0.45, z), Vector3(0.02 * sin(x * 3.0 + seme), 0, 0.03 * cos(x + z))), 7)
+			c.cilindro(0.17, 0.19, 0.5, "roccia", Color("5f7a6a"), o * T(Vector3(x, 0.2, z)), 7)
+	for s: float in [-1.0, 1.0]:
+		c.tratto(o * Vector3(s * (l * 0.5 - 0.2), 0.2, d * 0.5 + 1.2), o * Vector3(0, su - 0.1, d * 0.5 + 1.2), 0.06, 0.06, "legno", TRAVE)
+	var n := int((l + 0.8) / 0.44)
+	for i in n:
+		c.scatola(Vector3((l + 0.8) / n * 0.95, 0.12, d + 1.7), "assi", Color("b08a62").darkened(fposmod(i * 0.37, 0.18)), o * T(Vector3(-(l + 0.8) * 0.5 + (i + 0.5) * (l + 0.8) / n, su, 0.65)))
+	var h := 1.95
+	var m := int(l / 0.5)
+	for i in m:   # assi verticali, ognuna un po' diversa
+		c.scatola(Vector3(l / m * 0.97, h, d), "assi", col.darkened(fposmod(i * 0.29 + seme * 0.1, 0.14)), o * T(Vector3(-l * 0.5 + (i + 0.5) * l / m, su + h * 0.5, 0)))
+	_prisma(c, Vector3(d, 1.15, l - 0.1), "assi", col.darkened(0.12), o * T(Vector3(0, su + h + 0.57, 0), Vector3(0, PI / 2, 0)))
+	for s: float in [0.0, PI]:
+		falda(c, o * T(Vector3(0, su + h + 1.2, 0), Vector3(0, s, 0)), l + 0.6, 2.15, 0.66, tetto, seme, false)
+	c.scatola(Vector3(l + 0.7, 0.16, 0.2), "legno", TRAVE, o * T(Vector3(0, su + h + 1.24, 0)))
+	var f := d * 0.5
+	porta(c, o * T(Vector3(-l * 0.22, su + 0.04, f)) * Transform3D(Basis.from_scale(Vector3(0.82, 0.86, 1)), Vector3.ZERO), tetto.darkened(0.15), false)
+	finestra(c, o * T(Vector3(l * 0.22, su + 1.1, f + 0.03)), 0.8, 0.8, true, true, tetto, seme)
+	c.luce(o * Vector3(l * 0.1, su + 1.4, f + 1.0), Color("ffcf90"), 0.8, 3.5)
+	# ringhiera della veranda, con un varco per la scaletta
+	for i in 7:
+		var x := -l * 0.5 - 0.2 + i * (l + 0.4) / 6.0
+		if scala and i == 1:
+			continue
+		c.scatola(Vector3(0.08, 0.7, 0.08), "legno", TRAVE.lightened(0.15), o * T(Vector3(x, su + 0.38, f + 1.35)))
+	c.scatola(Vector3((l + 0.4) * 0.8, 0.08, 0.1), "legno", TRAVE.lightened(0.15), o * T(Vector3(l * 0.12, su + 0.74, f + 1.35)))
+	if scala:
+		var x := -l * 0.5 - 0.2 + (l + 0.4) / 6.0
+		for s: float in [-0.3, 0.3]:
+			c.tratto(o * Vector3(x + s, su, f + 1.45), o * Vector3(x + s, 0.0, f + 2.5), 0.06, 0.06, "legno", TRAVE)
+		for i in 6:
+			var k := (i + 0.5) / 6.0
+			c.scatola(Vector3(0.62, 0.07, 0.24), "legno", Color("b08a62"), o * T(Vector3(x, su * (1.0 - k), f + 1.45 + 1.05 * k)))
+
+## Mulino a vento bianco, con la porta blu. Le pale sono un nodo a parte: girano da chi le tiene.
+static func mulino(c: Costruttore, padre: Node3D, p: Vector3, h := 6.2) -> Node3D:
+	c.zona += 1
+	var o := T(p)
+	c.cilindro(1.95, 2.15, 0.5, "pietra", Color("a8a4a0"), o * T(Vector3(0, 0.2, 0)), 16)
+	c.cilindro(1.35, 1.9, h, "intonaco", Color("f4ecdc"), o * T(Vector3(0, h * 0.5 + 0.3, 0)), 18)
+	for y: float in [h * 0.42, h * 0.94]:
+		c.cilindro(lerpf(1.94, 1.42, y / h), lerpf(1.98, 1.46, y / h), 0.22, "legno", TRAVE, o * T(Vector3(0, y + 0.3, 0)), 18)
+	c.cilindro(0.12, 1.75, 1.7, "scafo", Color("4a7f9c"), o * T(Vector3(0, h + 1.15, 0)), 16)
+	porta(c, o * T(Vector3(0, 0.3, 1.78), Vector3(-0.08, 0, 0)), Color("4a7f9c"))
+	finestra(c, o * T(Vector3(0, h * 0.62, 1.55), Vector3(-0.08, 0, 0)), 0.7, 0.8, true, true, Color("4a7f9c"), 2)
+	c.cilindro(0.16, 0.16, 1.2, "legno", TRAVE, o * T(Vector3(0, h + 0.5, 1.5), Vector3(PI / 2, 0, 0)), 9)
+	var pale := Node3D.new()
+	pale.position = p + Vector3(0, h + 0.5, 2.1)
+	var k := Costruttore.new()
+	k.cilindro(0.28, 0.28, 0.24, "legno", Color("c8593f"), T(Vector3.ZERO, Vector3(PI / 2, 0, 0)), 10)
+	for i in 4:
+		var q := T(Vector3.ZERO, Vector3(0, 0, i * PI / 2 + 0.3))
+		k.scatola(Vector3(0.12, 3.5, 0.1), "legno", TRAVE, q * T(Vector3(0, 1.75, 0)))
+		for j in 7:
+			k.scatola(Vector3(0.86, 0.05, 0.05), "legno", TRAVE, q * T(Vector3(0.42, 0.8 + j * 0.42, 0.02)))
+		k.scatola(Vector3(0.78, 2.5, 0.03), "tela", Color("f6ead2") if i % 2 else Color("d8705a"), q * T(Vector3(0.44, 2.05, 0.0), Vector3(0, 0.12, 0)))
+	k.posa(pale)
+	padre.add_child(pale)
+	return pale
+
 ## Un muretto basso con i vasi, da mettere davanti o di lato.
 static func muretto(c: Costruttore, a: Vector2, b: Vector2, y: float, vasi := true) -> void:
 	var v := b - a

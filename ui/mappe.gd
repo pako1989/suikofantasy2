@@ -12,7 +12,7 @@ const LUOGHI := {
 	"fondale": {"nome": "Il fondale", "carta": Vector2(0.34, 0.50), "se": "campana", "larga": 66.0, "centro": Vector2(3.5, 0.6),
 		"punti": [["Il porto", -21.0, -5.4, 0.0], ["Relitto", -13.5, -3.4, 0.0], ["Il canale", 2.5, -4.6, 0.0], ["Boa campanara", 31.0, 2.6, 0.0, "campana"]]},
 	"secca": {"nome": "Secca dei Pali", "carta": Vector2(0.52, 0.40), "se": "secca_vista", "larga": 60.0, "centro": Vector2(2.0, 1.0),
-		"punti": [["I pali della Compagnia", -8.0, -6.4, 0.0], ["La strada antica", 11.2, 5.6, 0.0, "strada_affiora"]]},
+		"punti": [["Le palafitte", -9.6, -5.4, 0.0], ["Il casello", -0.6, -2.0, 0.0], ["Il mulino del sale", 15.6, -5.6, 0.0], ["La strada antica", 11.2, 5.6, 0.0, "strada_affiora"]]},
 	"lanterna": {"nome": "Lanterna Prima", "carta": Vector2(0.80, 0.33), "se": "lanterna_vista", "larga": 36.0, "centro": Vector2(0.0, -1.5),
 		"punti": [["Palazzo della Compagnia", 0.0, -6.2, 2.1], ["Mercato", -7.0, 4.7, 0.3], ["Mercato", 6.0, 4.7, 0.3], ["Cantiere", 13.0, 5.2, 0.3], ["Il motore di Oreste", -12.0, 8.6, 0.3]]},
 	"chiocciola": {"nome": "La Chiocciola", "carta": Vector2(0.885, 0.215), "se": "ch_visto", "larga": 40.0, "centro": Vector2(3.0, 0.6),
