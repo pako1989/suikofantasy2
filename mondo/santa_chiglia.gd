@@ -311,6 +311,15 @@ func _gente_rifugio() -> void:
 			c.scatola(Vector3(0.42, 0.14, 0.34), "assi", Color("c8483c") if i % 2 else Color("f8f0dc"), Arredi.T(Vector3(-12.4 + i * 0.42, 0.62, 7.7)))
 		for x: float in [-12.2, -10.6]:
 			Arredi.cassa(c, x, 7.7, 0.1, 0.46, 0.1)
+	if Gioco.vale("ps_fatto"):   # lo sportello di tutte e due le rive
+		var t := Vector2(5.4, 6.6)
+		var yt := quota(t.x, t.y)
+		c.scatola(Vector3(2.4, 0.1, 0.7), "assi", Color("4f7f9c"), Arredi.T(Vector3(t.x, yt + 0.72, t.y)))
+		for x: float in [-0.8, 0.8]:
+			Arredi.cassa(c, t.x + x, t.y, yt, 0.6, 0.0)
+		persona("olimpia", t + Vector2(-0.55, -0.7), recita.bind("ps_due"), "giu")
+		persona("olimpia_la", t + Vector2(0.55, -0.7), recita.bind("ps_due"), "giu")
+		persona("remigio", t + Vector2(2.0, 0.2), recita.bind("ps_due"), "sx")
 	if Gioco.vale("sandro_dentro"):
 		persona("sandro", Vector2(2.4, 2.2), recita.bind("sr_sandro"), "sx")
 	punto(Vector2(0.0, 8.6), 1.8, "Leggi", recita.bind("sr_lettera"), "!lettera_due_mani", 0.9)

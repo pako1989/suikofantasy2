@@ -18,7 +18,7 @@ const LUOGHI := {
 	"chiocciola": {"nome": "La Chiocciola", "carta": Vector2(0.885, 0.215), "se": "ch_visto", "larga": 40.0, "centro": Vector2(3.0, 0.6),
 		"punti": [["Albergo del Buio", -5.6, -2.6, 0.0], ["Il campanile", -2.4, -5.8, 0.0], ["Il pozzo", 0.0, 3.8, 0.0], ["L'osservatorio", 16.6, 0.4, 2.4]]},
 	"via": {"nome": "La Via Sommersa", "carta": Vector2(0.60, 0.62), "se": "via_vista", "larga": 60.0, "centro": Vector2(2.0, 0.6),
-		"punti": [["La strada antica", 2.0, 4.6, 0.0]]},
+		"punti": [["L'ufficio postale", -3.0, -4.6, 0.0], ["La strada antica", 2.0, 4.6, 0.0], ["L'arco", 22.0, -3.4, 0.0]]},
 	"bracciamare": {"nome": "Bracciamare", "carta": Vector2(0.44, 0.76), "se": "braccia_vista", "larga": 44.0, "centro": Vector2(2.0, 0.4),
 		"punti": [["Corda dei nodi", -0.6, -0.4, 0.42], ["Il telaio", -8.0, 0.6, 0.42], ["Il fuoco", 0.6, 5.6, 0.42], ["La Buonanotte", 15.4, 0.4, 0.42]]},
 	"isola": {"nome": "Isola Piccola", "carta": Vector2(0.44, 0.585), "se": "ip_visto", "larga": 52.0, "centro": Vector2(2.6, 1.0),

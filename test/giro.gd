@@ -535,6 +535,7 @@ func capitolo2() -> void:
 	await arriva("Via")
 	await avanza(Vector2(-11.0, 2.4), "di nuovo le murene")
 	await scontro("via1", "Via")
+	await _posta()
 	await parla(Vector2(-4.4, 5.2), [], "tegola")
 	await parla(Vector2(3.0, -1.9), [], "conchiglia")
 	await parla(Vector2(8.8, -1.6), [], "insegna")
@@ -544,6 +545,7 @@ func capitolo2() -> void:
 	await arriva("Via")
 	await avanza(Vector2(12.0, 2.4), "di nuovo sotto la lastra")
 	await scontro("via2", "Via")
+	await parla(Vector2(22.0, -1.6), [], "arco")
 	e("iride" in Gioco.gruppo and albero.current_scene.compagni.size() == 5, "si cammina in sei")
 	await parla(Vector2(28.6, 2.2), ["Andiamo a conoscere la nonna."], "fine della strada")
 	await arriva("Bracciamare")
@@ -568,6 +570,25 @@ func capitolo2() -> void:
 	for q: Array in [[1.8, -0.5], [-3.0, -1.4], [-8.6, -1.2], [8.0, -0.6]]:
 		await parla(Vector2(q[0], q[1]), [], "seconda notte sulla nave")
 	await relitto()
+
+## L'ufficio postale sulla Via: chi chiede, chi sa dov'è, il sacco, la scelta.
+func _posta() -> void:
+	await parla(Vector2(-8.2, -3.3), [], "remigio")
+	await parla(Vector2(-3.1, -4.9), [], "olimpia")
+	for q: Array in [[-0.5, -4.3, "cassetta rossa"], [0.9, 5.0, "pietra miliare"]]:
+		await parla(Vector2(q[0], q[1]), [], q[2])
+	await parla(Vector2(6.4, 5.4), [], "sacco")
+	e(Gioco.vale("ps_sacco"), "trentasei lettere asciutte")
+	await parla(Vector2(-8.2, -3.3), [], "remigio e il nodo")
+	await parla(Vector2(-3.1, -4.9), ["Ci penso un momento."], "olimpia, senza decidere")
+	e(not Gioco.vale("ps_fatto"), "si può pensarci")
+	await parla(Vector2(-3.1, -4.9), [["Le porto io. Dovunque sia.", "Apriamone una. Ci dirà dov'è.", "Tenetele qui: chi le aspetta passerà."][scelta]], "olimpia e la scelta")
+	e(Gioco.vale("ps_fatto") and Gioco.vale(["ps_porto", "ps_apre", "ps_aspetta"][scelta]), "le lettere hanno una strada")
+	await parla(Vector2(-3.1, -4.9), [], "olimpia dopo")
+	await parla(Vector2(-8.2, -3.3), [], "remigio dopo")
+
+func _debito_posta() -> void:
+	e(Gioco.debiti.all(func(x: Dictionary) -> bool: return x.id != "posta" or x.get("fatto", false)), "la posta è arrivata")
 
 func relitto() -> void:
 	await arriva("Relitto")
@@ -655,6 +676,10 @@ func capitolo3() -> void:
 	e(Gioco.vale("cena_fatta p_mattina"), "la mattina dopo")
 	for q: Array in [[-3.0, 1.4, "aren"], [-5.6, 1.4, "milo"], [2.2, 1.4, "pia"], [3.4, 3.0, "rocco"], [13.6, 3.4, "iride"], [-13.2, 6.4, "sandro"], [1.8, -1.6, "panca"], [14.6, -1.6, "perla"], [-7.9, 4.4, "lanterna"], [19.4, -0.9, "diga"], [7.2, 0.4, "lina"]]:
 		await parla(Vector2(q[0], q[1]), [], "la mattina, " + q[2])
+	if Gioco.vale("ps_fatto"):
+		for x in ["la prima volta", "ancora"]:
+			await parla(Vector2(-12.6, -1.2), [], "l'altra olimpia, " + x)
+		_debito_posta()
 	await parla(Vector2(9.6, -1.9), [], "porta azzurra")
 	await arriva("Casa")
 	e(Gioco.vale("c3_verita"), "a tavola")
@@ -753,6 +778,9 @@ func capitolo4() -> void:
 		await parla(Vector2(q[0], q[1]), [], "al rifugio, " + q[2])
 	if Gioco.vale("cs_fatto"):
 		await parla(Vector2(-11.4, 6.6), [], "al rifugio, bice")
+	if Gioco.vale("ps_fatto"):
+		await parla(Vector2(4.85, 5.9), [], "al rifugio, le due olimpie")
+		_debito_posta()
 	if scelta != 2:
 		await parla(Vector2(2.4, 2.2), [], "al rifugio, sandro")
 	await parla(Vector2(-0.4, 2.6), ["È ora di cena."], "lina, la cena")

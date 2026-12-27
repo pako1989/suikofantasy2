@@ -380,6 +380,27 @@ static func mulino(c: Costruttore, padre: Node3D, p: Vector3, h := 6.2) -> Node3
 	padre.add_child(pale)
 	return pale
 
+## Quello che resta di una casa: facciata a gradoni con i buchi delle finestre, un fianco e le macerie. Sta sullo sfondo.
+static func rudere(c: Costruttore, p: Vector3, w: float, h: float, col: Color, seme := 0) -> void:
+	c.zona += 1
+	var g := RandomNumberGenerator.new()
+	g.seed = seme * 13 + 5
+	var b := T(p, Vector3(0, g.randf_range(-0.12, 0.12), 0))
+	var n := int(w / 0.8)
+	var file := int(h / 0.52)
+	for k in n:
+		var alto := file - int(absf(k - n * 0.35) * 0.9) - g.randi_range(0, 2)
+		for i in alto:
+			if (k == 1 and i < 4) or (k == n - 2 and i in [2, 3]) or (k == 2 and i in [5, 6]):   # porta e finestre
+				continue
+			c.scatola(Vector3(w / n * 0.98, 0.5, 0.42), "pietra", col.darkened(g.randf() * 0.2), b * T(Vector3(-w * 0.5 + (k + 0.5) * w / n, 0.25 + i * 0.52, 0), Vector3(0, g.randf_range(-0.03, 0.03), 0)))
+	for i in int(file * 0.6):   # il fianco
+		for k in 3 - i / 3:
+			c.scatola(Vector3(0.42, 0.5, 0.86), "pietra", col.darkened(0.12 + g.randf() * 0.16), b * T(Vector3(-w * 0.5 + 0.2, 0.25 + i * 0.52, -0.6 - k * 0.88)))
+	c.scatola(Vector3(w / n + 0.3, 0.2, 0.52), "legno", TRAVE.darkened(0.2), b * T(Vector3(-w * 0.5 + 1.5 * w / n, 2.12, 0.02)))
+	for i in 5:
+		c.roccia(b * Vector3(g.randf_range(-w, w) * 0.5, 0.1, g.randf_range(0.6, 1.5)), g.randf_range(0.18, 0.4), col.darkened(0.15), seme + i, 0.8)
+
 ## Un muretto basso con i vasi, da mettere davanti o di lato.
 static func muretto(c: Costruttore, a: Vector2, b: Vector2, y: float, vasi := true) -> void:
 	var v := b - a
