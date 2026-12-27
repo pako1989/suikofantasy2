@@ -930,6 +930,7 @@ ulisse: Sette.
 ?nora_la? tino(sorriso): Nora! NORA! È tornata Nora! Ha i capelli più lunghi! E ha portato una capra!
 ?bp_nome? : In cima alla fila non c'è nessuno, perché Beppe e Pina sono arrivati prima, dal mare. La barca ha la vernice graffiata su un fianco. Beppe lo mostra a tutti.
 ?cs_fatto? : Alla Secca adesso la via si segna da sola: undici lumi accesi, uno per palo, e una ragazza con il cappellino rosso che dice buongiorno a tutti e non chiede niente.
+?ps_fatto? : A Mezza Strada l'ufficio postale ha due sportelli, uno per riva, e una signora per sportello. Remigio fa il giro intero, andata e ritorno. Dice che finalmente gli fanno male i piedi.
 ?ip_fine? : La capra ha una fascia a tracolla. Dietro di lei un vecchio con il bastone scende dalla strada, e un ragazzino con il fischietto gli conta i passi a voce alta.
 ?nora_qua? nora: Cala è in testa. Cammina come me quando ho fretta.
 ?nora_la? nora(sorriso): Il pontile. Lo scoglio. Il pellicano. Ho dormito sei mesi al buio come un sasso, e ho sognato questo.

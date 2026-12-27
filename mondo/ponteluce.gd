@@ -7,6 +7,7 @@ const PONTE := Rect2(-7.2, 1.0, 6.6, 2.4)
 const PORTA := Vector2(9.6, -1.9)        # la casa azzurra
 const LAMPIONI := [Vector2(-16.4, -2.6), Vector2(-9.0, -2.6), Vector2(7.5, -2.9), Vector2(12.0, -2.9), Vector2(16.0, 6.4), Vector2(0.8, 6.0)]
 const LOCANDA := Vector2(5.4, -2.2)
+const SPORTELLO := Vector2(-12.6, -1.6)
 var ora := SERA
 var mare := -0.3
 var acqua: ShaderMaterial
@@ -258,6 +259,16 @@ func _mattina() -> void:
 	if not Gioco.vale("m_perla"):
 		c.sfera(0.11, "lume", Color("ff8a5a"), Arredi.T(Vector3(14.6, RIVA + 0.16, -1.8)))
 		c.alone(Vector3(14.6, RIVA + 0.2, -1.6), 1.2, Color(1, 0.6, 0.35, 0.6))
+	if Gioco.vale("ps_fatto"):   # lo sportello di qua: una porta su due cavalletti
+		c.zona = 15
+		c.scatola(Vector3(2.1, 0.1, 0.86), "assi", Color("4f7f9c"), Arredi.T(Vector3(SPORTELLO.x, RIVA + 0.84, SPORTELLO.y + 0.62)))
+		for s: float in [-0.8, 0.8]:
+			c.scatola(Vector3(0.12, 0.84, 0.6), "legno", Arredi.TRAVE, Arredi.T(Vector3(SPORTELLO.x + s, RIVA + 0.4, SPORTELLO.y + 0.62)))
+		c.scatola(Vector3(0.14, 0.18, 0.14), "legno", Color("c8483c"), Arredi.T(Vector3(SPORTELLO.x + 0.6, RIVA + 0.98, SPORTELLO.y + 0.7)))
+		c.scatola(Vector3(0.44, 0.05, 0.3), "tela", Color("f6ead2"), Arredi.T(Vector3(SPORTELLO.x - 0.6, RIVA + 0.91, SPORTELLO.y + 0.7), Vector3(0, 0.2, 0)))
+		c.blocca(SPORTELLO + Vector2(0, 0.62), Vector2(1.1, 0.42))
+		persona("olimpia_la", SPORTELLO, recita.bind("ps_la"), "giu")
+		punti[-1].pos = SPORTELLO + Vector2(0, 0.4)   # si parla da davanti al banco
 	if dopo:
 		punto(Vector2(17.5, -2.4), 1.8, "La Salita", recita.bind("sl_scala"), "m_ulisse !officina", 2.2)
 		persona("ulisse", Vector2(-16.0, 6.2), recita.bind("m_ulisse"), "giu")

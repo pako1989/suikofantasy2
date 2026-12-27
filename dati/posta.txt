@@ -1,0 +1,196 @@
+// L'ufficio postale di Mezza Strada, sulla Via Sommersa (capitolo 2). Quello che si decide qui torna nei capitoli 3, 4 e 5.
+
+# ps_olimpia
+?ps_fatto? @vai ps_olimpia_dopo
+?ps_sacco? @vai ps_scelta
+?ps_olimpia? @vai ps_olimpia2
+: Dietro un bancone di pietra, una signora con gli occhiali e le mezze maniche nere timbra un'alga. La guarda. La timbra meglio.
+olimpia: Numero.
+nora: Come?
+olimpia: Il numero. Si prende all'ingresso.
+nora: Signora, non c'è nessuno.
+olimpia: Allora è il suo turno. Ufficio postale di Mezza Strada. Chiuso per marea, riaperto stamattina.
+sandro: Chiuso da quanto?
+olimpia: Diciotto anni. Avevo lasciato l'acqua sul fuoco. L'ho ritrovata dappertutto.
+lina: E di posta ce n'è ancora?
+olimpia: È questo il guaio. Ultimo sacco: trentasei lettere, uscito e mai arrivato. Tutte per lo stesso paese. Il nome se l'è mangiato il sale, resta «...luce».
+?via_nome? sandro: Come sull'insegna!
+olimpia: Per trent'anni gli ho mandato la posta, a quel paese. E non me lo ricordo. So solo che ci volevano due francobolli.
+: Lina, che stava scrivendo, alza la matita dal foglio e la tiene lì.
+@segna ps_olimpia
+@avviso Trentasei lettere, mai arrivate
+olimpia: Il sacco ce l'aveva Remigio. Chieda a lui. A me risponde che sta ancora consegnando.
+
+# ps_olimpia2
+olimpia: Trentasei. Finché non torna il conto, io non chiudo. Nemmeno se torna il mare.
+
+# ps_olimpia_dopo
+?ps_porto? olimpia: Se le chiedono il perché del ritardo, dica «cause di forza maggiore». È vero. Era altissima.
+?ps_apre? olimpia: Trentacinque chiuse e una aperta. È il registro più disordinato della mia carriera. Lo rileggo volentieri.
+?ps_aspetta? olimpia: Fermo posta: trentasei. Destinatari in arrivo: tutti. L'ho scritto così, al presente.
+
+# ps_remigio
+?ps_fatto? @vai ps_remigio_dopo
+?ps_sacco? @vai ps_remigio_sacco
+?!ps_remigio? : Un uomo lungo, con la borsa a tracolla, cammina sul posto. Fa due passi avanti e due indietro.
+?!ps_remigio? remigio: Non posso fermarmi. Un postino fermo è un signore con una borsa.
+?!ps_remigio? rocco: E dove va?
+?!ps_remigio? remigio: Di là. Diciotto anni fa ci sono andato, con l'ultimo sacco. A un certo punto la strada non c'era più. Non dico rotta. C'era il mare, in piedi, e sembrava lì da sempre.
+?!ps_remigio? nora: E il sacco?
+?!ps_remigio? remigio: L'ho posato, per correre. A lei ho detto che l'avevo consegnato. Quasi.
+?!ps_remigio? ulisse: Eh. Certi «quasi» pesano come un sacco pieno.
+@segna ps_remigio
+remigio: È dall'altro lato della strada, dove ci sono le alghe viola. Sono diciotto anni che so dov'è.
+
+# ps_remigio_sacco
+: Remigio vede il sacco e smette di camminare. Le gambe ci mettono un momento a capirlo.
+remigio: Il nodo ha tenuto.
+nora: L'ha fatto lei. Anche con la paura.
+remigio: Lo porti alla direttrice, per favore. Io intanto cerco come si dice.
+@segna ps_remigio
+
+# ps_remigio_dopo
+?ps_porto? remigio: Se laggiù c'è un cane, non abbia paura. C'è sempre un cane. Vuole solo vedere che cosa c'è nella borsa.
+?ps_apre? remigio: Sette persone con le sedie. Le ho incrociate, sa? Quella domenica. Mi hanno chiesto se la strada era buona. Ho detto di sì.
+?ps_apre? nora: E lo era?
+?ps_apre? remigio: Sì. Fino a lì, sì.
+?ps_aspetta? remigio: La direttrice mi ha dato una sedia. Seduto si vede arrivare la gente. Io la vedevo sempre di spalle.
+
+# ps_sacco
+: Sotto le alghe viola c'è una cinghia. Nora la riconosce prima con le dita che con gli occhi. È il suo mestiere.
+nora: Cuoio ingrassato, nodo doppio. Chi l'ha lasciato qui aveva fretta, ma non l'ha buttato.
+rocco: Piano. Il fondale non molla volentieri.
+@suono acqua 0.8
+@fai sacco_su
+: Il sacco viene su con un sospiro. La tela cerata ha tenuto. Dentro ci sono delle buste, asciutte come il giorno in cui le hanno chiuse.
+lina(sorpreso): Trentasei. Non più o meno. Trentasei.
+@segna ps_sacco
+@avviso Il sacco è da portare a Olimpia
+
+# ps_scelta
+?!ps_contate? : Olimpia le conta. Poi le conta Remigio, da lontano, muovendo solo le labbra.
+?!ps_contate? olimpia: Trentasei. Il conto torna.
+?!ps_contate? remigio: Direttrice. Il «quasi» era tutto il sacco.
+?!ps_contate? olimpia: Lo so, Remigio. Il registro lo tengo io.
+@segna ps_contate
+olimpia: Una lettera va consegnata. Ma dove sia il paese non lo so più, e fra due giorni la strada torna sotto. Lei che cosa farebbe?
+> Le porto io. Dovunque sia. | ps_c_porto
+> Apriamone una. Ci dirà dov'è. | ps_c_apre
+> Tenetele qui: chi le aspetta passerà. | ps_c_aspetta
+> Ci penso un momento. | ps_c_poi
+
+# ps_c_poi
+olimpia: Faccia con comodo. Qui la fila è scorrevole.
+
+# ps_c_porto
+olimpia: Una firma qui. E una qui. È una cosa seria: da adesso il ritardo è suo.
+lina: Nora. Non sai nemmeno se esiste.
+nora: Qualcuno gli scriveva. Trentasei volte. Per me esiste.
+: Firma due volte. Sul quaderno, invece, scrive una riga sola.
+@debito posta | Consegnare trentasei lettere a un paese che finisce in «luce». Con due francobolli.
+@segna ps_porto
+@vai ps_chiusa
+
+# ps_c_apre
+olimpia: In trent'anni non ne ho mai aperta una.
+sandro(triste): Esiste un modulo. «Apertura d'ufficio per destinatario irreperibile». Lo so a memoria e me ne vergogno.
+: Olimpia sceglie la busta più leggera. La apre con un coltellino, dal lato corto, senza strappare niente.
+: «Cari voi, domenica veniamo. Siamo in sette, con le sedie. Se il ponte balla ancora, la nonna la portiamo in braccio. Lasciate un lume alla finestra grande, così camminiamo verso quello.»
+ulisse(triste): Un lume alla finestra. E sono partiti?
+: Nessuno risponde. Olimpia richiude la busta e ci mette sopra un timbro: «Aperta per affetto».
+olimpia: Un ponte e una finestra grande. Adesso sappiamo che paese è. Questa la porti lei. Le altre trentacinque restano chiuse, e restano qui.
+@debito posta | Portare una lettera a un paese con un ponte e una finestra grande. Dire che venivano in sette.
+@segna ps_apre
+@vai ps_chiusa
+
+# ps_c_aspetta
+olimpia: Aperti? In fondo al mare?
+nora: Quando il mare torna, voi salite a Bracciamare. Quando se ne va, riaprite. Chi ha perso la strada, la cerca a metà.
+olimpia: Fermo posta. Esiste, sa? È il servizio più bello che abbiamo. Non lo chiede mai nessuno.
+: Remigio si sfila la borsa e la appende a un chiodo. Olimpia gli spinge una sedia con il piede, senza guardarlo.
+rocco: E se non passa nessuno?
+olimpia: Giovanotto, siete passati voi.
+@segna ps_aspetta
+@vai ps_chiusa
+
+# ps_chiusa
+remigio: ... Consegnato.
+olimpia: Quasi.
+: Le scappa da ridere. A tutti e due. Dura poco, perché non sono più abituati.
+@brodi 1
+@segna ps_fatto
+olimpia: Il brodo è omaggio della direzione. L'acqua, almeno, era già calda.
+
+# ps_cassetta
+: Una cassetta delle lettere rossa, con il becco pieno di sabbia. Sullo smalto: «Levata: ogni giorno, mare permettendo».
+?!ps_cassetta? sandro: Il mare non ha permesso.
+?!ps_cassetta? : Nora ci guarda dentro. C'è un paguro. Ha l'aria di chi aspetta risposta.
+@segna ps_cassetta
+
+# ps_miliare
+: Una pietra miliare. Da un lato c'è scritto «MARE», dall'altro «MARE». In cima, più piccolo: «Metà».
+?!ps_miliare? lina: Da qualsiasi parte vieni, sei a metà.
+?!ps_miliare? nora: È un'informazione utile?
+?!ps_miliare? lina(sorriso): È esatta. Non è la stessa cosa.
+@segna ps_miliare
+
+# ps_arco
+: Un arco, di fianco alla strada. Da qui partiva un'altra via, che stavolta non è affiorata. Sulla chiave di volta è scolpita una mano che saluta.
+?!ps_arco? nora: Saluta chi parte o chi arriva?
+?!ps_arco? : Lina ci gira intorno. Dall'altro lato c'è la stessa mano.
+?!ps_arco? ulisse: Tutti e due. Gente educata.
+@segna ps_arco
+
+// ---------------------------------------------------------------- Ponteluce, capitolo 3
+
+# ps_la
+?ps_la? @vai ps_la2
+: Dietro un bancone fatto con una porta, una signora con gli occhiali e le mezze maniche nere timbra una foglia. La guarda. La timbra meglio.
+olimpia_la: Numero.
+nora(sorriso): È il mio turno.
+olimpia_la: E come fa a saperlo?
+nora: Me l'ha insegnato lei. Un'altra lei, a mezza strada. Timbra le alghe.
+olimpia_la: E come vengono?
+nora: Meglio la seconda volta.
+?ps_porto? nora: Ho trentasei lettere. Sono un po' in ritardo.
+?ps_porto? : La signora le conta una volta. La seconda si ferma a undici, e si toglie gli occhiali.
+?ps_porto? olimpia_la: Questa è di mia sorella. ... Due francobolli. È affrancata giusta.
+?ps_porto? nora: Il ritardo è mio, ho firmato.
+?ps_porto? olimpia_la: No, cara. Il ritardo è stato di tutti. Lei è arrivata.
+?ps_apre? nora: Ho una lettera sola. L'abbiamo aperta. C'è il timbro.
+?ps_apre? olimpia_la: «Siamo in sette, con le sedie.» ... Quella domenica avevamo apparecchiato. Il lume alla finestra l'abbiamo lasciato fino al mattino. Poi basta, non ne abbiamo accesi più.
+?ps_apre? nora(triste): Venivano. Volevo dirvelo. Sono partiti, venivano davvero.
+?ps_apre? olimpia_la: Diciotto anni che ci chiediamo se si erano offesi.
+?ps_aspetta? nora: La vostra posta è a mezza strada. Trentasei lettere, fermo posta. Le tiene lei, in ordine.
+?ps_aspetta? olimpia_la: Com'è, questa collega?
+?ps_aspetta? nora: Chiede il numero anche quando non c'è nessuno.
+?ps_aspetta? olimpia_la: Una professionista.
+?ps_porto? @fatto posta
+?ps_apre? @fatto posta
+@segna ps_la
+
+# ps_la2
+olimpia_la: Quando un paese trasloca, la posta si porta via per ultima. Così le lettere sanno dove andare.
+
+// ---------------------------------------------------------------- Il rifugio, capitolo 4
+
+# ps_due
+?ps_due? @vai ps_due2
+: Due casse, una tavola, due signore con le mezze maniche nere. Una timbra un'alga, l'altra una foglia. Poi si scambiano.
+olimpia: Numero.
+olimpia_la: Numero.
+: Si guardano. Nessuna delle due l'ha preso.
+?!ps_la ps_porto? nora: Ho ancora le trentasei lettere. Laggiù non ho trovato lo sportello.
+?!ps_la ps_porto? olimpia_la: Lo sportello è venuto da lei. Dia qua. ... Questa è di mia sorella.
+?!ps_la ps_apre? nora: Ho una lettera per lei. Venivano in sette, con le sedie. Erano partiti davvero.
+?!ps_la ps_apre? olimpia_la: ... Diciotto anni che ci chiediamo se si erano offesi.
+?ps_la ps_porto? olimpia: Trentasei consegnate. Ho chiuso il registro, e poi l'ho riaperto: hanno risposto in ventinove.
+?ps_la ps_apre? olimpia: Le altre trentacinque le ha portate Remigio stanotte. Di corsa, ma nella direzione giusta.
+?ps_aspetta? olimpia: Stanotte sono passati tutti dall'ufficio. Al buio, in fila, uno alla volta. E ognuno diceva il suo nome, e io avevo la sua lettera.
+remigio: Dalla tenda grande al molo sono ottanta passi. È il giro più corto che abbia mai fatto. Oggi l'ho fatto quaranta volte.
+?!ps_la ps_porto? @fatto posta
+?!ps_la ps_apre? @fatto posta
+@segna ps_due
+
+# ps_due2
+olimpia: Scriva a qualcuno, signorina. Anche vicino. Si consegna in giornata.
